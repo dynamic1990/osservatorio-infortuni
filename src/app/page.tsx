@@ -12,6 +12,10 @@ import { SettimanaWidget } from "@/components/charts/settimana-widget";
 import { SerieDecennaleWidget } from "@/components/charts/serie-decennale-widget";
 import { BenchmarkEurostatWidget } from "@/components/charts/benchmark-eurostat-widget";
 import { InfoModalButton } from "@/components/ui/info-modal";
+import { HomeKpiStrip } from "@/components/home/home-kpi-strip";
+import { getIndiceIncidenza } from "@/lib/indice-incidenza";
+import { HomeTrendPanel } from "@/components/home/home-trend-panel";
+import { HomeRegionPanel } from "@/components/home/home-region-panel";
 
 export const revalidate = 86_400;
 export const metadata: Metadata = {
@@ -21,6 +25,11 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  // Estremi della serie usata nel pannello andamento.
+  const { nazionale } = getIndiceIncidenza();
+  const dataTrendDa = nazionale[0]?.anno ?? "";
+  const dataTrendA = nazionale[nazionale.length - 1]?.anno ?? "";
+
   return (
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
       {/* Hero: linguaggio visivo del prototipo, contenuti del progetto */}
@@ -67,13 +76,66 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Sezione Apertura: Monitoraggio Congiunturale 2026 vs 2025 a Pari Perimetro */}
-      <section className="numbers-panel" aria-label="Monitoraggio Congiunturale 2026 vs 2025">
+      {/* 2. Numeri principali: sintesi dell'ultimo anno consolidato */}
+      <HomeKpiStrip />
+
+      {/* 3. Insight: andamento nel tempo e classifica territoriale */}
+      <section className="insights-grid" aria-label="Andamento e territorio">
+        <article className="panel">
+          <div className="panel-heading">
+            <h2>L&apos;andamento degli infortuni</h2>
+            <span style={{ fontSize: "0.68rem", color: "var(--color-text-muted)", fontWeight: 600 }}>
+              {dataTrendDa} &ndash; {dataTrendA}
+            </span>
+          </div>
+          <HomeTrendPanel />
+        </article>
+        <article className="panel" id="mappa-regioni">
+          <div className="panel-heading">
+            <h2>Infortuni per regione</h2>
+            <span style={{ fontSize: "0.68rem", color: "var(--color-text-muted)", fontWeight: 600 }}>
+              per 1.000 occupati
+            </span>
+          </div>
+          <HomeRegionPanel />
+        </article>
+      </section>
+
+      {/* 4. Scorciatoie: rimandi alle sezioni del sito */}
+      <nav className="shortcut-grid" aria-label="Scorciatoie">
+        <a className="shortcut" href="/analisi-delle-cause">
+          <span className="shortcut-icon" aria-hidden="true">&#9637;</span>
+          <b>Analisi delle cause</b>
+          <span className="arrow" aria-hidden="true">&rarr;</span>
+          <p>I fattori causali dei casi mortali e gravi secondo Infor.MO.</p>
+        </a>
+        <a className="shortcut" href="/report">
+          <span className="shortcut-icon" aria-hidden="true">&#9649;</span>
+          <b>Report e pubblicazioni</b>
+          <span className="arrow" aria-hidden="true">&rarr;</span>
+          <p>Approfondimenti tematici, dossier e studi.</p>
+        </a>
+        <a className="shortcut" href="/fonti">
+          <span className="shortcut-icon" aria-hidden="true">&#9636;</span>
+          <b>Fonti e dataset</b>
+          <span className="arrow" aria-hidden="true">&rarr;</span>
+          <p>Dati aperti, metodologia e limiti dichiarati.</p>
+        </a>
+        <a className="shortcut" href="/cronaca-infortuni">
+          <span className="shortcut-icon" aria-hidden="true">&#9633;</span>
+          <b>Cronaca di infortuni</b>
+          <span className="arrow" aria-hidden="true">&rarr;</span>
+          <p>La rassegna stampa quotidiana di gravi e mortali.</p>
+        </a>
+      </nav>
+
+      {/* 5. Monitoraggio congiunturale: dati provvisori YTD */}
+      <section className="card" aria-label="Monitoraggio Congiunturale 2026 vs 2025">
         <HeroCongiunturaleKpi />
       </section>
 
-      {/* 2bis. CTA Cronaca: la rassegna stampa è in pagina dedicata */}
-      <section className="numbers-panel" aria-label="Cronaca di infortuni">
+      {/* 6. CTA Cronaca: la rassegna stampa è in pagina dedicata */}
+      <section className="card" aria-label="Cronaca di infortuni">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-3)" }}>
           <div>
             <h2 className="card-title" style={{ marginBottom: "var(--space-1)" }}>Cronaca di infortuni</h2>
