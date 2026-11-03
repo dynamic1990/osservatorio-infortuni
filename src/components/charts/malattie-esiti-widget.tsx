@@ -210,7 +210,7 @@ export function MalattieEsitiWidget() {
                 className="pat-row"
                 style={{ padding: "7px 2px", borderBottom: "1px solid var(--color-border)", flexWrap: "wrap" }}
               >
-                <span className="pat-codice" style={{ minWidth: 44, height: 24, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: "var(--radius-sm)", background: colore, color: "var(--color-raised)", fontWeight: 750, fontSize: "0.62rem", padding: "0 6px", flexShrink: 0 }}>
+                <span className="pat-codice" style={{ minWidth: 44, height: 24, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: "var(--radius-sm)", background: colore, color: "var(--color-raised)", fontWeight: 750, fontSize: "0.68rem", padding: "0 6px", flexShrink: 0 }}>
                   {p.codice.slice(0, 6)}
                 </span>
                 <span className="pat-main" style={{ display: "flex", flexDirection: "column", gap: 2 }}>

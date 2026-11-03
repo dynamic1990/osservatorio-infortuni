@@ -308,7 +308,7 @@ export function CronacaInfortuniClient() {
                     </a>
                     <span
                       style={{
-                        fontSize: "0.62rem",
+                        fontSize: "0.68rem",
                         fontWeight: 800,
                         textTransform: "uppercase",
                         letterSpacing: "0.05em",

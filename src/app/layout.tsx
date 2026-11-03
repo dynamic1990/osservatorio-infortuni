@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import "./design-system.css";
 import { SiteNav } from "@/components/ui/site-nav";
@@ -9,6 +10,14 @@ import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 const SITO_URL = "https://www.osservatorioinfortuni.it";
+
+// Manrope 400-800: font del design system. Servito da Vercel, nessuna chiamata esterna a runtime.
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-manrope",
+});
 
 // Ambienti di anteprima (restyling) non devono essere indicizzati:
 // evita contenuto duplicato e fughe di lavoro in corso.
@@ -107,7 +116,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it">
+    <html lang="it" className={manrope.variable}>
       <body>
         <script
           type="application/ld+json"

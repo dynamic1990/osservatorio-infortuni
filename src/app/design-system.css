@@ -1,36 +1,52 @@
 /* Design tokens e regole responsive per Osservatorio Infortuni
-   Design system: WIRED (registro pubblico) - docs/DESIGN.md + docs/design-system/wired-DESIGN.md
-   Accento rosso semantico #f36458 (delibera di progetto 04/09/2026). */
+   Design system: v1.0 (novembre 2026), derivato dalla tavola "Design System & Redesign Package".
+   I NOMI dei token restano invariati rispetto alla versione WIRED per non toccare i componenti:
+   cambiano solo i valori, cosi' l'intera piattaforma eredita il nuovo linguaggio visivo.
+   Accento rosso invariato: #f36458, identita' del sito e coerenza con il logo (#EB564F). */
 :root {
-  --color-bg: #ffffff;
-  --color-surface: #f5f5f5;
-  --color-surface-2: #f0f0f0;
+  /* Superfici: fondo azzurrino freddo, card bianche, bordi tenui */
+  --color-bg: #fafcfe;
+  --color-surface: #eef2f6;
+  --color-surface-2: #e6edf4;
   --color-raised: #ffffff;
-  --color-text: #1a1a1a;
-  --color-text-soft: #757575;
-  --color-text-muted: #9e9e9e;
+
+  /* Inchiostro: navy profondo invece del nero caldo */
+  --color-text: #011b32;
+  /* Testi: verificati per contrasto AA su fondo bianco e su --color-bg */
+  --color-text-soft: #46617a;
+  --color-text-muted: #5d7186;
+  --color-primary: #032f50;
+  --color-deep: #011b32;
+
+  /* Accento: rosso identitario del sito, invariato */
   --color-accent: #f36458;
-  --color-accent-strong: #a8453a;
-  --color-accent-soft: #fef2f0;
-  --color-link: #057dbc;
+  --color-accent-strong: #c9302a;
+  --color-accent-soft: #fdeceb;
+
+  /* Secondari e di stato (dalla tavola) */
+  --color-link: #317eb2;
   --color-blue: var(--color-link);
-  --color-chart-secondary: #3d5a80;
-  --color-success: #1e7a4e;
-  --color-success-soft: #eef6f1;
-  --color-warning: #9a6700;
-  --color-warning-soft: #faf6ec;
-  --color-slate: #3d5a80;
+  --color-secondary: #4687b1;
+  --color-secondary-light: #dbe9f4;
+  --color-chart-secondary: #4687b1;
+  --color-success: #159c74;
+  --color-success-soft: #d7f0ea;
+  --color-warning: #b8791f;
+  --color-warning-soft: #fdf3e4;
+  --color-info: #317eb2;
+  --color-slate: #46617a;
   --color-teal: #0e7c8a;
   --color-violet: #7a4d8f;
   --color-terracotta: #a85c3a;
   --color-gray: #6e6e6e;
-  --color-divider: #e0e0e0;
-  --color-border: #e0e0e0;
+  --color-divider: #e2eaf2;
+  --color-border: #dbe4ec;
 
-  --font-sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
-  --font-display: Georgia, "Times New Roman", Times, serif;
+  /* Tipografia: Manrope unico carattere, gerarchia per peso e corpo */
+  --font-sans: var(--font-manrope), "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-manrope), "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: var(--font-display);
-  --font-numeric: "SF Mono", "Consolas", "Liberation Mono", Menlo, Courier, monospace;
+  --font-numeric: var(--font-manrope), "Manrope", ui-monospace, "SF Mono", monospace;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -40,15 +56,22 @@
   --space-6:  1.5rem;
   --space-8:  2rem;
   --space-10:  2.5rem;
+  --space-12:  3rem;
 
-  --radius-sm:  2px;
-  --radius-md:  4px;
-  --radius-lg:  4px;
-  --radius-full:  9999px;
+  /* Raggi dalla tavola: 8 - 14 - 20 - 26 */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-full: 9999px;
 
-  /* WIRED: nessuna ombra decorativa, la gerarchia vive su hairline e inchiostro */
-  --shadow-sm: none;
-  --shadow-md: none;
+  /* Gerarchia su bordo tenue piu' ombra morbida, non piu' solo hairline */
+  --shadow-sm: 0 1px 2px rgba(1, 27, 50, 0.04);
+  --shadow-md: 0 2px 8px rgba(1, 27, 50, 0.06);
+  --shadow-lg: 0 8px 24px rgba(1, 27, 50, 0.08);
+
+  /* Griglia */
+  --container-max: 1440px;
 }
 
 /* Regole globali di usabilità e responsive */
@@ -70,13 +93,20 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .container {
-  max-width: 1160px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 var(--space-4);
+  width: 100%;
+}
+
+/* Contenuto editoriale: larghezza leggibile dentro un container piu' ampio */
+.container-narrow {
+  max-width: 900px;
+  margin: 0 auto;
 }
 
 @media (min-width: 768px) {
@@ -88,9 +118,10 @@ h3 {
 .card {
   background: var(--color-raised);
   border: 1px solid var(--color-border);
-  border-radius: 0;
+  border-radius: var(--radius-lg);
   padding: var(--space-4);
   min-width: 0;
+  box-shadow: var(--shadow-sm);
 }
 
 @media (min-width: 768px) {
@@ -105,86 +136,105 @@ h3 {
 
 .card-title {
   font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 600;
+  font-size: 1.45rem;
+  font-weight: 700;
   margin: 0 0 var(--space-1);
-  color: var(--color-text);
-  letter-spacing: -0.01em;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+@media (min-width: 768px) {
+  .card-title {
+    font-size: 1.75rem;
+  }
 }
 
 .card-desc {
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: var(--color-text-soft);
   margin: 0;
-  line-height: 1.55;
+  line-height: 1.6;
+}
+
+/* Soprattitolo: usato in /progetto, /report e nell'explorer. Prima non aveva stile. */
+.eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  margin: 0 0 var(--space-1);
 }
 
 /* Metriche e KPI */
 .metric-label {
-  font-size: 0.76rem;
-  font-weight: 650;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--color-text-soft);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
 }
 
 .metric-value {
-  font-size: 1.6rem;
-  font-weight: 750;
-  line-height: 1.15;
-  color: var(--color-text);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-primary);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
 }
 
 @media (min-width: 768px) {
   .metric-value {
-    font-size: 1.85rem;
+    font-size: 2.25rem;
   }
 }
 
 .metric-sub {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--color-text-muted);
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .source-note {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--color-text-muted);
-  line-height: 1.45;
+  line-height: 1.5;
   border-top: 1px solid var(--color-divider);
   padding-top: var(--space-2);
   margin-top: var(--space-3);
 }
 
-/* Pulsanti e Selettori, stile WIRED: bordo inchiostro, angoli squadrati.
-   Stato attivo = riempimento colore del canale che controlla (RULES.md Regola 4).
-   Un unico stile attivo per tutti i pill (nessun colore parallelo: toggle uniformi). */
+/* Pulsanti e selettori: pill arrotondati, bordo tenue, attivo in navy pieno.
+   Stato attivo = riempimento del colore che controlla (RULES.md Regola 4). */
 .btn-pill {
-  border: 1px solid var(--color-text);
-  border-radius: var(--radius-md);
-  padding: 6px 14px;
-  font-size: 0.82rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   background: var(--color-raised);
   color: var(--color-text);
-  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-  min-height: 34px;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  min-height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
 }
 
 .btn-pill:hover {
-  background: var(--color-surface);
+  background: var(--color-secondary-light);
+  border-color: var(--color-secondary);
+  color: var(--color-primary);
 }
 
 .btn-pill.active {
-  background: var(--color-text);
+  background: var(--color-primary);
   color: var(--color-raised);
-  border-color: var(--color-text);
-  font-weight: 650;
+  border-color: var(--color-primary);
+  font-weight: 700;
 }
 
 /* Tooltip grafici personalizzato e isolato */
@@ -192,12 +242,13 @@ h3 {
   background: var(--color-raised);
   color: var(--color-text);
   border: 1px solid var(--color-border);
-  padding: 8px 12px;
+  padding: 10px 14px;
   border-radius: var(--radius-sm);
   font-size: 0.82rem;
-  line-height: 1.4;
+  line-height: 1.45;
   pointer-events: none;
   z-index: 100;
+  box-shadow: var(--shadow-md);
 }
 
 .custom-chart-tooltip .tooltip-title {

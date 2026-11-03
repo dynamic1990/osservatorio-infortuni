@@ -22,51 +22,57 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="container" style={{ display: "grid", gap: "var(--space-6)", paddingTop: "var(--space-2)" }}>
+    <div className="container" style={{ display: "grid", gap: "var(--space-6)", paddingTop: "var(--space-6)" }}>
       {/* 1. Header Istituzionale */}
       <header
         style={{
-          background: "var(--color-raised)",
-          border: "1px solid var(--color-divider)",
-          padding: "var(--space-6)",
+          background: "linear-gradient(140deg, #032f50 0%, #011b32 55%, #032f50 100%)",
+          color: "#ffffff",
+          borderRadius: "var(--radius-xl)",
+          padding: "var(--space-8) var(--space-6)",
+          boxShadow: "var(--shadow-lg)",
+          overflow: "hidden",
+          position: "relative",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)", marginBottom: "var(--space-2)" }}>
-          <div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-4)" }}>
+          <div style={{ maxWidth: 720 }}>
             <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", marginBottom: "var(--space-1)" }}>
               <span
                 style={{
                   background: "var(--color-accent)",
-                  color: "var(--color-raised)",
+                  color: "#ffffff",
                   fontSize: "0.72rem",
-                  fontWeight: 750,
-                  padding: "2px 8px",
-                  borderRadius: "4px",
+                  fontWeight: 700,
+                  padding: "4px 10px",
+                  borderRadius: "var(--radius-full)",
                   textTransform: "uppercase",
-                  letterSpacing: "0.05em",
+                  letterSpacing: "0.06em",
                 }}
               >
                 Statistiche pubbliche
               </span>
-              <span style={{ fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
+              <span style={{ fontSize: "0.82rem", color: "#b9cbdc" }}>
                 Open Data INAIL &middot; ISTAT &middot; Eurostat
               </span>
             </div>
-            <h1 style={{ fontSize: "1.85rem", fontWeight: 800, margin: "0 0 var(--space-1)", letterSpacing: "-0.02em" }}>
+            <h1 style={{ fontSize: "clamp(2rem, 5vw, 3.375rem)", fontWeight: 800, margin: "0 0 var(--space-3)", letterSpacing: "-0.03em", lineHeight: 1.05, color: "#ffffff" }}>
               Osservatorio Infortuni sul Lavoro
             </h1>
-            <p style={{ color: "var(--color-text-soft)", margin: 0, lineHeight: 1.6, fontSize: "0.95rem" }}>
+            <p style={{ color: "#cfdce8", margin: 0, lineHeight: 1.65, fontSize: "1.02rem", maxWidth: 640 }}>
               Piattaforma indipendente di trasparenza e monitoraggio statistico: dati congiunturali
               a parità di periodo, media giornaliera dei morti sul lavoro, tassi di incidenza e
               gravità normalizzati sugli occupati, serie storica, benchmark europeo, mappa del
               rischio territoriale e comparti produttivi ATECO.
             </p>
-            <div style={{ marginTop: "var(--space-2)", fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
+            <div style={{ marginTop: "var(--space-4)", fontSize: "0.85rem", color: "#9fb4c9" }}>
               Progetto a cura di{" "}
-              <strong style={{ color: "var(--color-text)" }}>Ing. Damiano Salvati</strong>
+              <strong style={{ color: "#ffffff" }}>Ing. Damiano Salvati</strong>
             </div>
           </div>
-          <InfoModalButton />
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)", alignItems: "stretch" }}>
+            <InfoModalButton />
+          </div>
         </div>
       </header>
 
