@@ -10,6 +10,10 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 
 const SITO_URL = "https://www.osservatorioinfortuni.it";
 
+// Ambienti di anteprima (restyling) non devono essere indicizzati:
+// evita contenuto duplicato e fughe di lavoro in corso.
+const ANTEPRIMA_NON_INDICIZZABILE = process.env.RESTYLING_NOINDEX === "1";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITO_URL),
   title: {
@@ -76,17 +80,19 @@ export const metadata: Metadata = {
       },
     ],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-snippet": -1,
-      "max-image-preview": "large",
-      "max-video-preview": -1,
-    },
-  },
+  robots: ANTEPRIMA_NON_INDICIZZABILE
+    ? { index: false, follow: false, nocache: true }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-snippet": -1,
+          "max-image-preview": "large",
+          "max-video-preview": -1,
+        },
+      },
 };
 
 export const viewport: Viewport = {
