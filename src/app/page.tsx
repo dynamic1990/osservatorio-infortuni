@@ -22,67 +22,58 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="container" style={{ display: "grid", gap: "var(--space-6)", paddingTop: "var(--space-6)" }}>
-      {/* 1. Header Istituzionale */}
-      <header
-        style={{
-          background: "linear-gradient(140deg, #032f50 0%, #011b32 55%, #032f50 100%)",
-          color: "#ffffff",
-          borderRadius: "var(--radius-xl)",
-          padding: "var(--space-8) var(--space-6)",
-          boxShadow: "var(--shadow-lg)",
-          overflow: "hidden",
-          position: "relative",
-        }}
-      >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-4)" }}>
-          <div style={{ maxWidth: 720 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", marginBottom: "var(--space-1)" }}>
-              <span
-                style={{
-                  background: "var(--color-accent)",
-                  color: "#ffffff",
-                  fontSize: "0.72rem",
-                  fontWeight: 700,
-                  padding: "4px 10px",
-                  borderRadius: "var(--radius-full)",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
-                }}
-              >
-                Statistiche pubbliche
-              </span>
-              <span style={{ fontSize: "0.82rem", color: "#b9cbdc" }}>
-                Open Data INAIL &middot; ISTAT &middot; Eurostat
-              </span>
-            </div>
-            <h1 style={{ fontSize: "clamp(2rem, 5vw, 3.375rem)", fontWeight: 800, margin: "0 0 var(--space-3)", letterSpacing: "-0.03em", lineHeight: 1.05, color: "#ffffff" }}>
-              Osservatorio Infortuni sul Lavoro
-            </h1>
-            <p style={{ color: "#cfdce8", margin: 0, lineHeight: 1.65, fontSize: "1.02rem", maxWidth: 640 }}>
-              Piattaforma indipendente di trasparenza e monitoraggio statistico: dati congiunturali
-              a parità di periodo, media giornaliera dei morti sul lavoro, tassi di incidenza e
-              gravità normalizzati sugli occupati, serie storica, benchmark europeo, mappa del
-              rischio territoriale e comparti produttivi ATECO.
-            </p>
-            <div style={{ marginTop: "var(--space-4)", fontSize: "0.85rem", color: "#9fb4c9" }}>
-              Progetto a cura di{" "}
-              <strong style={{ color: "#ffffff" }}>Ing. Damiano Salvati</strong>
-            </div>
+    <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+      {/* Hero: linguaggio visivo del prototipo, contenuti del progetto */}
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <div className="eyebrow" style={{ color: "#e2edf5" }}>
+            <span
+              style={{
+                display: "inline-block",
+                width: 23,
+                height: 5,
+                background: "var(--color-accent)",
+                marginRight: 8,
+                verticalAlign: "middle",
+              }}
+            />
+            IL PUNTO DI RIFERIMENTO SUGLI INFORTUNI SUL LAVORO IN ITALIA
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)", alignItems: "stretch" }}>
+          <h1 id="hero-title" className="hero-title">
+            Dati, analisi e tendenze
+            <br />
+            per un lavoro <em>più sicuro.</em>
+          </h1>
+          <p>
+            L&apos;Osservatorio Infortuni raccoglie, analizza e racconta i dati sugli infortuni
+            sul lavoro, per supportare istituzioni, imprese, professionisti e cittadini nella
+            prevenzione.
+          </p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#serie-storica">
+              Esplora i dati <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a className="button button-outline" href="/progetto">
+              Scopri l&apos;Osservatorio
+            </a>
             <InfoModalButton />
           </div>
         </div>
-      </header>
+        <div className="hero-visual" role="img" aria-label="Lavoratori in ambiente industriale con dispositivi di protezione">
+          <div className="hero-shade" />
+          <div className="hero-bars" aria-hidden="true">
+            <i /><i /><i /><i /><i /><i />
+          </div>
+        </div>
+      </section>
 
       {/* 2. Sezione Apertura: Monitoraggio Congiunturale 2026 vs 2025 a Pari Perimetro */}
-      <section className="card" aria-label="Monitoraggio Congiunturale 2026 vs 2025">
+      <section className="numbers-panel" aria-label="Monitoraggio Congiunturale 2026 vs 2025">
         <HeroCongiunturaleKpi />
       </section>
 
       {/* 2bis. CTA Cronaca: la rassegna stampa è in pagina dedicata */}
-      <section className="card" aria-label="Cronaca di infortuni">
+      <section className="numbers-panel" aria-label="Cronaca di infortuni">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-3)" }}>
           <div>
             <h2 className="card-title" style={{ marginBottom: "var(--space-1)" }}>Cronaca di infortuni</h2>

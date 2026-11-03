@@ -81,28 +81,21 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
     );
   }
 
-  // Header: logo + hamburger, drawer laterale con le voci
+  // Header: barra navy arrotondata (prototipo), logo originale invariato.
+  // Desktop: navigazione orizzontale. Mobile: hamburger con drawer laterale.
   return (
-    <header
-      style={{
-        background: "var(--color-raised)",
-        borderBottom: "1px solid var(--color-divider)",
-        position: "sticky",
-        top: 0,
-        zIndex: 50,
-      }}
-    >
-      <div
-        className="container"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "var(--space-3)",
-          paddingTop: "var(--space-3)",
-          paddingBottom: "var(--space-3)",
-        }}
-      >
+    <header style={{ position: "sticky", top: 0, zIndex: 50, paddingTop: 8, paddingBottom: 2 }}>
+      <div className="shell">
+        <div
+          className="site-header"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 16,
+            padding: "0 18px",
+            minHeight: 64,
+          }}
+        >
         <Link
           href="/"
           onClick={() => setAperto(false)}
@@ -111,27 +104,64 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
             alignItems: "center",
             gap: "var(--space-2)",
             fontWeight: 800,
-            fontSize: "1.05rem",
+            fontSize: "0.95rem",
             letterSpacing: "-0.01em",
             textDecoration: "none",
             whiteSpace: "nowrap",
-            color: "var(--color-text)",
+            color: "#ffffff",
+            flexShrink: 0,
           }}
         >
           <Image
             src="/logo-icon.png"
             alt=""
-            width={30}
-            height={30}
+            width={28}
+            height={28}
             priority
             aria-hidden
-            style={{ display: "block", height: 30, width: "auto" }}
+            style={{ display: "block", height: 28, width: "auto" }}
           />
           <span>
             Osservatorio <span style={{ color: "var(--color-accent)" }}>Infortuni</span>
           </span>
         </Link>
-        <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
+
+        {/* Navigazione orizzontale: solo desktop */}
+        <nav
+          aria-label="Navigazione principale"
+          className="nav-desktop"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 2,
+            flex: 1,
+            justifyContent: "center",
+            minWidth: 0,
+            overflow: "hidden",
+          }}
+        >
+          {VOCI.slice(0, 5).map((v) => (
+            <Link
+              key={v.href}
+              href={v.href}
+              aria-current={attiva(v.href) ? "page" : undefined}
+              style={{
+                fontSize: "0.76rem",
+                fontWeight: 700,
+                color: attiva(v.href) ? "#ffffff" : "rgba(255,255,255,0.78)",
+                textDecoration: "none",
+                padding: "8px 9px",
+                borderRadius: 8,
+                whiteSpace: "nowrap",
+                background: attiva(v.href) ? "rgba(255,255,255,0.12)" : "transparent",
+              }}
+            >
+              {v.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", marginLeft: "auto" }}>
           <button
             type="button"
             aria-label="Cerca nel sito (Ctrl+K)"
@@ -141,17 +171,17 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              width: 38,
-              height: 38,
-              borderRadius: 10,
-              border: "1px solid var(--color-divider)",
-              background: "var(--color-surface)",
+              width: 34,
+              height: 34,
+              borderRadius: 999,
+              border: "1px solid rgba(255,255,255,0.22)",
+              background: "rgba(255,255,255,0.08)",
               cursor: "pointer",
               padding: 0,
-              color: "var(--color-text-muted)",
+              color: "#dbe7f1",
             }}
           >
-            <Search aria-hidden="true" size={19} strokeWidth={1.8} />
+            <Search aria-hidden="true" size={17} strokeWidth={1.9} />
           </button>
           <button
             aria-expanded={aperto}
@@ -162,17 +192,19 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
               justifyContent: "center",
               alignItems: "center",
               gap: 4,
-              width: 38,
-              height: 38,
-              borderRadius: 10,
-              border: "1px solid var(--color-divider)",
-              background: "var(--color-surface)",
+              width: 34,
+              height: 34,
+              borderRadius: 999,
+              border: "1px solid rgba(255,255,255,0.22)",
+              background: "rgba(255,255,255,0.08)",
               cursor: "pointer",
               padding: 0,
+              color: "#ffffff",
             }}
           >
-            <Menu aria-hidden="true" size={20} strokeWidth={1.8} />
+            <Menu aria-hidden="true" size={18} strokeWidth={1.9} />
           </button>
+        </div>
         </div>
       </div>
 

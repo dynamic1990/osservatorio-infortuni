@@ -4,19 +4,19 @@
    cambiano solo i valori, cosi' l'intera piattaforma eredita il nuovo linguaggio visivo.
    Accento rosso invariato: #f36458, identita' del sito e coerenza con il logo (#EB564F). */
 :root {
-  /* Superfici: fondo azzurrino freddo, card bianche, bordi tenui */
-  --color-bg: #fafcfe;
-  --color-surface: #eef2f6;
-  --color-surface-2: #e6edf4;
+  /* Superfici (prototipo: background #f5f8fb, card bianche su bordo #e6edf3) */
+  --color-bg: #f5f8fb;
+  --color-surface: #eef2f7;
+  --color-surface-2: #e8eff6;
   --color-raised: #ffffff;
 
-  /* Inchiostro: navy profondo invece del nero caldo */
-  --color-text: #011b32;
-  /* Testi: verificati per contrasto AA su fondo bianco e su --color-bg */
-  --color-text-soft: #46617a;
+  /* Inchiostro: navy del prototipo (#102a43) e deep per header/footer (#071c30) */
+  --color-text: #10233d;
+  /* Testi: verificati per contrasto AA su bianco e su --color-bg */
+  --color-text-soft: #47617a;
   --color-text-muted: #5d7186;
-  --color-primary: #032f50;
-  --color-deep: #011b32;
+  --color-primary: #102a43;
+  --color-deep: #071c30;
 
   /* Accento: rosso identitario del sito, invariato */
   --color-accent: #f36458;
@@ -24,23 +24,23 @@
   --color-accent-soft: #fdeceb;
 
   /* Secondari e di stato (dalla tavola) */
-  --color-link: #317eb2;
+  --color-link: #2c6c99;
   --color-blue: var(--color-link);
-  --color-secondary: #4687b1;
+  --color-secondary: #3a6b90;
   --color-secondary-light: #dbe9f4;
-  --color-chart-secondary: #4687b1;
-  --color-success: #159c74;
-  --color-success-soft: #d7f0ea;
-  --color-warning: #b8791f;
+  --color-chart-secondary: #477fa8;
+  --color-success: #0e7a56;
+  --color-success-soft: #e4f4ed;
+  --color-warning: #8a5c14;
   --color-warning-soft: #fdf3e4;
-  --color-info: #317eb2;
+  --color-info: #2c6c99;
   --color-slate: #46617a;
   --color-teal: #0e7c8a;
   --color-violet: #7a4d8f;
   --color-terracotta: #a85c3a;
   --color-gray: #6e6e6e;
-  --color-divider: #e2eaf2;
-  --color-border: #dbe4ec;
+  --color-divider: #e6edf3;
+  --color-border: #e6edf3;
 
   /* Tipografia: Manrope unico carattere, gerarchia per peso e corpo */
   --font-sans: var(--font-manrope), "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -617,4 +617,327 @@ h3 {
   margin-top: 3px;
   color: var(--color-text);
   font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Layout del prototipo (novembre 2026)
+   Shell centrata, sezioni a pannello, header navy arrotondato.
+   Il logo resta quello del progetto: nessun marchio ridisegnato.
+   ============================================================ */
+
+.shell {
+  width: min(calc(100% - 48px), var(--container-max));
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .shell {
+    width: min(calc(100% - 24px), var(--container-max));
+  }
+}
+
+/* Header: barra navy staccata dal bordo, come nel prototipo */
+.site-header {
+  margin-top: 12px;
+  background: var(--color-deep);
+  border-radius: 16px;
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+/* Hero: blocco navy con visual fotografico a destra */
+.hero {
+  margin-top: 10px;
+  min-height: 345px;
+  background: linear-gradient(110deg, var(--color-deep) 0%, #0b3454 55%, #174d72 100%);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 44px 5%;
+  isolation: isolate;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  width: 58%;
+  max-width: 690px;
+}
+
+.hero-title {
+  font-size: clamp(32px, 4.2vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  margin: 0 0 13px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: #ff7b72;
+}
+
+.hero-copy p {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 510px;
+  color: #e2edf5;
+  margin: 0 0 20px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero-visual {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  top: 0;
+  width: 48%;
+  height: 100%;
+  background-image: linear-gradient(90deg, var(--color-deep) 0%, rgba(7, 28, 48, 0.1) 38%), url("/img/hero-lavoro.jpg");
+  background-size: cover;
+  background-position: center 42%;
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(7, 28, 48, 0.16), transparent 55%);
+}
+
+.hero-bars {
+  position: absolute;
+  bottom: 0;
+  left: 13%;
+  height: 38%;
+  display: flex;
+  align-items: end;
+  gap: 9px;
+  opacity: 0.85;
+}
+
+.hero-bars i {
+  display: block;
+  width: 13px;
+  background: var(--color-accent);
+  height: 35%;
+}
+
+.hero-bars i:nth-child(2) { height: 70%; }
+.hero-bars i:nth-child(3) { height: 48%; }
+.hero-bars i:nth-child(4) { height: 90%; }
+.hero-bars i:nth-child(5) { height: 60%; }
+.hero-bars i:nth-child(6) { height: 100%; }
+
+/* Pulsanti del prototipo: pill pieni */
+.button {
+  padding: 12px 19px;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.button-primary {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.button-primary:hover {
+  background: var(--color-accent-strong);
+  color: #ffffff;
+}
+
+.button-outline {
+  border-color: rgba(255, 255, 255, 0.8);
+  color: #ffffff;
+}
+
+.button-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* Pannello numeri */
+.numbers-panel {
+  background: var(--color-raised);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 20px 22px 18px;
+  margin-top: 16px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.section-heading h2 {
+  font-size: 1.06rem;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-primary);
+}
+
+.section-heading small {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.section-heading > a {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* Pannelli generici */
+.panel {
+  background: var(--color-raised);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.panel-heading h2 {
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-primary);
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive hero */
+@media (max-width: 900px) {
+  .hero {
+    min-height: 330px;
+  }
+  .hero-copy {
+    width: 65%;
+  }
+  .hero-visual {
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    margin-top: 8px;
+    min-height: 490px;
+    align-items: flex-start;
+    padding: 30px 22px;
+    border-radius: 16px;
+  }
+  .hero-copy {
+    width: 100%;
+  }
+  .hero-title {
+    font-size: clamp(31px, 9vw, 43px);
+  }
+  .hero-copy p {
+    font-size: 0.88rem;
+    max-width: 95%;
+  }
+  .hero-visual {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 48%;
+    opacity: 0.8;
+    clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%);
+    background-position: center 35%;
+  }
+  .hero-shade {
+    background: linear-gradient(180deg, var(--color-deep) 0%, rgba(7, 28, 48, 0.12) 45%, rgba(7, 28, 48, 0.15));
+  }
+  .hero-bars {
+    left: 8%;
+    height: 25%;
+  }
+  .numbers-panel {
+    padding: 17px 13px;
+    margin-top: 10px;
+    border-radius: 16px;
+  }
+  .panel {
+    padding: 15px 12px;
+    border-radius: 16px;
+  }
+}
+
+/* Navigazione orizzontale: visibile solo da desktop, sotto resta l'hamburger */
+.nav-desktop {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .nav-desktop {
+    display: flex;
+  }
+}
+
+@media (max-width: 1079px) {
+  .site-header {
+    justify-content: space-between;
+  }
+}
+
+/* Il pulsante Metodologia dentro l'hero segue lo stile outline del prototipo,
+   invece del bianco pieno che userebbe su fondo chiaro. */
+.hero-actions .btn-info-header {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.8);
+  color: #ffffff;
+  border-radius: var(--radius-full);
+  padding: 12px 19px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  min-height: 0;
+}
+
+.hero-actions .btn-info-header:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
