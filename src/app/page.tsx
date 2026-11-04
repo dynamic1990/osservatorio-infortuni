@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { HeroCongiunturaleKpi } from "@/components/charts/hero-congiunturale-kpi";
 import { TrendDoppiaScalaWidget } from "@/components/charts/trend-doppia-scala-widget";
 import { RegioniIncidenzaSection } from "@/components/charts/regioni-incidenza-section";
@@ -65,11 +66,16 @@ export default function HomePage() {
             <InfoModalButton />
           </div>
         </div>
-        <div className="hero-visual" role="img" aria-label="Lavoratori in ambiente industriale con dispositivi di protezione">
-          <div className="hero-shade" />
-          <div className="hero-bars" aria-hidden="true">
-            <i /><i /><i /><i /><i /><i />
-          </div>
+        <div className="hero-visual">
+          <Image
+            src="/img/hero-lavoro.jpg"
+            alt="Due lavoratori con casco e giubbotto ad alta visibilità in un cantiere"
+            fill
+            priority
+            sizes="(max-width: 900px) 100vw, 48vw"
+            className="hero-img"
+          />
+          <div className="hero-fade" aria-hidden="true" />
         </div>
       </section>
 
