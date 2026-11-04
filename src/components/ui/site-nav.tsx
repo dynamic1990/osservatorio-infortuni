@@ -91,9 +91,9 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 16,
-            padding: "0 18px",
-            minHeight: 64,
+            gap: 20,
+            padding: "0 22px",
+            minHeight: 76,
           }}
         >
         <Link

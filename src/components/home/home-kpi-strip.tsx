@@ -1,7 +1,9 @@
 import { getInailView } from "@/lib/inail-infortuni";
 import { getIndiceIncidenza } from "@/lib/indice-incidenza";
 import { mille, decimale } from "./format-home";
+import { IconDenunce, IconMortali, IconIncidenza, IconAnzianita } from "./home-icons";
 import informoMortali from "@/data/generated/informo-mortali-analisi.json";
+import type { ReactNode } from "react";
 
 // Quota dei casi mortali con anzianità di lavoro entro i 6 mesi.
 // Fonte: Infor.MO (dettaglio casi mortali), profilo "anzianita".
@@ -21,7 +23,7 @@ function quotaNeoassunti(anno: number): { quota: number; casi: number; totale: n
 type Trend = { valore: string; nota: string; direzione: "su" | "giu" | "piatto" };
 
 interface Kpi {
-  icona: string;
+  icona: ReactNode;
   etichetta: string;
   valore: string;
   trend: Trend;
@@ -71,7 +73,7 @@ export function HomeKpiStrip() {
 
   const kpi: Kpi[] = [
     {
-      icona: "\u25a4",
+      icona: <IconDenunce />,
       etichetta: "Infortuni denunciati",
       valore: mille(ultimo.casi),
       trend: {
@@ -82,7 +84,7 @@ export function HomeKpiStrip() {
       fonte: "INAIL, open data",
     },
     {
-      icona: "\u2661",
+      icona: <IconMortali />,
       etichetta: "Infortuni mortali",
       valore: mille(nazUltimo.mortali),
       trend: {
@@ -93,7 +95,7 @@ export function HomeKpiStrip() {
       fonte: "INAIL, open data",
     },
     {
-      icona: "\u25a6",
+      icona: <IconIncidenza />,
       etichetta: "Infortuni ogni 10.000 occupati",
       valore: ogniDiecimila,
       trend: {
@@ -104,7 +106,7 @@ export function HomeKpiStrip() {
       fonte: "INAIL + ISTAT/Eurostat",
     },
     {
-      icona: "\u25c8",
+      icona: <IconAnzianita />,
       etichetta: "Morti con meno di 6 mesi di anzianità",
       valore: neo ? `${decimale(neo.quota, 1)}%` : "\u2014",
       trend: {
@@ -129,9 +131,7 @@ export function HomeKpiStrip() {
       <div className="kpi-grid">
         {kpi.map((k) => (
           <article className="kpi-card" key={k.etichetta}>
-            <span className="kpi-icon" aria-hidden="true">
-              {k.icona}
-            </span>
+            <span className="kpi-icon">{k.icona}</span>
             <strong>{k.valore}</strong>
             <span className="kpi-label">{k.etichetta}</span>
             <span className={`trend ${k.trend.direzione === "su" ? "bad" : k.trend.direzione === "giu" ? "good" : "flat"}`}>
@@ -144,11 +144,9 @@ export function HomeKpiStrip() {
         ))}
       </div>
 
-      <p className="source-note" style={{ marginTop: 14 }}>
-        Denunce e mortali dell&apos;anno {ultimo.anno}. L&apos;indice di incidenza usa gli occupati
-        ISTAT/Eurostat 15-64 come denominatore. La quota di neoassunti riguarda i soli casi con
-        anzianità dichiarata nel dettaglio Infor.MO, non l&apos;intero universo dei mortali.
-        Estrazione dati: {new Date(meta.extractedAt).toLocaleDateString("it-IT", { month: "long", year: "numeric" })}.
+      <p className="source-note">
+        Denunce e mortali {ultimo.anno} &middot; indice su occupati ISTAT/Eurostat 15-64
+        &middot; neoassunti calcolati sui soli casi con anzianità nota (Infor.MO)
       </p>
     </section>
   );

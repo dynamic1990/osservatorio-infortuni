@@ -66,9 +66,9 @@
   --radius-full: 9999px;
 
   /* Gerarchia su bordo tenue piu' ombra morbida, non piu' solo hairline */
-  --shadow-sm: 0 1px 2px rgba(1, 27, 50, 0.04);
-  --shadow-md: 0 2px 8px rgba(1, 27, 50, 0.06);
-  --shadow-lg: 0 8px 24px rgba(1, 27, 50, 0.08);
+  --shadow-sm: 0 5px 18px rgba(16, 42, 67, 0.08);
+  --shadow-md: 0 5px 18px rgba(16, 42, 67, 0.08);
+  --shadow-lg: 0 9px 22px rgba(16, 42, 67, 0.12);
 
   /* Griglia */
   --container-max: 1440px;
@@ -83,6 +83,7 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
+  font-size: 14px;
   line-height: 1.5;
   margin: 0;
   padding: 0;
@@ -639,10 +640,12 @@ h3 {
 /* Header: barra navy staccata dal bordo, come nel prototipo */
 .site-header {
   margin-top: 12px;
+  min-height: 76px;
   background: var(--color-deep);
   border-radius: 16px;
   color: #ffffff;
   box-shadow: var(--shadow-md);
+  padding: 0 22px;
 }
 
 /* Hero: blocco navy con visual fotografico a destra */
@@ -1102,7 +1105,16 @@ h3 {
   justify-content: space-around;
   gap: 15px;
   min-height: 210px;
-  flex-wrap: wrap;
+  max-height: 230px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+/* La mappa non deve dettare l'altezza del pannello */
+.region-content svg {
+  max-height: 205px;
+  width: auto;
+  max-width: 100%;
 }
 
 .region-ranking {
@@ -1190,4 +1202,359 @@ h3 {
     min-height: 110px;
     border-radius: 16px;
   }
+}
+
+/* ============================================================
+   Composizione homepage — allineata al mockup
+   Riferimento: docs/design-system/homepage-prototype.html
+   Quattro blocchi: hero, numeri, insight, scorciatoie.
+   ============================================================ */
+
+/* Hero: proporzioni del mockup (345px desktop, 58% testo) */
+.hero {
+  min-height: 345px;
+  padding: 44px 5%;
+  border-radius: 20px;
+}
+
+.hero-copy {
+  width: 58%;
+  max-width: 690px;
+}
+
+.hero-title {
+  font-size: clamp(32px, 4.2vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  margin: 0 0 13px;
+}
+
+.hero-copy p {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 510px;
+  margin: 0 0 20px;
+}
+
+.hero-actions {
+  gap: 14px;
+}
+
+/* Eyebrow del mockup: barretta + testo 10px, non un soprattitolo grande */
+.hero-copy .eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+/* Pulsanti: pill da 12px, come il mockup */
+.button,
+.hero-actions .btn-info-header {
+  padding: 12px 19px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  gap: 12px;
+  min-height: 0;
+}
+
+/* Pannello numeri */
+.numbers-panel {
+  padding: 20px 22px 18px;
+  margin-top: 10px;
+  border-radius: 20px;
+}
+
+/* Nota fonte compatta: non deve allungare il pannello */
+.numbers-panel .source-note {
+  font-size: 9.5px;
+  line-height: 1.4;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-divider);
+  color: var(--color-text-muted);
+}
+
+.section-heading h2 {
+  font-size: 17px;
+  letter-spacing: -0.03em;
+}
+
+.section-heading small {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.section-heading > a {
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* KPI: dimensione e proporzione delle card del mockup */
+.kpi-grid {
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.kpi-card {
+  min-height: 145px;
+  padding: 15px 17px;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(16, 42, 67, 0.06);
+  background: #fff;
+}
+
+.kpi-icon {
+  height: 31px;
+  font-size: 0;
+  color: var(--color-primary);
+  display: flex;
+  align-items: flex-start;
+}
+
+.kpi-card strong {
+  font-size: 27px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.trend {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 5px 8px;
+  border-radius: 20px;
+}
+
+.kpi-fonte {
+  font-size: 9px;
+  margin-top: 6px;
+}
+
+/* Pannelli insight: proporzione 1.15 / 0.85 del mockup */
+.insights-grid {
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.panel {
+  padding: 18px 20px;
+  border-radius: 20px;
+}
+
+.panel-heading h2 {
+  font-size: 16px;
+  letter-spacing: -0.03em;
+}
+
+/* Scorciatoie */
+.shortcut-grid {
+  gap: 14px;
+  margin: 16px 0 22px;
+}
+
+.shortcut {
+  padding: 18px 17px;
+  min-height: 116px;
+  border-radius: 20px;
+}
+
+.shortcut-icon {
+  color: var(--color-accent);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  height: 26px;
+  font-size: 0;
+}
+
+.shortcut b {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: -0.01em;
+}
+
+.shortcut p {
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 5px 24px 0 0;
+}
+
+.shortcut .arrow {
+  right: 14px;
+  top: 48px;
+  width: 25px;
+  height: 25px;
+  color: var(--color-primary);
+  background: var(--color-raised);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Blocco approfondimenti */
+.deep-dive {
+  margin-top: 4px;
+  background: var(--color-raised);
+  border: 1px solid var(--color-divider);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.deep-dive-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 20px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.deep-dive-toggle:hover {
+  background: var(--color-surface);
+}
+
+.deep-dive-label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.deep-dive-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.deep-dive-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-primary);
+}
+
+.deep-dive-desc {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+.deep-dive-chevron {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.deep-dive-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.deep-dive-body {
+  display: grid;
+  gap: 16px;
+  padding: 0 20px 20px;
+}
+
+.deep-dive-body > .card {
+  border-radius: 16px;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 490px;
+    padding: 30px 22px;
+    border-radius: 16px;
+  }
+  .hero-copy p {
+    font-size: 13px;
+  }
+  .numbers-panel {
+    padding: 17px 13px;
+    border-radius: 16px;
+  }
+  .panel {
+    padding: 15px 12px;
+    border-radius: 16px;
+  }
+  .kpi-card {
+    min-height: 135px;
+    padding: 12px 11px;
+  }
+  .kpi-card strong {
+    font-size: 23px;
+  }
+  .kpi-label {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+  .trend {
+    font-size: 8px;
+    padding: 5px 6px;
+  }
+  .kpi-fonte {
+    font-size: 8px;
+  }
+  .shortcut {
+    padding: 14px 12px;
+    min-height: 110px;
+    border-radius: 14px;
+  }
+  .shortcut b {
+    font-size: 12px;
+  }
+  .shortcut p {
+    font-size: 10px;
+  }
+  .deep-dive-body {
+    padding: 0 12px 12px;
+  }
+}
+
+/* Legenda e note del grafico */
+.chart-legend {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.chart-legend i {
+  display: inline-block;
+  width: 14px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.chart-note {
+  font-size: 9.5px;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin: 6px 0 0;
+  line-height: 1.4;
 }
