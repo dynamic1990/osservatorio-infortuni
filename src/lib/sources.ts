@@ -74,7 +74,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     landingUrl: "https://dati.inail.it/portale/it/dataset/malattie-professionali/dati-con-cadenza-mensile.html",
     apiUrl: "https://dati.inail.it/opendata/downloads/datimensilimalattieprofessionali/csv/DatiMensiliMalattieProfessionaliDataProt<Regione>.csv",
     format: "CSV (download diretto per regione)",
-    coverage: "Denunce protocollate per regione; copertura gen-set 2025 e gen-set 2026 (vintage 30/09/2026)",
+    coverage: "Denunce protocollate per regione; copertura gen-ott 2025 e gen-ott 2026 (vintage 31/10/2026)",
     frequency: "Semestrale",
     status: "active",
     notes: "La regione è la sede INAIL di protocollazione, non il luogo di lavoro. Il dataset è letto dai CSV regionali per tutte e 20 le regioni.",

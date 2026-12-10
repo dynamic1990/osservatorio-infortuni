@@ -163,9 +163,9 @@ export interface CongiunturaleDataset {
     mortaliLavoro: { anno2025: number; anno2026: number; delta: number; deltaPerc: number };
     mortaliItinere: { anno2025: number; anno2026: number; delta: number; deltaPerc: number };
     occupati2024: number;
-    /** Incidenza nel periodo osservato (gennaio-settembre) per 1.000 occupati. */
+    /** Incidenza nel periodo osservato (gennaio-ottobre) per 1.000 occupati. */
     incidenzaPeriodo2025: number;
-    /** Incidenza nel periodo osservato (gennaio-settembre) per 1.000 occupati. */
+    /** Incidenza nel periodo osservato (gennaio-ottobre) per 1.000 occupati. */
     incidenzaPeriodo2026: number;
   };
   perMese: Array<{

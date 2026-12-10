@@ -53,7 +53,7 @@ export function MalattiePatologieWidget() {
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ fontSize: "0.88rem", fontWeight: 700 }}>
-        Patologie denunciate per gruppo clinico (ICD-10): gennaio-settembre 2026, variazione vs 2025
+        Patologie denunciate per gruppo clinico (ICD-10): gennaio-ottobre 2026, variazione vs 2025
       </div>
 
       <div style={{ display: "grid", gap: "var(--space-2)" }}>
@@ -124,7 +124,7 @@ export function MalattiePatologieWidget() {
 
       <p className="source-note">
         Raggruppamento clinico dei codici ICD-10 presenti nel dataset INAIL delle denunce protocollate. Le barre
-        mostrano le denunce di gennaio-settembre 2026; il badge accanto riporta la variazione assoluta e percentuale
+        mostrano le denunce di gennaio-ottobre 2026; il badge accanto riporta la variazione assoluta e percentuale
         rispetto allo stesso periodo del 2025. Le patologie muscolo-scheletriche (capitolo M) dominano il quadro;
         i tumori professionali e le patologie da polveri emergono per gravità anche se numericamente minori.
       </p>

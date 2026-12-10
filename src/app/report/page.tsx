@@ -25,7 +25,7 @@ const REPORT: ReportItem[] = [
     href: "/report/malattie-professionali-piu-denunciate",
     name: "Report malattie professionali",
     title: "Malattie professionali più denunciate in Italia (dati 2025-2026)",
-    date: "11 novembre 2026",
+    date: "10 dicembre 2026",
     isoDate: "2026-11-11",
     description:
       "98.312 denunce nel 2025, record da 26 anni: le patologie più comuni (rachide, spalla, tunnel carpale), i decessi, i tassi di riconoscimento e perché i numeri crescono, con i dati INAIL.",
@@ -50,7 +50,7 @@ const REPORT: ReportItem[] = [
     date: "16 ottobre 2026",
     isoDate: "2026-10-16",
     description:
-      "106.581 denunce in itinere nel 2025, in crescita costante. La normativa (art. 12 D.Lgs. 38/2000), i requisiti di riconoscimento, la classifica per regione e i dati aggiornati a settembre 2026.",
+      "106.581 denunce in itinere nel 2025, in crescita costante. La normativa (art. 12 D.Lgs. 38/2000), i requisiti di riconoscimento, la classifica per regione e i dati aggiornati a ottobre 2026.",
     tags: ["Infortunio in itinere", "Normativa", "Dati INAIL"],
     area: "normativa-tutele",
   },
@@ -68,11 +68,11 @@ const REPORT: ReportItem[] = [
   {
     href: "/report/infortuni-1-semestre-2026",
     name: "Report overview infortuni",
-    title: "Infortuni sul lavoro 2026: più denunce e, da agosto, più casi mortali",
-    date: "11 novembre 2026",
-    isoDate: "2026-11-11",
+    title: "Infortuni sul lavoro 2026: più denunce e più casi mortali",
+    date: "10 dicembre 2026",
+    isoDate: "2026-12-10",
     description:
-      "Quanti infortuni sono stati denunciati nei primi nove mesi del 2026? Il confronto con il 2025 su tutte le 20 regioni e il terzo trimestre che ribalta il quadro: 250 morti, +16,8%.",
+      "Quanti infortuni sono stati denunciati nei primi dieci mesi del 2026? 518.886 denunce (+4,33%) e 951 morti (+6,14%) su tutte le 20 regioni, con il terzo trimestre a +14,8% sulla mortalità.",
     tags: ["Infortuni", "Morti sul lavoro", "Dati INAIL"],
     area: "dati-tendenze",
   },

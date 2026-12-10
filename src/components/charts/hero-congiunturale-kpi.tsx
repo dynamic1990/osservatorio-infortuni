@@ -316,7 +316,7 @@ export function HeroCongiunturaleKpi() {
           </ResponsiveContainer>
         </div>
         <div className="source-note" style={{ marginTop: "var(--space-2)" }}>
-          Nota metodologica: confronto a pari periodo ({etichettaPeriodo}) su tutte le 20 regioni. Ogni anno è letto alla propria rilevazione (30 settembre), quindi il confronto è a pari ritardo dalla fine del periodo e non su dati definitivi. I dati 2025 e 2026 sono denunce mensili provvisorie soggette a consolidamento e non sono sommati alle serie storiche consolidate 2021-2025.
+          Nota metodologica: confronto a pari periodo ({etichettaPeriodo}) su tutte le 20 regioni. Ogni anno è letto alla propria rilevazione (fine {etichettaMeseFinale}), quindi il confronto è a pari ritardo dalla fine del periodo e non su dati definitivi. I dati 2025 e 2026 sono denunce mensili provvisorie soggette a consolidamento e non sono sommati alle serie storiche consolidate 2021-2025.
         </div>
       </div>
     </div>

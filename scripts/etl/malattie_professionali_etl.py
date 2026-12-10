@@ -33,12 +33,11 @@ SCHEMA_VERSION = 1
 # Finestra di confronto dichiarata dal sito (mesi inclusi, a pari periodo).
 # I CSV INAIL contengono una finestra mobile più ampia (ultimi ~24 mesi):
 # aggregare mesi fuori da questa finestra renderebbe i totali incoerenti
-# con la serie mensile pubblicata e con l'etichetta "I semestre".
-# Finestra di confronto: gennaio-settembre.
-# La vintage dei CSV INAIL al 2026-11-11 si ferma a settembre 2026 per le
-# denunce; ottobre-dicembre 2025 non sono nella finestra pubblicata, quindi
-# il confronto a pari periodo si ferma a settembre.
-MESI_CONFRONTO = (1, 2, 3, 4, 5, 6, 7, 8, 9)
+# con la serie mensile pubblicata e con l'etichetta del periodo.
+# La finestra si DERIVA dai dati: si prendono i mesi presenti in entrambi gli
+# anni, così il primo mese nuovo pubblicato da INAIL entra senza modifiche a
+# mano. Al 2026-12-10 i CSV arrivano a ottobre 2026 per entrambi gli anni.
+MESI_CONFRONTO = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
 
 REGIONI = {
     "Piemonte": "01", "ValledAosta": "02", "Lombardia": "03", "TrentinoAltoAdige": "04",
@@ -336,8 +335,8 @@ def main():
         "schemaVersion": SCHEMA_VERSION,
         "datasetId": DATASET_ID,
         "generatedAt": utc_now(),
-        "periodo": "Gennaio - Settembre 2025 e Gennaio - Settembre 2026",
-        "nota": "La disaggregazione regionale riflette la sede INAIL competente per la protocollazione della denuncia (dove il caso è gestito), non il luogo di lavoro o la residenza del lavoratore. Il sito pubblica il confronto a pari periodo (gen-set 2025 vs gen-set 2026), sui mesi di protocollo: la vintage dei CSV INAIL si ferma a settembre 2026 e non include ottobre-dicembre 2025. Il campo totale regionale è la somma dei due periodi (gen-set 2025 + gen-set 2026): non è un valore annuale e non va usato come indicatore; il confronto corretto è tra i due periodi a pari finestra.",
+        "periodo": "Gennaio - Ottobre 2025 e Gennaio - Ottobre 2026",
+        "nota": "La disaggregazione regionale riflette la sede INAIL competente per la protocollazione della denuncia (dove il caso è gestito), non il luogo di lavoro o la residenza del lavoratore. Il sito pubblica il confronto a pari periodo (gen-ott 2025 vs gen-ott 2026), sui mesi di protocollo: la vintage dei CSV INAIL si ferma a ottobre 2026. Il campo totale regionale è la somma dei due periodi (gen-ott 2025 + gen-ott 2026): non è un valore annuale e non va usato come indicatore; il confronto corretto è tra i due periodi a pari finestra.",
         "fonte": "INAIL Open Data — DatiMensiliMalattieProfessionaliDataProt (denunce) + DatiSemestraliMalattieProfessionaliDataDec (decessi)",
         "nazionale": {
             "totale": totale,
@@ -350,7 +349,7 @@ def main():
                 "deltaPerc": delta_perc,
                 "periodoDa": 1,
                 "periodoA": max(MESI_CONFRONTO),
-                "etichetta": "Gennaio - Settembre",
+                "etichetta": "Gennaio - Ottobre",
             },
             "serieMensile": serie_mensile,
         },

@@ -9,8 +9,9 @@ Serie annuale per regione (da cadenza semestrale, 25 campi):
   totale, lavoro (N), itinere (S), mortali, menomati (danno permanente >=0),
   giorni (giorni indennizzati)
 
-Serie mensile congiunturale 2025-2026 (gennaio-settembre, tutte le 20 regioni):
-totale/lavoro/itinere/mortali dallo snapshot mensile. Dato congiunturale,
+Serie mensile congiunturale 2025-2026 (tutti i mesi pubblicati, tutte le 20
+regioni): totale/lavoro/itinere/mortali dallo snapshot mensile. Dato
+congiunturale,
 tenuto separato (nessun confronto improprio con la serie consolidata).
 
 Nota metodologica: mortalita, menomazione e giorni indennizzati sono esposti
@@ -178,11 +179,21 @@ def main() -> int:
     serie_annuale = compatta_semestrale(per_regione)
     serie_mensile, n_chiavi = estrai_mensile()
 
+    # La finestra mensile è quella che lo snapshot ha davvero in pancia: prima
+    # era scritta a mano ("a": "2026-09") e restava indietro al primo mese
+    # nuovo pubblicato da INAIL. Ora si deriva dai dati.
+    mesi = sorted({(r["anno"], r["mese"]) for r in serie_mensile})
+    finestra = (
+        {"da": f"{mesi[0][0]}-{mesi[0][1]:02d}", "a": f"{mesi[-1][0]}-{mesi[-1][1]:02d}"}
+        if mesi
+        else {"da": None, "a": None}
+    )
+
     vista = {
         "schemaVersion": 1,
         "datasetId": "inail_infortuni_temporale",
         "generatedAt": utc_now(),
-        "period": {"annoDa": 2021, "annoA": 2025, "mesi": {"da": "2025-01", "a": "2026-09"}},
+        "period": {"annoDa": 2021, "annoA": 2025, "mesi": finestra},
         "coverage": {"regioni": 20, "casiAnnuali": tot_generale},
         "serieAnnuale": serie_annuale,
         "serieMensile": serie_mensile,
