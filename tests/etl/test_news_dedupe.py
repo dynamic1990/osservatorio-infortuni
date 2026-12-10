@@ -115,6 +115,17 @@ class TestSameEvent(unittest.TestCase):
         b = item("Roma, cade un pilone in un cantiere: un morto", data="2026-10-15 16:00:00 +0000")
         self.assertFalse(etl.is_same_event(a, b))
 
+    def test_cantiere_citylife_stesso_evento(self):
+        # Regressione 2026-12-10: il cantiere CityLife/Citywave era citato
+        # solo per nome proprio, senza "Milano" nel titolo, quindi dieci
+        # articoli sullo stesso morto restavano dieci eventi nei KPI.
+        # Il nome del grande cantiere è un luogo: va trattato come tale.
+        a = item("Crolla l'impalcatura, muore tra i grattacieli di CityLife a Milano", data="2026-12-09 16:00:00 +0000")
+        b = item("Operaio muore nel cantiere Citywave di CityLife, caduto da 5 metri", data="2026-12-09 17:00:00 +0000")
+        c = item("Cade dall'impalcatura, operaio muore nel cantiere di Citilyfe", data="2026-12-09 18:00:00 +0000")
+        self.assertTrue(etl.is_same_event(a, b))
+        self.assertTrue(etl.is_same_event(a, c))
+
 
 class TestDedupeEventi(unittest.TestCase):
     def test_gruppo_un_solo_capo(self):
