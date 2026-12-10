@@ -18,12 +18,12 @@ const faq = [
   {
     question: "Quante denunce di malattia professionale ci sono state nel 2025?",
     answer:
-      "98.312 denunce, il numero più alto degli ultimi 26 anni: +11,3% rispetto al 2024. La crescita prosegue nel 2026: nei primi nove mesi le denunce sono 83.335, +16,3% sullo stesso periodo del 2025.",
+      "98.312 denunce, il numero più alto degli ultimi 26 anni: +11,3% rispetto al 2024. La crescita prosegue nel 2026: nei primi dieci mesi le denunce sono 94.394, +15,8% sullo stesso periodo del 2025.",
   },
   {
     question: "Il tunnel carpale è una malattia professionale riconosciuta?",
     answer:
-      "Sì, la sindrome del tunnel carpale (codice ICD-10 G56.0) è una delle malattie professionali più denunciate: 15.400 casi nel periodo osservato (gennaio-settembre 2025 e 2026), il 9,9% del totale. È tipica dei lavori con movimenti ripetuti di polso e mano; ha la quota femminile più alta tra le principali patologie (37,1%).",
+      "Sì, la sindrome del tunnel carpale (codice ICD-10 G56.0) è una delle malattie professionali più denunciate: 17.382 casi nel periodo osservato (gennaio-ottobre 2025 e 2026), il 9,9% del totale. È tipica dei lavori con movimenti ripetuti di polso e mano; ha la quota femminile più alta tra le principali patologie (37,1%).",
   },
   {
     question: "Perché le malattie professionali aumentano?",
@@ -92,20 +92,20 @@ export default function ReportMalattieProfessionaliPage() {
               <p className="eyebrow" style={{ margin: 0 }}>REPORT · MALATTIE PROFESSIONALI</p>
               <h1 style={{ fontSize: "clamp(2rem, 7vw, 3.5rem)", lineHeight: 1.06, margin: "var(--space-2) 0 var(--space-3)" }}>Malattie professionali più denunciate in Italia</h1>
               <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.86rem" }}>
-                <strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-11-11">11 novembre 2026</time>. Fonte: INAIL, dati consolidati 2021-2025 e dati congiunturali provvisori gennaio-settembre 2026.
+                <strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-12-10">10 dicembre 2026</time>. Fonte: INAIL, dati consolidati 2021-2025 e dati congiunturali provvisori gennaio-ottobre 2026.
               </p>
             </div>
             <InfoModalButton>
               <section className="modal-section">
                 <h3 className="modal-section-title">1. Fonti dei dati</h3>
-                <p className="modal-text">Open Data INAIL: dataset delle denunce di malattia professionale (malattie-professionali) e delle definizioni di istruttoria (malattie-esiti). Il dato 2025 (98.312 denunce) è il valore annuale consolidato; il periodo gennaio-settembre 2026 è provvisorio.</p>
+                <p className="modal-text">Open Data INAIL: dataset delle denunce di malattia professionale (malattie-professionali) e delle definizioni di istruttoria (malattie-esiti). Il dato 2025 (98.312 denunce) è il valore annuale consolidato; il periodo gennaio-ottobre 2026 è provvisorio.</p>
               </section>
               <section className="modal-section">
                 <h3 className="modal-section-title">2. Metodo e perimetro</h3>
                 <ul className="modal-list">
                   <li><strong>Denunce, non malattie riconosciute:</strong> il dato statistico INAIL è quello delle denunce di malattia professionale, non coincidente con le patologie riconosciute dopo l&apos;istruttoria.</li>
                   <li><strong>Raggruppamento clinico:</strong> le patologie sono aggregate per gruppi ICD-10 (rachide, spalla, canalicolari, ecc.), non per singolo codice.</li>
-                  <li><strong>Quote:</strong> calcolate sui 155.017 casi del periodo osservato (gennaio-settembre 2025 piu gennaio-settembre 2026), come pubblicati dal dataset ufficiale.</li>
+                  <li><strong>Quote:</strong> calcolate sui 175.888 casi del periodo osservato (gennaio-ottobre 2025 piu gennaio-ottobre 2026), come pubblicati dal dataset ufficiale.</li>
                   <li><strong>Decessi:</strong> casi mortali per malattia professionale riconosciuta, con dettaglio silicosi e asbestosi.</li>
                 </ul>
               </section>
@@ -123,7 +123,7 @@ export default function ReportMalattieProfessionaliPage() {
             Nel <strong>2025</strong> le denunce di malattia professionale in Italia sono state <strong>98.312</strong>: il numero più alto degli ultimi 26 anni, <strong>+11,3%</strong> sul 2024. Le patologie più denunciate sono quelle da <strong>sovraccarico biomeccanico</strong>: ernie e discopatie del rachide (23,6%), patologie della spalla (19,9%) e tunnel carpale (9,9%).
           </p>
           <p style={{ margin: "var(--space-4) 0 0", fontSize: "1.05rem", lineHeight: 1.6 }}>
-            Nei <strong>primi nove mesi del 2026</strong> le denunce sono <strong>83.335</strong>, <strong>+16,3%</strong> sullo stesso periodo del 2025 (71.682): la crescita accelera. Nel solo primo semestre l&apos;aumento era +16,7%.
+            Nei <strong>primi dieci mesi del 2026</strong> le denunce sono <strong>94.394</strong>, <strong>+15,8%</strong> sullo stesso periodo del 2025 (81.494). La crescita resta sopra il 15% anche allargando la finestra: nel primo semestre l&apos;aumento era +16,7%.
           </p>
         </section>
 
@@ -131,7 +131,7 @@ export default function ReportMalattieProfessionaliPage() {
           <h2 id="in-breve" style={{ margin: "0 0 var(--space-3)" }}>In breve</h2>
           <ul style={{ margin: 0, paddingLeft: "1.25rem", display: "grid", gap: "var(--space-2)", lineHeight: 1.5 }}>
             <li>98.312 denunce di malattia professionale nel 2025, record da 26 anni (+11,3%)</li>
-            <li>Gennaio-settembre 2026: 83.335 denunce, +16,3% sullo stesso periodo del 2025</li>
+            <li>Gennaio-ottobre 2026: 94.394 denunce, +15,8% sullo stesso periodo del 2025</li>
             <li>Ernie e discopatie del rachide in testa: 23,6% delle denunce</li>
             <li>Solo il 36,6% delle denunce 2025 risulta riconosciuto (36.019 casi); il 42,0% fra le pratiche definite</li>
             <li>4.853 decessi per malattia professionale riconosciuta nel quinquennio 2021-2025, in calo</li>
@@ -175,7 +175,7 @@ export default function ReportMalattieProfessionaliPage() {
           </p>
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Patologie più denunciate nel periodo osservato (gennaio-settembre 2025 e 2026), raggruppamento clinico ICD-10. Quota = casi sul totale di 155.017.</caption>
+              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Patologie più denunciate nel periodo osservato (gennaio-ottobre 2025 e 2026), raggruppamento clinico ICD-10. Quota = casi sul totale di 175.888.</caption>
               <thead>
                 <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
                   <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Patologia</th>
@@ -265,7 +265,7 @@ export default function ReportMalattieProfessionaliPage() {
           ))}
         </section>
 
-        <p className="source-note">Fonte: INAIL, dati consolidati 2021-2025 e dati congiunturali provvisori gennaio-settembre 2026. Ultimo aggiornamento: 11 novembre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto; la pagina Fonti contiene la metodologia completa.</p>
+        <p className="source-note">Fonte: INAIL, dati consolidati 2021-2025 e dati congiunturali provvisori gennaio-ottobre 2026. Ultimo aggiornamento: 10 dicembre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto; la pagina Fonti contiene la metodologia completa.</p>
       </article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     </main>

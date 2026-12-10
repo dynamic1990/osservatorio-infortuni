@@ -233,7 +233,7 @@ const REPORT: SearchEntry[] = [
       "98.312 denunce nel 2025, record da 26 anni: le patologie più comuni (rachide, spalla, tunnel carpale), i decessi e perché i numeri crescono.",
     href: "/report/malattie-professionali-piu-denunciate",
     keywords: ["malattie professionali", "denunce", "rachide", "spalla", "tunnel carpale", "record"],
-    meta: "Dati e tendenze · 11 novembre 2026",
+    meta: "Dati e tendenze · 10 dicembre 2026",
   },
   {
     type: "report",
@@ -264,12 +264,12 @@ const REPORT: SearchEntry[] = [
   },
   {
     type: "report",
-    title: "Infortuni sul lavoro 2026: più denunce e, da agosto, più casi mortali",
+    title: "Infortuni sul lavoro 2026: più denunce e più casi mortali",
     description:
-      "Quanti infortuni sono stati denunciati nei primi nove mesi del 2026? Il confronto con il 2025 su tutte le 20 regioni e il terzo trimestre che ribalta il quadro: 250 morti, +16,8%.",
+      "Quanti infortuni sono stati denunciati nei primi dieci mesi del 2026? 518.886 denunce (+4,33%) e 951 morti (+6,14%) su tutte le 20 regioni, con il terzo trimestre a +14,8% sulla mortalità.",
     href: "/report/infortuni-1-semestre-2026",
     keywords: ["infortuni", "2026", "denunce", "casi mortali", "confronto", "terzo trimestre"],
-    meta: "Dati e tendenze · 11 novembre 2026",
+    meta: "Dati e tendenze · 10 dicembre 2026",
   },
 ];
 
@@ -350,9 +350,9 @@ const GRAFICI: SearchEntry[] = [
   },
   {
     type: "grafico",
-    title: "Denunce mensili: gennaio-settembre 2025 vs 2026",
+    title: "Denunce mensili: gennaio-ottobre 2025 vs 2026",
     description:
-      "L'andamento mensile delle denunce di malattie professionali nel confronto tra gennaio-settembre 2025 e 2026.",
+      "L'andamento mensile delle denunce di malattie professionali nel confronto tra gennaio-ottobre 2025 e 2026.",
     href: "/malattie-professionali#denunce-mensili",
     keywords: ["denunce mensili", "semestre", "trimestre", "mensile", "2025", "2026", "confronto", "andamento"],
     meta: "Malattie professionali",

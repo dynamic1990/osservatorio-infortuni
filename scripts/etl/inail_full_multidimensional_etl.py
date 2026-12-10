@@ -32,6 +32,13 @@ RAW_DIR = ROOT / "data" / "raw"
 GEN_DIR = ROOT / "src" / "data" / "generated"
 GEN_DIR.mkdir(parents=True, exist_ok=True)
 
+# Nomi dei mesi in italiano: servono per le etichette di periodo generate dai
+# dati (nei container il locale di sistema non è disponibile).
+MESI_IT_CAP = {
+    1: "Gennaio", 2: "Febbraio", 3: "Marzo", 4: "Aprile", 5: "Maggio", 6: "Giugno",
+    7: "Luglio", 8: "Agosto", 9: "Settembre", 10: "Ottobre", 11: "Novembre", 12: "Dicembre",
+}
+
 REG_CODES = {
     "Piemonte": "01", "ValledAosta": "02", "Lombardia": "03", "TrentinoAltoAdige": "04",
     "Veneto": "05", "FriuliVeneziaGiulia": "06", "Liguria": "07", "EmiliaRomagna": "08",
@@ -143,16 +150,25 @@ def main():
     }
     
     # 2. Elaborazione Congiuntura 2025 vs 2026 a pari perimetro
-    # Gennaio-settembre: è la finestra pubblicata dalla cadenza mensile
-    # (ottobre-dicembre 2025 non esistono in questa vintage).
-    print("2. Elaborazione congiuntura 2025 vs 2026 (mesi 1..9 a pari perimetro)...")
+    # La finestra è quella pubblicata dalla cadenza mensile: si legge dai dati
+    # invece di fissarla a mano, così il primo mese nuovo di INAIL non resta
+    # fuori da un ETL dimenticato.
+    print("2. Elaborazione congiuntura 2025 vs 2026 (mesi comuni a pari perimetro)...")
     temporale_data = json.loads((GEN_DIR / "inail-infortuni-temporale.json").read_text(encoding="utf-8"))
     mensile = temporale_data.get("serieMensile", [])
-    
+
     # Raggruppamento per mese e regione
-    pari_mesi = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    # Solo i mesi presenti in ENTRAMBI gli anni: un mese pubblicato per il
+    # 2026 e non per il 2025 romperebbe la parità del confronto.
+    mesi_2025 = {r["mese"] for r in mensile if r["anno"] == 2025}
+    mesi_2026 = {r["mese"] for r in mensile if r["anno"] == 2026}
+    pari_mesi = sorted(mesi_2025 & mesi_2026)
+    if not pari_mesi:
+        raise SystemExit("ERRORE: nessun mese comune tra 2025 e 2026 nella serie mensile")
+    mese_finale = pari_mesi[-1]
+    etichetta_periodo = f"{MESI_IT_CAP[1]} - {MESI_IT_CAP[mese_finale]} {2026}"
     congiuntura = {
-        "periodo": "Gennaio - Settembre",
+        "periodo": f"{MESI_IT_CAP[1]} - {MESI_IT_CAP[mese_finale]}",
         "mesi": pari_mesi,
         "nazionale": {
             "totale": {"anno2025": 0, "anno2026": 0, "delta": 0, "deltaPerc": 0.0},
