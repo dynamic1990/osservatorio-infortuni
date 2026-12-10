@@ -18,6 +18,7 @@ import zipfile
 import io
 import os
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 # Import con fallback: quando lo script gira da scripts/etl/ (python etl.py)
@@ -168,6 +169,8 @@ def main():
     mese_finale = pari_mesi[-1]
     etichetta_periodo = f"{MESI_IT_CAP[1]} - {MESI_IT_CAP[mese_finale]} {2026}"
     congiuntura = {
+        "schemaVersion": 1,
+        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "periodo": f"{MESI_IT_CAP[1]} - {MESI_IT_CAP[mese_finale]}",
         "mesi": pari_mesi,
         "nazionale": {
