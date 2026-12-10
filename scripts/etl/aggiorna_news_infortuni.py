@@ -142,6 +142,17 @@ COMUNI_NOTI = {
     "cantiere navale": ("Ancona", "Marche"),
     "al porto": ("Ancona", "Marche"),
     "del porto": ("Ancona", "Marche"),
+    # Grandi cantieri e opere identificate dal nome proprio: nel titolo
+    # sostituiscono il comune ("muore nel cantiere Citywave", "crollo al
+    # CityLife") e la testata spesso non ripete "Milano". Senza registrarli
+    # come luoghi, dieci articoli sullo stesso morto restano dieci eventi
+    # distinti nei KPI. Effetto misurato il 2026-12-10: cantiere CityLife,
+    # 11 articoli contati come 11 eventi (un solo morto).
+    "citylife": ("Milano", "Lombardia"),
+    "city life": ("Milano", "Lombardia"),
+    "citywave": ("Milano", "Lombardia"),
+    "city wave": ("Milano", "Lombardia"),
+    "citilyfe": ("Milano", "Lombardia"),
 }
 
 # Unisce i due dizionari per la ricerca luogo: prima i comuni (più specifici),
@@ -1190,9 +1201,37 @@ def carica_archivio() -> list[dict]:
         return []
     try:
         payload = json.loads(OUT.read_text(encoding="utf-8"))
-        return payload.get("notizie", []) if isinstance(payload, dict) else []
+        salvate = payload.get("notizie", []) if isinstance(payload, dict) else []
     except (json.JSONDecodeError, OSError):
         return []
+
+    # Il file salvato contiene i CAPI gruppo, non gli articoli assorbiti: le
+    # testate "secondarie" vivono solo dentro `fonti`. Rileggerli così
+    # com'erano significa riapplicare le nuove regole di deduplica solo al
+    # capo, mai ai suoi membri, quindi un gruppo sbagliato resta sbagliato per
+    # sempre. Qui si riespandono i membri: ogni run riverifica l'intero
+    # archivio con il codice corrente, come già avviene per la
+    # classificazione. Costo: più voci da confrontare, ma la finestra è 365
+    # giorni e il dedupe è O(n²) su poche migliaia di righe.
+    espansi: list[dict] = []
+    for voce in salvate:
+        if not isinstance(voce, dict):
+            continue
+        capo = {k: v for k, v in voce.items() if k not in ("fonti", "eventGroupId")}
+        espansi.append(capo)
+        for membro in voce.get("fonti") or []:
+            if not isinstance(membro, dict) or not membro.get("titolo"):
+                continue
+            riga = dict(capo)
+            riga.update({
+                "titolo": membro.get("titolo"),
+                "data": membro.get("data"),
+                "fonte": membro.get("fonte"),
+                "link": membro.get("link"),
+                "workAccidentScore": membro.get("score", capo.get("workAccidentScore")),
+            })
+            espansi.append(riga)
+    return espansi
 
 
 def main() -> int:
