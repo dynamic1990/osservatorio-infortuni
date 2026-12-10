@@ -35,6 +35,20 @@ const COLONNE: { titolo: string; link: { href: string; label: string }[] }[] = [
 
 const BLU_LINKEDIN = "#0A66C2";
 
+// I report sono pagine di approfondimento che nessun'altra pagina linkava:
+// erano raggiungibili solo dalla pagina /report, che a sua volta non era
+// linkata dalla home. Google le classificava "URL is unknown to Google"
+// nonostante fossero in sitemap dal 17 ottobre (verificato il 2026-12-10 con
+// l'API URL Inspection). Qui sotto ricevono un link da ogni pagina del sito.
+const REPORT: { href: string; label: string }[] = [
+  { href: "/report/infortuni-1-semestre-2026", label: "Infortuni sul lavoro 2026" },
+  { href: "/report/lavori-piu-pericolosi-in-italia", label: "Lavori più pericolosi" },
+  { href: "/report/malattie-professionali-piu-denunciate", label: "Malattie professionali più denunciate" },
+  { href: "/report/infortunio-in-itinere", label: "Infortunio in itinere" },
+  { href: "/report/vigilanza-sul-lavoro", label: "Vigilanza sul lavoro" },
+  { href: "/report/relazione-annuale-inail-2025", label: "Relazione annuale INAIL 2025" },
+];
+
 export function Footer() {
   return (
     <footer
@@ -162,7 +176,64 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <p style={{ fontSize: "0.8rem", lineHeight: 1.55, color: "var(--color-text-muted)", margin: "var(--space-6) 0 0", padding: "var(--space-4) 0 0", borderTop: "1px solid var(--color-divider)", width: "100%" }}>
+
+        {/* Report: link da ogni pagina, non solo dalla pagina indice */}
+        <nav
+          aria-label="Report"
+          style={{
+            marginTop: "var(--space-6)",
+            paddingTop: "var(--space-5)",
+            borderTop: "1px solid var(--color-divider)",
+            display: "grid",
+            gap: "var(--space-2)",
+          }}
+        >
+          <div
+            style={{
+              fontSize: "0.72rem",
+              fontWeight: 750,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              color: "var(--color-text-muted)",
+            }}
+          >
+            Report
+          </div>
+          <ul
+            style={{
+              listStyle: "none",
+              margin: 0,
+              padding: 0,
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "var(--space-2) var(--space-4)",
+            }}
+          >
+            {REPORT.map((r) => (
+              <li key={r.href}>
+                <Link
+                  href={r.href}
+                  style={{
+                    color: "var(--color-text)",
+                    textDecoration: "none",
+                    fontSize: "0.88rem",
+                    fontWeight: 500,
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLAnchorElement).style.color = "var(--color-accent)";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLAnchorElement).style.color = "var(--color-text)";
+                  }}
+                >
+                  {r.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <p style={{ fontSize: "0.8rem", lineHeight: 1.55, color: "var(--color-text-muted)", margin: "var(--space-4) 0 0", padding: "var(--space-4) 0 0", borderTop: "1px solid var(--color-divider)", width: "100%" }}>
           Codice rilasciato sotto licenza GNU AGPL-3.0. I dati provengono dalle fonti pubbliche citate (vedi Fonti) e restano soggetti alle licenze degli enti proprietari.
         </p>
       </div>
