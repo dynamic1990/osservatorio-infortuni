@@ -305,6 +305,12 @@ REPORT_MARKERS = [
     # più infortuni. Terza regione in Italia per malattie professionali"
     "meno morti", "più infortuni", "malattie professionali",
     "giornata nazionale", "regione in italia",
+    # Variazioni di tasso su base pluriennale: "Morti sul lavoro, cinque
+    # centesimi in meno in sette anni". Sono confronti di periodo, non fatti
+    # di cronaca, ma senza questi marker finivano nei KPI come eventi mortali
+    # (verificato il 2026-12-10 su due articoli dello stesso giorno).
+    "centesimi in meno", "centesimi in più", "ogni centomila occupati",
+    "in sette anni", "negli ultimi sette anni",
 ]
 
 
@@ -481,6 +487,8 @@ def is_itinere(titolo: str) -> bool:
         "si recava al lavoro",
         "si stava recando al lavoro",
         "mentre andava al lavoro",
+        "mentre vanno al lavoro",
+        "mentre andavano al lavoro",
         "diretta al lavoro",
         "diretto al lavoro",
         "di ritorno dal lavoro",
