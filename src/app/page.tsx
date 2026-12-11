@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { HomeKpiStrip } from "@/components/home/home-kpi-strip";
 import { HomeTrendPanel } from "@/components/home/home-trend-panel";
 import { HomeRegionPanel } from "@/components/home/home-region-panel";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import { HeroSearch } from "@/components/home/hero-search";
+import { porte } from "@/lib/temi";
+import serieDecennale from "@/data/generated/inail-serie-decennale.json";
 import {
   IconTemaAndamento,
   IconTemaMortali,
@@ -18,6 +19,24 @@ import {
 } from "@/components/home/home-icons";
 
 export const revalidate = 86_400;
+
+// Numeri della hero, calcolati dalla serie storica: la media giornaliera dei
+// morti e il minimo della serie. Nessuno dei due e' scritto a mano, cosi'
+// quando l'ETL aggiorna i dati la hero cambia con loro.
+const serieStorica = (serieDecennale as unknown as {
+  serie: { anno: number; mortali: number }[];
+}).serie;
+const ultimo = serieStorica[serieStorica.length - 1];
+const minimo = serieStorica.reduce((a, b) => (b.mortali < a.mortali ? b : a));
+const annoUltimo = ultimo.anno;
+// 365 giorni: la media e' quella che si legge sui giornali, non un tasso.
+const decimaleGiorno = (ultimo.mortali / 365).toFixed(1).replace(".", ",");
+
+function milleStr(n: number): string {
+  // Separatore delle migliaia esplicito: dipendere dal locale del runtime
+  // significherebbe "1089" su un server configurato in inglese.
+  return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
 export const metadata: Metadata = {
   title: "Osservatorio Infortuni sul Lavoro | Dati e Indicatori Statistici INAIL",
   description:
@@ -65,15 +84,22 @@ export default function HomePage() {
             <InfoModalButton />
           </div>
         </div>
-        <div className="hero-visual">
-          <Image
-            src="/img/hero-lavoro.jpg"
-            alt="Due lavoratori con casco e giubbotto ad alta visibilità in un cantiere"
-            fill
-            priority
-            sizes="(max-width: 900px) 100vw, 46vw"
-            className="hero-img"
-          />
+        {/* Al posto della fotografia di repertorio: il numero che la pagina
+            non dice altrove. Tre virgola tre morti al giorno e' il dato che
+            resta in testa, e non ha bisogno di due persone sorridenti che
+            guardano un cantiere. */}
+        <div className="hero-visual hero-umber">
+          <div className="hero-umber-inner">
+            <span className="hero-umber-cifra">{decimaleGiorno}</span>
+            <span className="hero-umber-testo">
+              morti sul lavoro al giorno
+              <em>nel {annoUltimo}, in Italia</em>
+            </span>
+            <span className="hero-umber-nota">
+              {milleStr(ultimo.mortali)} in dodici mesi. Il minimo della serie
+              resta {milleStr(minimo.mortali)} nel {minimo.anno}.
+            </span>
+          </div>
         </div>
       </section>
 
@@ -112,7 +138,7 @@ export default function HomePage() {
           <span className="shortcut-icon"><IconTemaAndamento  /></span>
           <span className="shortcut-text">
             <b>Infortuni e trend</b>
-            <p>Come sta cambiando il fenomeno.</p>
+            <p>{porte.andamento.dato} <span className="shortcut-nota">{porte.andamento.nota}</span></p>
           </span>
           <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
@@ -120,7 +146,7 @@ export default function HomePage() {
           <span className="shortcut-icon"><IconTemaMortali  /></span>
           <span className="shortcut-text">
             <b>Morti sul lavoro</b>
-            <p>Frequenza, incidenza e gravità.</p>
+            <p>{porte.mortali.dato} <span className="shortcut-nota">{porte.mortali.nota}</span></p>
           </span>
           <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
@@ -128,7 +154,7 @@ export default function HomePage() {
           <span className="shortcut-icon"><IconTemaSettori  /></span>
           <span className="shortcut-text">
             <b>Settori produttivi</b>
-            <p>Dove si concentra il rischio.</p>
+            <p>{porte.settori.dato} <span className="shortcut-nota">{porte.settori.nota}</span></p>
           </span>
           <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
@@ -136,7 +162,7 @@ export default function HomePage() {
           <span className="shortcut-icon"><IconTemaTerritori  /></span>
           <span className="shortcut-text">
             <b>Territori</b>
-            <p>Regioni, province e differenze.</p>
+            <p>{porte.territori.dato} <span className="shortcut-nota">{porte.territori.nota}</span></p>
           </span>
           <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
@@ -144,7 +170,7 @@ export default function HomePage() {
           <span className="shortcut-icon"><IconTemaLavoratori  /></span>
           <span className="shortcut-text">
             <b>Lavoratori</b>
-            <p>Età, genere e caratteristiche.</p>
+            <p>{porte.persone.dato} <span className="shortcut-nota">{porte.persone.nota}</span></p>
           </span>
           <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
@@ -152,7 +178,7 @@ export default function HomePage() {
           <span className="shortcut-icon"><IconTemaQuando  /></span>
           <span className="shortcut-text">
             <b>Quando accadono</b>
-            <p>Giorni, mesi e distribuzione.</p>
+            <p>{porte.quando.dato} <span className="shortcut-nota">{porte.quando.nota}</span></p>
           </span>
           <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
@@ -160,7 +186,7 @@ export default function HomePage() {
           <span className="shortcut-icon"><IconTemaGravita  /></span>
           <span className="shortcut-text">
             <b>Gravità e conseguenze</b>
-            <p>Durata, menomazioni e impatto.</p>
+            <p>{porte.gravita.dato} <span className="shortcut-nota">{porte.gravita.nota}</span></p>
           </span>
           <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
@@ -168,26 +194,11 @@ export default function HomePage() {
           <span className="shortcut-icon"><IconTemaEuropa  /></span>
           <span className="shortcut-text">
             <b>Confronto europeo</b>
-            <p>L&apos;Italia rispetto agli altri paesi.</p>
+            <p>{porte.europa.dato} <span className="shortcut-nota">{porte.europa.nota}</span></p>
           </span>
           <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
       </nav>
-
-      {/* 5. Rimando ai temi: le analisi estese hanno una pagina propria */}
-      <section className="home-themes-cta" aria-label="Approfondimenti per tema">
-        <div>
-          <span className="home-themes-eyebrow">Andare più a fondo</span>
-          <h2>Sei temi, ognuno con i suoi numeri</h2>
-          <p>
-            Serie storica, territori, comparti ATECO, persone, gravità e confronto europeo: le analisi
-            estese non stanno più chiuse in fondo alla home, ma in una pagina dedicata per ogni domanda.
-          </p>
-        </div>
-        <a href="/temi" className="btn-pill" style={{ textDecoration: "none" }}>
-          Esplora per temi &rarr;
-        </a>
-      </section>
     </div>
   );
 }

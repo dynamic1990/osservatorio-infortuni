@@ -12,6 +12,7 @@
 import multidimensionale from "@/data/generated/inail-multidimensionale.json";
 import indiceIncidenza from "@/data/generated/inail-indice-incidenza.json";
 import serieDecennale from "@/data/generated/inail-serie-decennale.json";
+import serieTemporale from "@/data/generated/inail-infortuni-temporale.json";
 import eurostat from "@/data/generated/eurostat-benchmark.json";
 import { regioneName } from "@/lib/labels";
 
@@ -63,6 +64,28 @@ export function delta(attuale: number, prima: number): Delta {
 // ---------------------------------------------------------------- Andamento
 
 const serieAnni = (serieDecennale as unknown as { serie: { anno: number; totale: number; mortali: number }[] }).serie;
+
+// Formattazione delle cifre nelle card di ingresso: punto per le migliaia,
+// virgola per i decimali, come nel resto del sito.
+function milleStr(n: number): string {
+  // Formattazione manuale: toLocaleString in ambiente server non garantisce
+  // il separatore italiano, e "1089" in mezzo a cifre italiane stona.
+  return Math.round(n)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+function segno(pct: number): string {
+  if (!Number.isFinite(pct) || Math.abs(pct) < 0.05) return "stabile";
+  return `${pct > 0 ? "+" : "\u2212"}${Math.abs(pct).toFixed(1).replace(".", ",")}%`;
+}
+
+// I nomi delle province autonome arrivano dal dataset come "P.A. Bolzano /
+// Bozen". In una card il prefisso burocratico e la variante tedesca sono
+// rumore: resta il nome della citta'.
+function nomeProvincia(nome: string): string {
+  return nome.replace(/^P\.A\.\s*/, "").split("/")[0].trim();
+}
 
 export const andamento = {
   casi: corrente.totale,
@@ -191,4 +214,85 @@ export const benchmarkTema = {
     ? [...benchmark.rankingUltimoAnno].sort((a, b) => b.tassoIncidenzaStandardizzato - a.tassoIncidenzaStandardizzato).findIndex((p) => p.isItaly) + 1
     : null,
   totalePaesi: benchmark.rankingUltimoAnno.length,
+  // Media UE: serve accanto all'Italia, perche' un tasso da solo non dice se
+  // il paese sta sopra o sotto il contesto in cui opera.
+  mediaUE: benchmark.rankingUltimoAnno.find((p) => p.isEU)?.tassoIncidenzaStandardizzato ?? null,
+};
+
+// ---------------------------------------------------------------- Porte
+
+// Le otto card di ingresso in home non dicono piu' "come sta cambiando il
+// fenomeno": ognuna porta il numero che si trova dentro. Un titolo generico
+// non richiede aver guardato un dato, un numero si'.
+//
+// Ogni figura e' calcolata, mai scritta a mano: se l'ETL cambia, cambia anche
+// la card. Dove il dato non basta la card resta senza cifra, invece di
+// inventarne una.
+
+const meseCorrente = (() => {
+  // Maggio e agosto 2025 dal dataset mensile: il mese con piu' denunce e
+  // quello con meno, rispetto alla media dei mesi disponibili.
+  const mensile = (serieTemporale as unknown as {
+    serieMensile: { anno: number; mese: number; totale: number }[];
+  }).serieMensile;
+  const perMese = new Map<number, number>();
+  for (const r of mensile) {
+    if (r.anno !== ANNO_CORRENTE) continue;
+    perMese.set(r.mese, (perMese.get(r.mese) ?? 0) + r.totale);
+  }
+  if (perMese.size < 6) return null;
+  const voci = [...perMese.entries()].sort((a, b) => b[1] - a[1]);
+  const totale = voci.reduce((s, v) => s + v[1], 0);
+  const media = totale / voci.length;
+  const [meseMax, casiMax] = voci[0];
+  const [meseMin, casiMin] = voci[voci.length - 1];
+  return { meseMax, scostMax: (casiMax / media - 1) * 100, meseMin, scostMin: (casiMin / media - 1) * 100 };
+})();
+
+const MESI = [
+  "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+  "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre",
+];
+
+export const porte = {
+  andamento: {
+    dato: `${milleStr(andamento.casi)} denunce`,
+    nota: `${segno(andamento.casiDelta.percentuale)} sul ${ANNO_PRECEDENTE}`,
+  },
+  mortali: {
+    // Il minimo della serie non e' l'ultimo anno: va detto, perche' e' il
+    // dato che toglie alla pagina la tentazione del "sempre peggio".
+    dato: `${milleStr(andamento.mortali)} morti`,
+    nota: `il minimo della serie resta ${milleStr(andamento.mortaliMinimo)} nel ${serieAnni.find((s) => s.mortali === andamento.mortaliMinimo)?.anno ?? "—"}`,
+  },
+  settori: {
+    dato: `${settoreMax.indiceIncidenza.toFixed(1).replace(".", ",")} ogni 1.000`,
+    // Il nome intero del comparto e' lungo ("Acqua, reti fognarie e rifiuti")
+    // e troncarlo alla prima virgola lo falsa: "acqua" non e' il settore.
+    nota: `il più alto: ${settoreMax.nome.toLowerCase()}`,
+  },
+  territori: {
+    dato: `${(territorio.provincePrima ? territorio.provincePrima[0].indice : territorio.regioneMax.indice).toFixed(1).replace(".", ",")} ogni 1.000`,
+    nota: territorio.provincePrima
+      ? `${nomeProvincia(territorio.provincePrima[0].nome)}, con ${nomeProvincia(territorio.provincePrima[1].nome)} a ${territorio.provincePrima[1].indice.toFixed(1).replace(".", ",")}`
+      : `la più alta: ${territorio.nomeMax}`,
+  },
+  persone: {
+    dato: `${persone.quotaMaschi?.toFixed(1).replace(".", ",") ?? "—"}% uomini`,
+    nota: `${milleStr(persone.rendita)} rendite dirette nel ${ANNO_CORRENTE}`,
+  },
+  quando: meseCorrente
+    ? {
+        dato: `${MESI[meseCorrente.meseMax - 1]}, ${segno(meseCorrente.scostMax)}`,
+    nota: `sulla media; ${MESI[meseCorrente.meseMin - 1]} il più basso, ${segno(meseCorrente.scostMin)}`,
+      }
+    : { dato: "Dodici mesi a confronto", nota: "" },
+  gravita: {
+    dato: `${milleStr(persone.rendita)} rendite`,
+    nota: `menomazioni; ${milleStr(persone.capitale)} indennizzi in capitale`,
+  },
+  europa: {
+    dato: `${benchmarkTema.italia?.toFixed(2).replace(".", ",") ?? "—"} per 100.000`,
+    nota: `${benchmarkTema.posizione}º su ${benchmarkTema.totalePaesi}; UE ${benchmarkTema.mediaUE?.toFixed(2).replace(".", ",") ?? "—"}`,
+  },
 };

@@ -805,6 +805,61 @@ b {
   object-position: center right;
 }
 
+/* Hero senza fotografia: al suo posto il dato piu' duro della pagina.
+   Fondo caldo pieno, nessuna maschera: il numero deve leggersi come una
+   citazione, non come un'immagine sbiadita. */
+.hero-umber {
+  -webkit-mask-image: none;
+  mask-image: none;
+  background: var(--color-surface-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6% 0 4%;
+}
+
+.hero-umber-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 340px;
+}
+
+.hero-umber-cifra {
+  font-size: clamp(64px, 8vw, 104px);
+  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-umber-testo {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+.hero-umber-testo em {
+  display: block;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--color-text-soft);
+  font-size: 0.9375rem;
+}
+
+.hero-umber-nota {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-accent-line);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 /* Nessun velo scuro: la foto sfuma nel fondo carta tramite la maschera */
 .hero-fade {
   display: none;
@@ -1388,6 +1443,16 @@ b {
   gap: 2px;
   min-width: 0;
   padding-right: 14px;
+}
+
+/* Nelle card di ingresso il numero e' il contenuto: la nota che lo segue
+   resta su una riga sola, piu' chiara, per non competere con la cifra. */
+.shortcut-text p {
+  color: var(--color-text-soft);
+}
+
+.shortcut-nota {
+  color: var(--color-text-muted);
 }
 
 .shortcut b {
