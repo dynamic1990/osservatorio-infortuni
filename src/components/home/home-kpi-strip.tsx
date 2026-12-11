@@ -28,8 +28,6 @@ interface Kpi {
   valore: string;
   trend: Trend;
   fonte: string;
-  serie?: number[];
-  colore?: string;
 }
 
 function deltaPerc(attuale: number, precedente: number): { pct: number; dir: "su" | "giu" | "piatto" } {
@@ -47,28 +45,12 @@ function formattaPct(pct: number): string {
   return `${segno}${Math.abs(pct).toFixed(1).replace(".", ",")}%`;
 }
 
-// Sparkline: la forma della serie, non un grafico. Un solo tratto, nessun
-// asse, nessuna legenda: serve a far vedere la direzione accanto al numero.
-function Sparkline({ valori, colore }: { valori: number[]; colore: string }) {
-  if (valori.length < 2) return null;
-  const w = 96;
-  const h = 26;
-  const min = Math.min(...valori);
-  const max = Math.max(...valori);
-  const span = max - min || 1;
-  const punti = valori
-    .map((v, i) => {
-      const x = (i / (valori.length - 1)) * w;
-      const y = h - ((v - min) / span) * (h - 4) - 2;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(" ");
-  return (
-    <svg className="kpi-spark" viewBox={`0 0 ${w} ${h}`} aria-hidden="true" preserveAspectRatio="none">
-      <polyline points={punti} fill="none" stroke={colore} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+// Niente sparkline accanto ai numeri.
+// Ogni tratto aveva scala verticale propria, nessun anno, nessun asse: lo
+// stesso segno "che sale" poteva essere un +2% o un +40%, e il lettore non
+// aveva modo di distinguerlo. Il trend utile e' gia' scritto sotto forma di
+// numero e percentuale, ed e' verificabile. Chi vuole la forma della serie
+// va al quadro completo, dove la serie ha anni e assi veri.
 
 export function HomeKpiStrip() {
   const { viste } = getInailView();
@@ -108,8 +90,6 @@ export function HomeKpiStrip() {
         direzione: dDenunce.dir,
       },
       fonte: "INAIL, open data",
-      serie: serie.map((r) => r.casi),
-      colore: "var(--color-accent)",
     },
     {
       icona: <IconMortali  />,
@@ -121,8 +101,6 @@ export function HomeKpiStrip() {
         direzione: dMortali.dir,
       },
       fonte: "INAIL, open data",
-      serie: indice.nazionale.map((r) => r.mortali),
-      colore: "var(--color-accent)",
     },
     {
       icona: <IconIncidenza  />,
@@ -134,8 +112,6 @@ export function HomeKpiStrip() {
         direzione: dIndice.dir,
       },
       fonte: "INAIL + ISTAT/Eurostat",
-      serie: indice.nazionale.map((r) => r.indice),
-      colore: "var(--color-accent)",
     },
     {
       icona: <IconAnzianita  />,
@@ -143,7 +119,7 @@ export function HomeKpiStrip() {
       valore: neo ? `${decimale(neo.quota, 1)}%` : "\u2014",
       trend: {
         valore: neo ? `${neo.casi} casi su ${neo.totale} con anzianità nota` : "dato non disponibile",
-        nota: `Infor.MO, ${annoNeo}`,
+        nota: String(annoNeo),
         direzione: "piatto",
       },
       fonte: "INAIL Infor.MO",
@@ -165,7 +141,6 @@ export function HomeKpiStrip() {
           <article className="kpi-card" key={k.etichetta}>
             <div className="kpi-top">
               <span className="kpi-icon">{k.icona}</span>
-              {k.serie && k.colore ? <Sparkline valori={k.serie} colore={k.colore} /> : null}
             </div>
             <strong>{k.valore}</strong>
             <span className="kpi-label">{k.etichetta}</span>

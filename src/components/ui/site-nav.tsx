@@ -103,10 +103,10 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
           style={{
             display: "inline-flex",
             alignItems: "center",
-            gap: "var(--space-2)",
+            gap: 10,
             fontWeight: 700,
-            fontSize: "1rem",
-            letterSpacing: "-0.01em",
+            fontSize: "1.25rem",
+            letterSpacing: "-0.025em",
             textDecoration: "none",
             whiteSpace: "nowrap",
             color: "var(--color-text)",
@@ -116,11 +116,11 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
           <Image
             src="/logo-icon.png"
             alt=""
-            width={28}
-            height={28}
+            width={36}
+            height={36}
             priority
             aria-hidden
-            style={{ display: "block", height: 28, width: "auto" }}
+            style={{ display: "block", height: 36, width: "auto" }}
           />
           <span>
             Osservatorio <span style={{ color: "var(--color-accent)" }}>Infortuni</span>

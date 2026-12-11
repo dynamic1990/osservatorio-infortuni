@@ -679,7 +679,7 @@ b {
 /* Header: barra bianca piena, hairline in basso, nessun raggio.
    Nel mockup la testata e' parte della pagina, non una capsula navy. */
 .site-header {
-  min-height: 64px;
+  min-height: 72px;
   background: var(--color-raised);
   border-bottom: 1px solid var(--color-divider);
   color: var(--color-text);
@@ -1227,10 +1227,10 @@ b {
 .kpi-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 10px;
   width: 100%;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .kpi-icon {
@@ -1238,12 +1238,6 @@ b {
   align-items: center;
   color: var(--color-text-soft);
   line-height: 1;
-}
-
-.kpi-spark {
-  width: 84px;
-  height: 24px;
-  flex-shrink: 0;
 }
 
 .kpi-card strong {
@@ -1329,9 +1323,6 @@ b {
   }
   .kpi-card strong {
     font-size: 1.75rem;
-  }
-  .kpi-spark {
-    width: 96px;
   }
 }
 
@@ -1921,11 +1912,11 @@ b {
     gap: 8px !important;
   }
   .site-header a[href="/"] {
-    font-size: 0.875rem !important;
-    gap: 6px !important;
+    font-size: 1rem !important;
+    gap: 8px !important;
   }
   .site-header img {
-    height: 22px !important;
+    height: 28px !important;
   }
 }
 
