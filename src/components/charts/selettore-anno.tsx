@@ -23,6 +23,10 @@ interface Props {
 export function SelettoreAnno({ anni, valore, onChange, label = "Anno", decrescente = true }: Props) {
   const [aperto, setAperto] = useState(false);
   const [evidenziato, setEvidenziato] = useState(valore);
+  // Su schermi bassi il menu sotto il bottone finisce fuori dal viewport:
+  // in quel caso si apre verso l'alto. Il calcolo si fa all'apertura, in un
+  // gestore di evento, non in un effetto che provocherebbe un render a cascata.
+  const [versoAlto, setVersoAlto] = useState(false);
   const contenitore = useRef<HTMLDivElement | null>(null);
   const bottone = useRef<HTMLButtonElement | null>(null);
 
@@ -54,6 +58,19 @@ export function SelettoreAnno({ anni, valore, onChange, label = "Anno", decresce
     bottone.current?.focus();
   };
 
+  const apri = () => {
+    const r = bottone.current?.getBoundingClientRect();
+    if (r) {
+      // Altezza stimata: sei voci da 44px su mobile, 30px su desktop, piu' il padding.
+      const riga = window.innerWidth <= 640 ? 44 : 30;
+      const altezza = Math.min(232, elenco.length * riga + 8);
+      const spazioSotto = window.innerHeight - r.bottom;
+      setVersoAlto(spazioSotto < altezza + 12 && r.top > spazioSotto);
+    }
+    setEvidenziato(valore);
+    setAperto(true);
+  };
+
   const scorri = (delta: number) => {
     const i = elenco.indexOf(evidenziato);
     const prossimo = elenco[Math.min(elenco.length - 1, Math.max(0, i + delta))];
@@ -69,18 +86,11 @@ export function SelettoreAnno({ anni, valore, onChange, label = "Anno", decresce
         className="anno-select-trigger"
         aria-haspopup="listbox"
         aria-expanded={aperto}
-        onClick={() =>
-          setAperto((a) => {
-            // All'apertura la voce evidenziata è quella già scelta: si imposta
-            // qui, non in un effetto che causerebbe un render a cascata.
-            if (!a) setEvidenziato(valore);
-            return !a;
-          })
-        }
+        onClick={() => (aperto ? setAperto(false) : apri())}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown" || e.key === "ArrowUp") {
             e.preventDefault();
-            setAperto(true);
+            if (!aperto) apri();
             scorri(e.key === "ArrowDown" ? 1 : -1);
           }
         }}
@@ -91,7 +101,7 @@ export function SelettoreAnno({ anni, valore, onChange, label = "Anno", decresce
 
       {aperto && (
         <ul
-          className="anno-select-menu"
+          className={`anno-select-menu${versoAlto ? " is-up" : ""}`}
           role="listbox"
           aria-label={label}
           tabIndex={-1}

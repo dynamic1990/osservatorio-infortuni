@@ -2072,6 +2072,13 @@ b {
   overflow-y: auto;
 }
 
+/* Quando sotto il bottone non c'e' spazio il menu si apre verso l'alto:
+   vicino al fondo pagina, un menu che sborda sotto e' irraggiungibile. */
+.anno-select-menu.is-up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
 .anno-select-option {
   display: flex;
   align-items: center;
@@ -2104,4 +2111,26 @@ b {
 
 .anno-select-option.is-selected svg {
   color: var(--color-accent);
+}
+
+/* Su touch le righe devono stare sopra i 44px, altrimenti si sbaglia voce.
+   Il menu resta compatto: cresce solo dove si tocca davvero. */
+@media (max-width: 640px) {
+  .anno-select-trigger {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 1rem;
+  }
+
+  .anno-select-option {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 1rem;
+  }
+
+  .anno-select-menu {
+    min-width: 136px;
+    max-height: 280px;
+    padding: 6px;
+  }
 }
