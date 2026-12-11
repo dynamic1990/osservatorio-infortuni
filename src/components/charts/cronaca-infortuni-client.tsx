@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ExternalLink, Filter } from "lucide-react";
+import { IconExternalLink, IconFilter } from "@tabler/icons-react";
 import newsRaw from "@/data/generated/news-infortuni.json";
 
 interface FonteExtra {
@@ -191,7 +191,7 @@ export function CronacaInfortuniClient() {
             alignItems: "center",
           }}
         >
-          <Filter size={15} style={{ color: "var(--color-text-muted)" }} />
+          <IconFilter strokeWidth={1.6} size={15} style={{ color: "var(--color-text-muted)" }} />
           <select
             aria-label="Filtra per categoria"
             value={categoria}
@@ -505,7 +505,7 @@ export function CronacaInfortuniClient() {
                     {popupFonti.fonte}
                   </span>
                   <span style={{ flex: 1, fontSize: "0.875rem", lineHeight: 1.3 }}>{popupFonti.titolo}</span>
-                  <ExternalLink size={14} style={{ color: "var(--color-text-muted)", flexShrink: 0 }} />
+                  <IconExternalLink strokeWidth={1.6} size={14} style={{ color: "var(--color-text-muted)", flexShrink: 0 }} />
                 </a>
               </li>
               {(popupFonti.fonti || []).map((f, j) => (
@@ -535,7 +535,7 @@ export function CronacaInfortuniClient() {
                       {f.fonte}
                     </span>
                     <span style={{ flex: 1, fontSize: "0.875rem", lineHeight: 1.3 }}>{f.titolo}</span>
-                    <ExternalLink size={14} style={{ color: "var(--color-text-muted)", flexShrink: 0 }} />
+                    <IconExternalLink strokeWidth={1.6} size={14} style={{ color: "var(--color-text-muted)", flexShrink: 0 }} />
                   </a>
                 </li>
               ))}

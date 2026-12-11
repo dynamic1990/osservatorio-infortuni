@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
+import { SelettoreAnno } from "./selettore-anno";
 
 // Tipi del dataset precalcolato (informo-cluster-dimensionali.json)
 interface VoceQuota {
@@ -232,17 +233,12 @@ export function FiltroDimensioneAziendale({ perimetro = { mortali: true, gravi: 
         <div style={{ display: "grid", gap: 4, fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
           <span>Anno</span>
           <div style={{ display: "flex", gap: "var(--space-1)", flexWrap: "wrap" }}>
-            {anniDisponibili.map((a) => (
-              <button
-                key={a}
-                type="button"
-                onClick={() => setAnno(a)}
-                className={`btn-pill ${anno === a ? "active" : ""}`}
-                aria-pressed={anno === a}
-              >
-                {a}
-              </button>
-            ))}
+            <SelettoreAnno
+              anni={anniDisponibili.map(String)}
+              valore={String(anno)}
+              onChange={(a) => setAnno(Number(a))}
+              label="Anno"
+            />
           </div>
         </div>
 
@@ -383,7 +379,7 @@ export function FiltroDimensioneAziendale({ perimetro = { mortali: true, gravi: 
             aria-label="Card precedente"
             style={{ ...stilePulsanteNav, opacity: indice <= 0 ? 0.4 : 1, cursor: indice <= 0 ? "default" : "pointer" }}
           >
-            <ChevronLeft size={16} /> Precedente
+            <IconChevronLeft strokeWidth={1.6} size={16} /> Precedente
           </button>
           <button
             type="button"
@@ -392,7 +388,7 @@ export function FiltroDimensioneAziendale({ perimetro = { mortali: true, gravi: 
             aria-label="Card successiva"
             style={{ ...stilePulsanteNav, opacity: indice >= totaleCard - 1 ? 0.4 : 1, cursor: indice >= totaleCard - 1 ? "default" : "pointer" }}
           >
-            Successiva <ChevronRight size={16} />
+            Successiva <IconChevronRight strokeWidth={1.6} size={16} />
           </button>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { IconArrowUpRight } from "@tabler/icons-react";
 import { ThemeHero } from "@/components/temi/theme-hero";
 import {
   andamento,
@@ -129,7 +129,7 @@ export default function TemiPage() {
               ))}
             </span>
             <span className="tema-arrow" aria-hidden="true">
-              <ArrowUpRight size={16} strokeWidth={2.2} />
+              <IconArrowUpRight size={16} strokeWidth={2.2} />
             </span>
           </Link>
         ))}

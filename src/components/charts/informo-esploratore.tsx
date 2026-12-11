@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, RotateCcw } from "lucide-react";
+import { IconChevronDown, IconChevronLeft, IconChevronRight, IconChevronUp, IconRefresh } from "@tabler/icons-react";
 import { ANNI_INFORMO, ANNO_DEFAULT, type PerimetroInformo } from "@/lib/informo-casi";
 import { ACCENT } from "@/lib/palette";
 import { INFORM_GRAVI_COLOR } from "@/lib/informo-casi";
@@ -386,7 +386,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
                 cursor: "pointer",
               }}
             >
-              <RotateCcw aria-hidden="true" size={13} strokeWidth={1.8} />
+              <IconRefresh aria-hidden="true" size={13} strokeWidth={1.8} />
               azzera filtri
             </button>
           )}
@@ -459,7 +459,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
                   </span>
                 </span>
                 <span style={{ fontSize: "0.9375rem", color: "var(--color-text-muted)" }}>
-                  {apertoId ? <ChevronUp aria-hidden="true" size={16} strokeWidth={1.8} /> : <ChevronDown aria-hidden="true" size={16} strokeWidth={1.8} />}
+                  {apertoId ? <IconChevronUp aria-hidden="true" size={16} strokeWidth={1.8} /> : <IconChevronDown aria-hidden="true" size={16} strokeWidth={1.8} />}
                 </span>
               </button>
               {apertoId && (
@@ -572,7 +572,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
               opacity: paginaCorrente === 0 ? 0.45 : 1,
             }}
           >
-            <ChevronLeft aria-hidden="true" size={16} strokeWidth={1.8} />
+            <IconChevronLeft aria-hidden="true" size={16} strokeWidth={1.8} />
           </button>
           {intervalloPagine(paginaCorrente + 1, pagine).map((p, i) =>
             p === "…" ? (
@@ -621,7 +621,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
               opacity: paginaCorrente === pagine - 1 ? 0.45 : 1,
             }}
           >
-            <ChevronRight aria-hidden="true" size={16} strokeWidth={1.8} />
+            <IconChevronRight aria-hidden="true" size={16} strokeWidth={1.8} />
           </button>
           <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", width: "100%", textAlign: "center" }}>
             Pagina {paginaCorrente + 1} di {pagine}

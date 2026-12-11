@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { IconChevronDown, IconChevronUp } from "@tabler/icons-react";
 
 interface CausaQuota {
   causa: string;
@@ -129,7 +129,7 @@ export function CausePerSettore() {
                 >
                   {s.cause.length} cause
                 </span>
-                {aperto ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                {aperto ? <IconChevronUp strokeWidth={1.6} size={16} /> : <IconChevronDown strokeWidth={1.6} size={16} />}
               </span>
             </button>
 

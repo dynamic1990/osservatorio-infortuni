@@ -5,6 +5,7 @@ import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { compactNumber, exactNumber } from "@/lib/format";
 import { ACCENT, RISK_SCALE } from "@/lib/palette";
 import { FiltroModalita, ModalitaState } from "./filtro-modalita";
+import { SelettoreAnno } from "./selettore-anno";
 
 // Scala di rischio unica dell'app (RULES.md Regola 4): interpolazione continua
 // tra il primo e l'ultimo gradino di RISK_SCALE (palette.ts), niente colori locali.
@@ -200,19 +201,16 @@ export function AtecoSettoriWidget() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
-          {multidim.anniDisponibili.map((a) => (
-            <button
-              key={a}
-              onClick={() => {
-                setAnno(a);
-                setAperto(null);
-                setTrendDiv(null);
-              }}
-              className={`btn-pill ${anno === a ? "active" : ""}`}
-            >
-              {a}
-            </button>
-          ))}
+          <SelettoreAnno
+            anni={multidim.anniDisponibili}
+            valore={anno}
+            onChange={(a) => {
+              setAnno(a);
+              setAperto(null);
+              setTrendDiv(null);
+            }}
+            label="Anno"
+          />
         </div>
 
         <FiltroModalita

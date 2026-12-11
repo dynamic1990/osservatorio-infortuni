@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import { IconChevronDown } from "@tabler/icons-react";
 
 // Blocco approfondimenti: raccoglie le analisi estese della dashboard.
 // La homepage resta composta come il concept (quattro sezioni); chi vuole
@@ -36,7 +36,7 @@ export function HomeDeepDive({ children, numero }: DeepDiveProps) {
           </span>
         </span>
         <span className={`deep-dive-chevron${aperto ? " is-open" : ""}`}>
-          <ChevronDown size={20} strokeWidth={2} aria-hidden />
+          <IconChevronDown size={20} strokeWidth={2} aria-hidden />
         </span>
       </button>
 

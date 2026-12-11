@@ -15,6 +15,7 @@ import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { compactNumber, exactNumber } from "@/lib/format";
 import { GRID, PALETTE } from "@/lib/palette";
 import { FiltroModalita, type ModalitaState } from "./filtro-modalita";
+import { SelettoreAnno } from "./selettore-anno";
 
 export function DemografiaAnnualeWidget() {
   const multidim = useMemo(() => getMultidimensionaleData(), []);
@@ -98,15 +99,7 @@ export function DemografiaAnnualeWidget() {
           Distribuzione per Genere e Classi Anagrafiche ({anno})
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
-          {multidim.anniDisponibili.map((a) => (
-            <button
-              key={a}
-              onClick={() => setAnno(a)}
-              className={`btn-pill ${anno === a ? "active" : ""}`}
-            >
-              {a}
-            </button>
-          ))}
+          <SelettoreAnno anni={multidim.anniDisponibili} valore={anno} onChange={setAnno} label="Anno" />
           <FiltroModalita value={modalita} onChange={setModalita} size="sm" />
         </div>
       </div>

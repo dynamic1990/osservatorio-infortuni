@@ -15,6 +15,7 @@ import {
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { regioneName } from "@/lib/labels";
 import { ACCENT, GRID, LINK, RISK_SCALE } from "@/lib/palette";
+import { SelettoreAnno } from "./selettore-anno";
 
 // Sezione dedicata ai limiti del dato: tre cose che il sito dichiara invece di
 // nascondere, perché cambiano il modo in cui vanno letti tutti gli altri numeri.
@@ -133,15 +134,7 @@ export function LimitiDatoSection() {
         }}
       >
         <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", fontWeight: 600 }}>Anno:</span>
-        {multidim.anniDisponibili.map((a) => (
-          <button
-            key={a}
-            onClick={() => setAnno(a)}
-            className={`btn-pill ${anno === a ? "active" : ""}`}
-          >
-            {a}
-          </button>
-        ))}
+        <SelettoreAnno anni={multidim.anniDisponibili} valore={anno} onChange={setAnno} label="Anno" />
       </div>
 
       {/* 1. Dispersione incidenza / letalità */}

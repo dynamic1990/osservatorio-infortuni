@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { IconExternalLink } from "@tabler/icons-react";
 import newsRaw from "@/data/generated/news-infortuni.json";
 
 interface Notizia {
@@ -176,7 +176,7 @@ export function NewsInfortuniWidget() {
                   {n.fonte} · {formatData(n.data)}
                 </span>
               </span>
-              <ExternalLink aria-hidden="true" size={15} strokeWidth={1.8} style={{ color: "var(--color-text-muted)" }} />
+              <IconExternalLink aria-hidden="true" size={15} strokeWidth={1.8} style={{ color: "var(--color-text-muted)" }} />
             </a>
           );
         })}

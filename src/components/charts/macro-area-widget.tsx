@@ -5,6 +5,7 @@ import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { exactNumber, compactNumber } from "@/lib/format";
 import { PALETTE } from "@/lib/palette";
 import { FiltroModalita, ModalitaState } from "./filtro-modalita";
+import { SelettoreAnno } from "./selettore-anno";
 
 // Macro-aree ISTAT (ripartizioni geografiche ufficiali).
 // Codici regione come da dataset multidimensionale INAIL.
@@ -98,11 +99,7 @@ export function MacroAreaWidget() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
-          {multidim.anniDisponibili.map((a) => (
-            <button key={a} onClick={() => setAnno(a)} className={`btn-pill ${anno === a ? "active" : ""}`}>
-              {a}
-            </button>
-          ))}
+          <SelettoreAnno anni={multidim.anniDisponibili} valore={anno} onChange={setAnno} label="Anno" />
         </div>
         <FiltroModalita value={modalita} onChange={setModalita} size="sm" />
       </div>

@@ -18,6 +18,7 @@ import { exactNumber } from "@/lib/format";
 import { QuotaGenere } from "@/components/charts/quota-genere";
 import { ChartTooltip } from "./chart-tooltip";
 import { ACCENT, GRID, PALETTE } from "@/lib/palette";
+import { SelettoreAnno } from "./selettore-anno";
 
 type Vista = "totale" | "silicosi" | "genere";
 type AnnoSel = string;
@@ -79,9 +80,7 @@ export function MalattieDecessiWidget() {
         </div>
         <div style={{ display: "flex", gap: "var(--space-1)", flexWrap: "wrap", alignItems: "center" }}>
           <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Ranking regioni:</span>
-          {anni.map((a) => (
-            <button key={a} onClick={() => setAnnoSel(a)} className={`btn-pill ${annoSel === a ? "active" : ""}`}>{a}</button>
-          ))}
+          <SelettoreAnno anni={anni} valore={annoSel} onChange={setAnnoSel} label="Anno" />
         </div>
       </div>
 

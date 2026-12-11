@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, ArrowRight } from "lucide-react";
+import { IconSearch, IconArrowRight } from "@tabler/icons-react";
 
 // Campo di ricerca della hero.
 // Non esiste un secondo motore: il testo viaggia nell'evento che apre la
@@ -20,7 +20,7 @@ export function HeroSearch({ compatta = false }: { compatta?: boolean }) {
         );
       }}
     >
-      <Search size={compatta ? 16 : 17} strokeWidth={2} aria-hidden />
+      <IconSearch size={compatta ? 16 : 17} strokeWidth={2} aria-hidden />
       <input
         type="search"
         name="q"
@@ -28,7 +28,7 @@ export function HeroSearch({ compatta = false }: { compatta?: boolean }) {
         aria-label="Cerca nel sito"
       />
       <button type="submit" aria-label="Avvia la ricerca">
-        <ArrowRight size={16} strokeWidth={2.4} aria-hidden />
+        <IconArrowRight size={16} strokeWidth={2.4} aria-hidden />
       </button>
     </form>
   );

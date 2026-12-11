@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowLeft } from "lucide-react";
+import { IconArrowLeft } from "@tabler/icons-react";
 import { HeroSearch } from "@/components/home/hero-search";
 
 // Intestazione delle pagine tematiche.
@@ -31,7 +31,7 @@ export function ThemeHero({ eyebrow, titolo, descrizione, kpi, children }: Theme
     <header className="theme-hero">
       <div className="theme-hero-copy">
         <Link href="/temi" className="theme-back">
-          <ArrowLeft size={14} strokeWidth={2.2} aria-hidden />
+          <IconArrowLeft size={14} strokeWidth={2.2} aria-hidden />
           Tutti i temi
         </Link>
         <div className="eyebrow theme-eyebrow">{eyebrow}</div>

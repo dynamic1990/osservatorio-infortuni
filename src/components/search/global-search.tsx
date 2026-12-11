@@ -2,19 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowDown,
-  ArrowUp,
-  BarChart3,
-  BookOpen,
-  CornerDownLeft,
-  Home,
-  Landmark,
-  Newspaper,
-  Search,
-  X,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { IconArrowDown, IconArrowUp, IconChartBar, IconBook, IconCornerDownLeft, IconHome, IconBuildingBank, IconNews, IconSearch, IconX } from "@tabler/icons-react";
+import type { Icon } from "@tabler/icons-react";
 import {
   SEARCH_INDEX,
   fold,
@@ -58,12 +47,12 @@ const ETICHETTE_TIPO: Record<SearchEntryType, string> = {
   fonte: "Fonte",
 };
 
-const ICONE_TIPO: Record<SearchEntryType, LucideIcon> = {
-  pagina: Home,
-  report: Newspaper,
-  grafico: BarChart3,
-  bando: Landmark,
-  fonte: BookOpen,
+const ICONE_TIPO: Record<SearchEntryType, Icon> = {
+  pagina: IconHome,
+  report: IconNews,
+  grafico: IconChartBar,
+  bando: IconBuildingBank,
+  fonte: IconBook,
 };
 
 interface Riga {
@@ -195,10 +184,10 @@ export function GlobalSearch() {
       }
       const target = e.target as HTMLElement | null;
       if (target && target.tagName === "INPUT" && target !== inputRef.current) return;
-      if (e.key === "ArrowDown") {
+      if (e.key === "IconArrowDown") {
         e.preventDefault();
         setSelected((s) => Math.min(s + 1, Math.max(righe.length - 1, 0)));
-      } else if (e.key === "ArrowUp") {
+      } else if (e.key === "IconArrowUp") {
         e.preventDefault();
         setSelected((s) => Math.max(s - 1, 0));
       } else if (e.key === "Enter") {
@@ -274,7 +263,7 @@ export function GlobalSearch() {
             padding: "10px var(--space-4)",
           }}
         >
-          <Search aria-hidden="true" size={18} style={{ color: "var(--color-text-muted)", flexShrink: 0 }} />
+          <IconSearch strokeWidth={1.6} aria-hidden="true" size={18} style={{ color: "var(--color-text-muted)", flexShrink: 0 }} />
           <input
             ref={inputRef}
             type="search"
@@ -306,7 +295,7 @@ export function GlobalSearch() {
                 padding: 4,
               }}
             >
-              <X aria-hidden="true" size={16} />
+              <IconX strokeWidth={1.6} aria-hidden="true" size={16} />
             </button>
           )}
         </div>
@@ -340,7 +329,7 @@ export function GlobalSearch() {
 
                 if (riga.news) {
                   const n = riga.news;
-                  const Icona = Newspaper;
+                  const Icona = IconNews;
                   const luogo = [n.regione, n.provincia].filter(Boolean).join(" · ");
                   return (
                     <a
@@ -438,10 +427,10 @@ export function GlobalSearch() {
           }}
         >
           <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-            <ArrowUp aria-hidden="true" size={12} /> <ArrowDown aria-hidden="true" size={12} /> naviga
+            <IconArrowUp strokeWidth={1.6} aria-hidden="true" size={12} /> <IconArrowDown strokeWidth={1.6} aria-hidden="true" size={12} /> naviga
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-            <CornerDownLeft aria-hidden="true" size={12} /> apri
+            <IconCornerDownLeft strokeWidth={1.6} aria-hidden="true" size={12} /> apri
           </span>
           <span>Esc chiudi</span>
           <span style={{ marginLeft: "auto" }}>Ctrl+K in ogni pagina</span>

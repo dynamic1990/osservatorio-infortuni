@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Scale, Search, ShieldCheck, TrendingUp, X } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { IconArrowRight, IconScale, IconSearch, IconShieldCheck, IconTrendingUp, IconX } from "@tabler/icons-react";
+import type { Icon } from "@tabler/icons-react";
 
 type AreaId = "dati-tendenze" | "sicurezza-vigilanza" | "normativa-tutele";
 
@@ -26,7 +26,7 @@ interface ReportExplorerProps {
 interface AreaMeta {
   label: string;
   description: string;
-  icon: LucideIcon;
+  icon: Icon;
 }
 
 const AREE: Record<AreaId, AreaMeta> = {
@@ -34,19 +34,19 @@ const AREE: Record<AreaId, AreaMeta> = {
     label: "Dati e tendenze",
     description:
       "I numeri complessivi dell'Osservatorio: infortuni, malattie professionali e andamenti nel tempo.",
-    icon: TrendingUp,
+    icon: IconTrendingUp,
   },
   "sicurezza-vigilanza": {
     label: "Sicurezza e vigilanza",
     description:
       "Controlli, ispezioni e i luoghi di lavoro dove il rischio è più alto.",
-    icon: ShieldCheck,
+    icon: IconShieldCheck,
   },
   "normativa-tutele": {
     label: "Normativa e tutele",
     description:
       "Le regole da conoscere quando accade un infortunio e come funziona il riconoscimento.",
-    icon: Scale,
+    icon: IconScale,
   },
 };
 
@@ -145,7 +145,7 @@ export default function ReportExplorer({ reports, latestDate }: ReportExplorerPr
               flexShrink: 1,
             }}
           >
-            <Search
+            <IconSearch
               aria-hidden="true"
               size={15}
               style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", color: "var(--color-text-muted)" }}
@@ -185,7 +185,7 @@ export default function ReportExplorer({ reports, latestDate }: ReportExplorerPr
                   padding: 4,
                 }}
               >
-                <X aria-hidden="true" size={15} />
+                <IconX strokeWidth={1.6} aria-hidden="true" size={15} />
               </button>
             )}
           </div>
@@ -299,7 +299,7 @@ export default function ReportExplorer({ reports, latestDate }: ReportExplorerPr
                         </span>
                       ))}
                       <Link href={report.href} className="btn-pill" style={{ marginLeft: "auto", textDecoration: "none" }}>
-                        Leggi il report <ArrowRight aria-hidden="true" size={16} />
+                        Leggi il report <IconArrowRight strokeWidth={1.6} aria-hidden="true" size={16} />
                       </Link>
                     </div>
                   </article>

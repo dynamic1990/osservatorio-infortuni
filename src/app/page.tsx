@@ -4,7 +4,7 @@ import { InfoModalButton } from "@/components/ui/info-modal";
 import { HomeKpiStrip } from "@/components/home/home-kpi-strip";
 import { HomeTrendPanel } from "@/components/home/home-trend-panel";
 import { HomeRegionPanel } from "@/components/home/home-region-panel";
-import { ArrowUpRight } from "lucide-react";
+import { IconArrowUpRight } from "@tabler/icons-react";
 import { HeroSearch } from "@/components/home/hero-search";
 import {
   IconTemaAndamento,
@@ -109,68 +109,68 @@ export default function HomePage() {
 
       <nav className="shortcut-grid" aria-label="Temi di esplorazione">
         <a className="shortcut" href="/temi/andamento">
-          <span className="shortcut-icon"><IconTemaAndamento /></span>
+          <span className="shortcut-icon"><IconTemaAndamento  /></span>
           <span className="shortcut-text">
             <b>Infortuni e trend</b>
             <p>Come sta cambiando il fenomeno.</p>
           </span>
-          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
+          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
         <a className="shortcut" href="/temi/andamento">
-          <span className="shortcut-icon"><IconTemaMortali /></span>
+          <span className="shortcut-icon"><IconTemaMortali  /></span>
           <span className="shortcut-text">
             <b>Morti sul lavoro</b>
             <p>Frequenza, incidenza e gravità.</p>
           </span>
-          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
+          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
         <a className="shortcut" href="/temi/comparti">
-          <span className="shortcut-icon"><IconTemaSettori /></span>
+          <span className="shortcut-icon"><IconTemaSettori  /></span>
           <span className="shortcut-text">
             <b>Settori produttivi</b>
             <p>Dove si concentra il rischio.</p>
           </span>
-          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
+          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
         <a className="shortcut" href="/temi/territori">
-          <span className="shortcut-icon"><IconTemaTerritori /></span>
+          <span className="shortcut-icon"><IconTemaTerritori  /></span>
           <span className="shortcut-text">
             <b>Territori</b>
             <p>Regioni, province e differenze.</p>
           </span>
-          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
+          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
         <a className="shortcut" href="/temi/persone">
-          <span className="shortcut-icon"><IconTemaLavoratori /></span>
+          <span className="shortcut-icon"><IconTemaLavoratori  /></span>
           <span className="shortcut-text">
             <b>Lavoratori</b>
             <p>Età, genere e caratteristiche.</p>
           </span>
-          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
+          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
         <a className="shortcut" href="/temi/gravita">
-          <span className="shortcut-icon"><IconTemaQuando /></span>
+          <span className="shortcut-icon"><IconTemaQuando  /></span>
           <span className="shortcut-text">
             <b>Quando accadono</b>
             <p>Giorni, mesi e distribuzione.</p>
           </span>
-          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
+          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
         <a className="shortcut" href="/temi/gravita">
-          <span className="shortcut-icon"><IconTemaGravita /></span>
+          <span className="shortcut-icon"><IconTemaGravita  /></span>
           <span className="shortcut-text">
             <b>Gravità e conseguenze</b>
             <p>Durata, menomazioni e impatto.</p>
           </span>
-          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
+          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
         <a className="shortcut" href="/temi/europa">
-          <span className="shortcut-icon"><IconTemaEuropa /></span>
+          <span className="shortcut-icon"><IconTemaEuropa  /></span>
           <span className="shortcut-text">
             <b>Confronto europeo</b>
             <p>L&apos;Italia rispetto agli altri paesi.</p>
           </span>
-          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
+          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
       </nav>
 

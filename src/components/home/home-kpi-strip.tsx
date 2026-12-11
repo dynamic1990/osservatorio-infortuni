@@ -99,7 +99,7 @@ export function HomeKpiStrip() {
 
   const kpi: Kpi[] = [
     {
-      icona: <IconDenunce />,
+      icona: <IconDenunce  />,
       etichetta: "Infortuni denunciati",
       valore: mille(ultimo.casi),
       trend: {
@@ -112,7 +112,7 @@ export function HomeKpiStrip() {
       colore: "var(--color-accent)",
     },
     {
-      icona: <IconMortali />,
+      icona: <IconMortali  />,
       etichetta: "Infortuni mortali",
       valore: mille(nazUltimo.mortali),
       trend: {
@@ -125,7 +125,7 @@ export function HomeKpiStrip() {
       colore: "var(--color-accent)",
     },
     {
-      icona: <IconIncidenza />,
+      icona: <IconIncidenza  />,
       etichetta: "Infortuni ogni 1.000 occupati",
       valore: ogniMille,
       trend: {
@@ -138,7 +138,7 @@ export function HomeKpiStrip() {
       colore: "var(--color-accent)",
     },
     {
-      icona: <IconAnzianita />,
+      icona: <IconAnzianita  />,
       etichetta: "Morti con meno di 6 mesi di anzianità",
       valore: neo ? `${decimale(neo.quota, 1)}%` : "\u2014",
       trend: {

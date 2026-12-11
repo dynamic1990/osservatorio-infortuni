@@ -21,6 +21,7 @@ import { compactNumber, exactNumber } from "@/lib/format";
 import { ACCENT, GRID, MAP_EMPTY, PALETTE, RISK_SCALE, AXIS } from "@/lib/palette";
 import { FiltroModalita, type ModalitaState } from "@/components/charts/filtro-modalita";
 import { FiltroPerimetroDenuncia, type PerimetroDenunciaState } from "@/components/charts/filtro-perimetro-denuncia";
+import { SelettoreAnno } from "./selettore-anno";
 
 type Metrica = "incidenza" | "letalita" | "durataMedia" | "giornatePerse" | "mortaliInc" | "totale";
 
@@ -390,15 +391,7 @@ export function RegioniIncidenzaSection() {
       >
         {/* Selettore Anno */}
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
-          {multidim.anniDisponibili.map((a) => (
-            <button
-              key={a}
-              onClick={() => setAnno(a)}
-              className={`btn-pill ${anno === a ? "active" : ""}`}
-            >
-              {a}
-            </button>
-          ))}
+          <SelettoreAnno anni={multidim.anniDisponibili} valore={anno} onChange={setAnno} label="Anno" />
         </div>
 
         {/* Filtro multiselezione modalità */}

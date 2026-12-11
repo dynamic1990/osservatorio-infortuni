@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Newspaper } from "lucide-react";
+import { IconNews } from "@tabler/icons-react";
 import ReportExplorer, { type ReportItem } from "@/components/report/report-explorer";
 
 export const metadata: Metadata = {
@@ -110,7 +110,7 @@ export default function ReportIndexPage() {
             marginBottom: "var(--space-3)",
           }}
         >
-          <Newspaper aria-hidden="true" size={22} strokeWidth={1.8} />
+          <IconNews aria-hidden="true" size={22} strokeWidth={1.8} />
           <h2 id="report-esplora" style={{ margin: 0, fontSize: "1.45rem" }}>
             Esplora i report
           </h2>

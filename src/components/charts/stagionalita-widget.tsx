@@ -15,6 +15,7 @@ import {
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { FiltroModalita, type ModalitaState } from "@/components/charts/filtro-modalita";
 import { ACCENT, AXIS, GRID } from "@/lib/palette";
+import { SelettoreAnno } from "./selettore-anno";
 
 const MESI = ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"];
 
@@ -62,15 +63,7 @@ export function StagionalitaWidget() {
           Andamento mensile infortuni ({annoSel})
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-1)", flexWrap: "wrap" }}>
-          {anni.map((a) => (
-            <button
-              key={a}
-              onClick={() => setAnnoSel(a)}
-              className={`btn-pill ${annoSel === a ? "active" : ""}`}
-            >
-              {a}
-            </button>
-          ))}
+          <SelettoreAnno anni={anni} valore={annoSel} onChange={setAnnoSel} label="Anno" />
           <FiltroModalita value={modalita} onChange={setModalita} size="sm" />
         </div>
       </div>

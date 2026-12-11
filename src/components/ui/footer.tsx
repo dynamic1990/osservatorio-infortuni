@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Mail } from "lucide-react";
+import { IconMail } from "@tabler/icons-react";
 import { LinkedInIcon } from "./social-icons";
 
 const COLONNE: { titolo: string; link: { href: string; label: string }[] }[] = [
@@ -172,7 +172,7 @@ export function Footer() {
                 (e.currentTarget as HTMLAnchorElement).style.color = "var(--color-text)";
               }}
             >
-              <Mail aria-hidden="true" size={18} strokeWidth={2} style={{ flex: "0 0 auto" }} />
+              <IconMail aria-hidden="true" size={18} strokeWidth={2} style={{ flex: "0 0 auto" }} />
               salvati.damiano@gmail.com
             </a>
           </div>

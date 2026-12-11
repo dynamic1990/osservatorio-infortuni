@@ -4,21 +4,21 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, CircleDollarSign, Compass, Cross, ExternalLink, FileText, Home, Landmark, Menu, Newspaper, Search, UserSearch, Workflow, X } from "lucide-react";
+import { IconBook, IconCoin, IconCompass, IconFirstAidKit, IconExternalLink, IconFileText, IconHome, IconBuildingBank, IconMenu2, IconNews, IconSearch, IconUserSearch, IconSitemap, IconX } from "@tabler/icons-react";
 import { GitHubIcon } from "./social-icons";
 
 const VOCI = [
-  { href: "/", label: "Quadro generale", icon: Home, group: "Esplora" },
-  { href: "/temi", label: "Temi", icon: Compass, group: "Esplora" },
-  { href: "/cronaca-infortuni", label: "Cronaca di infortuni", icon: Newspaper, group: "Esplora" },
-  { href: "/analisi-delle-cause", label: "Analisi delle cause", icon: Workflow, group: "Esplora" },
-  { href: "/malattie-professionali", label: "Malattie professionali", icon: Cross, group: "Esplora" },
-  { href: "/vigilanza", label: "Vigilanza", icon: UserSearch, group: "Esplora" },
-  { href: "/bandi-e-finanziamenti", label: "Bandi e finanziamenti", icon: Landmark, group: "Esplora" },
-  { href: "/calcolatore-costo-infortunio", label: "Costo dell'infortunio", icon: CircleDollarSign, group: "Strumenti" },
-  { href: "/report", label: "Report", icon: Newspaper, group: "Strumenti" },
-  { href: "/fonti", label: "Fonti e metodo", icon: BookOpen, group: "Trasparenza" },
-  { href: "/progetto", label: "Il progetto", icon: FileText, group: "Trasparenza" },
+  { href: "/", label: "Quadro generale", icon: IconHome, group: "Esplora" },
+  { href: "/temi", label: "Temi", icon: IconCompass, group: "Esplora" },
+  { href: "/cronaca-infortuni", label: "Cronaca di infortuni", icon: IconNews, group: "Esplora" },
+  { href: "/analisi-delle-cause", label: "Analisi delle cause", icon: IconSitemap, group: "Esplora" },
+  { href: "/malattie-professionali", label: "Malattie professionali", icon: IconFirstAidKit, group: "Esplora" },
+  { href: "/vigilanza", label: "Vigilanza", icon: IconUserSearch, group: "Esplora" },
+  { href: "/bandi-e-finanziamenti", label: "Bandi e finanziamenti", icon: IconBuildingBank, group: "Esplora" },
+  { href: "/calcolatore-costo-infortunio", label: "Costo dell'infortunio", icon: IconCoin, group: "Strumenti" },
+  { href: "/report", label: "Report", icon: IconNews, group: "Strumenti" },
+  { href: "/fonti", label: "Fonti e metodo", icon: IconBook, group: "Trasparenza" },
+  { href: "/progetto", label: "Il progetto", icon: IconFileText, group: "Trasparenza" },
 ];
 
 export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
@@ -175,7 +175,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
               color: "var(--color-text-soft)",
             }}
           >
-            <Search aria-hidden="true" size={17} strokeWidth={1.9} />
+            <IconSearch aria-hidden="true" size={17} strokeWidth={1.9} />
           </button>
           <button
             aria-expanded={aperto}
@@ -196,7 +196,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
               color: "var(--color-text)",
             }}
           >
-            <Menu aria-hidden="true" size={18} strokeWidth={1.9} />
+            <IconMenu2 aria-hidden="true" size={18} strokeWidth={1.9} />
           </button>
         </div>
         </div>
@@ -250,7 +250,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
                 onClick={() => setAperto(false)}
                 style={{ border: "none", background: "transparent", cursor: "pointer", fontSize: "1.2rem", color: "var(--color-text)", padding: 4 }}
               >
-                <X aria-hidden="true" size={20} strokeWidth={1.8} />
+                <IconX aria-hidden="true" size={20} strokeWidth={1.8} />
               </button>
             </div>
             <div
@@ -301,7 +301,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
                 onClick={() => setAperto(false)}
                 style={{ display: "flex", alignItems: "center", gap: 8, margin: "auto 12px 0", padding: "2px 10px", border: "1px solid var(--color-text)", color: "var(--color-text)", textDecoration: "none", fontWeight: 700, fontSize: "0.9375rem" }}
               >
-                <GitHubIcon size={15} /> Codice sorgente su GitHub <ExternalLink aria-hidden="true" size={13} strokeWidth={1.8} style={{ marginLeft: "auto" }} />
+                <GitHubIcon size={15} /> Codice sorgente su GitHub <IconExternalLink aria-hidden="true" size={13} strokeWidth={1.8} style={{ marginLeft: "auto" }} />
               </a>
             </div>
           </nav>
