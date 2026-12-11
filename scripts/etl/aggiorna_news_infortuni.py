@@ -142,6 +142,17 @@ COMUNI_NOTI = {
     "cantiere navale": ("Ancona", "Marche"),
     "al porto": ("Ancona", "Marche"),
     "del porto": ("Ancona", "Marche"),
+    # Grandi cantieri e opere identificate dal nome proprio: nel titolo
+    # sostituiscono il comune ("muore nel cantiere Citywave", "crollo al
+    # CityLife") e la testata spesso non ripete "Milano". Senza registrarli
+    # come luoghi, dieci articoli sullo stesso morto restano dieci eventi
+    # distinti nei KPI. Effetto misurato il 2026-12-10: cantiere CityLife,
+    # 11 articoli contati come 11 eventi (un solo morto).
+    "citylife": ("Milano", "Lombardia"),
+    "city life": ("Milano", "Lombardia"),
+    "citywave": ("Milano", "Lombardia"),
+    "city wave": ("Milano", "Lombardia"),
+    "citilyfe": ("Milano", "Lombardia"),
 }
 
 # Unisce i due dizionari per la ricerca luogo: prima i comuni (più specifici),
@@ -172,9 +183,64 @@ REGIONI_NOMI = [
     "Trentino-Alto Adige", "Trentino", "Umbria", "Valle d'Aosta", "Veneto",
 ]
 
+# L'Osservatorio racconta gli infortuni sul lavoro IN ITALIA. Google News
+# restituisce anche cronaca estera ("17 operai morti in Turchia"), che in un
+# contatore nazionale è rumore: gonfia i KPI e falsa la lettura del fenomeno.
+# Regola: un titolo che cita un paese estero e non contiene alcun luogo
+# italiano viene scartato. Se il luogo italiano c'è, l'articolo resta: può
+# essere un lavoratore italiano morto all'estero o una notizia con contesto
+# italiano.
+PAESI_ESTERI = [
+    "Turchia", "Belgio", "Austria", "Francia", "Germania", "Spagna",
+    "Portogallo", "Grecia", "Croazia", "Slovenia", "Svizzera", "Polonia",
+    "Romania", "Bulgaria", "Ungheria", "Cechia", "Repubblica Ceca",
+    "Slovacchia", "Serbia", "Albania", "Moldavia", "Ucraina", "Russia",
+    "Olanda", "Paesi Bassi", "Lussemburgo", "Danimarca", "Svezia",
+    "Norvegia", "Finlandia", "Islanda", "Irlanda", "Inghilterra",
+    "Scozia", "Galles", "Regno Unito", "Stati Uniti", "USA", "Canada",
+    "Messico", "Brasile", "Argentina", "Cile", "Perù", "Colombia",
+    "Venezuela", "Marocco", "Tunisia", "Algeria", "Libia", "Egitto",
+    "Nigeria", "Ghana", "Kenya", "Etiopia", "Somalia", "Sudafrica",
+    "Israele", "Palestina", "Gaza", "Libano", "Siria", "Iraq", "Iran",
+    "Arabia Saudita", "Emirati", "Qatar", "Kuwait", "Afghanistan",
+    "Pakistan", "India", "Bangladesh", "Nepal", "Sri Lanka", "Cina",
+    "Giappone", "Corea", "Thailandia", "Vietnam", "Malesia", "Indonesia",
+    "Filippine", "Australia", "Nuova Zelanda", "Kazakistan", "Uzbekistan",
+    "Georgia", "Armenia", "Azerbaigian", "Cipro", "Malta",
+]
+
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def luogo_italiano(item: dict) -> bool:
+    """True se il titolo (o la localizzazione estratta) indica un luogo italiano."""
+    if item.get("provincia") or item.get("regione"):
+        return True
+    tl = normalize_place(item.get("titolo", ""))
+    for prov, reg in PROVINCE:
+        if len(prov) >= 4 and re.search(rf"(?<![a-z]){re.escape(normalize_place(prov))}(?![a-z])", tl):
+            return True
+        if re.search(rf"(?<![a-z]){re.escape(normalize_place(reg))}(?![a-z])", tl):
+            return True
+    for nome, _, _ in LUOGHI_ORDINATI:
+        nn = normalize_place(nome)
+        if len(nn) >= 4 and re.search(rf"(?<![a-z]){re.escape(nn)}(?![a-z])", tl):
+            return True
+    return False
+
+
+def cita_paese_estero(item: dict) -> bool:
+    """True se il titolo cita un paese estero."""
+    tl = normalize_place(item.get("titolo", ""))
+    for paese in PAESI_ESTERI:
+        pn = normalize_place(paese)
+        if len(pn) < 3:
+            continue
+        if re.search(rf"(?<![a-z]){re.escape(pn)}(?![a-z])", tl):
+            return True
+    return False
 
 
 def fetch_rss(query: str, when: str = "30d") -> list[dict]:
@@ -239,6 +305,12 @@ REPORT_MARKERS = [
     # più infortuni. Terza regione in Italia per malattie professionali"
     "meno morti", "più infortuni", "malattie professionali",
     "giornata nazionale", "regione in italia",
+    # Variazioni di tasso su base pluriennale: "Morti sul lavoro, cinque
+    # centesimi in meno in sette anni". Sono confronti di periodo, non fatti
+    # di cronaca, ma senza questi marker finivano nei KPI come eventi mortali
+    # (verificato il 2026-12-10 su due articoli dello stesso giorno).
+    "centesimi in meno", "centesimi in più", "ogni centomila occupati",
+    "in sette anni", "negli ultimi sette anni",
 ]
 
 
@@ -415,6 +487,8 @@ def is_itinere(titolo: str) -> bool:
         "si recava al lavoro",
         "si stava recando al lavoro",
         "mentre andava al lavoro",
+        "mentre vanno al lavoro",
+        "mentre andavano al lavoro",
         "diretta al lavoro",
         "diretto al lavoro",
         "di ritorno dal lavoro",
@@ -996,6 +1070,16 @@ def dedupe_eventi(items: list[dict]) -> list[dict]:
     ordinati = sorted(items, key=news_datetime, reverse=True)
     gruppi: list[list[dict]] = []
     for item in ordinati:
+        # Stesso link = stesso articolo, sempre: due titoli che differiscono
+        # per una coda ("... Proclamato lo sciopero") non devono produrre due
+        # righe né due eventi nei KPI.
+        stesso_link = next(
+            (g for g in gruppi if any(m.get("link") == item.get("link") for m in g)),
+            None,
+        )
+        if stesso_link is not None:
+            stesso_link.append(item)
+            continue
         gruppo = next((g for g in gruppi if any(is_same_event(item, other) for other in g)), None)
         if gruppo is None:
             gruppi.append([item])
@@ -1125,9 +1209,37 @@ def carica_archivio() -> list[dict]:
         return []
     try:
         payload = json.loads(OUT.read_text(encoding="utf-8"))
-        return payload.get("notizie", []) if isinstance(payload, dict) else []
+        salvate = payload.get("notizie", []) if isinstance(payload, dict) else []
     except (json.JSONDecodeError, OSError):
         return []
+
+    # Il file salvato contiene i CAPI gruppo, non gli articoli assorbiti: le
+    # testate "secondarie" vivono solo dentro `fonti`. Rileggerli così
+    # com'erano significa riapplicare le nuove regole di deduplica solo al
+    # capo, mai ai suoi membri, quindi un gruppo sbagliato resta sbagliato per
+    # sempre. Qui si riespandono i membri: ogni run riverifica l'intero
+    # archivio con il codice corrente, come già avviene per la
+    # classificazione. Costo: più voci da confrontare, ma la finestra è 365
+    # giorni e il dedupe è O(n²) su poche migliaia di righe.
+    espansi: list[dict] = []
+    for voce in salvate:
+        if not isinstance(voce, dict):
+            continue
+        capo = {k: v for k, v in voce.items() if k not in ("fonti", "eventGroupId")}
+        espansi.append(capo)
+        for membro in voce.get("fonti") or []:
+            if not isinstance(membro, dict) or not membro.get("titolo"):
+                continue
+            riga = dict(capo)
+            riga.update({
+                "titolo": membro.get("titolo"),
+                "data": membro.get("data"),
+                "fonte": membro.get("fonte"),
+                "link": membro.get("link"),
+                "workAccidentScore": membro.get("score", capo.get("workAccidentScore")),
+            })
+            espansi.append(riga)
+    return espansi
 
 
 def main() -> int:
@@ -1175,6 +1287,10 @@ def main() -> int:
         n["sintesi"] = "" if n["tipo"] != "evento" else estrai_sintesi(n["titolo"])
         if score < MIN_WORK_ACCIDENT_SCORE:
             continue
+        # Perimetro Italia: gli eventi esteri senza alcun riferimento
+        # italiano restano fuori dal contatore nazionale.
+        if cita_paese_estero(n) and not luogo_italiano(n):
+            continue
         filtrate.append(n)
 
     filtrate = dedupe_eventi(filtrate)
@@ -1191,12 +1307,30 @@ def main() -> int:
     # le notizie: altrimenti i KPI tornano gonfiati dai doppioni della cronaca
     # (stesso infortunio raccontato da più testate).
     stats = calcola_stats(filtrate)
+    # Copertura reale dell'archivio: la finestra dichiarata è 365 giorni, ma
+    # l'archivio si popola giorno per giorno, quindi all'inizio copre meno.
+    # Dichiarare 365 quando i dati arrivano a 60 giorni sarebbe falso.
+    date_arch = sorted(news_datetime(n) for n in filtrate)
+    copertura = {
+        "dal": date_arch[0].date().isoformat() if date_arch else None,
+        "al": date_arch[-1].date().isoformat() if date_arch else None,
+        "giorni": (
+            (date_arch[-1] - date_arch[0]).days + 1 if date_arch else 0
+        ),
+        "finestraMassima": ARCHIVIO_GIORNI,
+        "nota": (
+            "L'archivio si costruisce giorno per giorno e conserva al massimo "
+            f"{ARCHIVIO_GIORNI} giorni: la copertura reale è quella indicata da "
+            "'giorni', non la finestra massima."
+        ),
+    }
     payload = {
-        "schemaVersion": 7,
+        "schemaVersion": 8,
         "datasetId": "news_infortuni",
         "generatedAt": utc_now(),
         "fonte": "Google News RSS, filtro WORK_ACCIDENT_SCORE >= 45 (query: infortuni sul lavoro Italia)",
-        "periodo": "ultimi 365 giorni (archivio)",
+        "periodo": f"archivio {copertura['giorni']} giorni ({copertura['dal']} - {copertura['al']})",
+        "copertura": copertura,
         "stats": stats,
         "notizie": filtrate[:MAX_KEEP],
     }

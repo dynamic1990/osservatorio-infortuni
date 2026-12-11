@@ -20,12 +20,75 @@ import { MAP_ID_REGIONE } from "@/lib/regioni-map";
 import { compactNumber, exactNumber } from "@/lib/format";
 import { PALETTE, RISK_SCALE } from "@/lib/palette";
 import { FiltroModalita, type ModalitaState } from "@/components/charts/filtro-modalita";
+import { FiltroPerimetroDenuncia, type PerimetroDenunciaState } from "@/components/charts/filtro-perimetro-denuncia";
+
+type Metrica = "incidenza" | "letalita" | "durataMedia" | "giornatePerse" | "mortaliInc" | "totale";
+
+interface RigaMetrica {
+  totale: number;
+  lavoro: number;
+  itinere: number;
+  mortali: number;
+  occupati: number;
+  giorni: number;
+  durataMedia?: number;
+  indiceGravita?: number;
+  indiceMortali: number;
+  /** Perimetro franchigia legale (assenza <=3 gg), se presente nell'artifact. */
+  franchigia?: { totale: number; mortali?: number; lavoro: number; itinere: number };
+}
+
+// Etichette delle metriche. "giornatePerse" era l'ex «Indice di Gravità»:
+// giornate perse / occupati e' un indice di impatto, non di gravita' per evento.
+const METRICA_LABEL: Record<Metrica, string> = {
+  incidenza: "Incidenza (infortuni / 1.000 occ.)",
+  letalita: "Letalità (mortali / 100 infortuni)",
+  durataMedia: "Durata media (gg / caso)",
+  giornatePerse: "Giornate perse / 1.000 occ.",
+  mortaliInc: "Tasso mortali (‰ occupati)",
+  totale: "Volume casi",
+};
+
+const METRICA_TITOLO: Record<Metrica, string> = {
+  incidenza: "Tasso di Incidenza (infortuni / 1.000 occupati)",
+  letalita: "Letalità (infortuni mortali / 100 infortuni denunciati)",
+  durataMedia: "Durata media dell'inabilità (giorni per caso)",
+  giornatePerse: "Giornate perse / 1.000 occupati (impatto complessivo)",
+  mortaliInc: "Tasso Infortuni Mortali (per 1.000 occupati)",
+  totale: "Volume casi",
+};
+
+// Ripartizioni per la decomposizione: Nord (tutte le regioni del Nord) contro
+// Sud e Isole. Servono a mostrare che il divario nei morti per occupato nasce
+// da due fattori che vanno in direzioni opposte, non da un unico "rischio".
+const NORD = ["01", "02", "03", "04", "05", "06", "07", "08"];
+const SUD_ISOLE = ["13", "14", "15", "16", "17", "18", "19", "20"];
+
+function unitaMetrica(m: Metrica): string {
+  if (m === "incidenza" || m === "mortaliInc") return "‰";
+  if (m === "letalita") return "%";
+  if (m === "durataMedia" || m === "giornatePerse") return " gg";
+  return "";
+}
+
+function decimaliMetrica(m: Metrica): number {
+  if (m === "letalita" || m === "mortaliInc") return 3;
+  if (m === "durataMedia" || m === "giornatePerse") return 1;
+  if (m === "incidenza") return 2;
+  return 0;
+}
+
+function formattaMetrica(m: Metrica, v: number): string {
+  const dec = decimaliMetrica(m);
+  return v.toLocaleString("it-IT", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
 
 export function RegioniIncidenzaSection() {
   const multidim = useMemo(() => getMultidimensionaleData(), []);
   const [anno, setAnno] = useState<string>("2025");
-  const [metrica, setMetrica] = useState<"incidenza" | "mortaliInc" | "gravita" | "totale">("incidenza");
+  const [metrica, setMetrica] = useState<Metrica>("incidenza");
   const [modalita, setModalita] = useState<ModalitaState>({ lavoro: true, itinere: true });
+  const [perimetro, setPerimetro] = useState<PerimetroDenunciaState>({ denunce: true, comunicazioni: true });
   const [selectedReg, setSelectedReg] = useState<string | null>(null);
   const [hoverMapId, setHoverMapId] = useState<string | null>(null);
   const [mostraProvincePA, setMostraProvincePA] = useState<boolean>(true);
@@ -41,11 +104,80 @@ export function RegioniIncidenzaSection() {
     [ambito],
   );
 
-  // Incidenza per 1.000 occupati ricalcolata sull'ambito
+  // Perimetro selezionato: "denunce" = prognosi oltre 3 giorni (P/N/I),
+  // "comunicazioni" = casi in franchigia legale (F, assenza fino a 3 giorni).
+  // Il dato INAIL comprende entrambi: qui separiamo i due perimetri.
+  // Nota: la franchigia ha 0 giornate indennizzate e 0 mortali in tutti gli anni
+  // verificati (2020-2025), quindi durata media, giornate perse e tasso mortali
+  // non cambiano al variare del perimetro. Cambiano incidenza, letalità e volumi.
+  const soloDenunce = perimetro.denunce && !perimetro.comunicazioni;
+  const soloComunicazioni = perimetro.comunicazioni && !perimetro.denunce;
+
+  const casiPerimetro = useCallback(
+    (r: RigaMetrica) => {
+      const fr = r.franchigia;
+      if (!fr) return casiAmbito(r);
+      if (soloComunicazioni) {
+        return ambito === "lavoro" ? fr.lavoro : ambito === "itinere" ? fr.itinere : fr.totale;
+      }
+      if (soloDenunce) {
+        const netto = {
+          totale: r.totale - fr.totale,
+          lavoro: r.lavoro - fr.lavoro,
+          itinere: r.itinere - fr.itinere,
+        };
+        return ambito === "lavoro" ? netto.lavoro : ambito === "itinere" ? netto.itinere : netto.totale;
+      }
+      return casiAmbito(r);
+    },
+    [ambito, casiAmbito, soloDenunce, soloComunicazioni],
+  );
+
+  // Incidenza per 1.000 occupati ricalcolata sull'ambito e sul perimetro
   const incidenzaAmbito = useCallback(
-    (r: { occupati: number; totale: number; lavoro: number; itinere: number }) =>
-      r.occupati > 0 ? Number(((casiAmbito(r) / r.occupati) * 1000).toFixed(2)) : 0,
-    [casiAmbito],
+    (r: RigaMetrica) =>
+      r.occupati > 0 ? Number(((casiPerimetro(r) / r.occupati) * 1000).toFixed(2)) : 0,
+    [casiPerimetro],
+  );
+
+  // Mortali del perimetro selezionato.
+  // La franchigia legale (assenza <=3 gg) non contiene infortuni mortali: 0 in tutti
+  // gli anni 2020-2025, verificato sui microdati. Quindi selezionando le sole
+  // comunicazioni il numeratore della letalita' deve essere 0, non il totale dei morti.
+  const mortiPerimetro = useCallback(
+    (r: RigaMetrica): number => {
+      const mortiFr = r.franchigia?.mortali ?? 0;
+      if (soloComunicazioni) return mortiFr;
+      if (soloDenunce) return r.mortali - mortiFr;
+      return r.mortali;
+    },
+    [soloDenunce, soloComunicazioni],
+  );
+
+  // Valore della metrica selezionata per una regione o provincia autonoma.
+  // Letalità e durata media sono calcolate sull'insieme lavoro + itinere:
+  // l'artifact espone i mortali e la durata solo a livello aggregato.
+  const valoreMetrica = useCallback(
+    (r: RigaMetrica): number => {
+      switch (metrica) {
+        case "incidenza":
+          return incidenzaAmbito(r);
+        case "letalita": {
+          const denom = casiPerimetro(r);
+          return denom > 0 ? Number(((mortiPerimetro(r) / denom) * 100).toFixed(3)) : 0;
+        }
+        case "durataMedia":
+          return r.durataMedia ?? 0;
+        case "giornatePerse":
+          return r.indiceGravita ?? 0;
+        case "mortaliInc":
+          // mortali per 1.000 occupati: stesso numeratore della letalità
+          return r.occupati > 0 ? Number(((mortiPerimetro(r) / r.occupati) * 1000).toFixed(3)) : 0;
+        case "totale":
+          return casiPerimetro(r);
+      }
+    },
+    [metrica, incidenzaAmbito, casiPerimetro, mortiPerimetro],
   );
 
   // Dati dell'anno selezionato
@@ -62,52 +194,40 @@ export function RegioniIncidenzaSection() {
     return map;
   }, [annoData]);
 
+  // Totale casi in franchigia legale nell'anno selezionato (per la nota metodologica)
+  const franchigiaNazionale = useCallback(() => {
+    const tot = annoData.regioni.reduce((acc, r) => acc + (r.franchigia?.totale ?? 0), 0);
+    return tot.toLocaleString("it-IT");
+  }, [annoData]);
+
   // Totali nazionali per le quote nel tooltip (dall'anno selezionato)
+  // Totali nazionali del perimetro selezionato, per le quote nel tooltip.
+  // Se il perimetro e' la sola franchigia i mortali sono 0: la percentuale va
+  // calcolata sul perimetro, non sul totale INAIL, altrimenti il tooltip mente.
   const totMortaliNazionali = useMemo(() => {
     const regs = annoData.regioni ?? [];
     let tot = 0;
-    for (const r of regs) tot += Number(r.mortali ?? 0);
+    for (const r of regs) tot += mortiPerimetro(r);
     return tot;
-  }, [annoData]);
+  }, [annoData, mortiPerimetro]);
 
   // Calcolo valori min/max per la scala cromatica
   const { minVal, maxVal, mediaNazionale } = useMemo(() => {
     let min = Infinity;
     let max = -Infinity;
     for (const r of annoData.regioni) {
-      const val =
-        metrica === "incidenza"
-          ? incidenzaAmbito(r)
-          : metrica === "mortaliInc"
-          ? r.indiceMortali
-          : metrica === "gravita"
-          ? (r.indiceGravita ?? 0)
-          : casiAmbito(r);
+      const val = valoreMetrica(r);
       if (val < min) min = val;
       if (val > max) max = val;
     }
-    const media =
-      metrica === "incidenza"
-        ? incidenzaAmbito(annoData)
-        : metrica === "mortaliInc"
-        ? annoData.indiceMortali
-        : metrica === "gravita"
-        ? (annoData.indiceGravita ?? 0)
-        : Math.round(casiAmbito(annoData) / 20);
+    const media = metrica === "totale" ? Math.round(casiPerimetro(annoData) / 20) : valoreMetrica(annoData);
     return { minVal: min === Infinity ? 0 : min, maxVal: max === -Infinity ? 1 : max, mediaNazionale: media };
-  }, [annoData, metrica, casiAmbito, incidenzaAmbito]);
+  }, [annoData, metrica, casiPerimetro, valoreMetrica]);
 
   // Colore per regione sulla mappa
   const colorForRegion = (code?: string): string => {
     if (!code || !regMap[code]) return "#e0e0e0";
-    const val =
-      metrica === "incidenza"
-        ? incidenzaAmbito(regMap[code])
-        : metrica === "mortaliInc"
-        ? regMap[code].indiceMortali
-        : metrica === "gravita"
-        ? (regMap[code].indiceGravita ?? 0)
-        : casiAmbito(regMap[code]);
+    const val = valoreMetrica(regMap[code]);
 
     const range = maxVal - minVal || 1;
     const ratio = Math.max(0, Math.min(1, (val - minVal) / range));
@@ -132,6 +252,10 @@ export function RegioniIncidenzaSection() {
       occupati: number;
       indiceIncidenza: number;
       indiceMortali: number;
+      /** Casi del perimetro selezionato (denunce / comunicazioni / tutti). */
+      casiPerimetro: number;
+      /** Mortali del perimetro selezionato. */
+      mortiPerimetro: number;
       color?: string;
     }> = [];
 
@@ -139,14 +263,7 @@ export function RegioniIncidenzaSection() {
       if (r.regione === "04" && mostraProvincePA && annoData.provinceAutonome) {
         // Mostra le 2 province autonome separate
         for (const pa of annoData.provinceAutonome) {
-          const val =
-            metrica === "incidenza"
-              ? incidenzaAmbito(pa)
-              : metrica === "mortaliInc"
-              ? pa.indiceMortali
-              : metrica === "gravita"
-              ? (pa.indiceGravita ?? 0)
-              : casiAmbito(pa);
+          const val = valoreMetrica(pa);
           items.push({
             code: pa.codice,
             name: pa.nome,
@@ -162,17 +279,14 @@ export function RegioniIncidenzaSection() {
             occupati: pa.occupati,
             indiceIncidenza: pa.indiceIncidenza,
             indiceMortali: pa.indiceMortali,
+            // Le province autonome non hanno il dettaglio franchigia: il perimetro
+            // si applica al totale provincia (la nota in pagina lo dichiara).
+            casiPerimetro: casiAmbito(pa),
+            mortiPerimetro: pa.mortali,
           });
         }
       } else {
-        const val =
-          metrica === "incidenza"
-            ? incidenzaAmbito(r)
-            : metrica === "mortaliInc"
-            ? r.indiceMortali
-            : metrica === "gravita"
-            ? (r.indiceGravita ?? 0)
-            : casiAmbito(r);
+        const val = valoreMetrica(r);
         items.push({
           code: r.regione,
           name: regioneName(r.regione),
@@ -185,8 +299,10 @@ export function RegioniIncidenzaSection() {
           durataMedia: r.durataMedia,
           indiceGravita: r.indiceGravita,
           occupati: r.occupati,
-          indiceIncidenza: r.indiceIncidenza,
+          indiceIncidenza: incidenzaAmbito(r),
           indiceMortali: r.indiceMortali,
+          casiPerimetro: casiPerimetro(r),
+          mortiPerimetro: mortiPerimetro(r),
         });
       }
     }
@@ -197,7 +313,7 @@ export function RegioniIncidenzaSection() {
         ...entry,
         color: PALETTE[i % PALETTE.length],
       }));
-  }, [annoData, metrica, mostraProvincePA, casiAmbito, incidenzaAmbito]);
+  }, [annoData, mostraProvincePA, valoreMetrica, casiPerimetro, mortiPerimetro]);
 
   const hoverCode = hoverMapId ? MAP_ID_REGIONE[hoverMapId] : undefined;
   const activeRegData = selectedReg ? regMap[selectedReg] : hoverCode ? regMap[hoverCode] : null;
@@ -208,6 +324,38 @@ export function RegioniIncidenzaSection() {
     return {
       bolzano: annoData.provinceAutonome.find((p) => p.codice === "021"),
       trento: annoData.provinceAutonome.find((p) => p.codice === "022"),
+    };
+  }, [annoData]);
+
+  // Decomposizione del divario Nord / Sud e Isole:
+  // morti per 100.000 occupati = (denunce / occupati) x (morti / denunce) x 100.000
+  // Cosi' il confronto non costringe a scegliere una metrica sola.
+  const decomposizione = useMemo(() => {
+    const gruppo = (codici: string[]) => {
+      let casi = 0;
+      let morti = 0;
+      let occupati = 0;
+      for (const r of annoData.regioni) {
+        if (!codici.includes(r.regione)) continue;
+        casi += r.totale;
+        morti += r.mortali;
+        occupati += r.occupati;
+      }
+      return {
+        denunce: occupati > 0 ? (casi / occupati) * 1000 : 0,
+        letalita: casi > 0 ? (morti / casi) * 100 : 0,
+        mortiPerOccupato: occupati > 0 ? (morti / occupati) * 100000 : 0,
+      };
+    };
+    const nord = gruppo(NORD);
+    const sud = gruppo(SUD_ISOLE);
+    const rapporto = (a: number, b: number) => (b > 0 ? a / b : 0);
+    return {
+      nord,
+      sud,
+      ratioDenunce: rapporto(sud.denunce, nord.denunce),
+      ratioLetalita: rapporto(sud.letalita, nord.letalita),
+      ratioMorti: rapporto(sud.mortiPerOccupato, nord.mortiPerOccupato),
     };
   }, [annoData]);
 
@@ -256,33 +404,23 @@ export function RegioniIncidenzaSection() {
         {/* Filtro multiselezione modalità */}
         <FiltroModalita value={modalita} onChange={setModalita} />
 
+        {/* Perimetro: denunce obbligatorie vs comunicazioni in franchigia */}
+        <FiltroPerimetroDenuncia value={perimetro} onChange={setPerimetro} />
+
         {/* Selettore Metrica Visualizzata */}
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
           <span style={{ fontSize: "0.82rem", color: "var(--color-text-soft)", fontWeight: 600 }}>Visualizza per:</span>
-          <button
-            onClick={() => setMetrica("incidenza")}
-            className={`btn-pill ${metrica === "incidenza" ? "active" : ""}`}
-          >
-            Incidenza (infortuni / 1.000 occ.)
-          </button>
-          <button
-            onClick={() => setMetrica("gravita")}
-            className={`btn-pill ${metrica === "gravita" ? "active" : ""}`}
-          >
-            Indice Gravità (gg / 1.000 occ.)
-          </button>
-          <button
-            onClick={() => setMetrica("mortaliInc")}
-            className={`btn-pill ${metrica === "mortaliInc" ? "active" : ""}`}
-          >
-            Tasso Mortali
-          </button>
-          <button
-            onClick={() => setMetrica("totale")}
-            className={`btn-pill ${metrica === "totale" ? "active" : ""}`}
-          >
-            Volume Casi
-          </button>
+          {(
+            ["incidenza", "letalita", "durataMedia", "giornatePerse", "mortaliInc", "totale"] as Metrica[]
+          ).map((m) => (
+            <button
+              key={m}
+              onClick={() => setMetrica(m)}
+              className={`btn-pill ${metrica === m ? "active" : ""}`}
+            >
+              {METRICA_LABEL[m]}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -302,20 +440,16 @@ export function RegioniIncidenzaSection() {
         >
           <div style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "var(--space-2)" }}>
             <div style={{ fontSize: "0.9rem", fontWeight: 700 }}>
-              {metrica === "incidenza"
-                ? "Tasso di Incidenza (infortuni / 1.000 occupati)"
-                : metrica === "gravita"
-                ? "Indice di Gravità (giornate perse / 1.000 occupati)"
-                : metrica === "mortaliInc"
-                ? "Tasso Infortuni Mortali (per 1.000 occupati)"
-                : ambito === "lavoro"
-                ? "Volume infortuni in occasione di lavoro"
-                : ambito === "itinere"
-                ? "Volume infortuni in itinere"
-                : "Volume totale infortuni denunciati"}
+              {metrica === "totale"
+                ? ambito === "lavoro"
+                  ? "Volume infortuni in occasione di lavoro"
+                  : ambito === "itinere"
+                  ? "Volume infortuni in itinere"
+                  : "Volume totale infortuni denunciati"
+                : METRICA_TITOLO[metrica]}
             </div>
             <div style={{ fontSize: "0.82rem", color: "var(--color-text)", background: "var(--color-raised)", padding: "2px 8px", borderRadius: "4px", border: "1px solid var(--color-divider)" }}>
-              Media Nazionale: <strong>{metrica === "incidenza" ? `${mediaNazionale}‰` : metrica === "gravita" ? `${mediaNazionale} gg` : metrica === "mortaliInc" ? `${mediaNazionale}‰` : compactNumber(casiAmbito(annoData))}</strong>
+              Media Nazionale: <strong>{metrica === "totale" ? compactNumber(casiPerimetro(annoData)) : `${formattaMetrica(metrica, mediaNazionale)}${unitaMetrica(metrica)}`}</strong>
             </div>
           </div>
 
@@ -352,9 +486,9 @@ export function RegioniIncidenzaSection() {
           {/* Scala Legenda Colori */}
           <div style={{ width: "100%", marginTop: "var(--space-3)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.72rem", color: "var(--color-text-soft)", marginBottom: 3 }}>
-              <span>Min: {minVal}{metrica === "incidenza" || metrica === "mortaliInc" ? "‰" : metrica === "gravita" ? " gg" : ""}</span>
+              <span>Min: {formattaMetrica(metrica, minVal)}{unitaMetrica(metrica)}</span>
               <span>Intensità crescente</span>
-              <span>Max: {maxVal}{metrica === "incidenza" || metrica === "mortaliInc" ? "‰" : metrica === "gravita" ? " gg" : ""}</span>
+              <span>Max: {formattaMetrica(metrica, maxVal)}{unitaMetrica(metrica)}</span>
             </div>
             <div style={{ display: "flex", height: 8, borderRadius: 4, overflow: "hidden" }}>
               {RISK_SCALE.map((c, i) => (
@@ -549,7 +683,7 @@ export function RegioniIncidenzaSection() {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "var(--space-2)" }}>
               <div style={{ fontSize: "0.88rem", fontWeight: 700 }}>
-                Ranking Territoriale ({metrica === "incidenza" ? "Incidenza ‰ occupati" : metrica === "gravita" ? "Indice Gravità (gg / 1.000 occ.)" : metrica === "mortaliInc" ? "Tasso mortali ‰" : "Volume casi"})
+                Ranking Territoriale ({METRICA_LABEL[metrica]}
               </div>
               <label style={{ fontSize: "0.75rem", display: "flex", alignItems: "center", gap: 4, cursor: "pointer", color: "var(--color-text-soft)" }}>
                 <input
@@ -599,7 +733,7 @@ export function RegioniIncidenzaSection() {
                       content={({ active, payload }) => {
                         if (!active || !payload || !payload.length) return null;
                         const p = payload[0].payload;
-                        const totaleNazionale = Number(annoData.totale ?? 0);
+                        const totaleNazionale = Number(casiPerimetro(annoData) ?? 0);
                         const totaleMortali = totMortaliNazionali;
                         return (
                           <div className="custom-chart-tooltip">
@@ -609,20 +743,30 @@ export function RegioniIncidenzaSection() {
                               <strong>{p.indiceIncidenza} per 1.000 occ.</strong>
                             </div>
                             <div className="tooltip-row">
-                              <span>Indice di Gravità:</span>
-                              <strong>{p.indiceGravita || 0} gg per 1.000 occ.</strong>
+                              <span>Letalità:</span>
+                              <strong>
+                                {p.casiPerimetro > 0 ? ((Number(p.mortiPerimetro ?? 0) / Number(p.casiPerimetro)) * 100).toLocaleString("it-IT", { minimumFractionDigits: 3, maximumFractionDigits: 3 }) : "0,000"}%
+                              </strong>
+                            </div>
+                            <div className="tooltip-row">
+                              <span>Durata media per caso:</span>
+                              <strong>{p.durataMedia || 0} gg</strong>
+                            </div>
+                            <div className="tooltip-row">
+                              <span>Giornate perse / 1.000 occ.:</span>
+                              <strong>{compactNumber(p.indiceGravita || 0)} gg</strong>
                             </div>
                             <div className="tooltip-row">
                               <span>Giornate di inabilità:</span>
-                              <strong>{compactNumber(p.giorni)} gg (media {p.durataMedia || 0} gg/caso)</strong>
+                              <strong>{compactNumber(p.giorni)} gg</strong>
                             </div>
                             <div className="tooltip-row">
-                              <span>Casi totali denunciati:</span>
+                              <span>Casi nel perimetro:</span>
                               <strong>
-                                {exactNumber(p.totale)}
+                                {exactNumber(p.casiPerimetro)}
                                 {totaleNazionale > 0 ? (
                                   <span style={{ color: "var(--color-text-muted)", fontWeight: 550 }}>
-                                    {" "}({Math.round((Number(p.totale ?? 0) * 100) / totaleNazionale)}%)
+                                    {" "}({Math.round((Number(p.casiPerimetro ?? 0) * 100) / totaleNazionale)}%)
                                   </span>
                                 ) : null}
                               </strong>
@@ -630,10 +774,10 @@ export function RegioniIncidenzaSection() {
                             <div className="tooltip-row">
                               <span>Infortuni mortali:</span>
                               <strong>
-                                {exactNumber(p.mortali)}
+                                {exactNumber(p.mortiPerimetro)}
                                 {totaleMortali > 0 ? (
                                   <span style={{ color: "var(--color-text-muted)", fontWeight: 550 }}>
-                                    {" "}({Math.round((Number(p.mortali ?? 0) * 100) / totaleMortali)}%)
+                                    {" "}({Math.round((Number(p.mortiPerimetro ?? 0) * 100) / totaleMortali)}%)
                                   </span>
                                 ) : null}
                               </strong>
@@ -670,8 +814,62 @@ export function RegioniIncidenzaSection() {
         </div>
       </div>
 
+      {/* Decomposizione del divario territoriale: perché una metrica sola non basta */}
+      <div
+        style={{
+          background: "var(--color-surface)",
+          border: "1px solid var(--color-divider)",
+          borderRadius: "var(--radius-md)",
+          padding: "var(--space-3)",
+        }}
+      >
+        <div style={{ fontSize: "0.92rem", fontWeight: 700, marginBottom: 4 }}>
+          Perché il confronto Nord / Sud cambia a seconda della metrica
+        </div>
+        <p style={{ margin: "0 0 var(--space-2)", fontSize: "0.82rem", color: "var(--color-text-soft)", lineHeight: 1.55 }}>
+          Morti per 100.000 occupati = denunce ogni 1.000 occupati &times; letalità. Il divario nasce da due
+          fattori che vanno in direzioni opposte: al Sud e nelle Isole si denuncia meno, ma gli eventi
+          denunciati sono più spesso letali. Dati {anno}, infortuni in occasione di lavoro e in itinere.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "var(--space-2)" }}>
+          {[
+            { etichetta: "Denunce / 1.000 occ.", nord: formattaMetrica("incidenza", decomposizione.nord.denunce), sud: formattaMetrica("incidenza", decomposizione.sud.denunce), ratio: decomposizione.ratioDenunce, },
+            { etichetta: "Letalità (%)", nord: formattaMetrica("letalita", decomposizione.nord.letalita), sud: formattaMetrica("letalita", decomposizione.sud.letalita), ratio: decomposizione.ratioLetalita, },
+            { etichetta: "Morti / 100.000 occ.", nord: decomposizione.nord.mortiPerOccupato.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), sud: decomposizione.sud.mortiPerOccupato.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), ratio: decomposizione.ratioMorti, },
+          ].map((c) => (
+            <div key={c.etichetta} style={{ background: "var(--color-raised)", border: "1px solid var(--color-divider)", borderRadius: 4, padding: 8 }}>
+              <div style={{ fontSize: "0.7rem", textTransform: "uppercase", color: "var(--color-text-soft)", marginBottom: 4 }}>
+                {c.etichetta}
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.82rem" }}>
+                <span>Nord</span>
+                <strong>{c.nord}</strong>
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.82rem" }}>
+                <span>Sud e Isole</span>
+                <strong>{c.sud}</strong>
+              </div>
+              <div style={{ marginTop: 4, fontSize: "0.74rem", color: "var(--color-text-soft)" }}>
+                Sud / Nord: <strong>{c.ratio.toLocaleString("it-IT", { maximumFractionDigits: 2 })}x</strong>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <p className="source-note">
-        Metodologia di calcolo: <strong>Tasso di Incidenza</strong> = (Infortuni / Occupati residenti) &times; 1.000. <strong>Indice di Gravità</strong> = (Giornate di inabilità temporanea indennizzate / Occupati residenti) &times; 1.000. Denominatori occupazionali: ISTAT ed Eurostat NUTS2 (<code>lfst_r_lfe2emp</code>). La linea tratteggiata rossa indica il benchmark della media nazionale ponderata.
+        Metodologia di calcolo: <strong>Tasso di Incidenza</strong> = (Infortuni / Occupati residenti) &times; 1.000. <strong>Letalità</strong> = (Infortuni mortali / Infortuni denunciati) &times; 100. <strong>Durata media per caso</strong> = Giornate di inabilità indennizzate / Casi con giornate indennizzate. <strong>Giornate perse / 1.000 occupati</strong> = (Giornate di inabilità indennizzate / Occupati residenti) &times; 1.000: misura l&apos;impatto complessivo sul territorio, non la gravità del singolo evento. Letalità e durata media sono calcolate su infortuni in occasione di lavoro e in itinere insieme, quindi non cambiano con il filtro di modalità. Denominatori occupazionali: ISTAT ed Eurostat NUTS2 (<code>lfst_r_lfe2emp</code>). La linea tratteggiata rossa indica il benchmark della media nazionale ponderata.
+      </p>
+
+      <p className="source-note">
+        <strong>Perimetro delle denunce.</strong> Il totale INAIL comprende due cose diverse. Le <em>denunce</em>
+        sono gli infortuni con prognosi oltre 3 giorni (escluso quello dell&apos;evento): è l&apos;atto che apre la
+        pratica assicurativa, obbligatorio per il datore. Le <em>comunicazioni</em> sono gli infortuni con
+        assenza fino a 3 giorni: vanno comunicati a fini statistici al SINP ma non richiedono denuncia, e
+        l&apos;INAIL li classifica in franchigia (art. 54 D.Lgs. 81/2008). Il filtro <em>Perimetro</em> permette di
+        leggere i due insiemi separatamente o insieme. I casi in franchigia non contengono infortuni mortali
+        (0 su {franchigiaNazionale()} nel {anno}) e hanno zero giornate indennizzate: durata media e giornate
+        perse non cambiano con il perimetro, mentre incidenza, letalità e volumi sì.
       </p>
     </div>
   );

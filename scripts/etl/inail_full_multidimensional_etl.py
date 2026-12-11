@@ -18,6 +18,7 @@ import zipfile
 import io
 import os
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 # Import con fallback: quando lo script gira da scripts/etl/ (python etl.py)
@@ -31,6 +32,13 @@ ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = ROOT / "data" / "raw"
 GEN_DIR = ROOT / "src" / "data" / "generated"
 GEN_DIR.mkdir(parents=True, exist_ok=True)
+
+# Nomi dei mesi in italiano: servono per le etichette di periodo generate dai
+# dati (nei container il locale di sistema non è disponibile).
+MESI_IT_CAP = {
+    1: "Gennaio", 2: "Febbraio", 3: "Marzo", 4: "Aprile", 5: "Maggio", 6: "Giugno",
+    7: "Luglio", 8: "Agosto", 9: "Settembre", 10: "Ottobre", 11: "Novembre", 12: "Dicembre",
+}
 
 REG_CODES = {
     "Piemonte": "01", "ValledAosta": "02", "Lombardia": "03", "TrentinoAltoAdige": "04",
@@ -65,6 +73,59 @@ def map_gravita(gm_str):
     except:
         return "nessuna"
 
+def tasso_rigetto(r_data):
+    """Quota di denunce con esito NEGATIVO (N) sul totale.
+
+    ATTENZIONE alla decodifica ufficiale INAIL (DefinizioneAmministrativa.csv):
+      P = Positivo · F = Franchigia · I = In istruttoria · N = Negativo · ND = Non applicabile
+
+    F non significa "in fase di definizione" e non e' nemmeno la franchigia sulla
+    menomazione: e' la franchigia legale, cioe' infortunio con assenza dal lavoro
+    non superiore a 3 giorni (sotto la soglia dell'art. 54 D.Lgs. 81/2008).
+    Sommare F a N (come si faceva fino al 15/11/2026) produceva un numero che non
+    e' un tasso di rigetto: mescolava i casi respinti con quelli sotto soglia di
+    comunicazione. L'errore gonfiava il dato nazionale dal 13,8% al 30,9% e
+    allargava la forbice tra regioni da 7,9 a 29,1 punti, creando un falso
+    fenomeno territoriale.
+
+    I casi in istruttoria (I) restano fuori: sono denunce non ancora decise.
+    """
+    tot = r_data["totale"]
+    if not tot:
+        return 0.0
+    esiti = r_data["esito"]
+    return round(esiti.get("N", 0) / tot * 100, 1)
+
+
+def tasso_franchigia(r_data):
+    """Quota di denunce definite in franchigia (esito F).
+
+    ATTENZIONE, due istituti diversi si chiamano "franchigia":
+
+    1) FRANCHIGIA LEGALE (questo campo). Definizione ufficiale INAIL: "un caso
+       d'infortunio si definisce in franchigia se provoca assenza dal lavoro non
+       superiore a tre giorni" (Glossario PSAL; cfr. anche Atlante Infortuni
+       Veneto). Sono gli infortuni sotto la soglia dell'art. 54 D.Lgs. 81/2008:
+       il datore deve comunicarli a fini statistici (assenza di almeno un giorno,
+       escluso quello dell'evento) ma la denuncia INAIL non e' obbligatoria, e
+       l'INAIL non eroga prestazioni. Nel file hanno sempre Indennizzo=NE,
+       GradoMenomazione=-1 e GiorniIndennizzati=0.
+
+    2) FRANCHIGIA SULLA MENOMAZIONE. Istituto diverso: menomazioni sotto il 6%
+       non indennizzabili (DPR 1124/1965). NON ha un codice proprio: quei casi
+       restano dentro P con Indennizzo=NE. In Lombardia 2025 sono 238 su 71.918
+       positivi (0,33%). Non vanno cercati nel codice F.
+
+    Verificato sui microdati: nessun caso F ha grado di menomazione tra 1 e 5,
+    mentre i gradi 1-5 compaiono solo dentro P. Se F fosse la franchigia sulla
+    menomazione, il contrario sarebbe vero.
+    """
+    tot = r_data["totale"]
+    if not tot:
+        return 0.0
+    return round(r_data["esito"].get("F", 0) / tot * 100, 1)
+
+
 def map_durata(g_str):
     try:
         g = int(g_str)
@@ -90,14 +151,27 @@ def main():
     }
     
     # 2. Elaborazione Congiuntura 2025 vs 2026 a pari perimetro
-    print("2. Elaborazione congiuntura 2025 vs 2026 (mesi 1..6 a pari perimetro)...")
+    # La finestra è quella pubblicata dalla cadenza mensile: si legge dai dati
+    # invece di fissarla a mano, così il primo mese nuovo di INAIL non resta
+    # fuori da un ETL dimenticato.
+    print("2. Elaborazione congiuntura 2025 vs 2026 (mesi comuni a pari perimetro)...")
     temporale_data = json.loads((GEN_DIR / "inail-infortuni-temporale.json").read_text(encoding="utf-8"))
     mensile = temporale_data.get("serieMensile", [])
-    
+
     # Raggruppamento per mese e regione
-    pari_mesi = [1, 2, 3, 4, 5, 6]
+    # Solo i mesi presenti in ENTRAMBI gli anni: un mese pubblicato per il
+    # 2026 e non per il 2025 romperebbe la parità del confronto.
+    mesi_2025 = {r["mese"] for r in mensile if r["anno"] == 2025}
+    mesi_2026 = {r["mese"] for r in mensile if r["anno"] == 2026}
+    pari_mesi = sorted(mesi_2025 & mesi_2026)
+    if not pari_mesi:
+        raise SystemExit("ERRORE: nessun mese comune tra 2025 e 2026 nella serie mensile")
+    mese_finale = pari_mesi[-1]
+    etichetta_periodo = f"{MESI_IT_CAP[1]} - {MESI_IT_CAP[mese_finale]} {2026}"
     congiuntura = {
-        "periodo": "I Semestre (Gennaio - Giugno)",
+        "schemaVersion": 1,
+        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "periodo": f"{MESI_IT_CAP[1]} - {MESI_IT_CAP[mese_finale]}",
         "mesi": pari_mesi,
         "nazionale": {
             "totale": {"anno2025": 0, "anno2026": 0, "delta": 0, "deltaPerc": 0.0},
@@ -107,8 +181,8 @@ def main():
             "mortaliLavoro": {"anno2025": 0, "anno2026": 0, "delta": 0, "deltaPerc": 0.0},
             "mortaliItinere": {"anno2025": 0, "anno2026": 0, "delta": 0, "deltaPerc": 0.0},
             "occupati2024": sum(occ_reg[r]["2024"] * 1000 for r in occ_reg if occ_reg[r].get("2024")),
-            "incidenzaSemestrale2025": 0.0,
-            "incidenzaSemestrale2026": 0.0,
+            "incidenzaPeriodo2025": 0.0,
+            "incidenzaPeriodo2026": 0.0,
         },
         "perMese": [],
         "perRegione": {}
@@ -176,8 +250,8 @@ def main():
         congiuntura["nazionale"][k]["deltaPerc"] = dp
         
     occ_tot_k = congiuntura["nazionale"]["occupati2024"] / 1000.0
-    congiuntura["nazionale"]["incidenzaSemestrale2025"] = round(congiuntura["nazionale"]["totale"]["anno2025"] / occ_tot_k, 2)
-    congiuntura["nazionale"]["incidenzaSemestrale2026"] = round(congiuntura["nazionale"]["totale"]["anno2026"] / occ_tot_k, 2)
+    congiuntura["nazionale"]["incidenzaPeriodo2025"] = round(congiuntura["nazionale"]["totale"]["anno2025"] / occ_tot_k, 2)
+    congiuntura["nazionale"]["incidenzaPeriodo2026"] = round(congiuntura["nazionale"]["totale"]["anno2026"] / occ_tot_k, 2)
 
     for m in pari_mesi:
         d = mese_naz[m]
@@ -220,6 +294,8 @@ def main():
             "esito": defaultdict(int),
             "esitoLavoro": defaultdict(int),
             "esitoItinere": defaultdict(int),
+            # Perimetro franchigia legale (assenza <=3 gg) a livello nazionale.
+            "franchigia": defaultdict(int),
             "indennizzo": defaultdict(int),
             "indennizzoLavoro": defaultdict(int),
             "indennizzoItinere": defaultdict(int),
@@ -246,7 +322,11 @@ def main():
             "mensile": defaultdict(int),
             "mensileLavoro": defaultdict(int),
             "mensileItinere": defaultdict(int),
-            "regioni": defaultdict(lambda: {"totale": 0, "mortali": 0, "lavoro": 0, "itinere": 0, "giorni": 0, "menomati": 0, "casi_con_giorni": 0}),
+            "regioni": defaultdict(lambda: {"totale": 0, "mortali": 0, "lavoro": 0, "itinere": 0, "giorni": 0, "menomati": 0, "casi_con_giorni": 0, "esito": defaultdict(int), "settoreND": 0,
+                                       # Perimetro per soglia di denuncia: separa i casi in
+                                       # franchigia legale (assenza <=3 gg, codice F) dal resto,
+                                       # cosi' la UI puo' mostrare denunce e comunicazioni distinte.
+                                       "franchigia": {"totale": 0, "mortali": 0, "lavoro": 0, "itinere": 0}}),
             "provinceAutonome": defaultdict(lambda: {"totale": 0, "mortali": 0, "lavoro": 0, "itinere": 0, "giorni": 0, "menomati": 0, "casi_con_giorni": 0})
         }
 
@@ -300,6 +380,12 @@ def main():
         T["esito"][es] += 1
         T["indennizzo"][ind] += 1
         T["gravita"][gr] += 1
+        # Perimetro franchigia legale (assenza <=3 gg): aggregato nazionale e per modalita'.
+        if es == "F":
+            T["franchigia"]["totale"] += 1
+            if is_mortale: T["franchigia"]["mortali"] += 1
+            if is_itinere: T["franchigia"]["itinere"] += 1
+            else: T["franchigia"]["lavoro"] += 1
         if is_menomato: T["menomati"] += 1
         T["durata"][dur] += 1
         if g_val > 0:
@@ -334,6 +420,22 @@ def main():
         if is_itinere: r_stat["itinere"] += 1
         else: r_stat["lavoro"] += 1
         if is_menomato: r_stat["menomati"] += 1
+        # Esito amministrativo per regione: serve a calcolare il tasso di rigetto
+        # territoriale (soli esiti negativi N sul totale delle denunce).
+        r_stat["esito"][es] += 1
+        # Casi in franchigia legale (assenza <=3 giorni): sotto la soglia dell'art. 54
+        # D.Lgs. 81/2008 il datore comunica a fini statistici ma la denuncia non e'
+        # obbligatoria. Servono separati per poter mostrare denunce e comunicazioni
+        # come due perimetri distinti e filtrabili in UI.
+        if es == "F":
+            r_stat["franchigia"]["totale"] += 1
+            if is_mortale: r_stat["franchigia"]["mortali"] += 1
+            if is_itinere: r_stat["franchigia"]["itinere"] += 1
+            else: r_stat["franchigia"]["lavoro"] += 1
+        # Casi senza settore ATECO attribuito: misura la copertura della
+        # classificazione per territorio, che cambia molto da regione a regione.
+        if macro == "ND":
+            r_stat["settoreND"] += 1
         if g_val > 0:
             r_stat["giorni"] += g_val
             r_stat["casi_con_giorni"] += 1
@@ -465,7 +567,16 @@ def main():
                 "indiceGravita": indice_gravita,
                 "occupati": int(occ_k * 1000),
                 "indiceIncidenza": inc,
-                "indiceMortali": inc_mor
+                "indiceMortali": inc_mor,
+                "esito": dict(r_data["esito"]),
+                "tassoRigetto": tasso_rigetto(r_data),
+                "tassoFranchigia": tasso_franchigia(r_data),
+                # Perimetro franchigia legale (assenza <=3 gg): casi che il datore comunica
+                # a fini statistici ma che non rientrano nella denuncia obbligatoria.
+                # Nazione: zero mortali osservati nel 2025 su 102.529 casi.
+                "franchigia": dict(r_data["franchigia"]),
+                "settoreND": r_data["settoreND"],
+                "quotaSettoreND": round(r_data["settoreND"] / r_data["totale"] * 100, 1) if r_data["totale"] else 0.0
             })
 
         # Province Autonome Bolzano (021) e Trento (022) per il Trentino-Alto Adige
@@ -610,6 +721,21 @@ def main():
             "esito": dict(c["esito"]),
             "esitoLavoro": dict(c["esitoLavoro"]),
             "esitoItinere": dict(c["esitoItinere"]),
+            "tassoRigetto": round(c["esito"].get("N", 0) / c["totale"] * 100, 1) if c["totale"] else 0.0,
+            "tassoFranchigia": round(c["esito"].get("F", 0) / c["totale"] * 100, 1) if c["totale"] else 0.0,
+            # Perimetro franchigia legale a livello nazionale: la UI lo usa per il
+            # filtro "solo denunce" (esclude i casi con assenza <=3 giorni).
+            # Chiavi esplicite: un defaultdict non toccato non finisce nel JSON,
+            # e "mortali" a zero deve comunque essere presente per la UI.
+            "franchigia": {
+                "totale": c["franchigia"].get("totale", 0),
+                "mortali": c["franchigia"].get("mortali", 0),
+                "lavoro": c["franchigia"].get("lavoro", 0),
+                "itinere": c["franchigia"].get("itinere", 0),
+            },
+            "franchigiaLavoro": c["franchigia"].get("lavoro", 0),
+            "franchigiaItinere": c["franchigia"].get("itinere", 0),
+            "franchigiaMortali": c["franchigia"].get("mortali", 0),
             "indennizzo": dict(c["indennizzo"]),
             "indennizzoLavoro": dict(c["indennizzoLavoro"]),
             "indennizzoItinere": dict(c["indennizzoItinere"]),

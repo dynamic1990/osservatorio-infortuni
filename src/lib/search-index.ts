@@ -233,7 +233,7 @@ const REPORT: SearchEntry[] = [
       "98.312 denunce nel 2025, record da 26 anni: le patologie più comuni (rachide, spalla, tunnel carpale), i decessi e perché i numeri crescono.",
     href: "/report/malattie-professionali-piu-denunciate",
     keywords: ["malattie professionali", "denunce", "rachide", "spalla", "tunnel carpale", "record"],
-    meta: "Dati e tendenze · 17 ottobre 2026",
+    meta: "Dati e tendenze · 10 dicembre 2026",
   },
   {
     type: "report",
@@ -264,12 +264,12 @@ const REPORT: SearchEntry[] = [
   },
   {
     type: "report",
-    title: "Infortuni sul lavoro, primo semestre 2026: più denunce, meno casi mortali",
+    title: "Infortuni sul lavoro 2026: più denunce e più casi mortali",
     description:
-      "Quanti infortuni sono stati denunciati nei primi sei mesi del 2026? Il confronto con il 2025, la crescita dell'itinere e il calo dei casi mortali.",
+      "Quanti infortuni sono stati denunciati nei primi dieci mesi del 2026? 518.886 denunce (+4,33%) e 951 morti (+6,14%) su tutte le 20 regioni, con il terzo trimestre a +14,8% sulla mortalità.",
     href: "/report/infortuni-1-semestre-2026",
-    keywords: ["infortuni", "semestre", "2026", "denunce", "casi mortali", "confronto"],
-    meta: "Dati e tendenze · 16 settembre 2026",
+    keywords: ["infortuni", "2026", "denunce", "casi mortali", "confronto", "terzo trimestre"],
+    meta: "Dati e tendenze · 10 dicembre 2026",
   },
 ];
 
@@ -350,11 +350,11 @@ const GRAFICI: SearchEntry[] = [
   },
   {
     type: "grafico",
-    title: "Denunce mensili: I semestre 2025 vs 2026",
+    title: "Denunce mensili: gennaio-ottobre 2025 vs 2026",
     description:
-      "L'andamento mensile delle denunce di malattie professionali nel confronto tra i primi semestri 2025 e 2026.",
+      "L'andamento mensile delle denunce di malattie professionali nel confronto tra gennaio-ottobre 2025 e 2026.",
     href: "/malattie-professionali#denunce-mensili",
-    keywords: ["denunce mensili", "semestre", "mensile", "2025", "2026", "confronto", "andamento"],
+    keywords: ["denunce mensili", "semestre", "trimestre", "mensile", "2025", "2026", "confronto", "andamento"],
     meta: "Malattie professionali",
   },
   {

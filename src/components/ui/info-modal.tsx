@@ -84,6 +84,16 @@ export function InfoModalButton({ children }: { children?: ReactNode }) {
                     </div>
 
                     <div className="formula-box">
+                      <div className="formula-name">Letalità degli Infortuni (Gravità Relativa per Evento)</div>
+                      <div className="formula-math">
+                        Letalità = (Infortuni Mortali / Infortuni Denunciati) &times; 100
+                      </div>
+                      <p className="formula-desc">
+                        Quanti infortuni su cento si chiudono con la morte del lavoratore. Misura la gravità media dell&apos;evento infortunistico a parità di denunce: un valore alto indica che gli incidenti che avvengono in quel territorio o comparto sono più spesso letali. È indipendente dalla propensione alla denuncia, che invece muove il tasso di incidenza.
+                      </p>
+                    </div>
+
+                    <div className="formula-box">
                       <div className="formula-name">Durata Media dell&apos;Inabilità Temporanea (Gravità Media per Evento)</div>
                       <div className="formula-math">
                         Durata Media (giorni) = Totale Giornate Indennizzate / Numero Infortuni Indennizzati
@@ -94,12 +104,12 @@ export function InfoModalButton({ children }: { children?: ReactNode }) {
                     </div>
 
                     <div className="formula-box">
-                      <div className="formula-name">Indice di Gravità / Tasso Giornate Perse</div>
+                      <div className="formula-name">Giornate Perse per 1.000 Occupati (Indice di Impatto, non di Gravità)</div>
                       <div className="formula-math">
-                        Indice di Gravità = (Totale Giornate Indennizzate / Numero Occupati) &times; 1.000
+                        Giornate perse / 1.000 occupati = (Totale Giornate Indennizzate / Numero Occupati) &times; 1.000
                       </div>
                       <p className="formula-desc">
-                        Misura il volume complessivo di giornate lavorative perse a causa di infortuni per ogni 1.000 lavoratori occupati (in linea con le linee guida INAIL e la norma tecnica UNI 7249).
+                        Misura il volume complessivo di giornate lavorative perse per ogni 1.000 occupati. È il prodotto tra frequenza e durata media, quindi descrive l&apos;impatto sul territorio, non la gravità del singolo evento: un territorio con molti infortuni brevi può avere un valore alto e una letalità bassa. Per la gravità per evento si usano la durata media e la letalità.
                       </p>
                     </div>
                   </section>
@@ -112,7 +122,7 @@ export function InfoModalButton({ children }: { children?: ReactNode }) {
                         <strong>INAIL Open Data (Dati Consolidati Semestrali 2021–2025):</strong> microdati elementari e tabelle B1–B7 estratti dagli archivi ufficiali INAIL (cadenza semestrale, rilevazione 30/04/2026), comprendenti esito amministrativo, grado di menomazione (D.Lgs. 38/2000), giornate indennizzate, gestione assicurativa, classificazione ATECO e provincia/regione di accadimento (3.052.546 record consolidati).
                       </li>
                       <li>
-                        <strong>INAIL Open Data (Flussi mensili 2025–2026):</strong> dati provvisori mensili da inizio anno (YTD), con ultimo mese disponibile giugno 2026 e confronto a pari periodo con il 2025.
+                        <strong>INAIL Open Data (Flussi mensili 2025–2026):</strong> dati provvisori mensili da inizio anno (YTD), con ultimo mese disponibile ottobre 2026 e confronto a pari periodo con il 2025. Letti dai CSV regionali, coprono tutte e 20 le regioni.
                       </li>
                       <li>
                         <strong>ISTAT &amp; Eurostat (Denominatori Occupazionali):</strong> dati della Rilevazione sulle Forze di Lavoro (RCFL) per regione (Eurostat NUTS2 <code>lfst_r_lfe2emp</code>) e per sezione di attività economica ATECO 2007 (lettere A–U).

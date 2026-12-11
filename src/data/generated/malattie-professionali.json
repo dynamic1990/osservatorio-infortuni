@@ -1,25 +1,28 @@
 {
  "schemaVersion": 1,
  "datasetId": "inail-malattie-professionali",
- "generatedAt": "2026-10-10T08:33:17+00:00",
- "periodo": "Gennaio - Giugno 2025 e Gennaio - Giugno 2026",
- "nota": "La disaggregazione regionale riflette la sede INAIL competente per la protocollazione della denuncia (dove il caso è gestito), non il luogo di lavoro o la residenza del lavoratore. Il sito pubblica il confronto a pari periodo (gen-giu 2025 vs gen-giu 2026); i CSV sorgente contengono una finestra mobile più ampia (ultimi 24 mesi), che consente estensioni future come una serie congiunturale mensile. Il campo totale regionale è la somma dei due semestri (I 2025 + I 2026): non è un valore annuale e non va usato come indicatore; il confronto corretto è tra i due semestri a pari periodo.",
+ "generatedAt": "2026-12-10T22:48:54+00:00",
+ "periodo": "Gennaio - Ottobre 2025 e Gennaio - Ottobre 2026",
+ "nota": "La disaggregazione regionale riflette la sede INAIL competente per la protocollazione della denuncia (dove il caso è gestito), non il luogo di lavoro o la residenza del lavoratore. Il sito pubblica il confronto a pari periodo (gen-ott 2025 vs gen-ott 2026), sui mesi di protocollo: la vintage dei CSV INAIL si ferma a ottobre 2026. Il campo totale regionale è la somma dei due periodi (gen-ott 2025 + gen-ott 2026): non è un valore annuale e non va usato come indicatore; il confronto corretto è tra i due periodi a pari finestra.",
  "fonte": "INAIL Open Data — DatiMensiliMalattieProfessionaliDataProt (denunce) + DatiSemestraliMalattieProfessionaliDataDec (decessi)",
  "nazionale": {
-  "totale": 110279,
+  "totale": 175888,
   "perAnno": {
-   "2026": 59394,
-   "2025": 50885
+   "2026": 94394,
+   "2025": 81494
   },
   "perGenere": {
-   "M": 81885,
-   "F": 28394
+   "M": 130566,
+   "F": 45322
   },
   "confrontoPrimoSemestre": {
-   "anno2025": 50885,
-   "anno2026": 59394,
-   "delta": 8509,
-   "deltaPerc": 16.7
+   "anno2025": 81494,
+   "anno2026": 94394,
+   "delta": 12900,
+   "deltaPerc": 15.8,
+   "periodoDa": 1,
+   "periodoA": 10,
+   "etichetta": "Gennaio - Ottobre"
   },
   "serieMensile": [
    {
@@ -34,89 +37,153 @@
     "anno": "2025",
     "mese": 2,
     "meseNome": "feb",
-    "casi": 8295,
-    "maschi": 6175,
+    "casi": 8299,
+    "maschi": 6179,
     "femmine": 2120
    },
    {
     "anno": "2025",
     "mese": 3,
     "meseNome": "mar",
-    "casi": 9479,
-    "maschi": 7032,
-    "femmine": 2447
+    "casi": 9475,
+    "maschi": 7029,
+    "femmine": 2446
    },
    {
     "anno": "2025",
     "mese": 4,
     "meseNome": "apr",
-    "casi": 8697,
-    "maschi": 6371,
-    "femmine": 2326
+    "casi": 8692,
+    "maschi": 6368,
+    "femmine": 2324
    },
    {
     "anno": "2025",
     "mese": 5,
     "meseNome": "mag",
-    "casi": 9264,
-    "maschi": 6916,
-    "femmine": 2348
+    "casi": 9256,
+    "maschi": 6911,
+    "femmine": 2345
    },
    {
     "anno": "2025",
     "mese": 6,
     "meseNome": "giu",
-    "casi": 8621,
-    "maschi": 6347,
-    "femmine": 2274
+    "casi": 8606,
+    "maschi": 6337,
+    "femmine": 2269
+   },
+   {
+    "anno": "2025",
+    "mese": 7,
+    "meseNome": "lug",
+    "casi": 8876,
+    "maschi": 6538,
+    "femmine": 2338
+   },
+   {
+    "anno": "2025",
+    "mese": 8,
+    "meseNome": "ago",
+    "casi": 4305,
+    "maschi": 3147,
+    "femmine": 1158
+   },
+   {
+    "anno": "2025",
+    "mese": 9,
+    "meseNome": "set",
+    "casi": 7594,
+    "maschi": 5755,
+    "femmine": 1839
+   },
+   {
+    "anno": "2025",
+    "mese": 10,
+    "meseNome": "ott",
+    "casi": 9862,
+    "maschi": 7371,
+    "femmine": 2491
    },
    {
     "anno": "2026",
     "mese": 1,
     "meseNome": "gen",
     "casi": 7473,
-    "maschi": 5644,
-    "femmine": 1829
+    "maschi": 5645,
+    "femmine": 1828
    },
    {
     "anno": "2026",
     "mese": 2,
     "meseNome": "feb",
-    "casi": 9473,
-    "maschi": 7007,
-    "femmine": 2466
+    "casi": 9468,
+    "maschi": 7003,
+    "femmine": 2465
    },
    {
     "anno": "2026",
     "mese": 3,
     "meseNome": "mar",
-    "casi": 11439,
-    "maschi": 8390,
-    "femmine": 3049
+    "casi": 11433,
+    "maschi": 8385,
+    "femmine": 3048
    },
    {
     "anno": "2026",
     "mese": 4,
     "meseNome": "apr",
-    "casi": 10501,
-    "maschi": 7766,
+    "casi": 10500,
+    "maschi": 7765,
     "femmine": 2735
    },
    {
     "anno": "2026",
     "mese": 5,
     "meseNome": "mag",
-    "casi": 10534,
-    "maschi": 7821,
-    "femmine": 2713
+    "casi": 10515,
+    "maschi": 7808,
+    "femmine": 2707
    },
    {
     "anno": "2026",
     "mese": 6,
     "meseNome": "giu",
-    "casi": 9974,
-    "maschi": 7487,
-    "femmine": 2487
+    "casi": 9963,
+    "maschi": 7475,
+    "femmine": 2488
+   },
+   {
+    "anno": "2026",
+    "mese": 7,
+    "meseNome": "lug",
+    "casi": 10299,
+    "maschi": 7531,
+    "femmine": 2768
+   },
+   {
+    "anno": "2026",
+    "mese": 8,
+    "meseNome": "ago",
+    "casi": 4803,
+    "maschi": 3480,
+    "femmine": 1323
+   },
+   {
+    "anno": "2026",
+    "mese": 9,
+    "meseNome": "set",
+    "casi": 8812,
+    "maschi": 6595,
+    "femmine": 2217
+   },
+   {
+    "anno": "2026",
+    "mese": 10,
+    "meseNome": "ott",
+    "casi": 11128,
+    "maschi": 8315,
+    "femmine": 2813
    }
   ]
  },
@@ -124,535 +191,535 @@
   {
    "key": "RACHIDE",
    "nome": "Ernie e discopatie del rachide",
-   "casi": 27920,
-   "quota": 25.32,
-   "anno2025": 13177,
-   "anno2026": 14743,
-   "maschi": 21170,
-   "femmine": 6750,
-   "quotaMaschi": 75.8,
+   "casi": 41327,
+   "quota": 23.5,
+   "anno2025": 19758,
+   "anno2026": 21569,
+   "maschi": 31375,
+   "femmine": 9952,
+   "quotaMaschi": 75.9,
    "topCodici": [
     {
      "codice": "M51.2",
-     "casi": 11659
+     "casi": 17518
     },
     {
      "codice": "M51.1",
-     "casi": 9310
+     "casi": 13558
     },
     {
      "codice": "M51.3",
-     "casi": 5777
+     "casi": 8490
     },
     {
      "codice": "M50",
-     "casi": 553
+     "casi": 838
     },
     {
      "codice": "M50.2",
-     "casi": 167
+     "casi": 250
     }
    ]
   },
   {
    "key": "SPALLA",
    "nome": "Patologie della spalla (cuffia dei rotatori)",
-   "casi": 23592,
-   "quota": 21.39,
-   "anno2025": 11166,
-   "anno2026": 12426,
-   "maschi": 16757,
-   "femmine": 6835,
+   "casi": 34822,
+   "quota": 19.8,
+   "anno2025": 16675,
+   "anno2026": 18147,
+   "maschi": 24729,
+   "femmine": 10093,
    "quotaMaschi": 71.0,
    "topCodici": [
     {
      "codice": "M75.1",
-     "casi": 14153
+     "casi": 21265
     },
     {
      "codice": "M75",
-     "casi": 6494
+     "casi": 9245
     },
     {
      "codice": "M75.4",
-     "casi": 1260
+     "casi": 1853
     },
     {
      "codice": "M75.3",
-     "casi": 865
+     "casi": 1250
     },
     {
      "codice": "M75.2",
-     "casi": 518
-    }
-   ]
-  },
-  {
-   "key": "CANALICOLARI",
-   "nome": "Sindromi canalicolari (tunnel carpale)",
-   "casi": 11644,
-   "quota": 10.56,
-   "anno2025": 5494,
-   "anno2026": 6150,
-   "maschi": 7369,
-   "femmine": 4275,
-   "quotaMaschi": 63.3,
-   "topCodici": [
-    {
-     "codice": "G56.0",
-     "casi": 11018
-    },
-    {
-     "codice": "G56.2",
-     "casi": 493
-    },
-    {
-     "codice": "G56",
-     "casi": 65
-    },
-    {
-     "codice": "G56.1",
-     "casi": 64
-    },
-    {
-     "codice": "G56.3",
-     "casi": 4
+     "casi": 751
     }
    ]
   },
   {
    "key": "ND",
    "nome": "Codice non indicato",
-   "casi": 11186,
-   "quota": 10.14,
-   "anno2025": 3899,
-   "anno2026": 7287,
-   "maschi": 8530,
-   "femmine": 2656,
-   "quotaMaschi": 76.3,
+   "casi": 28080,
+   "quota": 15.96,
+   "anno2025": 10785,
+   "anno2026": 17295,
+   "maschi": 21229,
+   "femmine": 6851,
+   "quotaMaschi": 75.6,
    "topCodici": []
+  },
+  {
+   "key": "CANALICOLARI",
+   "nome": "Sindromi canalicolari (tunnel carpale)",
+   "casi": 17382,
+   "quota": 9.88,
+   "anno2025": 8312,
+   "anno2026": 9070,
+   "maschi": 10932,
+   "femmine": 6450,
+   "quotaMaschi": 62.9,
+   "topCodici": [
+    {
+     "codice": "G56.0",
+     "casi": 16441
+    },
+    {
+     "codice": "G56.2",
+     "casi": 760
+    },
+    {
+     "codice": "G56",
+     "casi": 95
+    },
+    {
+     "codice": "G56.1",
+     "casi": 80
+    },
+    {
+     "codice": "G56.3",
+     "casi": 6
+    }
+   ]
   },
   {
    "key": "TENDINOPATIE",
    "nome": "Epicondiliti e tendinopatie",
-   "casi": 8769,
-   "quota": 7.95,
-   "anno2025": 4177,
-   "anno2026": 4592,
-   "maschi": 6221,
-   "femmine": 2548,
+   "casi": 13057,
+   "quota": 7.42,
+   "anno2025": 6219,
+   "anno2026": 6838,
+   "maschi": 9253,
+   "femmine": 3804,
    "quotaMaschi": 70.9,
    "topCodici": [
     {
      "codice": "M77.0",
-     "casi": 4580
+     "casi": 6743
     },
     {
      "codice": "M77.1",
-     "casi": 3875
+     "casi": 5790
     },
     {
      "codice": "M77",
-     "casi": 214
+     "casi": 334
     },
     {
      "codice": "M77.5",
-     "casi": 62
+     "casi": 119
     },
     {
      "codice": "M77.2",
-     "casi": 38
+     "casi": 71
     }
    ]
   },
   {
    "key": "IPOACUSIA",
    "nome": "Ipoacusia da rumore",
-   "casi": 5871,
-   "quota": 5.32,
-   "anno2025": 2752,
-   "anno2026": 3119,
-   "maschi": 5690,
-   "femmine": 181,
-   "quotaMaschi": 96.9,
+   "casi": 8782,
+   "quota": 4.99,
+   "anno2025": 4174,
+   "anno2026": 4608,
+   "maschi": 8494,
+   "femmine": 288,
+   "quotaMaschi": 96.7,
    "topCodici": [
     {
      "codice": "H83.3",
-     "casi": 5871
+     "casi": 8782
     }
    ]
   },
   {
    "key": "MENISCO",
    "nome": "Lesioni del menisco",
-   "casi": 3779,
-   "quota": 3.43,
-   "anno2025": 1775,
-   "anno2026": 2004,
-   "maschi": 3475,
-   "femmine": 304,
+   "casi": 5758,
+   "quota": 3.27,
+   "anno2025": 2731,
+   "anno2026": 3027,
+   "maschi": 5297,
+   "femmine": 461,
    "quotaMaschi": 92.0,
    "topCodici": [
     {
      "codice": "M23.3",
-     "casi": 2950
+     "casi": 4502
     },
     {
      "codice": "M23",
-     "casi": 829
+     "casi": 1256
     }
    ]
   },
   {
    "key": "TENOSINOVITI",
    "nome": "Tenosinoviti e patologie dei tendini",
-   "casi": 3666,
-   "quota": 3.32,
-   "anno2025": 1707,
-   "anno2026": 1959,
-   "maschi": 1971,
-   "femmine": 1695,
-   "quotaMaschi": 53.8,
+   "casi": 5634,
+   "quota": 3.2,
+   "anno2025": 2654,
+   "anno2026": 2980,
+   "maschi": 3035,
+   "femmine": 2599,
+   "quotaMaschi": 53.9,
    "topCodici": [
     {
      "codice": "M65.8",
-     "casi": 1200
+     "casi": 1904
     },
     {
      "codice": "M65.4",
-     "casi": 998
+     "casi": 1512
     },
     {
      "codice": "M65",
-     "casi": 974
+     "casi": 1490
     },
     {
      "codice": "M65.3",
-     "casi": 494
+     "casi": 728
     }
    ]
   },
   {
    "key": "ARTROSI",
    "nome": "Artrosi da sovraccarico",
-   "casi": 3000,
-   "quota": 2.72,
-   "anno2025": 1399,
-   "anno2026": 1601,
-   "maschi": 1932,
-   "femmine": 1068,
-   "quotaMaschi": 64.4,
+   "casi": 4542,
+   "quota": 2.58,
+   "anno2025": 2124,
+   "anno2026": 2418,
+   "maschi": 2900,
+   "femmine": 1642,
+   "quotaMaschi": 63.8,
    "topCodici": [
     {
      "codice": "M18",
-     "casi": 1411
+     "casi": 2220
     },
     {
      "codice": "M17",
-     "casi": 1213
+     "casi": 1754
     },
     {
      "codice": "M16",
-     "casi": 376
+     "casi": 568
     }
    ]
   },
   {
    "key": "SPONDILOSI",
    "nome": "Spondilosi e artrosi vertebrale",
-   "casi": 2628,
-   "quota": 2.38,
-   "anno2025": 1246,
-   "anno2026": 1382,
-   "maschi": 2024,
-   "femmine": 604,
-   "quotaMaschi": 77.0,
+   "casi": 4035,
+   "quota": 2.29,
+   "anno2025": 1926,
+   "anno2026": 2109,
+   "maschi": 3086,
+   "femmine": 949,
+   "quotaMaschi": 76.5,
    "topCodici": [
     {
      "codice": "M47.8",
-     "casi": 2628
+     "casi": 4035
     }
    ]
   },
   {
    "key": "ALTRO",
    "nome": "Altre patologie",
-   "casi": 2136,
-   "quota": 1.94,
-   "anno2025": 1032,
-   "anno2026": 1104,
-   "maschi": 1749,
-   "femmine": 387,
-   "quotaMaschi": 81.9,
+   "casi": 3172,
+   "quota": 1.8,
+   "anno2025": 1502,
+   "anno2026": 1670,
+   "maschi": 2606,
+   "femmine": 566,
+   "quotaMaschi": 82.2,
    "topCodici": [
     {
      "codice": "G55.1",
-     "casi": 175
-    },
-    {
-     "codice": "H90.3",
-     "casi": 159
+     "casi": 317
     },
     {
      "codice": "J44",
-     "casi": 155
+     "casi": 214
     },
     {
      "codice": "J42",
-     "casi": 142
+     "casi": 214
+    },
+    {
+     "codice": "H90.3",
+     "casi": 210
     },
     {
      "codice": "J45",
-     "casi": 138
+     "casi": 194
     }
    ]
   },
   {
    "key": "MUSCOLOSCHELETRICO_ALTRO",
    "nome": "Altre malattie muscolo-scheletriche",
-   "casi": 1565,
-   "quota": 1.42,
-   "anno2025": 768,
-   "anno2026": 797,
-   "maschi": 1199,
-   "femmine": 366,
-   "quotaMaschi": 76.6,
+   "casi": 2436,
+   "quota": 1.38,
+   "anno2025": 1173,
+   "anno2026": 1263,
+   "maschi": 1897,
+   "femmine": 539,
+   "quotaMaschi": 77.9,
    "topCodici": [
     {
      "codice": "M19.2",
-     "casi": 538
+     "casi": 847
     },
     {
      "codice": "M76.8",
-     "casi": 201
+     "casi": 310
     },
     {
      "codice": "M72.0",
-     "casi": 187
+     "casi": 292
     },
     {
      "codice": "M15",
-     "casi": 184
+     "casi": 256
     },
     {
      "codice": "M19",
-     "casi": 120
+     "casi": 234
     }
    ]
   },
   {
    "key": "POLVERI",
    "nome": "Patologie pleuro-polmonari da polveri",
-   "casi": 1046,
-   "quota": 0.95,
-   "anno2025": 538,
-   "anno2026": 508,
-   "maschi": 1023,
-   "femmine": 23,
-   "quotaMaschi": 97.8,
+   "casi": 1596,
+   "quota": 0.91,
+   "anno2025": 835,
+   "anno2026": 761,
+   "maschi": 1556,
+   "femmine": 40,
+   "quotaMaschi": 97.5,
    "topCodici": [
     {
      "codice": "J92",
-     "casi": 477
+     "casi": 736
     },
     {
      "codice": "J61",
-     "casi": 354
+     "casi": 528
     },
     {
      "codice": "J62.8",
-     "casi": 152
-    },
-    {
-     "codice": "J63",
-     "casi": 21
+     "casi": 221
     },
     {
      "codice": "J64",
-     "casi": 21
+     "casi": 40
+    },
+    {
+     "codice": "J63",
+     "casi": 34
     }
    ]
   },
   {
    "key": "MESOTELIOMA",
    "nome": "Mesoteliomi (amianto)",
-   "casi": 818,
-   "quota": 0.74,
-   "anno2025": 434,
-   "anno2026": 384,
-   "maschi": 741,
-   "femmine": 77,
-   "quotaMaschi": 90.6,
+   "casi": 1268,
+   "quota": 0.72,
+   "anno2025": 683,
+   "anno2026": 585,
+   "maschi": 1144,
+   "femmine": 124,
+   "quotaMaschi": 90.2,
    "topCodici": [
     {
      "codice": "C45.0",
-     "casi": 743
-    },
-    {
-     "codice": "C45",
-     "casi": 37
+     "casi": 1154
     },
     {
      "codice": "C45.1",
-     "casi": 34
+     "casi": 60
+    },
+    {
+     "codice": "C45",
+     "casi": 48
     },
     {
      "codice": "C45.7",
-     "casi": 3
+     "casi": 4
     },
     {
      "codice": "C45.2",
-     "casi": 1
+     "casi": 2
     }
    ]
   },
   {
    "key": "STRESS",
    "nome": "Disturbi psichici (stress lavoro-correlato)",
-   "casi": 681,
-   "quota": 0.62,
-   "anno2025": 275,
-   "anno2026": 406,
-   "maschi": 335,
-   "femmine": 346,
-   "quotaMaschi": 49.2,
+   "casi": 1079,
+   "quota": 0.61,
+   "anno2025": 420,
+   "anno2026": 659,
+   "maschi": 517,
+   "femmine": 562,
+   "quotaMaschi": 47.9,
    "topCodici": [
     {
      "codice": "F43.2",
-     "casi": 312
+     "casi": 491
     },
     {
      "codice": "F41",
-     "casi": 73
+     "casi": 118
     },
     {
      "codice": "F43",
-     "casi": 71
+     "casi": 113
     },
     {
      "codice": "F43.1",
-     "casi": 61
+     "casi": 105
     },
     {
-     "codice": "F33",
-     "casi": 36
+     "codice": "F32",
+     "casi": 54
     }
    ]
   },
   {
    "key": "TUMORE_POLMONE",
    "nome": "Tumori del polmone",
-   "casi": 569,
-   "quota": 0.52,
-   "anno2025": 316,
-   "anno2026": 253,
-   "maschi": 549,
-   "femmine": 20,
-   "quotaMaschi": 96.5,
+   "casi": 847,
+   "quota": 0.48,
+   "anno2025": 469,
+   "anno2026": 378,
+   "maschi": 819,
+   "femmine": 28,
+   "quotaMaschi": 96.7,
    "topCodici": [
     {
      "codice": "C34",
-     "casi": 569
-    }
-   ]
-  },
-  {
-   "key": "CUTE",
-   "nome": "Dermatosi professionali",
-   "casi": 509,
-   "quota": 0.46,
-   "anno2025": 266,
-   "anno2026": 243,
-   "maschi": 343,
-   "femmine": 166,
-   "quotaMaschi": 67.4,
-   "topCodici": [
-    {
-     "codice": "L57.0",
-     "casi": 258
-    },
-    {
-     "codice": "L23",
-     "casi": 136
-    },
-    {
-     "codice": "L24",
-     "casi": 18
-    },
-    {
-     "codice": "L23.0",
-     "casi": 18
-    },
-    {
-     "codice": "L25",
-     "casi": 13
+     "casi": 847
     }
    ]
   },
   {
    "key": "TUMORE_ALTRO",
    "nome": "Altri tumori professionali",
-   "casi": 492,
-   "quota": 0.45,
-   "anno2025": 253,
-   "anno2026": 239,
-   "maschi": 434,
-   "femmine": 58,
-   "quotaMaschi": 88.2,
+   "casi": 758,
+   "quota": 0.43,
+   "anno2025": 396,
+   "anno2026": 362,
+   "maschi": 672,
+   "femmine": 86,
+   "quotaMaschi": 88.7,
    "topCodici": [
     {
      "codice": "C32",
-     "casi": 60
-    },
-    {
-     "codice": "C30",
-     "casi": 46
+     "casi": 87
     },
     {
      "codice": "C18",
-     "casi": 45
+     "casi": 79
+    },
+    {
+     "codice": "C30",
+     "casi": 75
     },
     {
      "codice": "C43",
-     "casi": 42
+     "casi": 69
     },
     {
      "codice": "C64",
+     "casi": 50
+    }
+   ]
+  },
+  {
+   "key": "CUTE",
+   "nome": "Dermatosi professionali",
+   "casi": 733,
+   "quota": 0.42,
+   "anno2025": 372,
+   "anno2026": 361,
+   "maschi": 496,
+   "femmine": 237,
+   "quotaMaschi": 67.7,
+   "topCodici": [
+    {
+     "codice": "L57.0",
+     "casi": 365
+    },
+    {
+     "codice": "L23",
+     "casi": 182
+    },
+    {
+     "codice": "L24",
      "casi": 30
+    },
+    {
+     "codice": "L25",
+     "casi": 28
+    },
+    {
+     "codice": "L23.0",
+     "casi": 26
     }
    ]
   },
   {
    "key": "TUMORE_VESCICA",
    "nome": "Tumori della vescica",
-   "casi": 239,
-   "quota": 0.22,
-   "anno2025": 128,
-   "anno2026": 111,
-   "maschi": 228,
-   "femmine": 11,
-   "quotaMaschi": 95.4,
+   "casi": 328,
+   "quota": 0.19,
+   "anno2025": 171,
+   "anno2026": 157,
+   "maschi": 314,
+   "femmine": 14,
+   "quotaMaschi": 95.7,
    "topCodici": [
     {
      "codice": "C67",
-     "casi": 239
+     "casi": 328
     }
    ]
   },
   {
    "key": "TUMORE_CUTE",
    "nome": "Tumori della cute",
-   "casi": 169,
-   "quota": 0.15,
-   "anno2025": 83,
-   "anno2026": 86,
-   "maschi": 145,
-   "femmine": 24,
-   "quotaMaschi": 85.8,
+   "casi": 252,
+   "quota": 0.14,
+   "anno2025": 115,
+   "anno2026": 137,
+   "maschi": 215,
+   "femmine": 37,
+   "quotaMaschi": 85.3,
    "topCodici": [
     {
      "codice": "C44",
-     "casi": 169
+     "casi": 252
     }
    ]
   }
@@ -661,222 +728,222 @@
   {
    "codice": "09",
    "nome": "Toscana",
-   "totale": 18837,
-   "anno2025": 8412,
-   "anno2026": 10425,
-   "deltaPerc": 23.9,
-   "maschi": 13711,
-   "femmine": 5126,
-   "quotaMaschi": 72.8
+   "totale": 29947,
+   "anno2025": 13521,
+   "anno2026": 16426,
+   "deltaPerc": 21.5,
+   "maschi": 21841,
+   "femmine": 8106,
+   "quotaMaschi": 72.9
   },
   {
    "codice": "16",
    "nome": "Puglia",
-   "totale": 12794,
-   "anno2025": 5833,
-   "anno2026": 6961,
-   "deltaPerc": 19.3,
-   "maschi": 10173,
-   "femmine": 2621,
-   "quotaMaschi": 79.5
+   "totale": 20177,
+   "anno2025": 9319,
+   "anno2026": 10858,
+   "deltaPerc": 16.5,
+   "maschi": 16098,
+   "femmine": 4079,
+   "quotaMaschi": 79.8
   },
   {
    "codice": "13",
    "nome": "Abruzzo",
-   "totale": 9668,
-   "anno2025": 4643,
-   "anno2026": 5025,
-   "deltaPerc": 8.2,
-   "maschi": 7377,
-   "femmine": 2291,
-   "quotaMaschi": 76.3
-  },
-  {
-   "codice": "08",
-   "nome": "EmiliaRomagna",
-   "totale": 9073,
-   "anno2025": 4144,
-   "anno2026": 4929,
-   "deltaPerc": 18.9,
-   "maschi": 5476,
-   "femmine": 3597,
-   "quotaMaschi": 60.4
+   "totale": 15049,
+   "anno2025": 7333,
+   "anno2026": 7716,
+   "deltaPerc": 5.2,
+   "maschi": 11505,
+   "femmine": 3544,
+   "quotaMaschi": 76.5
   },
   {
    "codice": "11",
    "nome": "Marche",
-   "totale": 9063,
-   "anno2025": 4104,
-   "anno2026": 4959,
-   "deltaPerc": 20.8,
-   "maschi": 6621,
-   "femmine": 2442,
-   "quotaMaschi": 73.1
+   "totale": 14842,
+   "anno2025": 6731,
+   "anno2026": 8111,
+   "deltaPerc": 20.5,
+   "maschi": 10837,
+   "femmine": 4005,
+   "quotaMaschi": 73.0
+  },
+  {
+   "codice": "08",
+   "nome": "EmiliaRomagna",
+   "totale": 14339,
+   "anno2025": 6634,
+   "anno2026": 7705,
+   "deltaPerc": 16.1,
+   "maschi": 8607,
+   "femmine": 5732,
+   "quotaMaschi": 60.0
   },
   {
    "codice": "20",
    "nome": "Sardegna",
-   "totale": 7459,
-   "anno2025": 3514,
-   "anno2026": 3945,
-   "deltaPerc": 12.3,
-   "maschi": 6048,
-   "femmine": 1411,
-   "quotaMaschi": 81.1
+   "totale": 11817,
+   "anno2025": 5664,
+   "anno2026": 6153,
+   "deltaPerc": 8.6,
+   "maschi": 9685,
+   "femmine": 2132,
+   "quotaMaschi": 82.0
   },
   {
    "codice": "05",
    "nome": "Veneto",
-   "totale": 6678,
-   "anno2025": 2932,
-   "anno2026": 3746,
-   "deltaPerc": 27.8,
-   "maschi": 4520,
-   "femmine": 2158,
-   "quotaMaschi": 67.7
+   "totale": 10929,
+   "anno2025": 4961,
+   "anno2026": 5968,
+   "deltaPerc": 20.3,
+   "maschi": 7366,
+   "femmine": 3563,
+   "quotaMaschi": 67.4
   },
   {
    "codice": "12",
    "nome": "Lazio",
-   "totale": 6431,
-   "anno2025": 3042,
-   "anno2026": 3389,
-   "deltaPerc": 11.4,
-   "maschi": 4875,
-   "femmine": 1556,
-   "quotaMaschi": 75.8
+   "totale": 10072,
+   "anno2025": 4782,
+   "anno2026": 5290,
+   "deltaPerc": 10.6,
+   "maschi": 7562,
+   "femmine": 2510,
+   "quotaMaschi": 75.1
   },
   {
    "codice": "03",
    "nome": "Lombardia",
-   "totale": 5424,
-   "anno2025": 2564,
-   "anno2026": 2860,
-   "deltaPerc": 11.5,
-   "maschi": 3817,
-   "femmine": 1607,
-   "quotaMaschi": 70.4
+   "totale": 8721,
+   "anno2025": 4181,
+   "anno2026": 4540,
+   "deltaPerc": 8.6,
+   "maschi": 6084,
+   "femmine": 2637,
+   "quotaMaschi": 69.8
   },
   {
    "codice": "10",
    "nome": "Umbria",
-   "totale": 4670,
-   "anno2025": 2351,
-   "anno2026": 2319,
-   "deltaPerc": -1.4,
-   "maschi": 3461,
-   "femmine": 1209,
-   "quotaMaschi": 74.1
+   "totale": 7332,
+   "anno2025": 3669,
+   "anno2026": 3663,
+   "deltaPerc": -0.2,
+   "maschi": 5368,
+   "femmine": 1964,
+   "quotaMaschi": 73.2
   },
   {
    "codice": "15",
    "nome": "Campania",
-   "totale": 4004,
-   "anno2025": 1725,
-   "anno2026": 2279,
-   "deltaPerc": 32.1,
-   "maschi": 3232,
-   "femmine": 772,
-   "quotaMaschi": 80.7
+   "totale": 6385,
+   "anno2025": 2588,
+   "anno2026": 3797,
+   "deltaPerc": 46.7,
+   "maschi": 5222,
+   "femmine": 1163,
+   "quotaMaschi": 81.8
   },
   {
    "codice": "18",
    "nome": "Calabria",
-   "totale": 3490,
-   "anno2025": 1660,
-   "anno2026": 1830,
-   "deltaPerc": 10.2,
-   "maschi": 2973,
-   "femmine": 517,
-   "quotaMaschi": 85.2
+   "totale": 5582,
+   "anno2025": 2520,
+   "anno2026": 3062,
+   "deltaPerc": 21.5,
+   "maschi": 4814,
+   "femmine": 768,
+   "quotaMaschi": 86.2
   },
   {
    "codice": "07",
    "nome": "Liguria",
-   "totale": 2583,
-   "anno2025": 1167,
-   "anno2026": 1416,
+   "totale": 4339,
+   "anno2025": 1961,
+   "anno2026": 2378,
    "deltaPerc": 21.3,
-   "maschi": 2025,
-   "femmine": 558,
-   "quotaMaschi": 78.4
+   "maschi": 3387,
+   "femmine": 952,
+   "quotaMaschi": 78.1
   },
   {
    "codice": "06",
    "nome": "FriuliVeneziaGiulia",
-   "totale": 2217,
-   "anno2025": 1183,
-   "anno2026": 1034,
-   "deltaPerc": -12.6,
-   "maschi": 1544,
-   "femmine": 673,
-   "quotaMaschi": 69.6
-  },
-  {
-   "codice": "14",
-   "nome": "Molise",
-   "totale": 2121,
-   "anno2025": 1041,
-   "anno2026": 1080,
-   "deltaPerc": 3.7,
-   "maschi": 1529,
-   "femmine": 592,
-   "quotaMaschi": 72.1
-  },
-  {
-   "codice": "19",
-   "nome": "Sicilia",
-   "totale": 2039,
-   "anno2025": 865,
-   "anno2026": 1174,
-   "deltaPerc": 35.7,
-   "maschi": 1767,
-   "femmine": 272,
-   "quotaMaschi": 86.7
+   "totale": 3756,
+   "anno2025": 1938,
+   "anno2026": 1818,
+   "deltaPerc": -6.2,
+   "maschi": 2587,
+   "femmine": 1169,
+   "quotaMaschi": 68.9
   },
   {
    "codice": "01",
    "nome": "Piemonte",
-   "totale": 2034,
-   "anno2025": 908,
-   "anno2026": 1126,
-   "deltaPerc": 24.0,
-   "maschi": 1415,
-   "femmine": 619,
-   "quotaMaschi": 69.6
+   "totale": 3410,
+   "anno2025": 1490,
+   "anno2026": 1920,
+   "deltaPerc": 28.9,
+   "maschi": 2327,
+   "femmine": 1083,
+   "quotaMaschi": 68.2
+  },
+  {
+   "codice": "19",
+   "nome": "Sicilia",
+   "totale": 3324,
+   "anno2025": 1381,
+   "anno2026": 1943,
+   "deltaPerc": 40.7,
+   "maschi": 2886,
+   "femmine": 438,
+   "quotaMaschi": 86.8
+  },
+  {
+   "codice": "14",
+   "nome": "Molise",
+   "totale": 3226,
+   "anno2025": 1576,
+   "anno2026": 1650,
+   "deltaPerc": 4.7,
+   "maschi": 2330,
+   "femmine": 896,
+   "quotaMaschi": 72.2
   },
   {
    "codice": "17",
    "nome": "Basilicata",
-   "totale": 881,
-   "anno2025": 424,
-   "anno2026": 457,
-   "deltaPerc": 7.8,
-   "maschi": 715,
-   "femmine": 166,
-   "quotaMaschi": 81.2
+   "totale": 1421,
+   "anno2025": 702,
+   "anno2026": 719,
+   "deltaPerc": 2.4,
+   "maschi": 1167,
+   "femmine": 254,
+   "quotaMaschi": 82.1
   },
   {
    "codice": "04",
    "nome": "TrentinoAltoAdige",
-   "totale": 747,
-   "anno2025": 337,
-   "anno2026": 410,
-   "deltaPerc": 21.7,
-   "maschi": 560,
-   "femmine": 187,
-   "quotaMaschi": 75.0
+   "totale": 1096,
+   "anno2025": 486,
+   "anno2026": 610,
+   "deltaPerc": 25.5,
+   "maschi": 804,
+   "femmine": 292,
+   "quotaMaschi": 73.4
   },
   {
    "codice": "02",
    "nome": "ValledAosta",
-   "totale": 66,
-   "anno2025": 36,
-   "anno2026": 30,
-   "deltaPerc": -16.7,
-   "maschi": 46,
-   "femmine": 20,
-   "quotaMaschi": 69.7
+   "totale": 124,
+   "anno2025": 57,
+   "anno2026": 67,
+   "deltaPerc": 17.5,
+   "maschi": 89,
+   "femmine": 35,
+   "quotaMaschi": 71.8
   }
  ],
  "decessi": {
