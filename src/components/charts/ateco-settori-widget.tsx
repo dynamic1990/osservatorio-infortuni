@@ -366,7 +366,7 @@ export function AtecoSettoriWidget() {
                 </span>
                 <span
                   style={{
-                    fontSize: "0.7rem",
+                    fontSize: "0.75rem",
                     color: "var(--color-text-soft)",
                     transform: isOpen ? "rotate(180deg)" : "none",
                     transition: "transform 0.15s ease",
@@ -398,7 +398,7 @@ export function AtecoSettoriWidget() {
                   >
                     {righeDettaglio(item).map((r) => (
                       <div key={r.label} style={{ fontSize: "0.875rem" }}>
-                        <div style={{ fontSize: "0.7rem", color: "var(--color-text-soft)", textTransform: "uppercase", letterSpacing: "0.03em" }}>
+                        <div style={{ fontSize: "0.75rem", color: "var(--color-text-soft)", textTransform: "uppercase", letterSpacing: "0.03em" }}>
                           {r.label}
                         </div>
                         <div style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{r.valore}</div>
@@ -497,7 +497,7 @@ export function AtecoSettoriWidget() {
                   </span>
                   <span
                     style={{
-                      fontSize: "0.7rem",
+                      fontSize: "0.75rem",
                       color: "var(--color-text-soft)",
                       transform: isOpen ? "rotate(180deg)" : "none",
                       transition: "transform 0.15s ease",
@@ -529,7 +529,7 @@ export function AtecoSettoriWidget() {
                     >
                       {righeDettaglio(item).map((r) => (
                         <div key={r.label} style={{ fontSize: "0.875rem" }}>
-                          <div style={{ fontSize: "0.7rem", color: "var(--color-text-soft)", textTransform: "uppercase", letterSpacing: "0.03em" }}>
+                          <div style={{ fontSize: "0.75rem", color: "var(--color-text-soft)", textTransform: "uppercase", letterSpacing: "0.03em" }}>
                             {r.label}
                           </div>
                           <div style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{r.valore}</div>

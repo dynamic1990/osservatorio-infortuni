@@ -832,7 +832,7 @@ export function RegioniIncidenzaSection() {
             { etichetta: "Morti / 100.000 occ.", nord: decomposizione.nord.mortiPerOccupato.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), sud: decomposizione.sud.mortiPerOccupato.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), ratio: decomposizione.ratioMorti, },
           ].map((c) => (
             <div key={c.etichetta} style={{ background: "var(--color-raised)", border: "1px solid var(--color-divider)", borderRadius: 4, padding: 8 }}>
-              <div style={{ fontSize: "0.7rem", textTransform: "uppercase", color: "var(--color-text-soft)", marginBottom: 4 }}>
+              <div style={{ fontSize: "0.75rem", textTransform: "uppercase", color: "var(--color-text-soft)", marginBottom: 4 }}>
                 {c.etichetta}
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.875rem" }}>

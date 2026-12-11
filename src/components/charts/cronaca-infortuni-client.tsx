@@ -293,7 +293,7 @@ export function CronacaInfortuniClient() {
                 }}
               >
                 <div style={{ textAlign: "center", minWidth: 52 }}>
-                  <div style={{ fontSize: "0.7rem", color: "var(--color-text-muted)", textTransform: "uppercase" }}>
+                  <div style={{ fontSize: "0.75rem", color: "var(--color-text-muted)", textTransform: "uppercase" }}>
                     {giorniFa === 0 ? "oggi" : giorniFa === 1 ? "ieri" : formatData(n.data).replace(/\d+ /, "")}
                   </div>
                   <div

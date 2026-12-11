@@ -83,7 +83,7 @@ export function MalattiePatologieWidget() {
                 <span
                   className="pat-delta"
                   style={{
-                    fontSize: "0.7rem",
+                    fontSize: "0.75rem",
                     fontWeight: 700,
                     whiteSpace: "nowrap",
                     color: deltaPos ? "var(--color-accent)" : "var(--color-success)",
@@ -95,7 +95,7 @@ export function MalattiePatologieWidget() {
                 >
                   {deltaPos ? "+" : ""}{exactNumber(Math.abs(delta))} ({deltaPerc !== null ? (deltaPos ? "+" : "") + deltaPerc.toFixed(1) + "%" : "n.d."})
                 </span>
-                <span className="pat-freccia" style={{ fontSize: "0.7rem", color: "var(--color-text-soft)", transform: isOpen ? "rotate(180deg)" : "none", transition: "transform 0.15s ease", flexShrink: 0 }} aria-hidden="true">▾</span>
+                <span className="pat-freccia" style={{ fontSize: "0.75rem", color: "var(--color-text-soft)", transform: isOpen ? "rotate(180deg)" : "none", transition: "transform 0.15s ease", flexShrink: 0 }} aria-hidden="true">▾</span>
               </button>
 
               {isOpen && (
@@ -106,12 +106,12 @@ export function MalattiePatologieWidget() {
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "var(--space-2)" }}>
                     {righeDettaglio(c).map((r) => (
                       <div key={r.label} style={{ fontSize: "0.875rem" }}>
-                        <div style={{ fontSize: "0.7rem", color: "var(--color-text-soft)", textTransform: "uppercase", letterSpacing: "0.03em" }}>{r.label}</div>
+                        <div style={{ fontSize: "0.75rem", color: "var(--color-text-soft)", textTransform: "uppercase", letterSpacing: "0.03em" }}>{r.label}</div>
                         <div style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{r.valore}</div>
                       </div>
                     ))}
                     <div style={{ fontSize: "0.875rem", gridColumn: "1 / -1" }}>
-                      <div style={{ fontSize: "0.7rem", color: "var(--color-text-soft)", textTransform: "uppercase", letterSpacing: "0.03em" }}>Ripartizione di genere</div>
+                      <div style={{ fontSize: "0.75rem", color: "var(--color-text-soft)", textTransform: "uppercase", letterSpacing: "0.03em" }}>Ripartizione di genere</div>
                       <div style={{ marginTop: 4 }}><QuotaGenere maschi={c.maschi} femmine={c.femmine} /></div>
                     </div>
                   </div>

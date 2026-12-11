@@ -49,8 +49,8 @@ export function MalattieRegioniWidget() {
             <div style={{ background: "var(--color-accent-soft)", border: "1px solid var(--color-divider)", borderRadius: "var(--radius-md)", padding: "var(--space-3) var(--space-4)", fontSize: "0.9375rem" }}>
               <strong>{sel.nome}</strong> · {exactNumber(valore(sel, anno))} denunce
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-2)", marginTop: "var(--space-2)" }}>
-                <div><div style={{ fontSize: "0.7rem", color: "var(--color-text-soft)", textTransform: "uppercase" }}>I sem 2025</div><div style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{exactNumber(sel.anno2025)}</div></div>
-                <div><div style={{ fontSize: "0.7rem", color: "var(--color-text-soft)", textTransform: "uppercase" }}>I sem 2026</div><div style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{exactNumber(sel.anno2026)}</div></div>
+                <div><div style={{ fontSize: "0.75rem", color: "var(--color-text-soft)", textTransform: "uppercase" }}>I sem 2025</div><div style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{exactNumber(sel.anno2025)}</div></div>
+                <div><div style={{ fontSize: "0.75rem", color: "var(--color-text-soft)", textTransform: "uppercase" }}>I sem 2026</div><div style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{exactNumber(sel.anno2026)}</div></div>
               </div>
               {sel.deltaPerc !== null && (
                 <div style={{ marginTop: "var(--space-2)", fontSize: "0.875rem" }}>
@@ -69,7 +69,7 @@ export function MalattieRegioniWidget() {
               return (
                 <button key={r.codice} type="button" onClick={() => setSelected(selected === r.codice ? null : r.codice)}
                   style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", width: "100%", padding: "7px 10px", border: "none", borderBottom: "1px solid var(--color-border)", background: selected === r.codice ? "var(--color-accent-soft)" : "transparent", cursor: "pointer", textAlign: "left", font: "inherit", fontSize: "0.875rem", color: "var(--color-text)" }}>
-                  <span style={{ minWidth: 18, fontSize: "0.7rem", color: "var(--color-text-soft)", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{idx + 1}</span>
+                  <span style={{ minWidth: 18, fontSize: "0.75rem", color: "var(--color-text-soft)", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{idx + 1}</span>
                   <span style={{ width: 10, height: 10, borderRadius: "var(--radius-sm)", background: MAP_SCALE[colorIdx], flexShrink: 0 }} />
                   <span style={{ flex: 1, fontWeight: 500 }}>{r.nome}</span>
                   <span style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{exactNumber(valore(r, anno))}</span>

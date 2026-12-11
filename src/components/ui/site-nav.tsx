@@ -269,7 +269,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
             >
               {["Esplora", "Strumenti", "Trasparenza"].map((group) => (
                 <div key={group}>
-                  <div style={{ color: "var(--color-text-muted)", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", padding: "6px 12px 3px" }}>{group}</div>
+                  <div style={{ color: "var(--color-text-muted)", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", padding: "6px 12px 3px" }}>{group}</div>
                   {VOCI.filter((v) => v.group === group).map((v) => (
                 <Link
                   key={v.href}
@@ -282,7 +282,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
                     textDecoration: "none",
                     color: attiva(v.href) ? "var(--color-raised)" : "var(--color-text)",
                     background: attiva(v.href) ? "var(--color-text)" : "transparent",
-                    fontWeight: attiva(v.href) ? 800 : 600,
+                    fontWeight: attiva(v.href) ? 700 : 500,
                     padding: "6px 12px",
                     borderRadius: 8,
                     fontSize: "1rem",
