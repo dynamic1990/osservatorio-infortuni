@@ -7,6 +7,14 @@ import {
   FileBarChart,
   Database,
   Newspaper,
+  Cross,
+  Building2,
+  MapPin,
+  Users,
+  Clock,
+  HeartCrack,
+  Globe2,
+  Scale,
 } from "lucide-react";
 
 // Unica famiglia di icone: Lucide, tratto 1.75, geometria costante.
@@ -45,4 +53,42 @@ export const IconDati = ({ size = 22 }: { size?: number }) => (
 
 export const IconCronaca = ({ size = 22 }: { size?: number }) => (
   <Newspaper size={size} strokeWidth={STROKE} aria-hidden />
+);
+
+// Icone dei temi (mockup "Esplora per tematiche"): otto voci, una per
+// ciascuna domanda a cui l'osservatorio risponde.
+export const IconTemaAndamento = ({ size = 18 }: { size?: number }) => (
+  <ChartSpline size={size} strokeWidth={STROKE} aria-hidden />
+);
+
+export const IconTemaMortali = ({ size = 18 }: { size?: number }) => (
+  <Cross size={size} strokeWidth={STROKE} aria-hidden />
+);
+
+export const IconTemaSettori = ({ size = 18 }: { size?: number }) => (
+  <Building2 size={size} strokeWidth={STROKE} aria-hidden />
+);
+
+export const IconTemaTerritori = ({ size = 18 }: { size?: number }) => (
+  <MapPin size={size} strokeWidth={STROKE} aria-hidden />
+);
+
+export const IconTemaLavoratori = ({ size = 18 }: { size?: number }) => (
+  <Users size={size} strokeWidth={STROKE} aria-hidden />
+);
+
+export const IconTemaQuando = ({ size = 18 }: { size?: number }) => (
+  <Clock size={size} strokeWidth={STROKE} aria-hidden />
+);
+
+export const IconTemaGravita = ({ size = 18 }: { size?: number }) => (
+  <HeartCrack size={size} strokeWidth={STROKE} aria-hidden />
+);
+
+export const IconTemaEuropa = ({ size = 18 }: { size?: number }) => (
+  <Globe2 size={size} strokeWidth={STROKE} aria-hidden />
+);
+
+export const IconTemaMetodo = ({ size = 18 }: { size?: number }) => (
+  <Scale size={size} strokeWidth={STROKE} aria-hidden />
 );

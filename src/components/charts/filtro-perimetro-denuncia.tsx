@@ -45,8 +45,8 @@ export function FiltroPerimetroDenuncia({ value, onChange, size = "md" }: Props)
   };
 
   const base: CSSProperties = {
-    border: "1px solid var(--color-text)",
-    borderRadius: 2,
+    border: "1px solid var(--color-border)",
+    borderRadius: "var(--radius-full)",
     cursor: "pointer",
     transition: "all 0.15s ease",
     fontWeight: 600,
@@ -58,15 +58,13 @@ export function FiltroPerimetroDenuncia({ value, onChange, size = "md" }: Props)
   const stile = (attivo: boolean): CSSProperties => ({
     ...base,
     background: attivo ? "var(--color-text)" : "var(--color-raised)",
-    color: attivo ? "var(--color-raised)" : "var(--color-text)",
-    borderColor: "var(--color-text)",
+    color: attivo ? "#ffffff" : "var(--color-text-soft)",
+    borderColor: attivo ? "var(--color-text)" : "var(--color-border)",
   });
 
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
-      <span style={{ fontSize: "0.82rem", color: "var(--color-text-soft)", fontWeight: 600 }}>
-        Perimetro:
-      </span>
+    <div className="filtro-pills">
+      <span className="filtro-label">Perimetro</span>
       <button
         type="button"
         onClick={() => toggle("denunce")}

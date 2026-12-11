@@ -17,6 +17,7 @@ import {
 } from "@/lib/vigilanza-dettaglio";
 import { exactNumber } from "@/lib/format";
 import { ChartTooltip } from "./chart-tooltip";
+import { ACCENT, GRID, PALETTE } from "@/lib/palette";
 
 /** Sospensioni art. 14 per settore: totale e divisione lavoro nero vs gravi violazioni SSL. */
 export function VigilanzaSospensioniSettoreWidget() {
@@ -127,7 +128,7 @@ export function VigilanzaSospensioniSettoreWidget() {
         {vista === "serie" ? (
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={serieChart} margin={{ top: 8, right: 8, bottom: 16, left: 4 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
               <XAxis dataKey="anno" tick={{ fontSize: 11 }} />
               <YAxis tick={{ fontSize: 11 }} width={44} />
               <Tooltip
@@ -152,7 +153,7 @@ export function VigilanzaSospensioniSettoreWidget() {
                         <>
                           <div className="tooltip-row">
                             <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                              <i aria-hidden="true" style={{ width: 8, height: 8, display: "inline-block", background: "#f36458", borderRadius: 2 }} />
+                              <i aria-hidden="true" style={{ width: 8, height: 8, display: "inline-block", background: ACCENT, borderRadius: 2 }} />
                               di cui gravi violazioni SSL:
                             </span>
                             <strong>
@@ -182,15 +183,15 @@ export function VigilanzaSospensioniSettoreWidget() {
               />
               <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
               {/* pila: di cui in basso (accento), resto sopra (neutro); anni pre-2022 = barra unica grigia */}
-              <Bar dataKey="soloTotale" name="Totale (dettaglio non disponibile)" stackId="s" fill="#9e9e9e" radius={[3, 3, 0, 0]} maxBarSize={40} isAnimationActive={false} />
-              <Bar dataKey="graviSsl" name="di cui gravi violazioni SSL" stackId="s" fill="#f36458" radius={[0, 0, 0, 0]} maxBarSize={40} isAnimationActive={false} />
-              <Bar dataKey="resto" name="Altre sospensioni" stackId="s" fill="#057dbc" radius={[3, 3, 0, 0]} maxBarSize={40} isAnimationActive={false} />
+              <Bar dataKey="soloTotale" name="Totale (dettaglio non disponibile)" stackId="s" fill={PALETTE[5]} radius={[3, 3, 0, 0]} maxBarSize={40} isAnimationActive={false} />
+              <Bar dataKey="graviSsl" name="di cui gravi violazioni SSL" stackId="s" fill={ACCENT} radius={[0, 0, 0, 0]} maxBarSize={40} isAnimationActive={false} />
+              <Bar dataKey="resto" name="Altre sospensioni" stackId="s" fill={PALETTE[1]} radius={[3, 3, 0, 0]} maxBarSize={40} isAnimationActive={false} />
             </BarChart>
           </ResponsiveContainer>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={dettaglioData} margin={{ top: 8, right: 8, bottom: 16, left: 4 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
               <XAxis dataKey="nome" tick={{ fontSize: 11 }} />
               <YAxis tick={{ fontSize: 11 }} width={44} />
               <Tooltip
@@ -208,9 +209,9 @@ export function VigilanzaSospensioniSettoreWidget() {
                 cursor={{ fill: "rgba(0,0,0,0.04)" }}
               />
               <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
-              <Bar dataKey="inNero" name="Lavoro nero" stackId="a" fill="#9e9e9e" isAnimationActive={false} />
-              <Bar dataKey="graviSsl" name="Gravi violazioni SSL" stackId="a" fill="#057dbc" isAnimationActive={false} />
-              <Bar dataKey="nonSpecificato" name="Solo lavoro nero" stackId="a" fill="#f36458" isAnimationActive={false} />
+              <Bar dataKey="inNero" name="Lavoro nero" stackId="a" fill={PALETTE[5]} isAnimationActive={false} />
+              <Bar dataKey="graviSsl" name="Gravi violazioni SSL" stackId="a" fill={PALETTE[1]} isAnimationActive={false} />
+              <Bar dataKey="nonSpecificato" name="Solo lavoro nero" stackId="a" fill={ACCENT} isAnimationActive={false} />
             </BarChart>
           </ResponsiveContainer>
         )}

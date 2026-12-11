@@ -15,6 +15,7 @@ import {
 } from "recharts";
 import { getVigilanzaData } from "@/lib/vigilanza";
 import { exactNumber } from "@/lib/format";
+import { ACCENT, AXIS, GRID, PALETTE } from "@/lib/palette";
 
 const formatEtichetta = (v: unknown): string => {
   const n = Number(v ?? 0);
@@ -70,7 +71,7 @@ export function VigilanzaTrendWidget() {
       <div style={{ width: "100%", height: 340 }}>
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={chartData} margin={{ top: 18, right: 8, bottom: 16, left: 4 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
             <XAxis dataKey="anno" tick={{ fontSize: 11 }} />
             <YAxis yAxisId="bar" tick={{ fontSize: 11 }} width={54} tickFormatter={formatEtichetta} />
             <YAxis yAxisId="line" orientation="right" domain={[0, 100]} tick={{ fontSize: 11 }} width={42} tickFormatter={(v) => `${v}%`} />
@@ -91,7 +92,7 @@ export function VigilanzaTrendWidget() {
                         </div>
                         <div className="tooltip-row">
                           <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                            <i aria-hidden="true" style={{ width: 8, height: 8, display: "inline-block", background: "#f36458", borderRadius: 2 }} />
+                            <i aria-hidden="true" style={{ width: 8, height: 8, display: "inline-block", background: ACCENT, borderRadius: 2 }} />
                             di cui gravi violazioni SSL:
                           </span>
                           <strong>
@@ -123,17 +124,17 @@ export function VigilanzaTrendWidget() {
             {isSospensioni ? (
               <>
                 {/* pila: in basso il "di cui" in evidenza, sopra il resto (neutro) */}
-                <Bar yAxisId="bar" dataKey="sospensioniSicurezza" name="di cui gravi violazioni SSL" stackId="sosp" fill="#f36458" radius={[0, 0, 0, 0]} maxBarSize={46} isAnimationActive={false} />
-                <Bar yAxisId="bar" dataKey="sospensioniResto" name="Altre sospensioni" stackId="sosp" fill="#057dbc" radius={[3, 3, 0, 0]} maxBarSize={46} isAnimationActive={false}>
-                  <LabelList dataKey="sospensioni" position="top" formatter={formatEtichetta} style={{ fontSize: 10, fill: "#757575" }} />
+                <Bar yAxisId="bar" dataKey="sospensioniSicurezza" name="di cui gravi violazioni SSL" stackId="sosp" fill={ACCENT} radius={[0, 0, 0, 0]} maxBarSize={46} isAnimationActive={false} />
+                <Bar yAxisId="bar" dataKey="sospensioniResto" name="Altre sospensioni" stackId="sosp" fill={PALETTE[1]} radius={[3, 3, 0, 0]} maxBarSize={46} isAnimationActive={false}>
+                  <LabelList dataKey="sospensioni" position="top" formatter={formatEtichetta} style={{ fontSize: 10, fill: AXIS }} />
                 </Bar>
               </>
             ) : (
               <>
-                <Bar yAxisId="bar" dataKey="controlli" name="Controlli avviati (INL+INPS+INAIL)" fill="#057dbc" radius={[3, 3, 0, 0]} maxBarSize={46} isAnimationActive={false}>
-                  <LabelList dataKey="controlli" position="top" formatter={formatEtichetta} style={{ fontSize: 10, fill: "#757575" }} />
+                <Bar yAxisId="bar" dataKey="controlli" name="Controlli avviati (INL+INPS+INAIL)" fill={PALETTE[1]} radius={[3, 3, 0, 0]} maxBarSize={46} isAnimationActive={false}>
+                  <LabelList dataKey="controlli" position="top" formatter={formatEtichetta} style={{ fontSize: 10, fill: AXIS }} />
                 </Bar>
-                <Line yAxisId="line" type="monotone" dataKey="tassoIrregolarita" name="Tasso di irregolarità" stroke="#f36458" strokeWidth={2.5} dot={{ r: 4, fill: "#f36458" }} isAnimationActive={false} />
+                <Line yAxisId="line" type="monotone" dataKey="tassoIrregolarita" name="Tasso di irregolarità" stroke={ACCENT} strokeWidth={2.5} dot={{ r: 4, fill: ACCENT }} isAnimationActive={false} />
               </>
             )}
           </ComposedChart>

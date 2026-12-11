@@ -18,7 +18,7 @@ import { regioneName } from "@/lib/labels";
 import { getTemporale } from "@/lib/temporale";
 import { MAP_ID_REGIONE } from "@/lib/regioni-map";
 import { compactNumber, exactNumber } from "@/lib/format";
-import { PALETTE, RISK_SCALE } from "@/lib/palette";
+import { ACCENT, GRID, MAP_EMPTY, PALETTE, RISK_SCALE } from "@/lib/palette";
 import { FiltroModalita, type ModalitaState } from "@/components/charts/filtro-modalita";
 import { FiltroPerimetroDenuncia, type PerimetroDenunciaState } from "@/components/charts/filtro-perimetro-denuncia";
 
@@ -226,7 +226,7 @@ export function RegioniIncidenzaSection() {
 
   // Colore per regione sulla mappa
   const colorForRegion = (code?: string): string => {
-    if (!code || !regMap[code]) return "#e0e0e0";
+    if (!code || !regMap[code]) return MAP_EMPTY;
     const val = valoreMetrica(regMap[code]);
 
     const range = maxVal - minVal || 1;
@@ -313,7 +313,7 @@ export function RegioniIncidenzaSection() {
         ...entry,
         color: PALETTE[i % PALETTE.length],
       }));
-  }, [annoData, mostraProvincePA, valoreMetrica, casiPerimetro, mortiPerimetro]);
+  }, [annoData, mostraProvincePA, valoreMetrica, casiPerimetro, mortiPerimetro, casiAmbito, incidenzaAmbito]);
 
   const hoverCode = hoverMapId ? MAP_ID_REGIONE[hoverMapId] : undefined;
   const activeRegData = selectedReg ? regMap[selectedReg] : hoverCode ? regMap[hoverCode] : null;
@@ -429,7 +429,7 @@ export function RegioniIncidenzaSection() {
         {/* Colonna Mappa */}
         <div
           style={{
-            background: "var(--color-surface)",
+            background: "var(--color-raised)",
             padding: "var(--space-4)",
             borderRadius: "var(--radius-md)",
             border: "1px solid var(--color-divider)",
@@ -667,7 +667,8 @@ export function RegioniIncidenzaSection() {
           ) : (
             <div
               style={{
-                background: "var(--color-surface)",
+                background: "var(--color-raised)",
+                border: "1px solid var(--color-divider)",
                 borderRadius: "var(--radius-md)",
                 padding: "var(--space-3)",
                 fontSize: "0.85rem",
@@ -720,7 +721,7 @@ export function RegioniIncidenzaSection() {
                       }
                     }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" horizontal={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke={GRID} horizontal={false} />
                     <XAxis type="number" tick={{ fontSize: 11 }} />
                     <YAxis
                       type="category"
@@ -792,7 +793,7 @@ export function RegioniIncidenzaSection() {
                     />
                     <ReferenceLine
                       x={mediaNazionale}
-                      stroke="#f36458"
+                      stroke={ACCENT}
                       strokeDasharray="4 4"
                       strokeWidth={1.8}
                     />
@@ -800,7 +801,7 @@ export function RegioniIncidenzaSection() {
                       {sortedChartData.map((entry, index) => (
                         <Cell
                           key={`cell-${index}`}
-                          fill={selectedReg === entry.code ? "#f36458" : colorForRegion(entry.code === "021" || entry.code === "022" ? "04" : entry.code)}
+                          fill={selectedReg === entry.code ? ACCENT : colorForRegion(entry.code === "021" || entry.code === "022" ? "04" : entry.code)}
                           stroke={selectedReg === entry.code ? "#1a1a1a" : "none"}
                           strokeWidth={selectedReg === entry.code ? 2 : 0}
                         />

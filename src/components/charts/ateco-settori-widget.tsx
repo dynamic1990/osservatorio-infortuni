@@ -3,7 +3,7 @@
 import { useMemo, useState, useRef } from "react";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { compactNumber, exactNumber } from "@/lib/format";
-import { RISK_SCALE } from "@/lib/palette";
+import { ACCENT, RISK_SCALE } from "@/lib/palette";
 import { FiltroModalita, ModalitaState } from "./filtro-modalita";
 
 // Scala di rischio unica dell'app (RULES.md Regola 4): interpolazione continua
@@ -302,18 +302,32 @@ export function AtecoSettoriWidget() {
             <div
               key={item.key}
               style={{
-                background: "var(--color-surface)",
-                borderRadius: "var(--radius-md)",
+                background: "var(--color-raised)",
+                borderRadius: "var(--radius-sm)",
                 border: "1px solid var(--color-divider)",
-                borderLeft: `4px solid ${riskColor(t)}`,
                 overflow: "hidden",
+                position: "relative",
               }}
             >
+              {/* Barra proporzionale: l'incidenza si vede prima di leggerla */}
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: `${Math.min(100, t * 100)}%`,
+                  background: "var(--color-accent-soft)",
+                  pointerEvents: "none",
+                }}
+              />
               <button
                 type="button"
                 onClick={() => toggle(item.key)}
                 aria-expanded={isOpen}
                 style={{
+                  position: "relative",
                   display: "flex",
                   alignItems: "center",
                   gap: "var(--space-3)",
@@ -410,7 +424,8 @@ export function AtecoSettoriWidget() {
           {divisioniOrdinate.map((item, idx) => {
             const chiave = (item.key || "") as string;
             const isOpen = aperto === chiave;
-            const t = Math.min(1, (item.casi || 0) / (divisioniOrdinate[0]?.casi || 1));
+            const maxValore = divisioniOrdinate[0]?.casi || 1;
+            const t = Math.min(1, (item.casi || 0) / maxValore);
             const totSerie = serieTot[chiave] || {};
             const trendPunti = (multidim.anniDisponibili || []).map((a) => totSerie[a] || 0);
             const maxTrend = Math.max(...trendPunti, 1);
@@ -418,18 +433,33 @@ export function AtecoSettoriWidget() {
               <div
                 key={chiave}
                 style={{
-                  background: "var(--color-surface)",
-                  borderRadius: "var(--radius-md)",
+                  background: "var(--color-raised)",
+                  borderRadius: "var(--radius-sm)",
                   border: "1px solid var(--color-divider)",
-                  borderLeft: `4px solid ${riskColor(t)}`,
                   overflow: "hidden",
+                  position: "relative",
                 }}
               >
+                {/* Barra proporzionale sotto la riga: il valore si vede prima
+                    di leggerlo, e resta confrontabile tra settori. */}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: 0,
+                    bottom: 0,
+                    width: `${Math.min(100, (t / maxValore) * 100)}%`,
+                    background: "var(--color-accent-soft)",
+                    pointerEvents: "none",
+                  }}
+                />
                 <button
                   type="button"
                   onClick={() => toggle(chiave)}
                   aria-expanded={isOpen}
                   style={{
+                    position: "relative",
                     display: "flex",
                     alignItems: "center",
                     gap: "var(--space-3)",
@@ -537,12 +567,12 @@ export function AtecoSettoriWidget() {
                               const x = i * (100 / Math.max(1, trendPunti.length - 1));
                               const y = v === 0 ? 28 : 28 - (v / maxTrend) * 26;
                               return (
-                                <circle key={i} cx={x} cy={y} r="1.6" fill="#f36458" />
+                                <circle key={i} cx={x} cy={y} r="1.6" fill={ACCENT} />
                               );
                             })}
                             <polyline
                               fill="none"
-                              stroke="#f36458"
+                              stroke={ACCENT}
                               strokeWidth="1.4"
                               strokeLinejoin="round"
                               strokeLinecap="round"

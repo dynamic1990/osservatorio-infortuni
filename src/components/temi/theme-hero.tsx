@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowLeft } from "lucide-react";
+import { HeroSearch } from "@/components/home/hero-search";
 
 // Intestazione delle pagine tematiche.
 // Riprende la geometria del hero della home ma in versione ridotta: qui il
@@ -35,6 +38,7 @@ export function ThemeHero({ eyebrow, titolo, descrizione, kpi, children }: Theme
         <h1 className="theme-title">{titolo}</h1>
         <p className="theme-desc">{descrizione}</p>
         {children}
+        <HeroSearch compatta />
       </div>
 
       {kpi && kpi.length > 0 && (

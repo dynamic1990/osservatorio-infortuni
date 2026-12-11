@@ -18,6 +18,7 @@ import {
   SETTORI_ORDINE,
 } from "@/lib/vigilanza-dettaglio";
 import { exactNumber } from "@/lib/format";
+import { AXIS, GRID, PALETTE } from "@/lib/palette";
 
 /** Perché si sospende: casistiche delle gravi violazioni SSL (art. 14). */
 export function VigilanzaCasisticheWidget() {
@@ -82,7 +83,7 @@ export function VigilanzaCasisticheWidget() {
       <div style={{ width: "100%", height: 340 }}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chartData} layout="vertical" margin={{ top: 4, right: 48, bottom: 4, left: 8 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" horizontal={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke={GRID} horizontal={false} />
             <XAxis type="number" tick={{ fontSize: 11 }} allowDecimals={false} />
             <YAxis type="category" dataKey="nome" width={236} tick={{ fontSize: 11 }} />
             <Tooltip
@@ -114,8 +115,8 @@ export function VigilanzaCasisticheWidget() {
               }}
               cursor={{ fill: "rgba(0,0,0,0.04)" }}
             />
-            <Bar dataKey="casi" name="Motivazioni" fill="#057dbc" radius={[0, 3, 3, 0]} maxBarSize={22} isAnimationActive={false}>
-              <LabelList dataKey="casi" position="right" formatter={(v: unknown) => exactNumber(Number(v ?? 0))} style={{ fontSize: 11, fill: "#757575" }} />
+            <Bar dataKey="casi" name="Motivazioni" fill={PALETTE[1]} radius={[0, 3, 3, 0]} maxBarSize={22} isAnimationActive={false}>
+              <LabelList dataKey="casi" position="right" formatter={(v: unknown) => exactNumber(Number(v ?? 0))} style={{ fontSize: 11, fill: AXIS }} />
             </Bar>
           </BarChart>
         </ResponsiveContainer>

@@ -19,7 +19,7 @@ import {
   type AnnoSettimana,
 } from "@/lib/inail-settimana";
 import { exactNumber, percent } from "@/lib/format";
-import { ACCENT, LINK } from "@/lib/palette";
+import { ACCENT, GRID, LINK } from "@/lib/palette";
 import { FiltroModalita, type ModalitaState } from "./filtro-modalita";
 
 type Tipo = "casi" | "mortali";
@@ -249,7 +249,7 @@ export function SettimanaWidget() {
       <div style={{ width: "100%", height: 340 }}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 8, right: 8, bottom: 16, left: 8 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
             <XAxis dataKey="giorno" tick={{ fontSize: 11 }} />
             <YAxis
               tick={{ fontSize: 11 }}

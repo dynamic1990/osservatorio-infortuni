@@ -109,7 +109,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
             letterSpacing: "-0.01em",
             textDecoration: "none",
             whiteSpace: "nowrap",
-            color: "#ffffff",
+            color: "var(--color-text)",
             flexShrink: 0,
           }}
         >
@@ -148,16 +148,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
               key={v.href}
               href={v.href}
               aria-current={attiva(v.href) ? "page" : undefined}
-              style={{
-                fontSize: "0.76rem",
-                fontWeight: 700,
-                color: attiva(v.href) ? "#ffffff" : "rgba(255,255,255,0.78)",
-                textDecoration: "none",
-                padding: "8px 9px",
-                borderRadius: 8,
-                whiteSpace: "nowrap",
-                background: attiva(v.href) ? "rgba(255,255,255,0.12)" : "transparent",
-              }}
+              className={`nav-link${attiva(v.href) ? " is-active" : ""}`}
             >
               {v.label}
             </Link>
@@ -177,11 +168,11 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
               width: 34,
               height: 34,
               borderRadius: 999,
-              border: "1px solid rgba(255,255,255,0.22)",
-              background: "rgba(255,255,255,0.08)",
+              border: "1px solid var(--color-border)",
+              background: "var(--color-raised)",
               cursor: "pointer",
               padding: 0,
-              color: "#dbe7f1",
+              color: "var(--color-text-soft)",
             }}
           >
             <Search aria-hidden="true" size={17} strokeWidth={1.9} />
@@ -198,11 +189,11 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
               width: 34,
               height: 34,
               borderRadius: 999,
-              border: "1px solid rgba(255,255,255,0.22)",
-              background: "rgba(255,255,255,0.08)",
+              border: "1px solid var(--color-border)",
+              background: "var(--color-raised)",
               cursor: "pointer",
               padding: 0,
-              color: "#ffffff",
+              color: "var(--color-text)",
             }}
           >
             <Menu aria-hidden="true" size={18} strokeWidth={1.9} />

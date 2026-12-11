@@ -14,7 +14,7 @@ import {
 } from "recharts";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { GRAVITA_LABEL, DURATA_LABEL, labelOf } from "@/lib/approfondimenti";
-import { PALETTE } from "@/lib/palette";
+import { GRID, PALETTE } from "@/lib/palette";
 import { FiltroModalita, type ModalitaState } from "./filtro-modalita";
 import { ChartTooltip } from "./chart-tooltip";
 
@@ -88,7 +88,7 @@ export function GravitaDurataWidget() {
       <div style={{ width: "100%", height: 360 }}>
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={conTotale} margin={{ top: 8, right: 16, bottom: 16, left: 8 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
             <XAxis dataKey="anno" tick={{ fontSize: 12 }} />
             <YAxis tick={{ fontSize: 11 }} width={64} tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : v)} />
             <Tooltip
@@ -113,7 +113,7 @@ export function GravitaDurataWidget() {
                 isAnimationActive={false}
               />
             ))}
-            <Line type="monotone" dataKey="totale" name="Totale" stroke="#057dbc" dot={false} isAnimationActive={false} />
+            <Line type="monotone" dataKey="totale" name="Totale" stroke={PALETTE[1]} dot={false} isAnimationActive={false} />
           </ComposedChart>
         </ResponsiveContainer>
       </div>

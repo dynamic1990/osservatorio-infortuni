@@ -14,6 +14,7 @@ import {
 import { getIndiceIncidenza } from "@/lib/indice-incidenza";
 import { getInailView } from "@/lib/inail-infortuni";
 import { mille, decimale } from "./format-home";
+import { ACCENT } from "@/lib/palette";
 
 // Andamento infortuni con periodo selezionabile.
 // Serie annuale: 2021-2025 consolidata, dalla stessa fonte dell'indice.
@@ -95,8 +96,8 @@ export function HomeTrendPanel() {
             <ComposedChart data={data} margin={{ top: 12, right: 8, bottom: 4, left: 0 }}>
               <defs>
                 <linearGradient id="areaCasi" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#f36458" stopOpacity={0.22} />
-                  <stop offset="100%" stopColor="#f36458" stopOpacity={0.02} />
+                  <stop offset="0%" stopColor={ACCENT} stopOpacity={0.22} />
+                  <stop offset="100%" stopColor={ACCENT} stopOpacity={0.02} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#e6edf3" vertical={false} />
@@ -143,11 +144,11 @@ export function HomeTrendPanel() {
                 type="monotone"
                 dataKey="casi"
                 name="Denunce"
-                stroke="#f36458"
+                stroke={ACCENT}
                 strokeWidth={3}
                 fill="url(#areaCasi)"
                 isAnimationActive={false}
-                dot={{ r: 2.5, fill: "#f36458", strokeWidth: 0 }}
+                dot={{ r: 2.5, fill: ACCENT, strokeWidth: 0 }}
                 activeDot={{ r: 4.5 }}
               />
               {isAnnuale && (
@@ -169,7 +170,7 @@ export function HomeTrendPanel() {
 
         <div className="chart-legend">
           <span>
-            <i style={{ background: "#f36458", height: 3 }} /> Denunce
+            <i style={{ background: ACCENT, height: 3 }} /> Denunce
             {isAnnuale ? " (asse sinistro)" : ""}
           </span>
           {isAnnuale && (

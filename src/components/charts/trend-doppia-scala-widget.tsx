@@ -15,6 +15,7 @@ import {
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { compactNumber, exactNumber } from "@/lib/format";
 import { FiltroModalita, type ModalitaState } from "./filtro-modalita";
+import { ACCENT, GRID, PALETTE } from "@/lib/palette";
 
 export function TrendDoppiaScalaWidget() {
   const data = useMemo(() => getMultidimensionaleData(), []);
@@ -61,7 +62,7 @@ export function TrendDoppiaScalaWidget() {
       <div style={{ width: "100%", height: 320 }}>
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={chartData} margin={{ top: 12, right: 16, bottom: 16, left: 4 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
             <XAxis dataKey="anno" tick={{ fontSize: 12 }} />
 
             {/* Asse Y Sinistro: Volume Casi */}
@@ -122,7 +123,7 @@ export function TrendDoppiaScalaWidget() {
               yAxisId="left"
               dataKey="casi"
               name="Volume infortuni (asse sin.)"
-              fill="#f36458"
+              fill={ACCENT}
               radius={[3, 3, 0, 0]}
               isAnimationActive={false}
             />
@@ -133,9 +134,9 @@ export function TrendDoppiaScalaWidget() {
               type="monotone"
               dataKey="incidenza"
               name="Incidenza ‰ occ. (asse des.)"
-              stroke="#057dbc"
+              stroke={PALETTE[1]}
               strokeWidth={3}
-              dot={{ r: 4, fill: "#057dbc" }}
+              dot={{ r: 4, fill: PALETTE[1] }}
               isAnimationActive={false}
             />
           </ComposedChart>

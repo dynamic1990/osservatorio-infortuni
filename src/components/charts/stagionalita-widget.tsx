@@ -14,6 +14,7 @@ import {
 } from "recharts";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { FiltroModalita, type ModalitaState } from "@/components/charts/filtro-modalita";
+import { ACCENT, AXIS, GRID } from "@/lib/palette";
 
 const MESI = ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"];
 
@@ -78,13 +79,13 @@ export function StagionalitaWidget() {
       <div style={{ width: "100%", height: 314 }}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 8, right: 8, bottom: 16, left: 8 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
             <XAxis dataKey="mese" tick={{ fontSize: 11 }} />
             <YAxis tick={{ fontSize: 11 }} width={54} tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : v)} />
             <Tooltip formatter={(val) => [Number(val ?? 0).toLocaleString("it-IT"), "Casi"]} />
             <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
-            <ReferenceLine y={media} stroke="#757575" strokeDasharray="4 4" label={{ value: "Media anno", position: "insideTopRight", fontSize: 11 }} />
-            <Line type="monotone" dataKey="casi" name="Casi denunciati" stroke="#f36458" strokeWidth={2.5} dot={{ r: 3, fill: "#f36458" }} isAnimationActive={false} />
+            <ReferenceLine y={media} stroke={AXIS} strokeDasharray="4 4" label={{ value: "Media anno", position: "insideTopRight", fontSize: 11 }} />
+            <Line type="monotone" dataKey="casi" name="Casi denunciati" stroke={ACCENT} strokeWidth={2.5} dot={{ r: 3, fill: ACCENT }} isAnimationActive={false} />
           </LineChart>
         </ResponsiveContainer>
       </div>

@@ -5,7 +5,17 @@ import { HomeKpiStrip } from "@/components/home/home-kpi-strip";
 import { HomeTrendPanel } from "@/components/home/home-trend-panel";
 import { HomeRegionPanel } from "@/components/home/home-region-panel";
 import { ArrowUpRight } from "lucide-react";
-import { IconAnalisi, IconReport, IconDati, IconCronaca } from "@/components/home/home-icons";
+import { HeroSearch } from "@/components/home/hero-search";
+import {
+  IconTemaAndamento,
+  IconTemaMortali,
+  IconTemaSettori,
+  IconTemaTerritori,
+  IconTemaLavoratori,
+  IconTemaQuando,
+  IconTemaGravita,
+  IconTemaEuropa,
+} from "@/components/home/home-icons";
 
 export const revalidate = 86_400;
 export const metadata: Metadata = {
@@ -17,38 +27,40 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
-      {/* Hero: linguaggio visivo del prototipo, contenuti del progetto */}
+      {/* Hero: fondo carta, titolo grande, fotografia a destra.
+          La ricerca scrive nel campo e apre la palette globale gia' compilata:
+          un solo motore di ricerca, due punti d'ingresso. */}
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <div className="eyebrow" style={{ color: "#e2edf5" }}>
-            <span
-              style={{
-                display: "inline-block",
-                width: 23,
-                height: 5,
-                background: "var(--color-accent)",
-                marginRight: 8,
-                verticalAlign: "middle",
-              }}
-            />
-            IL PUNTO DI RIFERIMENTO SUGLI INFORTUNI SUL LAVORO IN ITALIA
+          <div className="eyebrow">
+            <span aria-hidden="true">Dati, analisi e conoscenza</span>
           </div>
           <h1 id="hero-title" className="hero-title">
-            Dati, analisi e tendenze
+            Il lavoro, la sicurezza,
             <br />
-            per un lavoro <em>più sicuro.</em>
+            i numeri che <em>contano.</em>
           </h1>
           <p>
-            L&apos;Osservatorio Infortuni raccoglie, analizza e racconta i dati sugli infortuni
-            sul lavoro, per supportare istituzioni, imprese, professionisti e cittadini nella
-            prevenzione.
+            Il punto di riferimento sugli infortuni sul lavoro in Italia: dati aggiornati,
+            analisi indipendenti e approfondimenti per capire il fenomeno e come ridurlo.
           </p>
+
+          <HeroSearch />
+
+          <div className="hero-quick">
+            <span>Oppure esplora:</span>
+            <a href="/report/lavori-piu-pericolosi-in-italia">Morti sul lavoro</a>
+            <a href="/temi/comparti">Costruzioni</a>
+            <a href="/temi/territori">Lombardia</a>
+            <a href="/report/infortunio-in-itinere">In itinere</a>
+          </div>
+
           <div className="hero-actions">
-            <a className="button button-primary" href="/temi/andamento">
-              Esplora i dati <span aria-hidden="true">&rarr;</span>
+            <a className="button button-primary" href="/temi">
+              Esplora i temi <span aria-hidden="true">&rarr;</span>
             </a>
-            <a className="button button-outline" href="/progetto">
-              Scopri l&apos;Osservatorio
+            <a className="button button-ghost" href="/progetto">
+              Il progetto
             </a>
             <InfoModalButton />
           </div>
@@ -59,10 +71,9 @@ export default function HomePage() {
             alt="Due lavoratori con casco e giubbotto ad alta visibilità in un cantiere"
             fill
             priority
-            sizes="(max-width: 900px) 100vw, 48vw"
+            sizes="(max-width: 900px) 100vw, 46vw"
             className="hero-img"
           />
-          <div className="hero-fade" aria-hidden="true" />
         </div>
       </section>
 
@@ -85,35 +96,85 @@ export default function HomePage() {
         </article>
       </section>
 
-      {/* 4. Scorciatoie: rimandi alle aree principali del sito */}
-      <nav className="shortcut-grid" aria-label="Aree del sito">
-        <a className="shortcut" href="/analisi-delle-cause">
-          <span className="shortcut-icon"><IconAnalisi /></span>
-          <b>Analisi delle cause</b>
-          <span className="arrow" aria-hidden="true"><ArrowUpRight size={15} strokeWidth={2.2} /></span>
-          <p>I fattori causali dei casi mortali e gravi secondo Infor.MO.</p>
+      {/* 4. Esplora per tematiche: otto porte d'ingresso, una per domanda.
+             Le stesse card compaiono anche in /temi, ma qui servono a
+             orientare chi arriva senza sapere da dove cominciare. */}
+      <div className="home-section-head">
+        <div>
+          <h2>Esplora per tematiche</h2>
+          <p>Approfondisci il fenomeno da diversi punti di vista.</p>
+        </div>
+        <a href="/temi">Vedi tutti i temi &rarr;</a>
+      </div>
+
+      <nav className="shortcut-grid" aria-label="Temi di esplorazione">
+        <a className="shortcut" href="/temi/andamento">
+          <span className="shortcut-icon"><IconTemaAndamento /></span>
+          <span className="shortcut-text">
+            <b>Infortuni e trend</b>
+            <p>Come sta cambiando il fenomeno.</p>
+          </span>
+          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
-        <a className="shortcut" href="/report">
-          <span className="shortcut-icon"><IconReport /></span>
-          <b>Report e pubblicazioni</b>
-          <span className="arrow" aria-hidden="true"><ArrowUpRight size={15} strokeWidth={2.2} /></span>
-          <p>Approfondimenti tematici, dossier e studi.</p>
+        <a className="shortcut" href="/temi/andamento">
+          <span className="shortcut-icon"><IconTemaMortali /></span>
+          <span className="shortcut-text">
+            <b>Morti sul lavoro</b>
+            <p>Frequenza, incidenza e gravità.</p>
+          </span>
+          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
-        <a className="shortcut" href="/fonti">
-          <span className="shortcut-icon"><IconDati /></span>
-          <b>Fonti e dataset</b>
-          <span className="arrow" aria-hidden="true"><ArrowUpRight size={15} strokeWidth={2.2} /></span>
-          <p>Dati aperti, metodologia e limiti dichiarati.</p>
+        <a className="shortcut" href="/temi/comparti">
+          <span className="shortcut-icon"><IconTemaSettori /></span>
+          <span className="shortcut-text">
+            <b>Settori produttivi</b>
+            <p>Dove si concentra il rischio.</p>
+          </span>
+          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
-        <a className="shortcut" href="/cronaca-infortuni">
-          <span className="shortcut-icon"><IconCronaca /></span>
-          <b>Cronaca di infortuni</b>
-          <span className="arrow" aria-hidden="true"><ArrowUpRight size={15} strokeWidth={2.2} /></span>
-          <p>La rassegna stampa quotidiana di gravi e mortali.</p>
+        <a className="shortcut" href="/temi/territori">
+          <span className="shortcut-icon"><IconTemaTerritori /></span>
+          <span className="shortcut-text">
+            <b>Territori</b>
+            <p>Regioni, province e differenze.</p>
+          </span>
+          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
+        </a>
+        <a className="shortcut" href="/temi/persone">
+          <span className="shortcut-icon"><IconTemaLavoratori /></span>
+          <span className="shortcut-text">
+            <b>Lavoratori</b>
+            <p>Età, genere e caratteristiche.</p>
+          </span>
+          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
+        </a>
+        <a className="shortcut" href="/temi/gravita">
+          <span className="shortcut-icon"><IconTemaQuando /></span>
+          <span className="shortcut-text">
+            <b>Quando accadono</b>
+            <p>Giorni, mesi e distribuzione.</p>
+          </span>
+          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
+        </a>
+        <a className="shortcut" href="/temi/gravita">
+          <span className="shortcut-icon"><IconTemaGravita /></span>
+          <span className="shortcut-text">
+            <b>Gravità e conseguenze</b>
+            <p>Durata, menomazioni e impatto.</p>
+          </span>
+          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
+        </a>
+        <a className="shortcut" href="/temi/europa">
+          <span className="shortcut-icon"><IconTemaEuropa /></span>
+          <span className="shortcut-text">
+            <b>Confronto europeo</b>
+            <p>L&apos;Italia rispetto agli altri paesi.</p>
+          </span>
+          <span className="arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
       </nav>
 
-      {/* 5. Rimando ai temi: gli approfondimenti hanno una pagina propria */}
+      {/* 5. Rimando ai temi: le analisi estese hanno una pagina propria */}
       <section className="home-themes-cta" aria-label="Approfondimenti per tema">
         <div>
           <span className="home-themes-eyebrow">Andare più a fondo</span>

@@ -14,7 +14,7 @@ import {
 } from "recharts";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { regioneName } from "@/lib/labels";
-import { RISK_SCALE, ACCENT, LINK } from "@/lib/palette";
+import { ACCENT, GRID, LINK, RISK_SCALE } from "@/lib/palette";
 
 // Sezione dedicata ai limiti del dato: tre cose che il sito dichiara invece di
 // nascondere, perché cambiano il modo in cui vanno letti tutti gli altri numeri.
@@ -161,7 +161,7 @@ export function LimitiDatoSection() {
         <div style={{ width: "100%", height: 340 }}>
           <ResponsiveContainer width="100%" height="100%">
             <ScatterChart margin={{ top: 12, right: 20, bottom: 26, left: 8 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" />
+              <CartesianGrid strokeDasharray="3 3" stroke={GRID} />
               <XAxis
                 type="number"
                 dataKey="incidenza"

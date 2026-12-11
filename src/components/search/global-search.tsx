@@ -173,9 +173,10 @@ export function GlobalSearch() {
     setSelected(0);
   }, []);
 
-  const apriRicerca = useCallback(() => {
+  const apriRicerca = useCallback((iniziale?: string) => {
     setAperta(true);
     setSelected(0);
+    if (iniziale) setQuery(iniziale);
   }, []);
 
   // Apertura: Ctrl+K / Cmd+K ovunque + evento dal bottone della nav
@@ -205,7 +206,13 @@ export function GlobalSearch() {
         activeRef.current?.click();
       }
     };
-    const onApri = () => apriRicerca();
+    // La hero puo' aprire la ricerca gia' compilata: il testo viaggia nel
+    // detail dell'evento, cosi' chi scrive nella barra in pagina non deve
+    // riscriverlo nella palette.
+    const onApri = (e: Event) => {
+      const testo = (e as CustomEvent<{ query?: string }>).detail?.query;
+      apriRicerca(testo);
+    };
     window.addEventListener("keydown", onKey);
     window.addEventListener(APRI_RICERCA, onApri);
     return () => {

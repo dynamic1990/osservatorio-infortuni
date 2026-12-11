@@ -15,6 +15,7 @@ import {
 } from "recharts";
 import serieDecennale from "@/data/generated/inail-serie-decennale.json";
 import { longDate } from "@/lib/format";
+import { ACCENT, GRID, PALETTE } from "@/lib/palette";
 
 interface SerieDecennalePayload {
   schemaVersion: number;
@@ -76,7 +77,7 @@ export function SerieDecennaleWidget() {
       <div style={{ width: "100%", height: 354 }}>
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={serieCorrente} margin={{ top: 12, right: 16, bottom: 16, left: 4 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
             <XAxis dataKey="anno" tick={{ fontSize: 11 }} />
             <YAxis
               yAxisId="left"
@@ -122,19 +123,19 @@ export function SerieDecennaleWidget() {
             <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
             {modalita === "totale" ? (
               <>
-                <Bar yAxisId="left" dataKey="casi" name="Denunce (asse sin.)" fill="#f36458" radius={[3, 3, 0, 0]} isAnimationActive={false} />
-                <Line yAxisId="right" type="monotone" dataKey="incidenza" name="Incidenza ‰ (asse des.)" stroke="#057dbc" strokeWidth={3} dot={{ r: 4, fill: "#057dbc" }} isAnimationActive={false} />
+                <Bar yAxisId="left" dataKey="casi" name="Denunce (asse sin.)" fill={ACCENT} radius={[3, 3, 0, 0]} isAnimationActive={false} />
+                <Line yAxisId="right" type="monotone" dataKey="incidenza" name="Incidenza ‰ (asse des.)" stroke={PALETTE[1]} strokeWidth={3} dot={{ r: 4, fill: PALETTE[1] }} isAnimationActive={false} />
               </>
             ) : (
               <>
-                <Bar yAxisId="left" dataKey="mortali" name="Casi mortali (asse sin.)" fill="#f36458" radius={[3, 3, 0, 0]} isAnimationActive={false} />
-                <Line yAxisId="right" type="monotone" dataKey="indiceMortali" name="Incidenza mortalità ‰ (asse des.)" stroke="#057dbc" strokeWidth={3} dot={{ r: 4, fill: "#057dbc" }} isAnimationActive={false} />
+                <Bar yAxisId="left" dataKey="mortali" name="Casi mortali (asse sin.)" fill={ACCENT} radius={[3, 3, 0, 0]} isAnimationActive={false} />
+                <Line yAxisId="right" type="monotone" dataKey="indiceMortali" name="Incidenza mortalità ‰ (asse des.)" stroke={PALETTE[1]} strokeWidth={3} dot={{ r: 4, fill: PALETTE[1] }} isAnimationActive={false} />
               </>
             )}
             <Brush
               dataKey="anno"
               height={28}
-              stroke="#9e9e9e"
+              stroke="var(--color-text-muted)"
               fill="#f5f5f5"
               travellerWidth={2}
               startIndex={0}

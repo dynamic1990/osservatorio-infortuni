@@ -31,8 +31,8 @@ export function FiltroModalita({ value, onChange, size = "md" }: Props) {
   };
 
   const base: CSSProperties = {
-    border: "1px solid var(--color-text)",
-    borderRadius: 2,
+    border: "1px solid var(--color-border)",
+    borderRadius: "var(--radius-full)",
     cursor: "pointer",
     transition: "all 0.15s ease",
     fontWeight: 600,
@@ -44,12 +44,13 @@ export function FiltroModalita({ value, onChange, size = "md" }: Props) {
   const stile = (attivo: boolean, colore: string): CSSProperties => ({
     ...base,
     background: attivo ? colore : "var(--color-raised)",
-    color: attivo ? "var(--color-raised)" : colore,
-    borderColor: attivo ? colore : "var(--color-text)",
+    color: attivo ? "#ffffff" : "var(--color-text-soft)",
+    borderColor: attivo ? colore : "var(--color-border)",
+    boxShadow: attivo ? "none" : "none",
   });
 
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
+    <div className={size === "sm" ? "filtro-pills" : "filtro-pills filtro-pills-lg"}>
       <button
         type="button"
         onClick={() => toggle("lavoro")}

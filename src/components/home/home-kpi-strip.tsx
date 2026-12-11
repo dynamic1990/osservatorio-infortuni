@@ -28,6 +28,8 @@ interface Kpi {
   valore: string;
   trend: Trend;
   fonte: string;
+  serie?: number[];
+  colore?: string;
 }
 
 function deltaPerc(attuale: number, precedente: number): { pct: number; dir: "su" | "giu" | "piatto" } {
@@ -45,8 +47,31 @@ function formattaPct(pct: number): string {
   return `${segno}${Math.abs(pct).toFixed(1).replace(".", ",")}%`;
 }
 
+// Sparkline: la forma della serie, non un grafico. Un solo tratto, nessun
+// asse, nessuna legenda: serve a far vedere la direzione accanto al numero.
+function Sparkline({ valori, colore }: { valori: number[]; colore: string }) {
+  if (valori.length < 2) return null;
+  const w = 96;
+  const h = 26;
+  const min = Math.min(...valori);
+  const max = Math.max(...valori);
+  const span = max - min || 1;
+  const punti = valori
+    .map((v, i) => {
+      const x = (i / (valori.length - 1)) * w;
+      const y = h - ((v - min) / span) * (h - 4) - 2;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(" ");
+  return (
+    <svg className="kpi-spark" viewBox={`0 0 ${w} ${h}`} aria-hidden="true" preserveAspectRatio="none">
+      <polyline points={punti} fill="none" stroke={colore} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function HomeKpiStrip() {
-  const { viste, meta } = getInailView();
+  const { viste } = getInailView();
   const indice = getIndiceIncidenza();
 
   // Ultimo anno consolidato della serie annuale INAIL.
@@ -64,9 +89,10 @@ export function HomeKpiStrip() {
   const dMortali = deltaPerc(nazUltimo.mortali, nazPrec.mortali);
   const dIndice = deltaPerc(nazUltimo.indice, nazPrec.indice);
 
-  // Incidenza per 10.000 occupati: la scala del prototipo, derivata dal
-  // dato per 1.000 senza cambiare la fonte.
-  const ogniDiecimila = decimale(nazUltimo.indice * 10, 1);
+  // Incidenza per 1.000 occupati: la stessa scala usata nella mappa e nei
+  // temi. Il "per 10.000" produceva 258,3, un numero che non si legge a colpo
+  // d'occhio e che costringeva a un cambio di unità dentro la stessa pagina.
+  const ogniMille = decimale(nazUltimo.indice, 1);
 
   const neo = quotaNeoassunti(2024);
   const annoNeo = 2024;
@@ -82,6 +108,8 @@ export function HomeKpiStrip() {
         direzione: dDenunce.dir,
       },
       fonte: "INAIL, open data",
+      serie: serie.map((r) => r.casi),
+      colore: "var(--color-accent)",
     },
     {
       icona: <IconMortali />,
@@ -93,17 +121,21 @@ export function HomeKpiStrip() {
         direzione: dMortali.dir,
       },
       fonte: "INAIL, open data",
+      serie: indice.nazionale.map((r) => r.mortali),
+      colore: "var(--color-accent)",
     },
     {
       icona: <IconIncidenza />,
-      etichetta: "Infortuni ogni 10.000 occupati",
-      valore: ogniDiecimila,
+      etichetta: "Infortuni ogni 1.000 occupati",
+      valore: ogniMille,
       trend: {
         valore: `${formattaPct(dIndice.pct)} sull'anno precedente`,
         nota: `occupati ${mille(nazUltimo.occupati)}`,
         direzione: dIndice.dir,
       },
       fonte: "INAIL + ISTAT/Eurostat",
+      serie: indice.nazionale.map((r) => r.indice),
+      colore: "var(--color-accent)",
     },
     {
       icona: <IconAnzianita />,
@@ -131,7 +163,10 @@ export function HomeKpiStrip() {
       <div className="kpi-grid">
         {kpi.map((k) => (
           <article className="kpi-card" key={k.etichetta}>
-            <span className="kpi-icon">{k.icona}</span>
+            <div className="kpi-top">
+              <span className="kpi-icon">{k.icona}</span>
+              {k.serie && k.colore ? <Sparkline valori={k.serie} colore={k.colore} /> : null}
+            </div>
             <strong>{k.valore}</strong>
             <span className="kpi-label">{k.etichetta}</span>
             <span className={`trend ${k.trend.direzione === "su" ? "bad" : k.trend.direzione === "giu" ? "good" : "flat"}`}>
