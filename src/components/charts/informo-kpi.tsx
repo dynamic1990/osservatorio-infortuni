@@ -32,16 +32,16 @@ export function InformoKpi() {
         <div>
           <div
             style={{
-              fontSize: "0.82rem",
+              fontSize: "0.875rem",
               color: "var(--color-accent)",
-              fontWeight: 650,
+              fontWeight: 600,
               letterSpacing: "0.05em",
               textTransform: "uppercase",
             }}
           >
             Casi mortali analizzati (Infor.MO)
           </div>
-          <div style={{ fontSize: "0.88rem", color: "var(--color-text-soft)" }}>
+          <div style={{ fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>
             Archivio INAIL · casi mortali · 2024
           </div>
         </div>
@@ -55,17 +55,17 @@ export function InformoKpi() {
         }}
       >
         <div className="card" style={{ padding: "var(--space-4)" }}>
-          <div style={{ fontSize: "0.8rem", color: "var(--color-text-soft)" }}>Casi 2024</div>
+          <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>Casi 2024</div>
           <div className="metric-value" style={{ fontSize: "2rem", color: "var(--color-text)" }}>
             {totale?.toLocaleString("it-IT") ?? "—"}
           </div>
-          <div style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>
+          <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
             analizzati nell&apos;anno, sul totale dell&apos;archivio
           </div>
         </div>
 
         <div className="card" style={{ padding: "var(--space-4)" }}>
-          <div style={{ fontSize: "0.8rem", color: "var(--color-text-soft)" }}>
+          <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
             Dettaglio completo
           </div>
           <div className="metric-value" style={{ color: "var(--color-accent)" }}>
@@ -73,13 +73,13 @@ export function InformoKpi() {
               ? `${corrente.copertura.toLocaleString("it-IT")}%`
               : "—"}
           </div>
-          <div style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>
+          <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
             dei casi dell&apos;archivio con dinamica e fattori
           </div>
         </div>
 
         <div className="card" style={{ padding: "var(--space-4)" }}>
-          <div style={{ fontSize: "0.8rem", color: "var(--color-text-soft)" }}>
+          <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
             Quota sul totale nazionale
           </div>
           <div className="metric-value" style={{ color: "var(--color-text)" }}>
@@ -87,7 +87,7 @@ export function InformoKpi() {
               ? `${data.quotaPeriodo.toLocaleString("it-IT")}%`
               : "—"}
           </div>
-          <div style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>
+          <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
             dei {data.totaleMortaliNazionali?.toLocaleString("it-IT") ?? "—"} morti
             denunciati 2014-2024 (serie INAIL)
           </div>

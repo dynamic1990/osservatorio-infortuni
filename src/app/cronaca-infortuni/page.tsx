@@ -44,8 +44,8 @@ export default function CronacaInfortuniPage() {
                 style={{
                   background: "var(--color-accent)",
                   color: "var(--color-raised)",
-                  fontSize: "0.72rem",
-                  fontWeight: 750,
+                  fontSize: "0.8125rem",
+                  fontWeight: 700,
                   padding: "2px 8px",
                   borderRadius: "4px",
                   textTransform: "uppercase",
@@ -54,14 +54,14 @@ export default function CronacaInfortuniPage() {
               >
                 Rassegna stampa automatica
               </span>
-              <span style={{ fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
+              <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
                 Google News RSS · aggiornamento giornaliero
               </span>
             </div>
-            <h1 style={{ fontSize: "1.85rem", fontWeight: 800, margin: "0 0 var(--space-1)", letterSpacing: "-0.02em" }}>
+            <h1 style={{ fontSize: "1.85rem", fontWeight: 700, margin: "0 0 var(--space-1)", letterSpacing: "-0.02em" }}>
               Cronaca di infortuni
             </h1>
-            <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "0.95rem", lineHeight: 1.6 }}>
+            <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "1rem", lineHeight: 1.6 }}>
               Gli infortuni gravi e mortali sul lavoro raccontati dalla cronaca italiana, giorno per giorno.
               Una rassegna automatica interroga le testate nazionali e locali, filtra i fatti pertinenti e li
               ordina in una timeline. Ogni voce è classificata in base al contenuto: {"mortale"} quando
@@ -73,7 +73,7 @@ export default function CronacaInfortuniPage() {
               indicatore congiunturale della rassegna stampa: <strong>non sostituiscono</strong> i dati
               ufficiali INAIL, disponibili nella sezione statistiche.
             </p>
-            <div style={{ marginTop: "var(--space-2)", fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
+            <div style={{ marginTop: "var(--space-2)", fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
               Finestra di osservazione: archivio fino a 365 giorni, con la copertura reale dichiarata in pagina · ogni voce rimanda all&apos;articolo originale
             </div>
           </div>

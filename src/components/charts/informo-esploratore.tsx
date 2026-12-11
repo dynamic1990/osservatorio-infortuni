@@ -218,10 +218,10 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
         }}
       >
         <div>
-          <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+          <div style={{ fontSize: "1rem", fontWeight: 700 }}>
             Esplora le singole dinamiche
           </div>
-          <div style={{ fontSize: "0.8rem", color: "var(--color-text-soft)" }}>
+          <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
             Ricerca libera nel racconto dei casi: dinamica, mansione, luogo, fattori
           </div>
         </div>
@@ -241,9 +241,9 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
           style={{
             padding: "8px 12px",
             border: "1px solid var(--color-border)",
-            borderRadius: 2,
+            borderRadius: "var(--radius-sm)",
             font: "inherit",
-            fontSize: "0.85rem",
+            fontSize: "0.9375rem",
             background: "var(--color-raised)",
             color: "var(--color-text)",
           }}
@@ -263,9 +263,9 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
           style={{
             padding: "8px 12px",
             border: "1px solid var(--color-border)",
-            borderRadius: 2,
+            borderRadius: "var(--radius-sm)",
             font: "inherit",
-            fontSize: "0.85rem",
+            fontSize: "0.9375rem",
             background: "var(--color-raised)",
             color: "var(--color-text)",
           }}
@@ -277,9 +277,9 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
           style={{
             padding: "8px 12px",
             border: "1px solid var(--color-border)",
-            borderRadius: 2,
+            borderRadius: "var(--radius-sm)",
             font: "inherit",
-            fontSize: "0.85rem",
+            fontSize: "0.9375rem",
             background: "var(--color-raised)",
             color: "var(--color-text)",
           }}
@@ -298,9 +298,9 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
           style={{
             padding: "8px 12px",
             border: "1px solid var(--color-border)",
-            borderRadius: 2,
+            borderRadius: "var(--radius-sm)",
             font: "inherit",
-            fontSize: "0.85rem",
+            fontSize: "0.9375rem",
             background: "var(--color-raised)",
             color: "var(--color-text)",
           }}
@@ -319,9 +319,9 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
           style={{
             padding: "8px 12px",
             border: "1px solid var(--color-border)",
-            borderRadius: 2,
+            borderRadius: "var(--radius-sm)",
             font: "inherit",
-            fontSize: "0.85rem",
+            fontSize: "0.9375rem",
             background: "var(--color-raised)",
             color: "var(--color-text)",
           }}
@@ -340,9 +340,9 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
           style={{
             padding: "8px 12px",
             border: "1px solid var(--color-border)",
-            borderRadius: 2,
+            borderRadius: "var(--radius-sm)",
             font: "inherit",
-            fontSize: "0.85rem",
+            fontSize: "0.9375rem",
             background: "var(--color-raised)",
             color: "var(--color-text)",
           }}
@@ -361,7 +361,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
           alignItems: "center",
           gap: "var(--space-2)",
           flexWrap: "wrap",
-          fontSize: "0.8rem",
+          fontSize: "0.875rem",
           color: "var(--color-text-muted)",
         }}
       >
@@ -381,7 +381,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
                 border: "none",
                 padding: 0,
                 font: "inherit",
-                fontSize: "0.78rem",
+                fontSize: "0.875rem",
                 color: "var(--color-link)",
                 cursor: "pointer",
               }}
@@ -429,13 +429,13 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
                 }}
               >
                 <span style={{ display: "grid", gap: 2, minWidth: 0, flex: "1 1 70%" }}>
-                  <span style={{ fontWeight: 650, fontSize: "0.88rem" }}>
+                  <span style={{ fontWeight: 600, fontSize: "0.9375rem" }}>
                     Caso {c.codice}
                     {c.tipo && (
                       <span
                         style={{
                           display: "inline-block",
-                          fontSize: "0.68rem",
+                          fontSize: "0.8125rem",
                           fontWeight: 700,
                           textTransform: "uppercase",
                           letterSpacing: "0.04em",
@@ -453,12 +453,12 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
                       {" "}· {c.anno} {c.data ? `· ${c.data}` : ""}
                     </span>
                   </span>
-                  <span style={{ fontSize: "0.8rem", color: "var(--color-text-soft)" }}>
+                  <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
                     {c.settore ?? "Settore n.d."}
                     {c.incidente ? ` · ${c.incidente}` : ""}
                   </span>
                 </span>
-                <span style={{ fontSize: "0.85rem", color: "var(--color-text-muted)" }}>
+                <span style={{ fontSize: "0.9375rem", color: "var(--color-text-muted)" }}>
                   {apertoId ? <ChevronUp aria-hidden="true" size={16} strokeWidth={1.8} /> : <ChevronDown aria-hidden="true" size={16} strokeWidth={1.8} />}
                 </span>
               </button>
@@ -470,7 +470,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
                       gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
                       gap: "var(--space-2)",
                       margin: 0,
-                      fontSize: "0.8rem",
+                      fontSize: "0.875rem",
                     }}
                   >
                     <div>
@@ -500,7 +500,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
                   </dl>
                   {c.dinamica && (
                     <div style={{ display: "grid", gap: 4 }}>
-                      <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--color-text-muted)", textTransform: "uppercase" }}>
+                      <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text-muted)", textTransform: "uppercase" }}>
                         Dinamica
                       </div>
                       <p style={{ margin: 0, fontSize: "0.87rem", lineHeight: 1.55, whiteSpace: "pre-wrap" }}>
@@ -510,14 +510,14 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
                   )}
                   {c.fattori?.length > 0 && (
                     <div style={{ display: "grid", gap: "var(--space-2)" }}>
-                      <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--color-text-muted)", textTransform: "uppercase" }}>
+                      <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text-muted)", textTransform: "uppercase" }}>
                         Fattori causali
                       </div>
                       {c.fattori.map((f, i) => (
                         <div
                           key={i}
                           style={{
-                            fontSize: "0.83rem",
+                            fontSize: "0.9375rem",
                             lineHeight: 1.4,
                             paddingLeft: 10,
                             borderLeft: "2px solid var(--color-divider)",
@@ -535,7 +535,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
           );
         })}
         {visibili.length === 0 && (
-          <div style={{ fontSize: "0.85rem", color: "var(--color-text-muted)" }}>
+          <div style={{ fontSize: "0.9375rem", color: "var(--color-text-muted)" }}>
             Nessun caso corrisponde alla ricerca.
           </div>
         )}
@@ -564,9 +564,9 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
               padding: "6px 10px",
               background: "none",
               border: "1px solid var(--color-divider)",
-              borderRadius: 2,
+              borderRadius: "var(--radius-sm)",
               font: "inherit",
-              fontSize: "0.82rem",
+              fontSize: "0.875rem",
               color: "var(--color-text)",
               cursor: paginaCorrente === 0 ? "default" : "pointer",
               opacity: paginaCorrente === 0 ? 0.45 : 1,
@@ -588,9 +588,9 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
                 style={{
                   minWidth: 30,
                   padding: "6px 8px",
-                  borderRadius: 2,
+                  borderRadius: "var(--radius-sm)",
                   font: "inherit",
-                  fontSize: "0.82rem",
+                  fontSize: "0.875rem",
                   cursor: "pointer",
                   border: p === paginaCorrente + 1 ? "1px solid var(--color-text)" : "1px solid var(--color-divider)",
                   background: p === paginaCorrente + 1 ? "var(--color-text)" : "var(--color-raised)",
@@ -613,9 +613,9 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
               padding: "6px 10px",
               background: "none",
               border: "1px solid var(--color-divider)",
-              borderRadius: 2,
+              borderRadius: "var(--radius-sm)",
               font: "inherit",
-              fontSize: "0.82rem",
+              fontSize: "0.875rem",
               color: "var(--color-text)",
               cursor: paginaCorrente === pagine - 1 ? "default" : "pointer",
               opacity: paginaCorrente === pagine - 1 ? 0.45 : 1,
@@ -623,7 +623,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
           >
             <ChevronRight aria-hidden="true" size={16} strokeWidth={1.8} />
           </button>
-          <span style={{ fontSize: "0.78rem", color: "var(--color-text-muted)", width: "100%", textAlign: "center" }}>
+          <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", width: "100%", textAlign: "center" }}>
             Pagina {paginaCorrente + 1} di {pagine}
           </span>
         </nav>

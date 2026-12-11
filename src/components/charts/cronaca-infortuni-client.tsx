@@ -176,7 +176,7 @@ export function CronacaInfortuniClient() {
       <section className="card" aria-label="Timeline della cronaca" id="cronaca-giorno">
         <div className="card-header">
           <h2 className="card-title">La cronaca giorno per giorno</h2>
-          <span style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>
+          <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
             {filtrate.length} voci{regione !== "tutte" ? ` in ${regione}` : ""}
           </span>
         </div>
@@ -201,7 +201,7 @@ export function CronacaInfortuniClient() {
               border: "1px solid var(--color-divider)",
               borderRadius: 6,
               padding: "6px 10px",
-              fontSize: "0.85rem",
+              fontSize: "0.9375rem",
               color: "inherit",
             }}
           >
@@ -219,7 +219,7 @@ export function CronacaInfortuniClient() {
               border: "1px solid var(--color-divider)",
               borderRadius: 6,
               padding: "6px 10px",
-              fontSize: "0.85rem",
+              fontSize: "0.9375rem",
               color: "inherit",
             }}
           >
@@ -237,7 +237,7 @@ export function CronacaInfortuniClient() {
               border: "1px solid var(--color-divider)",
               borderRadius: 6,
               padding: "6px 10px",
-              fontSize: "0.85rem",
+              fontSize: "0.9375rem",
               color: "inherit",
             }}
           >
@@ -263,7 +263,7 @@ export function CronacaInfortuniClient() {
               border: "1px solid var(--color-divider)",
               borderRadius: 6,
               padding: "6px 10px",
-              fontSize: "0.85rem",
+              fontSize: "0.9375rem",
               color: "inherit",
               minWidth: 200,
               flex: "1 1 200px",
@@ -299,7 +299,7 @@ export function CronacaInfortuniClient() {
                   <div
                     style={{
                       fontSize: "1.1rem",
-                      fontWeight: 800,
+                      fontWeight: 700,
                       color: n.categoria === "mortale" ? "var(--color-accent)" : "var(--color-text)",
                     }}
                   >
@@ -312,14 +312,14 @@ export function CronacaInfortuniClient() {
                       href={n.link}
                       target="_blank"
                       rel="noreferrer"
-                      style={{ fontSize: "0.9rem", lineHeight: 1.35, color: "inherit", textDecoration: "none" }}
+                      style={{ fontSize: "0.9375rem", lineHeight: 1.35, color: "inherit", textDecoration: "none" }}
                     >
                       {n.titolo}
                     </a>
                     <span
                       style={{
-                        fontSize: "0.68rem",
-                        fontWeight: 800,
+                        fontSize: "0.8125rem",
+                        fontWeight: 700,
                         textTransform: "uppercase",
                         letterSpacing: "0.05em",
                         padding: "2px 7px",
@@ -333,11 +333,11 @@ export function CronacaInfortuniClient() {
                     </span>
                   </div>
                   {n.sintesi && n.sintesi !== "Infortunio sul lavoro" && (
-                    <span style={{ display: "block", fontSize: "0.78rem", color: "var(--color-text-soft)", fontStyle: "italic", marginTop: 4 }}>
+                    <span style={{ display: "block", fontSize: "0.875rem", color: "var(--color-text-soft)", fontStyle: "italic", marginTop: 4 }}>
                       {n.sintesi}
                     </span>
                   )}
-                  <span style={{ display: "block", fontSize: "0.78rem", color: "var(--color-text-muted)", marginTop: 2 }}>
+                  <span style={{ display: "block", fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 2 }}>
                     {n.provincia ? <strong style={{ color: "var(--color-text-soft)" }}>{n.provincia}</strong> : null}
                     {n.provincia && n.regione ? " · " : ""}
                     {n.regione || ""}
@@ -348,7 +348,7 @@ export function CronacaInfortuniClient() {
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 6, flexWrap: "wrap" }}>
                         <span
                           style={{
-                            fontSize: "0.68rem",
+                            fontSize: "0.8125rem",
                             fontWeight: 700,
                             textTransform: "uppercase",
                             letterSpacing: "0.04em",
@@ -373,7 +373,7 @@ export function CronacaInfortuniClient() {
                             border: "1px solid var(--color-divider)",
                             background: "transparent",
                             color: "inherit",
-                            fontSize: "0.72rem",
+                            fontSize: "0.8125rem",
                             cursor: "pointer",
                           }}
                         >
@@ -387,7 +387,7 @@ export function CronacaInfortuniClient() {
             );
           })}
           {visibili.length === 0 && (
-            <div style={{ fontSize: "0.85rem", color: "var(--color-text-muted)" }}>
+            <div style={{ fontSize: "0.9375rem", color: "var(--color-text-muted)" }}>
               Nessun evento corrisponde ai filtri selezionati.
             </div>
           )}
@@ -409,7 +409,7 @@ export function CronacaInfortuniClient() {
       {/* 4. Distinzione cronaca vs dati ufficiali */}
       <section className="card" aria-label="Cronaca e dati ufficiali" id="cronaca-dati-ufficiali">
         <h2 className="card-title">Cronaca e dati ufficiali: due piani diversi</h2>
-        <p style={{ fontSize: "0.92rem", color: "var(--color-text-soft)", lineHeight: 1.6, margin: 0 }}>
+        <p style={{ fontSize: "1rem", color: "var(--color-text-soft)", lineHeight: 1.6, margin: 0 }}>
           Questa pagina raccoglie la <strong>rassegna stampa automatica</strong> degli infortuni gravi e mortali
           sul lavoro: gli articoli dello stesso infortunio vengono <strong>raggruppati in un unico evento</strong>
           (quando più testate raccontano lo stesso fatto, si contano una volta sola).
@@ -456,8 +456,8 @@ export function CronacaInfortuniClient() {
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "var(--space-3)" }}>
               <div style={{ minWidth: 0 }}>
-                <h3 style={{ fontSize: "0.95rem", fontWeight: 800, margin: 0 }}>{popupFonti.titolo}</h3>
-                <span style={{ display: "block", fontSize: "0.75rem", color: "var(--color-text-muted)", marginTop: 4 }}>
+                <h3 style={{ fontSize: "1.0625rem", fontWeight: 700, margin: 0 }}>{popupFonti.titolo}</h3>
+                <span style={{ display: "block", fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 4 }}>
                   {numFontiPerEvento(popupFonti)} testate raccontano questo evento · {formatDataCompleta(popupFonti.data)}
                 </span>
               </div>
@@ -501,10 +501,10 @@ export function CronacaInfortuniClient() {
                     e.currentTarget.style.background = "var(--color-surface-1)";
                   }}
                 >
-                  <span style={{ fontSize: "0.78rem", fontWeight: 800, color: "var(--color-text-soft)", whiteSpace: "nowrap" }}>
+                  <span style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text-soft)", whiteSpace: "nowrap" }}>
                     {popupFonti.fonte}
                   </span>
-                  <span style={{ flex: 1, fontSize: "0.82rem", lineHeight: 1.3 }}>{popupFonti.titolo}</span>
+                  <span style={{ flex: 1, fontSize: "0.875rem", lineHeight: 1.3 }}>{popupFonti.titolo}</span>
                   <ExternalLink size={14} style={{ color: "var(--color-text-muted)", flexShrink: 0 }} />
                 </a>
               </li>
@@ -531,10 +531,10 @@ export function CronacaInfortuniClient() {
                       e.currentTarget.style.background = "var(--color-surface-1)";
                     }}
                   >
-                    <span style={{ fontSize: "0.78rem", fontWeight: 800, color: "var(--color-text-soft)", whiteSpace: "nowrap" }}>
+                    <span style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text-soft)", whiteSpace: "nowrap" }}>
                       {f.fonte}
                     </span>
-                    <span style={{ flex: 1, fontSize: "0.82rem", lineHeight: 1.3 }}>{f.titolo}</span>
+                    <span style={{ flex: 1, fontSize: "0.875rem", lineHeight: 1.3 }}>{f.titolo}</span>
                     <ExternalLink size={14} style={{ color: "var(--color-text-muted)", flexShrink: 0 }} />
                   </a>
                 </li>

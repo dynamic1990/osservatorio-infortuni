@@ -235,7 +235,7 @@ export function AtecoSettoriWidget() {
           flexWrap: "wrap",
         }}
       >
-        <div style={{ display: "flex", gap: "var(--space-2)", fontSize: "0.8rem" }}>
+        <div style={{ display: "flex", gap: "var(--space-2)", fontSize: "0.875rem" }}>
           <button
             type="button"
             onClick={() => setVista("macro")}
@@ -268,10 +268,10 @@ export function AtecoSettoriWidget() {
                 borderRadius: "var(--radius-md)",
                 background: "var(--color-surface)",
                 color: "var(--color-text)",
-                fontSize: "0.82rem",
+                fontSize: "0.875rem",
               }}
             />
-            <span style={{ position: "absolute", left: 9, top: 5, fontSize: "0.8rem", color: "var(--color-text-soft)" }} aria-hidden="true">
+            <span style={{ position: "absolute", left: 9, top: 5, fontSize: "0.875rem", color: "var(--color-text-soft)" }} aria-hidden="true">
               🔍
             </span>
           </div>
@@ -279,13 +279,13 @@ export function AtecoSettoriWidget() {
       </div>
 
       {/* Intestazione lista - adatta al tipo di vista */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "var(--space-2)", fontSize: "0.88rem", fontWeight: 700 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "var(--space-2)", fontSize: "0.9375rem", fontWeight: 700 }}>
         <span>
           {vista === "macro"
             ? "Tasso di Incidenza per Settore ATECO (Infortuni ogni 1.000 occupati)"
             : "Dettaglio per Divisione ATECO (2 cifre)"}
         </span>
-        <span style={{ fontSize: "0.78rem", color: "var(--color-text-soft)", fontWeight: 400 }}>
+        <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", fontWeight: 400 }}>
           {vista === "macro"
             ? "Ordinati per incidenza, tocca un settore per il dettaglio"
             : `${divisioniOrdinate.length} divisioni · tocca una divisione per il dettaglio e il trend`}
@@ -341,7 +341,7 @@ export function AtecoSettoriWidget() {
                   color: "var(--color-text)",
                 }}
               >
-                <span style={{ minWidth: 22, fontSize: "0.72rem", fontWeight: 650, color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>
+                <span style={{ minWidth: 22, fontSize: "0.8125rem", fontWeight: 600, color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>
                   {idx + 1}
                 </span>
                 <span
@@ -354,16 +354,16 @@ export function AtecoSettoriWidget() {
                     borderRadius: "var(--radius-md)",
                     background: riskColor(t),
                     color: "var(--color-raised)",
-                    fontWeight: 750,
-                    fontSize: "0.85rem",
+                    fontWeight: 700,
+                    fontSize: "0.9375rem",
                   }}
                 >
                   {item.key}
                 </span>
-                <span style={{ flex: 1, fontWeight: 650, fontSize: "0.8rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <span style={{ flex: 1, fontWeight: 600, fontSize: "0.875rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {item.nome}
                 </span>
-                <span style={{ fontWeight: 750, fontVariantNumeric: "tabular-nums", fontSize: "0.88rem", whiteSpace: "nowrap" }}>
+                <span style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums", fontSize: "0.9375rem", whiteSpace: "nowrap" }}>
                   {item.indiceIncidenza}‰
                 </span>
                 <span
@@ -388,7 +388,7 @@ export function AtecoSettoriWidget() {
                     background: "var(--color-raised)",
                   }}
                 >
-                  <div style={{ fontSize: "0.82rem", fontWeight: 700, marginBottom: "var(--space-2)" }}>
+                  <div style={{ fontSize: "0.875rem", fontWeight: 700, marginBottom: "var(--space-2)" }}>
                     <span style={{ color: "var(--color-accent)" }}>{item.key}</span> · {item.nome}
                   </div>
                   <div
@@ -399,11 +399,11 @@ export function AtecoSettoriWidget() {
                     }}
                   >
                     {righeDettaglio(item).map((r) => (
-                      <div key={r.label} style={{ fontSize: "0.82rem" }}>
+                      <div key={r.label} style={{ fontSize: "0.875rem" }}>
                         <div style={{ fontSize: "0.7rem", color: "var(--color-text-soft)", textTransform: "uppercase", letterSpacing: "0.03em" }}>
                           {r.label}
                         </div>
-                        <div style={{ fontWeight: 650, fontVariantNumeric: "tabular-nums" }}>{r.valore}</div>
+                        <div style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{r.valore}</div>
                       </div>
                     ))}
                   </div>
@@ -417,7 +417,7 @@ export function AtecoSettoriWidget() {
         /* Lista divisioni ATECO (2 cifre) */
         <div style={{ display: "grid", gap: "var(--space-2)" }}>
           {divisioniOrdinate.length === 0 && (
-            <div style={{ padding: "var(--space-4)", color: "var(--color-text-soft)", fontSize: "0.85rem" }}>
+            <div style={{ padding: "var(--space-4)", color: "var(--color-text-soft)", fontSize: "0.9375rem" }}>
               Nessuna divisione corrisponde alla ricerca.
             </div>
           )}
@@ -473,7 +473,7 @@ export function AtecoSettoriWidget() {
                     color: "var(--color-text)",
                   }}
                 >
-                  <span style={{ minWidth: 22, fontSize: "0.72rem", fontWeight: 650, color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>
+                  <span style={{ minWidth: 22, fontSize: "0.8125rem", fontWeight: 600, color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>
                     {idx + 1}
                   </span>
                   <span
@@ -483,18 +483,18 @@ export function AtecoSettoriWidget() {
                       borderRadius: "var(--radius-md)",
                       background: riskColor(t),
                       color: "var(--color-raised)",
-                      fontWeight: 750,
-                      fontSize: "0.8rem",
+                      fontWeight: 700,
+                      fontSize: "0.875rem",
                       whiteSpace: "nowrap",
                     }}
                   >
                     {chiave}
                   </span>
-                  <span style={{ flex: 1, fontWeight: 600, fontSize: "0.78rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  <span style={{ flex: 1, fontWeight: 600, fontSize: "0.875rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {item.nome}
-                    <span style={{ color: "var(--color-text-soft)", fontSize: "0.68rem" }}> · {item.sezioneNome}</span>
+                    <span style={{ color: "var(--color-text-soft)", fontSize: "0.8125rem" }}> · {item.sezioneNome}</span>
                   </span>
-                  <span style={{ fontWeight: 750, fontVariantNumeric: "tabular-nums", fontSize: "0.85rem", whiteSpace: "nowrap" }}>
+                  <span style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums", fontSize: "0.9375rem", whiteSpace: "nowrap" }}>
                     {exactNumber(item.casi)}
                   </span>
                   <span
@@ -519,7 +519,7 @@ export function AtecoSettoriWidget() {
                       background: "var(--color-raised)",
                     }}
                   >
-                    <div style={{ fontSize: "0.82rem", fontWeight: 700, marginBottom: "var(--space-2)" }}>
+                    <div style={{ fontSize: "0.875rem", fontWeight: 700, marginBottom: "var(--space-2)" }}>
                       <span style={{ color: "var(--color-accent)" }}>{chiave}</span> · {item.nome}
                     </div>
                     <div
@@ -530,11 +530,11 @@ export function AtecoSettoriWidget() {
                       }}
                     >
                       {righeDettaglio(item).map((r) => (
-                        <div key={r.label} style={{ fontSize: "0.82rem" }}>
+                        <div key={r.label} style={{ fontSize: "0.875rem" }}>
                           <div style={{ fontSize: "0.7rem", color: "var(--color-text-soft)", textTransform: "uppercase", letterSpacing: "0.03em" }}>
                             {r.label}
                           </div>
-                          <div style={{ fontWeight: 650, fontVariantNumeric: "tabular-nums" }}>{r.valore}</div>
+                          <div style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{r.valore}</div>
                         </div>
                       ))}
                     </div>
@@ -544,14 +544,14 @@ export function AtecoSettoriWidget() {
                       if (!conDati) return null;
                       return (
                         <div style={{ marginTop: "var(--space-3)" }}>
-                          <div style={{ fontSize: "0.78rem", fontWeight: 700, marginBottom: "var(--space-1)" }}>
+                          <div style={{ fontSize: "0.875rem", fontWeight: 700, marginBottom: "var(--space-1)" }}>
                             Andamento {chiave} ({multidim.anniDisponibili?.[0]} – {multidim.anniDisponibili?.[multidim.anniDisponibili.length - 1]})
                           </div>
                           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "var(--space-2)" }}>
                             {multidim.anniDisponibili?.map((a) => (
-                              <div key={a} style={{ fontSize: "0.82rem" }}>
-                                <div style={{ fontSize: "0.66rem", color: "var(--color-text-soft)" }}>{a}</div>
-                                <div style={{ fontWeight: 650, fontVariantNumeric: "tabular-nums" }}>{exactNumber(totSerie[a] || 0)}</div>
+                              <div key={a} style={{ fontSize: "0.875rem" }}>
+                                <div style={{ fontSize: "0.8125rem", color: "var(--color-text-soft)" }}>{a}</div>
+                                <div style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{exactNumber(totSerie[a] || 0)}</div>
                               </div>
                             ))}
                           </div>

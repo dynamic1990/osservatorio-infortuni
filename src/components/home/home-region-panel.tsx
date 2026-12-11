@@ -45,7 +45,7 @@ export function HomeRegionPanel() {
         {dettaglio ? (
           <>
             <div style={{ borderBottom: "none", paddingBottom: 0, display: "block" }}>
-              <div style={{ fontWeight: 800, color: "var(--color-primary)", fontSize: "0.82rem" }}>
+              <div style={{ fontWeight: 700, color: "var(--color-primary)", fontSize: "0.875rem" }}>
                 {regioneName(dettaglio.regione)}
               </div>
               <div style={{ color: "var(--color-text-muted)", marginTop: 2 }}>
@@ -62,8 +62,8 @@ export function HomeRegionPanel() {
                 border: 0,
                 background: "transparent",
                 color: "var(--color-accent-strong)",
-                fontWeight: 800,
-                fontSize: "0.72rem",
+                fontWeight: 700,
+                fontSize: "0.8125rem",
                 cursor: "pointer",
                 textAlign: "right",
                 padding: 0,

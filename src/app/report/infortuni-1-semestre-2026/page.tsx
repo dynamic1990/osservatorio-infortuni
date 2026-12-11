@@ -42,7 +42,7 @@ export default function ReportArticlePage() {
             <div style={{ maxWidth: "62ch" }}>
               <p className="eyebrow" style={{ margin: 0 }}>REPORT · INFORTUNI</p>
               <h1 style={{ fontSize: "clamp(2rem, 7vw, 3.5rem)", lineHeight: 1.06, margin: "var(--space-2) 0 var(--space-3)" }}>Infortuni sul lavoro 2026: più denunce e, da agosto, più casi mortali</h1>
-              <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.86rem" }}><strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-12-10">10 dicembre 2026</time>. Periodo: gennaio-ottobre 2026. Fonte: INAIL, dati congiunturali provvisori, vintage 31/10/2026.</p>
+              <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.9375rem" }}><strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-12-10">10 dicembre 2026</time>. Periodo: gennaio-ottobre 2026. Fonte: INAIL, dati congiunturali provvisori, vintage 31/10/2026.</p>
             </div>
             <InfoModalButton>
               <section className="modal-section">
@@ -69,7 +69,7 @@ export default function ReportArticlePage() {
         </header>
 
         <section aria-labelledby="risposta-diretta" style={{ borderLeft: "4px solid var(--color-accent)", padding: "var(--space-4)", background: "var(--color-accent-soft)" }}>
-          <h2 id="risposta-diretta" style={{ margin: "0 0 var(--space-2)", fontSize: "1.2rem" }}>Quanti infortuni sul lavoro in Italia nel 2026?</h2>
+          <h2 id="risposta-diretta" style={{ margin: "0 0 var(--space-2)", fontSize: "1.1875rem" }}>Quanti infortuni sul lavoro in Italia nel 2026?</h2>
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>Nei primi dieci mesi del 2026 sono state denunciate all&apos;INAIL <strong>518.886 infortuni sul lavoro</strong>, contro i 497.341 dello stesso periodo del 2025: 21.545 in più, <strong>+4,33%</strong>. Dati provvisori, riferiti alle denunce e non agli infortuni riconosciuti, su tutte e 20 le regioni.</p>
           <p style={{ margin: "var(--space-4) 0 0", fontSize: "1.06rem", lineHeight: 1.6 }}><strong>Quanti morti sul lavoro?</strong> Le denunce con esito mortale sono <strong>951</strong>, contro 896 del 2025: 55 in più, <strong>+6,14%</strong>. Sono poco più di <strong>3 al giorno</strong>. Il terzo trimestre spiega quasi tutto l&apos;aumento: luglio-settembre passa da 250 a 287 casi (+14,8%), mentre il primo semestre era quasi piatto (+1,04%).</p>
         </section>
@@ -90,7 +90,7 @@ export default function ReportArticlePage() {
         <Section title="Il quadro territoriale">
           <p style={{ margin: 0, lineHeight: 1.7 }}>Lombardia (96.802 denunce), Emilia-Romagna (67.906), Veneto (61.149), Toscana (40.513), Lazio (39.087) e Piemonte (38.084) guidano la classifica dei primi dieci mesi del 2026. La crescita più marcata è della Sicilia (+7,5%), seguita da Lazio (+6,4%), Emilia-Romagna (+6,3%) e Sardegna (+5,9%). Il Trentino-Alto Adige è l&apos;unica regione in calo (-1,3%); le crescite più contenute sono Marche (+0,8%) e Veneto (+1,8%).</p>
           <p style={{ margin: 0, lineHeight: 1.7 }}>Sul fronte della mortalità, Lazio (69 → 88), Sicilia (77 → 92), Calabria (19 → 31) e Piemonte (73 → 83) registrano gli aumenti più netti; la Lombardia resta il valore assoluto più alto (128 → 133), il Veneto scende (100 → 98). L&apos;incidenza più alta resta in Trentino-Alto Adige (41,1 denunce per 1.000 occupati), davanti a Emilia-Romagna (34,6) e Veneto (28,4): sono territori con una forte presenza di manifattura e costruzioni, ma il dato va letto con cautela perché il denominatore è il totale degli occupati, non quello delle sole attività assicurate.</p>
-          <p style={{ color: "var(--color-text-muted)", fontSize: "0.86rem", margin: 0 }}>Confronto a pari periodo, gennaio-ottobre 2026 vs 2025, tutte le 20 regioni. Per approfondire le letture territoriali e il metodo, consulta la sezione <Link href="/fonti">Fonti e metodo</Link>.</p>
+          <p style={{ color: "var(--color-text-muted)", fontSize: "0.9375rem", margin: 0 }}>Confronto a pari periodo, gennaio-ottobre 2026 vs 2025, tutte le 20 regioni. Per approfondire le letture territoriali e il metodo, consulta la sezione <Link href="/fonti">Fonti e metodo</Link>.</p>
         </Section>
 
         <Section title="Genere ed età (dettaglio su ultimo anno consolidato, 2024)">

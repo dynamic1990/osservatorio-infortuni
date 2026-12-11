@@ -34,8 +34,8 @@ export default function MalattieProfessionaliPage() {
                 style={{
                   background: "var(--color-accent)",
                   color: "var(--color-raised)",
-                  fontSize: "0.72rem",
-                  fontWeight: 750,
+                  fontSize: "0.8125rem",
+                  fontWeight: 700,
                   padding: "2px 8px",
                   borderRadius: "4px",
                   textTransform: "uppercase",
@@ -44,14 +44,14 @@ export default function MalattieProfessionaliPage() {
               >
                 Malattie professionali
               </span>
-              <span style={{ fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
+              <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
                 Open Data INAIL
               </span>
             </div>
-            <h1 style={{ fontSize: "1.85rem", fontWeight: 800, margin: "0 0 var(--space-1)", letterSpacing: "-0.02em" }}>
+            <h1 style={{ fontSize: "1.85rem", fontWeight: 700, margin: "0 0 var(--space-1)", letterSpacing: "-0.02em" }}>
               Osservatorio Malattie Professionali
             </h1>
-            <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "0.95rem", lineHeight: 1.6 }}>
+            <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "1rem", lineHeight: 1.6 }}>
               Le malattie professionali raccontano il lato meno visibile della sicurezza sul lavoro:
               patologie che emergono dopo anni di esposizione a rumore, sovraccarico biomeccanico,
               polveri e agenti cancerogeni. Denunce protocollate a confronto tra i primi semestri

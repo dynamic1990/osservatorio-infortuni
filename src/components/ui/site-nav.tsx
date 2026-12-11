@@ -64,7 +64,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
                       background: "var(--color-text)",
                       color: "var(--color-raised)",
                       borderColor: "var(--color-text)",
-                      fontWeight: 650,
+                      fontWeight: 600,
                     }
                   : {
                       background: "var(--color-raised)",
@@ -104,8 +104,8 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
             display: "inline-flex",
             alignItems: "center",
             gap: "var(--space-2)",
-            fontWeight: 800,
-            fontSize: "0.95rem",
+            fontWeight: 700,
+            fontSize: "1rem",
             letterSpacing: "-0.01em",
             textDecoration: "none",
             whiteSpace: "nowrap",
@@ -241,8 +241,8 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
               }}
             >
               <div>
-                <span style={{ fontWeight: 800, fontSize: "0.95rem", display: "block" }}>Esplora l&apos;osservatorio</span>
-                <span style={{ color: "var(--color-text-muted)", fontSize: "0.75rem" }}>Dati, strumenti e metodo</span>
+                <span style={{ fontWeight: 700, fontSize: "1rem", display: "block" }}>Esplora l&apos;osservatorio</span>
+                <span style={{ color: "var(--color-text-muted)", fontSize: "0.875rem" }}>Dati, strumenti e metodo</span>
               </div>
               <button
                 type="button"
@@ -269,7 +269,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
             >
               {["Esplora", "Strumenti", "Trasparenza"].map((group) => (
                 <div key={group}>
-                  <div style={{ color: "var(--color-text-muted)", fontSize: "0.7rem", fontWeight: 750, letterSpacing: "0.1em", textTransform: "uppercase", padding: "6px 12px 3px" }}>{group}</div>
+                  <div style={{ color: "var(--color-text-muted)", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", padding: "6px 12px 3px" }}>{group}</div>
                   {VOCI.filter((v) => v.group === group).map((v) => (
                 <Link
                   key={v.href}
@@ -285,7 +285,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
                     fontWeight: attiva(v.href) ? 800 : 600,
                     padding: "6px 12px",
                     borderRadius: 8,
-                    fontSize: "0.95rem",
+                    fontSize: "1rem",
                   }}
                 >
                   <v.icon aria-hidden="true" size={18} strokeWidth={1.8} style={{ width: 22, opacity: attiva(v.href) ? 1 : 0.65 }} />
@@ -299,7 +299,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setAperto(false)}
-                style={{ display: "flex", alignItems: "center", gap: 8, margin: "auto 12px 0", padding: "2px 10px", border: "1px solid var(--color-text)", color: "var(--color-text)", textDecoration: "none", fontWeight: 700, fontSize: "0.85rem" }}
+                style={{ display: "flex", alignItems: "center", gap: 8, margin: "auto 12px 0", padding: "2px 10px", border: "1px solid var(--color-text)", color: "var(--color-text)", textDecoration: "none", fontWeight: 700, fontSize: "0.9375rem" }}
               >
                 <GitHubIcon size={15} /> Codice sorgente su GitHub <ExternalLink aria-hidden="true" size={13} strokeWidth={1.8} style={{ marginLeft: "auto" }} />
               </a>

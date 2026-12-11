@@ -78,7 +78,7 @@ export function BenchmarkEurostatWidget() {
 
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
-      <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+      <div style={{ fontSize: "1rem", fontWeight: 700 }}>
         Benchmark europeo: infortuni mortali ogni 100.000 occupati (ESAW, anno {dati.ultimoAnno})
       </div>
 
@@ -94,14 +94,14 @@ export function BenchmarkEurostatWidget() {
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--space-2)" }}>
-              <span style={{ fontWeight: 700, fontSize: "0.9rem" }}>
+              <span style={{ fontWeight: 700, fontSize: "0.9375rem" }}>
                 {p.isItaly ? "🇮🇹 Italia" : p.isEU ? "🇪🇺 UE-27" : p.nome}
               </span>
-              <span style={{ fontWeight: 800, fontSize: "1.05rem", color: p.isItaly ? "var(--color-accent)" : "inherit" }}>
+              <span style={{ fontWeight: 700, fontSize: "1.05rem", color: p.isItaly ? "var(--color-accent)" : "inherit" }}>
                 {p.tassoIncidenzaStandardizzato.toLocaleString("it-IT")}
               </span>
             </div>
-            <div style={{ fontSize: "0.75rem", color: "var(--color-text-muted)" }}>
+            <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
               morti / 100.000 occupati
             </div>
           </div>
@@ -112,8 +112,8 @@ export function BenchmarkEurostatWidget() {
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={chartData} margin={{ top: 12, right: 16, bottom: 16, left: 4 }}>
             <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
-            <XAxis dataKey="anno" tick={{ fontSize: 11 }} />
-            <YAxis tick={{ fontSize: 11 }} width={48} />
+            <XAxis dataKey="anno" tick={{ fontSize: 12 }} />
+            <YAxis tick={{ fontSize: 12 }} width={48} />
             <Tooltip
               content={({ active, payload, label }) => {
                 if (!active || !payload || !payload.length) return null;
@@ -132,7 +132,7 @@ export function BenchmarkEurostatWidget() {
                 );
               }}
             />
-            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
+            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
             {PAESI_FOCUS.map((codice) => (
               <Line
                 key={codice}

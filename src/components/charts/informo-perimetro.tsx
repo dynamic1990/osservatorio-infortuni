@@ -20,11 +20,11 @@ const PERIMETRO_COLORS = {
 export function InformoPerimetro({ value, onChange }: Props) {
   const base: CSSProperties = {
     border: "1px solid var(--color-text)",
-    borderRadius: 2,
+    borderRadius: "var(--radius-sm)",
     cursor: "pointer",
     transition: "all 0.15s ease",
     fontWeight: 600,
-    fontSize: "0.85rem",
+    fontSize: "0.9375rem",
     padding: "6px 14px",
     background: "var(--color-raised)",
   };

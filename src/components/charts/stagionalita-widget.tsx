@@ -58,7 +58,7 @@ export function StagionalitaWidget() {
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       {/* Intestazione e selettore anno */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
-        <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+        <div style={{ fontSize: "1rem", fontWeight: 700 }}>
           Andamento mensile infortuni ({annoSel})
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-1)", flexWrap: "wrap" }}>
@@ -80,10 +80,10 @@ export function StagionalitaWidget() {
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 8, right: 8, bottom: 16, left: 8 }}>
             <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
-            <XAxis dataKey="mese" tick={{ fontSize: 11 }} />
-            <YAxis tick={{ fontSize: 11 }} width={54} tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : v)} />
+            <XAxis dataKey="mese" tick={{ fontSize: 12 }} />
+            <YAxis tick={{ fontSize: 12 }} width={54} tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : v)} />
             <Tooltip formatter={(val) => [Number(val ?? 0).toLocaleString("it-IT"), "Casi"]} />
-            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
+            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
             <ReferenceLine y={media} stroke={AXIS} strokeDasharray="4 4" label={{ value: "Media anno", position: "insideTopRight", fontSize: 11 }} />
             <Line type="monotone" dataKey="casi" name="Casi denunciati" stroke={ACCENT} strokeWidth={2.5} dot={{ r: 3, fill: ACCENT }} isAnimationActive={false} />
           </LineChart>

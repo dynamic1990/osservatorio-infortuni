@@ -36,8 +36,8 @@ export default function VigilanzaPage() {
                 style={{
                   background: "var(--color-accent)",
                   color: "var(--color-raised)",
-                  fontSize: "0.72rem",
-                  fontWeight: 750,
+                  fontSize: "0.8125rem",
+                  fontWeight: 700,
                   padding: "2px 8px",
                   borderRadius: "4px",
                   textTransform: "uppercase",
@@ -46,20 +46,20 @@ export default function VigilanzaPage() {
               >
                 Statistiche pubbliche
               </span>
-              <span style={{ fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
+              <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
                 INL &middot; Rapporti annuali attività di vigilanza
               </span>
             </div>
-            <h1 style={{ fontSize: "1.85rem", fontWeight: 800, margin: "0 0 var(--space-1)", letterSpacing: "-0.02em" }}>
+            <h1 style={{ fontSize: "1.85rem", fontWeight: 700, margin: "0 0 var(--space-1)", letterSpacing: "-0.02em" }}>
               Vigilanza sul Lavoro
             </h1>
-            <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "0.95rem", lineHeight: 1.6 }}>
+            <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "1rem", lineHeight: 1.6 }}>
               Quanti controlli arrivano davvero nelle aziende italiane, quanti lavoratori irregolari emergono e quanto
               si recupera in contributi evasi? La serie storica 2021-2025 dell&apos;attività ispettiva INL (con INPS e INAIL)
               racconta l&apos;azione di contrasto al lavoro sommerso e alle violazioni della sicurezza nei luoghi di lavoro,
               dai provvedimenti di sospensione alle nuove regole della patente a crediti.
             </p>
-            <div style={{ marginTop: "var(--space-2)", fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
+            <div style={{ marginTop: "var(--space-2)", fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
               Aggiornato con il Rapporto annuale INL 2025
             </div>
           </div>

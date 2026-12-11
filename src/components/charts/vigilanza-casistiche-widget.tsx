@@ -58,10 +58,10 @@ export function VigilanzaCasisticheWidget() {
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
         <div>
-          <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+          <div style={{ fontSize: "1rem", fontWeight: 700 }}>
             Le carenze che fanno scattare la sospensione (2025)
           </div>
-          <div style={{ fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+          <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
             {settore === "Tutti i settori"
               ? "Motivazioni delle 3.708 sospensioni per gravi violazioni SSL (art. 14, D.Lgs. 81/2008)"
               : `Motivazioni nel settore ${settore}`}
@@ -84,8 +84,8 @@ export function VigilanzaCasisticheWidget() {
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chartData} layout="vertical" margin={{ top: 4, right: 48, bottom: 4, left: 8 }}>
             <CartesianGrid strokeDasharray="3 3" stroke={GRID} horizontal={false} />
-            <XAxis type="number" tick={{ fontSize: 11 }} allowDecimals={false} />
-            <YAxis type="category" dataKey="nome" width={236} tick={{ fontSize: 11 }} />
+            <XAxis type="number" tick={{ fontSize: 12 }} allowDecimals={false} />
+            <YAxis type="category" dataKey="nome" width={236} tick={{ fontSize: 12 }} />
             <Tooltip
               content={({ active, payload }) => {
                 if (!active || !payload || !payload.length) return null;
@@ -98,7 +98,7 @@ export function VigilanzaCasisticheWidget() {
                       <span>Sospensioni con questa carenza:</span>
                       <strong>
                         {exactNumber(casi)}{" "}
-                        <span style={{ color: "var(--color-text-muted)", fontWeight: 550 }}>
+                        <span style={{ color: "var(--color-text-muted)", fontWeight: 500 }}>
                           ({totale > 0 ? Math.round((casi * 100) / totale) : 0}%)
                         </span>
                       </strong>

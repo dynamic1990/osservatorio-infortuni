@@ -89,7 +89,7 @@ export default function ReportVigilanzaPage() {
             <div style={{ maxWidth: "62ch" }}>
               <p className="eyebrow" style={{ margin: 0 }}>REPORT · VIGILANZA SUL LAVORO</p>
               <h1 style={{ fontSize: "clamp(2rem, 7vw, 3.5rem)", lineHeight: 1.06, margin: "var(--space-2) 0 var(--space-3)" }}>Vigilanza sul lavoro in Italia: ispezioni, lavoro nero e violazioni</h1>
-              <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.86rem" }}>
+              <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.9375rem" }}>
                 <strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-10-17">17 ottobre 2026</time>. Fonte: INL — Rapporti annuali sull&apos;attività di vigilanza.
               </p>
             </div>
@@ -117,7 +117,7 @@ export default function ReportVigilanzaPage() {
         </header>
 
         <section aria-labelledby="risposta-diretta" style={{ borderLeft: "4px solid var(--color-accent)", padding: "var(--space-4)", background: "var(--color-accent-soft)" }}>
-          <h2 id="risposta-diretta" style={{ margin: "0 0 var(--space-2)", fontSize: "1.2rem" }}>Quanto controlla lo Stato il lavoro in Italia?</h2>
+          <h2 id="risposta-diretta" style={{ margin: "0 0 var(--space-2)", fontSize: "1.1875rem" }}>Quanto controlla lo Stato il lavoro in Italia?</h2>
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>
             Nel <strong>2025</strong> l&apos;Ispettorato nazionale del lavoro, con INPS e INAIL, ha definito <strong>112.768 ispezioni</strong>: il valore più alto del quinquennio, con <strong>83.488 aziende irregolari</strong> (il <strong>74%</strong> di quelle ispezionate). Sono stati trovati <strong>22.503 lavoratori in nero</strong> e recuperati <strong>1,29 miliardi di euro</strong>.
           </p>
@@ -143,8 +143,8 @@ export default function ReportVigilanzaPage() {
             L&apos;attività ispettiva del 2021-2023 era rimasta su livelli stabili intorno alle 100-117 mila controlli l&apos;anno, con un minimo nel 2022 (100.192). Nel <strong>2024</strong> il salto è netto: <strong>158.069 controlli avviati, +42%</strong> sull&apos;anno precedente, e 108.267 ispezioni definite. Il 2025 consolida il nuovo livello: 157.381 controlli e <strong>112.768 ispezioni definite</strong>, il massimo del quinquennio.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Attività di vigilanza 2021-2025, dati INL. Il tasso di irregolarità è la quota di ispezioni con esito irregolare.</caption>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "1rem" }}>
+              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.875rem", marginBottom: "var(--space-2)" }}>Attività di vigilanza 2021-2025, dati INL. Il tasso di irregolarità è la quota di ispezioni con esito irregolare.</caption>
               <thead>
                 <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
                   <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Anno</th>
@@ -167,7 +167,7 @@ export default function ReportVigilanzaPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ color: "var(--color-text-muted)", fontSize: "0.86rem", margin: 0 }}>
+          <p style={{ color: "var(--color-text-muted)", fontSize: "0.9375rem", margin: 0 }}>
             Fonte: INL, Rapporti annuali sull&apos;attività di vigilanza. Il quadro completo è nella sezione <Link href="/vigilanza">vigilanza</Link>.
           </p>
         </Section>
@@ -183,8 +183,8 @@ export default function ReportVigilanzaPage() {
             I lavoratori in nero trovati nel 2025 sono <strong>22.503</strong>, in calo del 3,8% sul 2024 ma ancora sopra il livello 2021. Il dato più significativo è la composizione del sommerso: il <strong>caporalato</strong> scende al minimo del quinquennio (<strong>895 casi</strong>, contro i 3.208 del 2023), mentre le <strong>interposizioni illecite</strong> crescono (14.570, massimo della serie). Il fenomeno cambia forma: meno reclutamento organizzato in agricoltura, più appalti e subappalti costruiti per aggirare le regole.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Sommerso, violazioni sicurezza e recuperi 2021-2025, dati INL.</caption>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "1rem" }}>
+              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.875rem", marginBottom: "var(--space-2)" }}>Sommerso, violazioni sicurezza e recuperi 2021-2025, dati INL.</caption>
               <thead>
                 <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
                   <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Anno</th>
@@ -228,8 +228,8 @@ export default function ReportVigilanzaPage() {
             Le <strong>sospensioni</strong> (art. 14 D.Lgs. 81/2008) sono il provvedimento più duro: fermano l&apos;attività per gravi violazioni di sicurezza o lavoro nero sopra soglia. Nel 2025 sono state <strong>13.263</strong>, in calo dal picco 2024 (15.002) ma a un livello altissimo; di queste, 4.949 per gravi violazioni SSL. La maggior parte viene revocata dopo la regolarizzazione: la sospensione funziona come deterrente e come meccanismo di messa a norma.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Sospensioni dell&apos;attività imprenditoriale 2021-2025, art. 14 D.Lgs. 81/2008. Il dettaglio per gravi violazioni SSL è disponibile dal 2022.</caption>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "1rem" }}>
+              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.875rem", marginBottom: "var(--space-2)" }}>Sospensioni dell&apos;attività imprenditoriale 2021-2025, art. 14 D.Lgs. 81/2008. Il dettaglio per gravi violazioni SSL è disponibile dal 2022.</caption>
               <thead>
                 <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
                   <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Anno</th>

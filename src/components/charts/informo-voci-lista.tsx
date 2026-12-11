@@ -139,16 +139,16 @@ export function InformoVociLista({
         }}
       >
         <div>
-          <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>{titolo}</div>
+          <div style={{ fontSize: "1rem", fontWeight: 700 }}>{titolo}</div>
           {sottotitolo && (
-            <div style={{ fontSize: "0.8rem", color: "var(--color-text-soft)" }}>{sottotitolo}</div>
+            <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>{sottotitolo}</div>
           )}
         </div>
         <div style={{ display: "flex", gap: "var(--space-1)", flexWrap: "wrap", alignItems: "center" }}>
           {multiAnno && (
             <span
               style={{
-                fontSize: "0.72rem",
+                fontSize: "0.8125rem",
                 color: "var(--color-text-soft)",
                 marginRight: "var(--space-1)",
                 whiteSpace: "nowrap",
@@ -174,8 +174,8 @@ export function InformoVociLista({
       {etichettaPeriodo && (
         <div
           style={{
-            fontSize: "0.78rem",
-            fontWeight: 650,
+            fontSize: "0.875rem",
+            fontWeight: 600,
             color: "var(--color-accent)",
             background: "var(--color-surface)",
             border: "1px solid var(--color-divider)",
@@ -208,7 +208,7 @@ export function InformoVociLista({
                   justifyContent: "space-between",
                   alignItems: "baseline",
                   gap: "var(--space-2)",
-                  fontSize: "0.82rem",
+                  fontSize: "0.875rem",
                   flexWrap: "wrap",
                 }}
               >
@@ -238,11 +238,11 @@ export function InformoVociLista({
                 >
                   <span style={{ fontWeight: 700 }}>{v.count.toLocaleString("it-IT")}</span>
                   {aggregato ? (
-                    <span style={{ fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+                    <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
                       {(v.quota ?? 0).toFixed(1).replace(".", ",")}%
                     </span>
                   ) : (
-                    <span style={{ fontSize: "0.78rem", fontWeight: 650, color: coloreDelta(v.delta) }}>
+                    <span style={{ fontSize: "0.875rem", fontWeight: 600, color: coloreDelta(v.delta) }}>
                       {v.nuovo === true
                         ? "nuovo"
                         : v.delta === null || v.delta === undefined
@@ -256,7 +256,7 @@ export function InformoVociLista({
                 style={{
                   height: 8,
                   background: "var(--color-surface)",
-                  borderRadius: 2,
+                  borderRadius: "var(--radius-sm)",
                   overflow: "hidden",
                 }}
               >
@@ -266,13 +266,13 @@ export function InformoVociLista({
           );
         })}
         {dati.length === 0 && (
-          <div style={{ fontSize: "0.85rem", color: "var(--color-text-muted)" }}>
+          <div style={{ fontSize: "0.9375rem", color: "var(--color-text-muted)" }}>
             Nessuna voce per gli anni selezionati.
           </div>
         )}
       </div>
 
-      <div style={{ fontSize: "0.78rem", color: "var(--color-text-muted)" }}>
+      <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
         {aggregato ? (
           <>Somma dei conteggi sugli anni selezionati, con quota sul totale delle voci del periodo. Un caso può avere più voci classificate, quindi il numero di voci può superare quello dei casi. Unità: {unita}.</>
         ) : (

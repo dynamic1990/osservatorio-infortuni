@@ -56,10 +56,10 @@ export function MalattieDecessiWidget() {
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
-        <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+        <div style={{ fontSize: "1rem", fontWeight: 700 }}>
           Decessi per malattia professionale riconosciuta ({anni[0]} – {anni[anni.length - 1]})
         </div>
-        <div style={{ fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+        <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
           {annoSel}: {exactNumber(totAnno)} decessi
           {etaMedia !== null && <> · età media {String(etaMedia).replace(".", ",")} anni</>}
         </div>
@@ -78,7 +78,7 @@ export function MalattieDecessiWidget() {
           ))}
         </div>
         <div style={{ display: "flex", gap: "var(--space-1)", flexWrap: "wrap", alignItems: "center" }}>
-          <span style={{ fontSize: "0.75rem", color: "var(--color-text-muted)" }}>Ranking regioni:</span>
+          <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Ranking regioni:</span>
           {anni.map((a) => (
             <button key={a} onClick={() => setAnnoSel(a)} className={`btn-pill ${annoSel === a ? "active" : ""}`}>{a}</button>
           ))}
@@ -90,8 +90,8 @@ export function MalattieDecessiWidget() {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData} margin={{ top: 8, right: 8, bottom: 16, left: 4 }}>
               <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
-              <XAxis dataKey="anno" tick={{ fontSize: 11 }} />
-              <YAxis tick={{ fontSize: 11 }} width={44} />
+              <XAxis dataKey="anno" tick={{ fontSize: 12 }} />
+              <YAxis tick={{ fontSize: 12 }} width={44} />
               <Tooltip
                 content={({ active, payload, label }) => (
                   <ChartTooltip
@@ -103,7 +103,7 @@ export function MalattieDecessiWidget() {
                 )}
                 cursor={{ fill: "rgba(0,0,0,0.04)" }}
               />
-              <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
+              <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
               <Bar dataKey="maschi" name="Maschi" stackId="g" fill={PALETTE[1]} isAnimationActive={false} />
               <Bar dataKey="femmine" name="Femmine" stackId="g" fill={ACCENT} isAnimationActive={false} />
             </BarChart>
@@ -112,8 +112,8 @@ export function MalattieDecessiWidget() {
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={chartData} margin={{ top: 8, right: 8, bottom: 16, left: 4 }}>
               <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
-              <XAxis dataKey="anno" tick={{ fontSize: 11 }} />
-              <YAxis tick={{ fontSize: 11 }} width={44} />
+              <XAxis dataKey="anno" tick={{ fontSize: 12 }} />
+              <YAxis tick={{ fontSize: 12 }} width={44} />
               <Tooltip
                 content={({ active, payload, label }) => (
                   <ChartTooltip
@@ -126,7 +126,7 @@ export function MalattieDecessiWidget() {
                 )}
                 cursor={{ fill: "rgba(0,0,0,0.04)" }}
               />
-              <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
+              <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
               {vista === "totale" ? (
                 <>
                   <Bar dataKey="casi" name="Decessi totali" fill={ACCENT} radius={[3, 3, 0, 0]} maxBarSize={44} isAnimationActive={false} />
@@ -145,8 +145,8 @@ export function MalattieDecessiWidget() {
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "var(--space-3)" }}>
         {regioniVista.slice(0, 8).map((r) => (
-          <div key={r.codice} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderBottom: "1px solid var(--color-border)", padding: "6px 2px", fontSize: "0.84rem" }}>
-            <span style={{ fontWeight: 550 }}>{r.nome}</span>
+          <div key={r.codice} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderBottom: "1px solid var(--color-border)", padding: "6px 2px", fontSize: "0.9375rem" }}>
+            <span style={{ fontWeight: 500 }}>{r.nome}</span>
             <span style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{exactNumber(r.casi)}</span>
           </div>
         ))}

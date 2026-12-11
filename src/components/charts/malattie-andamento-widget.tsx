@@ -53,7 +53,7 @@ export function MalattieAndamentoWidget() {
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
-        <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+        <div style={{ fontSize: "1rem", fontWeight: 700 }}>
           Denunce di malattia professionale: gennaio-ottobre 2025 vs 2026
         </div>
         <div style={{ display: "flex", gap: "var(--space-1)" }}>
@@ -73,15 +73,15 @@ export function MalattieAndamentoWidget() {
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chartData} margin={{ top: 18, right: 8, bottom: 16, left: 4 }} barGap={3}>
             <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
-            <XAxis dataKey="mese" tick={{ fontSize: 11 }} />
-            <YAxis tick={{ fontSize: 11 }} width={52} tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : String(v))} />
+            <XAxis dataKey="mese" tick={{ fontSize: 12 }} />
+            <YAxis tick={{ fontSize: 12 }} width={52} tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : String(v))} />
             <Tooltip formatter={(val, name) => [exactNumber(Number(val ?? 0)), String(name)]} cursor={{ fill: "rgba(0,0,0,0.04)" }} />
-            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
+            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
             <Bar dataKey="anno2025" name="I sem 2025" fill={PALETTE[5]} radius={[3, 3, 0, 0]} maxBarSize={38} isAnimationActive={false}>
-              <LabelList dataKey="anno2025" position="top" formatter={formatEtichetta} style={{ fontSize: 10, fill: AXIS }} />
+              <LabelList dataKey="anno2025" position="top" formatter={formatEtichetta} style={{ fontSize: 11, fill: AXIS }} />
             </Bar>
             <Bar dataKey="anno2026" name="I sem 2026" fill={ACCENT} radius={[3, 3, 0, 0]} maxBarSize={38} isAnimationActive={false}>
-              <LabelList dataKey="anno2026" position="top" formatter={formatEtichetta} style={{ fontSize: 10, fill: ACCENT, fontWeight: 650 }} />
+              <LabelList dataKey="anno2026" position="top" formatter={formatEtichetta} style={{ fontSize: 11, fill: ACCENT, fontWeight: 600 }} />
             </Bar>
           </BarChart>
         </ResponsiveContainer>

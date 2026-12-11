@@ -101,11 +101,11 @@ export function HomeTrendPanel() {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#e6edf3" vertical={false} />
-              <XAxis dataKey="asse" tick={{ fontSize: 10, fill: "#5d7186" }} axisLine={false} tickLine={false} />
+              <XAxis dataKey="asse" tick={{ fontSize: 11, fill: "#5d7186" }} axisLine={false} tickLine={false} />
               <YAxis
                 yAxisId="casi"
                 domain={[Math.floor(minCasi * 0.94), Math.ceil(maxCasi * 1.04)]}
-                tick={{ fontSize: 9, fill: "#5d7186" }}
+                tick={{ fontSize: 11, fill: "#5d7186" }}
                 tickFormatter={(v) => `${decimale(Number(v) / 1000, 0)}k`}
                 width={38}
                 axisLine={false}
@@ -116,7 +116,7 @@ export function HomeTrendPanel() {
                   yAxisId="inc"
                   orientation="right"
                   domain={[Math.floor(minInc * 0.85), Math.ceil(maxInc * 1.1)]}
-                  tick={{ fontSize: 9, fill: "#3a6b90" }}
+                  tick={{ fontSize: 11, fill: "#3a6b90" }}
                   tickFormatter={(v) => decimale(Number(v), 0)}
                   width={30}
                   axisLine={false}

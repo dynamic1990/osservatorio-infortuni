@@ -16,8 +16,8 @@ const euro = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR"
 const number = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 });
 
 function Input({ label, value, onChange, suffix, min = 0, step = 1 }: { label: string; value: number; onChange: (v: number) => void; suffix?: string; min?: number; step?: number }) {
-  return <label style={{ display: "grid", gap: 5, fontSize: "0.82rem" }}>
-    <span style={{ fontWeight: 650 }}>{label}</span>
+  return <label style={{ display: "grid", gap: 5, fontSize: "0.875rem" }}>
+    <span style={{ fontWeight: 600 }}>{label}</span>
     <span style={{ display: "flex", alignItems: "center", border: "1px solid var(--color-divider)", background: "var(--color-raised)" }}>
       <input type="number" min={min} step={step} value={value} onChange={(e) => onChange(Math.max(min, Number(e.target.value) || 0))} style={{ width: "100%", minWidth: 0, border: 0, padding: "10px 11px", background: "transparent", color: "var(--color-text)", font: "inherit" }} />
       {suffix && <span style={{ paddingRight: 10, color: "var(--color-text-soft)", whiteSpace: "nowrap" }}>{suffix}</span>}
@@ -26,8 +26,8 @@ function Input({ label, value, onChange, suffix, min = 0, step = 1 }: { label: s
 }
 
 function Select({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: { value: string; label: string }[] }) {
-  return <label style={{ display: "grid", gap: 5, fontSize: "0.82rem" }}>
-    <span style={{ fontWeight: 650 }}>{label}</span>
+  return <label style={{ display: "grid", gap: 5, fontSize: "0.875rem" }}>
+    <span style={{ fontWeight: 600 }}>{label}</span>
     <span style={{ display: "flex", alignItems: "center", border: "1px solid var(--color-divider)", background: "var(--color-raised)" }}>
       <select value={value} onChange={(e) => onChange(e.target.value)} style={{ width: "100%", minWidth: 0, border: 0, padding: "10px 11px", background: "transparent", color: "var(--color-text)", font: "inherit", appearance: "auto" }}>
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
@@ -336,7 +336,7 @@ export function CalcolatoreCosto() {
               <span className="calc-sanzione-label">{v.label}</span>
               <div className="calc-sanzione-livelli">
                 {([['min', `Min ${euro.format(v.min)}`], ['media', `Media ${euro.format(Math.round((v.min + v.max) / 2))}`], ['max', `Max ${euro.format(v.max)}`]] as const).map(([lv, lvLabel]) => (
-                  <button key={lv} type="button" className={`btn-pill ${livello === lv ? "active" : ""}`} aria-pressed={livello === lv} onClick={() => impostaSanzione(k, lv)} style={{ fontSize: "0.75rem", padding: "4px 10px" }}>{lvLabel}</button>
+                  <button key={lv} type="button" className={`btn-pill ${livello === lv ? "active" : ""}`} aria-pressed={livello === lv} onClick={() => impostaSanzione(k, lv)} style={{ fontSize: "0.875rem", padding: "4px 10px" }}>{lvLabel}</button>
                 ))}
               </div>
             </div>
@@ -371,7 +371,7 @@ export function CalcolatoreCosto() {
         {([['nessuno', 'Nessun evento grave'], ['grave', 'Infortunio grave'], ['mortale', 'Infortunio mortale']] as const).map(([v, label]) => <button key={v} type="button" className={`btn-pill ${eventoGrave === v ? "active" : ""}`} onClick={() => setEventoGrave(v)}>{label}</button>)}
       </div>
       {mostraGravi && <>
-        <div className="calc-grid" style={{ fontSize: "0.84rem" }}>
+        <div className="calc-grid" style={{ fontSize: "0.9375rem" }}>
           <span>Risarcimento stimato: <strong>{euro.format(EVENTI_GRAVI[eventoGrave].risarcimento.min)} – {euro.format(EVENTI_GRAVI[eventoGrave].risarcimento.max)}</strong></span>
           <span>Sanzioni (81/08): <strong>{euro.format(EVENTI_GRAVI[eventoGrave].sanzioni.min)} – {euro.format(EVENTI_GRAVI[eventoGrave].sanzioni.max)}</strong></span>
           <span>Difesa legale e CTU: <strong>{euro.format(EVENTI_GRAVI[eventoGrave].legali.min)} – {euro.format(EVENTI_GRAVI[eventoGrave].legali.max)}</strong></span>
@@ -387,12 +387,12 @@ export function CalcolatoreCosto() {
       <Step num="09" title="Effetto sul premio INAIL" desc="Costo ricorrente: dopo un evento grave/mortale l'oscillazione per andamento infortunistico (art. 20 DM 12/12/2000) può far salire il tasso fino a +30% al rinnovo triennale.">
         <div className="calc-grid" style={{ marginBottom: "var(--space-2)" }}>
           <Input label="Numero di dipendenti" value={numDipendenti} onChange={setNumDipendenti} suffix="addetti" />
-          <div style={{ display: "grid", alignContent: "start", gap: 5, fontSize: "0.82rem" }}>
-            <span style={{ fontWeight: 650 }}>Tasso medio stimato</span>
+          <div style={{ display: "grid", alignContent: "start", gap: 5, fontSize: "0.875rem" }}>
+            <span style={{ fontWeight: 600 }}>Tasso medio stimato</span>
             <span className="calc-badge-tasso"><strong>{tassoPerMille}‰</strong> delle retribuzioni imponibili</span>
           </div>
         </div>
-        <p style={{ margin: "0 0 var(--space-2)", fontSize: "0.88rem" }}>
+        <p style={{ margin: "0 0 var(--space-2)", fontSize: "0.9375rem" }}>
           Sul tuo premio annuo attuale (≈ {euro.format(premioBaseAnnuale)} con {tassoPerMille}‰ su {euro.format(massaSalariale)} di retribuzioni imponibili) significa <strong>{euro.format(premioAumentoMin)} – {euro.format(premioAumentoMax)} in più all&apos;anno</strong>, per tre anni: <strong>{euro.format(premioAumentoTriennioMin)} – {euro.format(premioAumentoTriennioMax)} totali</strong>.
         </p>
         <p className="source-note" style={{ margin: 0 }}>Stima indicativa: il tasso medio esatto dipende dalla voce tariffaria PAT della singola azienda (consultazione tassi INAIL). L&apos;oscillazione effettiva dipende dall&apos;indice di sinistrosità (ISAR): qui usiamo +10/+30% come ordine di grandezza prudenziale per evento grave/mortale. La massa salariale è stimata come dipendenti × RAL mensile × 13.</p>
@@ -402,7 +402,7 @@ export function CalcolatoreCosto() {
     {/* Contesto dimensionale: quanto pesa l'evento per una micro/piccola impresa */}
     {fatturato > 0 && (
       <Step num="10" title="Contesto dimensionale" desc="Quanto pesa l'evento per una micro o piccola impresa (ISTAT/Sistan 2024).">
-        <p style={{ margin: "0 0 var(--space-2)", fontSize: "0.88rem" }}>
+        <p style={{ margin: "0 0 var(--space-2)", fontSize: "0.9375rem" }}>
           In Italia il 76,5% delle imprese ha fino a 5 occupati e il 92,3% fino a 15 (ISTAT/Sistan): sono le micro e piccole imprese dove ogni assenza pesa doppio. Nel tuo caso, lo scenario probabile vale <strong>{((result.probabile / fatturato) * 100).toFixed(1)}% del fatturato annuo</strong> ({euro.format(result.probabile)} su {euro.format(fatturato)}): per una micro-impresa significa mesi di margine assorbiti da un singolo evento.
         </p>
         <p className="source-note" style={{ margin: 0 }}>Confronto dimensionale indicativo: il fatturato è un input tuo; la distribuzione per classe di addetti è ISTAT/Sistan (struttura produttiva). Non è un dato INAIL.</p>
@@ -424,7 +424,7 @@ export function CalcolatoreCosto() {
           ["Costo assenza a carico azienda", euro.format(Math.round(result.assenza))],
         ] as const).map(([label, value]) => <div key={label} className="calc-kpi"><div className="calc-kpi-label">{label}</div><strong className="calc-kpi-value">{value}</strong></div>)}
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "8px", marginTop: "var(--space-3)", fontSize: "0.82rem" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "8px", marginTop: "var(--space-3)", fontSize: "0.875rem" }}>
         <span>Assenza: <strong>{euro.format(result.assenza)}</strong></span><span>Sostituzione: <strong>{euro.format(result.sostituzione)}</strong></span><span>Fermo: <strong>{euro.format(result.fermo)}</strong></span><span>Gestione e sanzioni: <strong>{euro.format(result.amministrativi)}</strong></span>
         {mostraReputazione && <span>Danno di immagine: <strong>{euro.format(result.repMedio)}</strong></span>}
         {mostraGravi && <span>Evento grave/mortale: <strong>{euro.format(result.evMedio)}</strong></span>}

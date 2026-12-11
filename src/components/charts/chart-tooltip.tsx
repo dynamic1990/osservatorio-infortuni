@@ -93,7 +93,7 @@ export function ChartTooltip({
                     height: 8,
                     display: "inline-block",
                     background: color,
-                    borderRadius: 2,
+                    borderRadius: "var(--radius-sm)",
                     flexShrink: 0,
                   }}
                 />
@@ -103,7 +103,7 @@ export function ChartTooltip({
             <strong>
               {fmt(v)}
               {showPercent && totale > 0 ? (
-                <span style={{ color: "var(--color-text-muted)", fontWeight: 550 }}>
+                <span style={{ color: "var(--color-text-muted)", fontWeight: 500 }}>
                   {" "}
                   ({percent(quota / 100, 1)})
                 </span>

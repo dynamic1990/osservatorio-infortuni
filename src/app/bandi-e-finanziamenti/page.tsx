@@ -34,8 +34,8 @@ function BandoCard({ bando }: { bando: BandoPrevenzione }) {
       >
         <span
           style={{
-            fontWeight: 750,
-            fontSize: "0.8rem",
+            fontWeight: 700,
+            fontSize: "0.875rem",
             color: "var(--color-text-muted)",
             textTransform: "uppercase",
             letterSpacing: "0.05em",
@@ -47,8 +47,8 @@ function BandoCard({ bando }: { bando: BandoPrevenzione }) {
           style={{
             background: stato.background,
             color: stato.color,
-            fontSize: "0.72rem",
-            fontWeight: 750,
+            fontSize: "0.8125rem",
+            fontWeight: 700,
             padding: "2px 8px",
             borderRadius: "4px",
             textTransform: "uppercase",
@@ -58,10 +58,10 @@ function BandoCard({ bando }: { bando: BandoPrevenzione }) {
           {bando.stato}
         </span>
       </div>
-      <h3 style={{ fontSize: "1.15rem", fontWeight: 800, margin: 0, letterSpacing: "-0.01em" }}>{bando.titolo}</h3>
-      <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "0.92rem" }}>{bando.descrizione}</p>
+      <h3 style={{ fontSize: "1.15rem", fontWeight: 700, margin: 0, letterSpacing: "-0.01em" }}>{bando.titolo}</h3>
+      <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "1rem" }}>{bando.descrizione}</p>
       {(bando.dotazione || bando.contributo) && (
-        <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "var(--space-1) var(--space-3)", margin: 0, fontSize: "0.85rem" }}>
+        <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "var(--space-1) var(--space-3)", margin: 0, fontSize: "0.9375rem" }}>
           {bando.dotazione && (
             <>
               <dt style={{ fontWeight: 700, color: "var(--color-text-muted)" }}>Dotazione</dt>
@@ -77,16 +77,16 @@ function BandoCard({ bando }: { bando: BandoPrevenzione }) {
         </dl>
       )}
       {bando.scadenzaLabel && (
-        <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--color-text)" }}>
+        <p style={{ margin: 0, fontSize: "0.9375rem", color: "var(--color-text)" }}>
           <strong>Scadenza:</strong> {bando.scadenzaLabel}
         </p>
       )}
-      {bando.note && <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--color-text-muted)" }}>{bando.note}</p>}
+      {bando.note && <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--color-text-muted)" }}>{bando.note}</p>}
       <a
         href={bando.link}
         target="_blank"
         rel="noopener noreferrer"
-        style={{ justifySelf: "start", fontWeight: 700, fontSize: "0.88rem", textDecoration: "underline" }}
+        style={{ justifySelf: "start", fontWeight: 700, fontSize: "0.9375rem", textDecoration: "underline" }}
       >
         Vai al bando ufficiale &rarr;
       </a>
@@ -111,8 +111,8 @@ export default function BandiPrevenzionePage() {
                 style={{
                   background: "var(--color-accent)",
                   color: "var(--color-raised)",
-                  fontSize: "0.72rem",
-                  fontWeight: 750,
+                  fontSize: "0.8125rem",
+                  fontWeight: 700,
                   padding: "2px 8px",
                   borderRadius: "4px",
                   textTransform: "uppercase",
@@ -121,19 +121,19 @@ export default function BandiPrevenzionePage() {
               >
                 Opportunità per le imprese
               </span>
-              <span style={{ fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
+              <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
                 INAIL &middot; Fondi interprofessionali &middot; Regioni
               </span>
             </div>
-            <h1 style={{ fontSize: "1.85rem", fontWeight: 800, margin: "0 0 var(--space-1)", letterSpacing: "-0.02em" }}>
+            <h1 style={{ fontSize: "1.85rem", fontWeight: 700, margin: "0 0 var(--space-1)", letterSpacing: "-0.02em" }}>
               Bandi e Finanziamenti per la Prevenzione
             </h1>
-            <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "0.95rem", lineHeight: 1.6 }}>
+            <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "1rem", lineHeight: 1.6 }}>
               Ogni anno lo Stato e gli enti previdenziali mettono a disposizione delle imprese risorse
               significative per investire in salute e sicurezza. Questo raccoglitore tiene traccia dei bandi
               aperti, delle scadenze e degli importi, a partire dalle fonti che erogano davvero i contributi.
             </p>
-            <div style={{ marginTop: "var(--space-2)", fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
+            <div style={{ marginTop: "var(--space-2)", fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
               Aggiornato al {AGGIORNATO_AL}
             </div>
           </div>

@@ -29,7 +29,7 @@ export function BackToTop() {
         background: "var(--color-text)",
         color: "var(--color-raised)",
         fontSize: "1.15rem",
-        fontWeight: 800,
+        fontWeight: 700,
         cursor: "pointer",
         display: "flex",
         alignItems: "center",

@@ -94,7 +94,7 @@ export function DemografiaAnnualeWidget() {
           paddingBottom: "var(--space-3)",
         }}
       >
-        <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+        <div style={{ fontSize: "1rem", fontWeight: 700 }}>
           Distribuzione per Genere e Classi Anagrafiche ({anno})
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
@@ -122,7 +122,7 @@ export function DemografiaAnnualeWidget() {
             border: "1px solid var(--color-divider)",
           }}
         >
-          <div style={{ fontSize: "0.9rem", fontWeight: 700, marginBottom: "var(--space-2)" }}>
+          <div style={{ fontSize: "0.9375rem", fontWeight: 700, marginBottom: "var(--space-2)" }}>
             Genere dell&apos;infortunato ({anno})
           </div>
 
@@ -134,7 +134,7 @@ export function DemografiaAnnualeWidget() {
                 margin={{ top: 8, right: 24, bottom: 4, left: 10 }}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke={GRID} horizontal={false} />
-                <XAxis type="number" tick={{ fontSize: 11 }} tickFormatter={(v) => compactNumber(v)} />
+                <XAxis type="number" tick={{ fontSize: 12 }} tickFormatter={(v) => compactNumber(v)} />
                 <YAxis type="category" dataKey="name" tick={{ fontSize: 12, fontWeight: 600 }} width={65} />
                 <Tooltip
                   content={({ active, payload }) => {
@@ -165,14 +165,14 @@ export function DemografiaAnnualeWidget() {
           </div>
 
           {/* Dettaglio quote */}
-          <div style={{ display: "flex", gap: "var(--space-3)", marginTop: "var(--space-2)", fontSize: "0.82rem" }}>
+          <div style={{ display: "flex", gap: "var(--space-3)", marginTop: "var(--space-2)", fontSize: "0.875rem" }}>
             {genereData.map((g) => (
               <div key={g.key} style={{ flex: 1, padding: "6px 10px", background: "var(--color-raised)", borderRadius: 4, borderLeft: `3px solid ${g.fill}` }}>
-                <div style={{ fontWeight: 650 }}>{g.name}</div>
-                <div style={{ fontSize: "1.1rem", fontWeight: 750, color: "var(--color-text)" }}>
-                  {exactNumber(g.casi)} <span style={{ fontSize: "0.75rem", fontWeight: 500 }}>({g.quota.toFixed(1)}%)</span>
+                <div style={{ fontWeight: 600 }}>{g.name}</div>
+                <div style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--color-text)" }}>
+                  {exactNumber(g.casi)} <span style={{ fontSize: "0.875rem", fontWeight: 500 }}>({g.quota.toFixed(1)}%)</span>
                 </div>
-                <div style={{ fontSize: "0.74rem", color: "var(--color-text-muted)", marginTop: 2 }}>
+                <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginTop: 2 }}>
                   {g.mortali} decessi
                 </div>
               </div>
@@ -189,7 +189,7 @@ export function DemografiaAnnualeWidget() {
             border: "1px solid var(--color-divider)",
           }}
         >
-          <div style={{ fontSize: "0.9rem", fontWeight: 700, marginBottom: "var(--space-2)" }}>
+          <div style={{ fontSize: "0.9375rem", fontWeight: 700, marginBottom: "var(--space-2)" }}>
             Fasce d&apos;età all&apos;accadimento ({anno})
           </div>
 
@@ -200,8 +200,8 @@ export function DemografiaAnnualeWidget() {
                 margin={{ top: 8, right: 12, bottom: 4, left: -10 }}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
-                <XAxis dataKey="fascia" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => compactNumber(v)} width={45} />
+                <XAxis dataKey="fascia" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} tickFormatter={(v) => compactNumber(v)} width={45} />
                 <Tooltip
                   content={({ active, payload, label }) => {
                     if (!active || !payload || !payload.length) return null;
@@ -226,7 +226,7 @@ export function DemografiaAnnualeWidget() {
             </ResponsiveContainer>
           </div>
 
-          <div style={{ fontSize: "0.78rem", color: "var(--color-text-soft)", marginTop: "var(--space-2)" }}>
+          <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", marginTop: "var(--space-2)" }}>
             La concentrazione maggiore si registra nelle fasce centrali (35-44, 45-54 e 55-64 anni), coerentemente con la composizione anagrafica della forza lavoro italiana.
           </div>
         </div>

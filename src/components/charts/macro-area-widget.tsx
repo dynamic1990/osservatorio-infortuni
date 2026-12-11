@@ -130,18 +130,18 @@ export function MacroAreaWidget() {
                 gap: "var(--space-2)",
               }}
             >
-              <div style={{ fontSize: "0.88rem", fontWeight: 750 }}>{r.area}</div>
+              <div style={{ fontSize: "0.9375rem", fontWeight: 700 }}>{r.area}</div>
               <div>
-                <div style={{ fontSize: "1.7rem", fontWeight: 800, fontVariantNumeric: "tabular-nums", lineHeight: 1.1 }}>
+                <div style={{ fontSize: "1.7rem", fontWeight: 700, fontVariantNumeric: "tabular-nums", lineHeight: 1.1 }}>
                   {r.indice.toLocaleString("it-IT", { maximumFractionDigits: 2 })}
-                  <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--color-text-soft)" }}>‰</span>
+                  <span style={{ fontSize: "0.9375rem", fontWeight: 600, color: "var(--color-text-soft)" }}>‰</span>
                 </div>
-                <div style={{ fontSize: "0.74rem", color: "var(--color-text-soft)" }}>incidenza per 1.000 occupati</div>
+                <div style={{ fontSize: "0.8125rem", color: "var(--color-text-soft)" }}>incidenza per 1.000 occupati</div>
               </div>
               {r.delta !== undefined && r.deltaPerc !== undefined ? (
                 <div
                   style={{
-                    fontSize: "0.8rem",
+                    fontSize: "0.875rem",
                     fontWeight: 700,
                     color: peggiora ? "var(--color-accent)" : "var(--color-success)",
                   }}
@@ -151,9 +151,9 @@ export function MacroAreaWidget() {
                   {r.deltaPerc.toLocaleString("it-IT", { maximumFractionDigits: 1 })}%)
                 </div>
               ) : (
-                <div style={{ fontSize: "0.74rem", color: "var(--color-text-muted)" }}>Serie disponibile dal 2020</div>
+                <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>Serie disponibile dal 2020</div>
               )}
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.76rem", color: "var(--color-text-soft)", borderTop: "1px dashed var(--color-divider)", paddingTop: "var(--space-2)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.875rem", color: "var(--color-text-soft)", borderTop: "1px dashed var(--color-divider)", paddingTop: "var(--space-2)" }}>
                 <span>
                   <strong style={{ color: "var(--color-text)" }}>{exactNumber(r.casi)}</strong> casi
                 </span>

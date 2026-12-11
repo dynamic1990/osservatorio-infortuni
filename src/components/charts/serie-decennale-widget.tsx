@@ -58,7 +58,7 @@ export function SerieDecennaleWidget() {
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
-        <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+        <div style={{ fontSize: "1rem", fontWeight: 700 }}>
           Serie storica consolidata (2014 – 2025)
         </div>
         <div style={{ display: "flex", gap: "var(--space-1)" }}>
@@ -78,18 +78,18 @@ export function SerieDecennaleWidget() {
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={serieCorrente} margin={{ top: 12, right: 16, bottom: 16, left: 4 }}>
             <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
-            <XAxis dataKey="anno" tick={{ fontSize: 11 }} />
+            <XAxis dataKey="anno" tick={{ fontSize: 12 }} />
             <YAxis
               yAxisId="left"
               orientation="left"
-              tick={{ fontSize: 11 }}
+              tick={{ fontSize: 12 }}
               tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : v)}
               width={60}
             />
             <YAxis
               yAxisId="right"
               orientation="right"
-              tick={{ fontSize: 11 }}
+              tick={{ fontSize: 12 }}
               tickFormatter={(v) => `${v}‰`}
               width={48}
             />
@@ -120,7 +120,7 @@ export function SerieDecennaleWidget() {
                 );
               }}
             />
-            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
+            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
             {modalita === "totale" ? (
               <>
                 <Bar yAxisId="left" dataKey="casi" name="Denunce (asse sin.)" fill={ACCENT} radius={[3, 3, 0, 0]} isAnimationActive={false} />
@@ -144,7 +144,7 @@ export function SerieDecennaleWidget() {
           </ComposedChart>
         </ResponsiveContainer>
         {/* Slider di esplorazione: trascinare per zoomare/sfogliare gli anni */}
-        <div style={{ marginTop: "var(--space-1)", fontSize: "0.78rem", color: "var(--color-text-muted)", textAlign: "center" }}>
+        <div style={{ marginTop: "var(--space-1)", fontSize: "0.875rem", color: "var(--color-text-muted)", textAlign: "center" }}>
           Usa lo slider per esplorare il periodo con più dettaglio (trascina le maniglie o la barra).
         </div>
       </div>

@@ -107,7 +107,7 @@ export default function ProgettoPage() {
       {sections.map((section, index) => (
         <section className="card" key={section.title}>
           <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "var(--space-3)", alignItems: "start" }}>
-            <span aria-hidden="true" style={{ color: "var(--color-accent)", fontWeight: 800, fontSize: "0.82rem", paddingTop: 3 }}>
+            <span aria-hidden="true" style={{ color: "var(--color-accent)", fontWeight: 700, fontSize: "0.875rem", paddingTop: 3 }}>
               {String(index + 1).padStart(2, "0")}
             </span>
             <div>
@@ -134,7 +134,7 @@ export default function ProgettoPage() {
           <LinkedInIcon size={22} />
           Per domande o collaborazioni, scrivimi su LinkedIn <ExternalLink aria-hidden="true" size={16} strokeWidth={1.8} />
         </a>
-        <p style={{ margin: "var(--space-2) 0 0", color: "var(--color-text-soft)", fontSize: "0.95rem", lineHeight: 1.6 }}>
+        <p style={{ margin: "var(--space-2) 0 0", color: "var(--color-text-soft)", fontSize: "1rem", lineHeight: 1.6 }}>
           Oppure scrivimi direttamente:{" "}
           <a href="mailto:salvati.damiano@gmail.com" style={{ color: "var(--color-link)", fontWeight: 600 }}>
             salvati.damiano@gmail.com

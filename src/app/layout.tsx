@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import { Archivo, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import "./design-system.css";
 import { SiteNav } from "@/components/ui/site-nav";
@@ -11,12 +11,23 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 
 const SITO_URL = "https://www.osservatorioinfortuni.it";
 
-// Manrope 400-800: font del design system. Servito da Vercel, nessuna chiamata esterna a runtime.
-const manrope = Manrope({
+// Due famiglie, non una sola con sei pesi.
+// Archivo per titoli e numeri: grottesco stretto, resta leggibile a 700 senza
+// gonfiarsi come faceva Manrope a 800.
+// Source Sans 3 per il testo: umanista, disegnata per la lettura in piccolo,
+// con aperti piu' ampi a 13-16px.
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["500", "600", "700"],
   display: "swap",
-  variable: "--font-manrope",
+  variable: "--font-archivo",
+});
+
+const sourceSans = Source_Sans_3({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-source-sans",
 });
 
 // Ambienti di anteprima (restyling) non devono essere indicizzati:
@@ -116,7 +127,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={manrope.variable}>
+    <html lang="it" className={`${archivo.variable} ${sourceSans.variable}`}>
       <body>
         <script
           type="application/ld+json"

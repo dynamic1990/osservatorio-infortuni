@@ -73,10 +73,10 @@ export function VigilanzaViolazioniDettaglioWidget() {
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
         <div>
-          <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+          <div style={{ fontSize: "1rem", fontWeight: 700 }}>
             Violazioni accertate in materia di salute e sicurezza
           </div>
-          <div style={{ fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+          <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
             {vista === "settori"
               ? `Per settore produttivo, anno ${anno}`
               : `Per sezione ATECO (primi 12), anno ${anno}`}
@@ -99,8 +99,8 @@ export function VigilanzaViolazioniDettaglioWidget() {
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chartData} margin={{ top: 8, right: 8, bottom: 16, left: 4 }}>
             <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
-            <XAxis dataKey="nome" tick={{ fontSize: 11 }} interval={0} angle={vista === "settori" ? 0 : -18} textAnchor={vista === "settori" ? "middle" : "end"} height={vista === "settori" ? 40 : 70} />
-            <YAxis tick={{ fontSize: 11 }} width={52} />
+            <XAxis dataKey="nome" tick={{ fontSize: 12 }} interval={0} angle={vista === "settori" ? 0 : -18} textAnchor={vista === "settori" ? "middle" : "end"} height={vista === "settori" ? 40 : 70} />
+            <YAxis tick={{ fontSize: 12 }} width={52} />
             <Tooltip
               content={({ active, payload }) => {
                 if (!active || !payload || !payload.length) return null;
@@ -121,7 +121,7 @@ export function VigilanzaViolazioniDettaglioWidget() {
                       </span>
                       <strong>
                         {exactNumber(pen)}{" "}
-                        <span style={{ color: "var(--color-text-muted)", fontWeight: 550 }}>
+                        <span style={{ color: "var(--color-text-muted)", fontWeight: 500 }}>
                           ({viol > 0 ? Math.round((pen * 100) / viol) : 0}%)
                         </span>
                       </strong>
@@ -141,7 +141,7 @@ export function VigilanzaViolazioniDettaglioWidget() {
             <Bar dataKey="penali" name="di cui penali" stackId="v" fill={ACCENT} radius={[0, 0, 0, 0]} maxBarSize={44} isAnimationActive={false} />
             <Bar dataKey="nonPenali" name="Violazioni senza rilevanza penale" stackId="v" fill={PALETTE[1]} radius={[3, 3, 0, 0]} maxBarSize={44} isAnimationActive={false}>
               {vista === "settori" && (
-                <LabelList dataKey="violazioni" position="top" formatter={(v: unknown) => exactNumber(Number(v ?? 0))} style={{ fontSize: 10, fill: AXIS }} />
+                <LabelList dataKey="violazioni" position="top" formatter={(v: unknown) => exactNumber(Number(v ?? 0))} style={{ fontSize: 11, fill: AXIS }} />
               )}
             </Bar>
           </BarChart>
@@ -150,7 +150,7 @@ export function VigilanzaViolazioniDettaglioWidget() {
 
       <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexWrap: "wrap" }}>
         <div style={{ fontWeight: 700, fontSize: "1.1rem" }}>{exactNumber(totaleAnno)} violazioni SSL</div>
-        <div style={{ fontSize: "0.85rem", color: "var(--color-text-soft)" }}>
+        <div style={{ fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>
           {vista === "settori"
             ? "Quota massima nel grafico: " + exactNumber(maxViolazioni) + " violazioni."
             : "ATECO arriva al 2024 (ultimo monitoraggio pubblicato per sezione)."}

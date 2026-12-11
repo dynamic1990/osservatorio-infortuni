@@ -55,7 +55,7 @@ export function VigilanzaTipologieWidget() {
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
-        <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+        <div style={{ fontSize: "1rem", fontWeight: 700 }}>
           Composizione delle violazioni registrate nell&apos;anno {anno}
         </div>
         <div style={{ display: "flex", gap: "var(--space-1)", flexWrap: "wrap" }}>
@@ -124,10 +124,10 @@ export function VigilanzaTipologieWidget() {
               textAlign: "center",
             }}
           >
-            <div style={{ fontSize: "0.72rem", color: "var(--color-text-muted)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+            <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>
               Totale {anno}
             </div>
-            <div style={{ fontSize: "1.5rem", fontWeight: 800, color: "var(--color-text)" }}>
+            <div style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--color-text)" }}>
               {exactNumber(totale)}
             </div>
           </div>
@@ -142,7 +142,7 @@ export function VigilanzaTipologieWidget() {
                 display: "flex",
                 alignItems: "center",
                 gap: "var(--space-2)",
-                fontSize: "0.84rem",
+                fontSize: "0.9375rem",
                 padding: "6px 10px",
                 borderRadius: "var(--radius-md)",
                 background: "var(--color-surface)",
@@ -158,7 +158,7 @@ export function VigilanzaTipologieWidget() {
                   flexShrink: 0,
                 }}
               />
-              <span style={{ flex: 1, fontWeight: 550, lineHeight: 1.35 }}>{f.nome}</span>
+              <span style={{ flex: 1, fontWeight: 500, lineHeight: 1.35 }}>{f.nome}</span>
               <span style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{exactNumber(f.valore)}</span>
               <span style={{ width: 64, textAlign: "right", color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>
                 {perc(f.valore).toLocaleString("it-IT", { maximumFractionDigits: 1 })}%

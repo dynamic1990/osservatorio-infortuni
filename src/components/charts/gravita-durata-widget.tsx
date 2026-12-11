@@ -90,7 +90,7 @@ export function GravitaDurataWidget() {
           <ComposedChart data={conTotale} margin={{ top: 8, right: 16, bottom: 16, left: 8 }}>
             <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
             <XAxis dataKey="anno" tick={{ fontSize: 12 }} />
-            <YAxis tick={{ fontSize: 11 }} width={64} tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : v)} />
+            <YAxis tick={{ fontSize: 12 }} width={64} tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : v)} />
             <Tooltip
               content={({ active, payload, label }) => (
                 <ChartTooltip
@@ -102,7 +102,7 @@ export function GravitaDurataWidget() {
                 />
               )}
             />
-            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
+            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
             {ordine.map((k, i) => (
               <Bar
                 key={k}

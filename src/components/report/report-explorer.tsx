@@ -118,7 +118,7 @@ export default function ReportExplorer({ reports, latestDate }: ReportExplorerPr
               onClick={() => selectArea("tutti")}
             >
               Tutti
-              <span style={{ marginLeft: 8, opacity: 0.75, fontSize: "0.72rem" }}>{countFor("tutti")}</span>
+              <span style={{ marginLeft: 8, opacity: 0.75, fontSize: "0.8125rem" }}>{countFor("tutti")}</span>
             </button>
             {AREE_IDS.map((a) => (
               <button
@@ -129,7 +129,7 @@ export default function ReportExplorer({ reports, latestDate }: ReportExplorerPr
                 onClick={() => selectArea(a)}
               >
                 {AREE[a].label}
-                <span style={{ marginLeft: 8, opacity: 0.75, fontSize: "0.72rem" }}>{countFor(a)}</span>
+                <span style={{ marginLeft: 8, opacity: 0.75, fontSize: "0.8125rem" }}>{countFor(a)}</span>
               </button>
             ))}
           </div>
@@ -163,7 +163,7 @@ export default function ReportExplorer({ reports, latestDate }: ReportExplorerPr
                 background: "var(--color-raised)",
                 color: "var(--color-text)",
                 padding: "6px 30px 6px 32px",
-                fontSize: "0.84rem",
+                fontSize: "0.9375rem",
                 minHeight: 34,
               }}
             />
@@ -192,7 +192,7 @@ export default function ReportExplorer({ reports, latestDate }: ReportExplorerPr
         </div>
       </section>
 
-      <p role="status" style={{ margin: 0, color: "var(--color-text-muted)", fontSize: "0.82rem" }}>
+      <p role="status" style={{ margin: 0, color: "var(--color-text-muted)", fontSize: "0.875rem" }}>
         {filtered.length} report disponibili
         {area !== "tutti" ? ` · ${AREE[area].label}` : ""}
         {query.trim() ? ` · ricerca «${query.trim()}»` : ""}
@@ -247,13 +247,13 @@ export default function ReportExplorer({ reports, latestDate }: ReportExplorerPr
                   <h2 id={`area-title-${a}`} style={{ margin: 0, fontSize: "1.35rem" }}>
                     {meta.label}
                   </h2>
-                  <p style={{ margin: "2px 0 0", color: "var(--color-text-soft)", fontSize: "0.86rem", lineHeight: 1.5 }}>
+                  <p style={{ margin: "2px 0 0", color: "var(--color-text-soft)", fontSize: "0.9375rem", lineHeight: 1.5 }}>
                     {meta.description}
                   </p>
                 </div>
                 <span
                   className="btn-pill"
-                  style={{ cursor: "default", fontSize: "0.74rem", minHeight: 26, marginLeft: "auto", flexShrink: 0 }}
+                  style={{ cursor: "default", fontSize: "0.8125rem", minHeight: 26, marginLeft: "auto", flexShrink: 0 }}
                 >
                   {areaItems.length} report
                 </span>
@@ -272,7 +272,7 @@ export default function ReportExplorer({ reports, latestDate }: ReportExplorerPr
                       }}
                     >
                       <span className="eyebrow" style={{ margin: 0 }}>{report.name}</span>
-                      <time dateTime={report.isoDate} style={{ color: "var(--color-text-muted)", fontSize: "0.82rem" }}>
+                      <time dateTime={report.isoDate} style={{ color: "var(--color-text-muted)", fontSize: "0.875rem" }}>
                         Pubblicato il {report.date}
                       </time>
                     </div>
@@ -281,7 +281,7 @@ export default function ReportExplorer({ reports, latestDate }: ReportExplorerPr
                         margin: 0,
                         fontSize: "clamp(1.35rem, 3.6vw, 1.85rem)",
                         maxWidth: "28ch",
-                        fontWeight: 650,
+                        fontWeight: 600,
                       }}
                     >
                       <Link href={report.href} style={{ color: "var(--color-text)", textDecoration: "none" }}>
@@ -294,7 +294,7 @@ export default function ReportExplorer({ reports, latestDate }: ReportExplorerPr
                       aria-label="Argomenti del report"
                     >
                       {report.tags.map((tag) => (
-                        <span key={tag} className="btn-pill" style={{ cursor: "default", fontSize: "0.76rem", minHeight: 30 }}>
+                        <span key={tag} className="btn-pill" style={{ cursor: "default", fontSize: "0.875rem", minHeight: 30 }}>
                           {tag}
                         </span>
                       ))}

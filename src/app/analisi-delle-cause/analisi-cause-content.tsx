@@ -160,8 +160,8 @@ function Sezione({
           <div
             style={{
               color: "var(--color-accent)",
-              fontSize: "0.78rem",
-              fontWeight: 650,
+              fontSize: "0.875rem",
+              fontWeight: 600,
               letterSpacing: "0.05em",
               textTransform: "uppercase",
               marginBottom: 4,
@@ -342,8 +342,8 @@ export function AnalisiCauseContent() {
                 style={{
                   background: "var(--color-accent)",
                   color: "var(--color-raised)",
-                  fontSize: "0.72rem",
-                  fontWeight: 750,
+                  fontSize: "0.8125rem",
+                  fontWeight: 700,
                   padding: "2px 8px",
                   borderRadius: "4px",
                   textTransform: "uppercase",
@@ -352,17 +352,17 @@ export function AnalisiCauseContent() {
               >
                 Analisi delle cause
               </span>
-              <span style={{ fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
+              <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
                 Archivio Infor.MO &middot; INAIL &middot; 2010-2024
               </span>
             </div>
-            <h1 style={{ fontSize: "1.85rem", fontWeight: 800, margin: "0 0 var(--space-1)", letterSpacing: "-0.02em" }}>
+            <h1 style={{ fontSize: "1.85rem", fontWeight: 700, margin: "0 0 var(--space-1)", letterSpacing: "-0.02em" }}>
               Analisi delle cause degli infortuni
             </h1>
-            <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "0.95rem", lineHeight: 1.6 }}>
+            <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "1rem", lineHeight: 1.6 }}>
               {DESCRIZIONI[perimetro]}
             </p>
-            <p style={{ color: "var(--color-text-soft)", margin: "var(--space-2) 0 0", fontSize: "0.88rem", lineHeight: 1.6 }}>
+            <p style={{ color: "var(--color-text-soft)", margin: "var(--space-2) 0 0", fontSize: "0.9375rem", lineHeight: 1.6 }}>
               L&apos;archivio Infor.MO non copre tutti gli infortuni mortali e gravi denunciati
               all&apos;INAIL: raccoglie solo i casi indagati e analizzati dai Servizi di
               prevenzione delle ASL. I conteggi di questa pagina vanno quindi letti come
@@ -386,7 +386,7 @@ export function AnalisiCauseContent() {
           <div style={{ display: "grid", gap: 2 }}>
             <div
               style={{
-                fontSize: "0.72rem",
+                fontSize: "0.8125rem",
                 fontWeight: 700,
                 textTransform: "uppercase",
                 letterSpacing: "0.05em",
@@ -400,7 +400,7 @@ export function AnalisiCauseContent() {
           <div style={{ display: "grid", gap: 2 }}>
             <div
               style={{
-                fontSize: "0.72rem",
+                fontSize: "0.8125rem",
                 fontWeight: 700,
                 textTransform: "uppercase",
                 letterSpacing: "0.05em",
@@ -496,11 +496,11 @@ export function AnalisiCauseContent() {
           }}
         >
           <div>
-            <div style={{ color: "var(--color-accent)", fontSize: "0.78rem", fontWeight: 650, letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 4 }}>
+            <div style={{ color: "var(--color-accent)", fontSize: "0.875rem", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 4 }}>
               La dimensione aziendale
             </div>
             <h3 style={{ margin: 0, fontSize: "1.2rem" }}>Analisi per dimensione aziendale</h3>
-            <p style={{ fontSize: "0.9rem", lineHeight: 1.6, color: "var(--color-text-soft)", margin: "var(--space-2) 0 0" }}>
+            <p style={{ fontSize: "0.9375rem", lineHeight: 1.6, color: "var(--color-text-soft)", margin: "var(--space-2) 0 0" }}>
               Microimprese, piccole, medie e grandi aziende hanno profili di rischio diversi.
               Consulta dinamiche e settori per anno, con la variazione rispetto all&apos;anno precedente.
             </p>
@@ -547,15 +547,15 @@ export function AnalisiCauseContent() {
             gap: "var(--space-3)",
           }}
         >
-          <div style={{ fontSize: "0.85rem", lineHeight: 1.5 }}>
+          <div style={{ fontSize: "0.9375rem", lineHeight: 1.5 }}>
             <strong style={{ display: "block", marginBottom: 4 }}>Sesso</strong>
             <InformoCondensed serie={analisiEffettiva.profili.sesso} labelAnno={casiAnno[casiAnno.length - 1]?.anno ?? 2024} />
           </div>
-          <div style={{ fontSize: "0.85rem", lineHeight: 1.5 }}>
+          <div style={{ fontSize: "0.9375rem", lineHeight: 1.5 }}>
             <strong style={{ display: "block", marginBottom: 4 }}>Rapporto di lavoro</strong>
             <InformoCondensed serie={analisiEffettiva.profili.rapportoLavoro} limite={4} labelAnno={casiAnno[casiAnno.length - 1]?.anno ?? 2024} />
           </div>
-          <div style={{ fontSize: "0.85rem", lineHeight: 1.5 }}>
+          <div style={{ fontSize: "0.9375rem", lineHeight: 1.5 }}>
             <strong style={{ display: "block", marginBottom: 4 }}>Sede della lesione</strong>
             <InformoCondensed serie={analisiEffettiva.profili.sedeLesione} limite={4} labelAnno={casiAnno[casiAnno.length - 1]?.anno ?? 2024} />
           </div>
@@ -619,7 +619,7 @@ function InformoCondensed({
   return (
     <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
       {voci.map((v) => (
-        <li key={v.nome} style={{ display: "flex", justifyContent: "space-between", gap: "var(--space-2)", fontSize: "0.82rem" }}>
+        <li key={v.nome} style={{ display: "flex", justifyContent: "space-between", gap: "var(--space-2)", fontSize: "0.875rem" }}>
           <span style={{ color: "var(--color-text-soft)" }}>{v.nome}</span>
           <strong>{v.count}</strong>
         </li>

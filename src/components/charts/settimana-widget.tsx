@@ -121,10 +121,10 @@ export function SettimanaWidget() {
         }}
       >
         <div>
-          <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+          <div style={{ fontSize: "1rem", fontWeight: 700 }}>
             Denunce per giorno della settimana
           </div>
-          <div style={{ fontSize: "0.8rem", color: "var(--color-text-soft)" }}>
+          <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
             Open data INAIL, livello record, 20 regioni · {dati.periodo.da}–{dati.periodo.a}
           </div>
         </div>
@@ -161,7 +161,7 @@ export function SettimanaWidget() {
 
       {/* Selettore anni multiplo */}
       <div style={{ display: "flex", alignItems: "center", gap: "var(--space-1)", flexWrap: "wrap" }}>
-        <span style={{ fontSize: "0.78rem", color: "var(--color-text-soft)", marginRight: 4 }}>
+        <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", marginRight: 4 }}>
           Anni:
         </span>
         {anni.map((a) => {
@@ -199,7 +199,7 @@ export function SettimanaWidget() {
           }}
         >
           <div>
-            <div style={{ fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+            <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
               {TIPO_LABEL[tipo]} · {rif.anno}
             </div>
             <div className="metric-value" style={{ fontSize: "1.9rem", color: ACCENT }}>
@@ -207,7 +207,7 @@ export function SettimanaWidget() {
             </div>
           </div>
           <div>
-            <div style={{ fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+            <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
               Δ vs {rif.anno - 1}
             </div>
             <div style={{ fontSize: "1.15rem", fontWeight: 700 }}>
@@ -218,7 +218,7 @@ export function SettimanaWidget() {
                   {delta > 0 ? "+" : ""}
                   {exactNumber(delta)}
                   {deltaPerc !== null ? (
-                    <span style={{ fontWeight: 550, fontSize: "0.9rem" }}>
+                    <span style={{ fontWeight: 500, fontSize: "0.9375rem" }}>
                       {" "}
                       ({delta > 0 ? "+" : ""}
                       {percent(deltaPerc, 1)})
@@ -229,13 +229,13 @@ export function SettimanaWidget() {
             </div>
           </div>
           <div style={{ flex: 1, minWidth: 220 }}>
-            <div style={{ fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+            <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
               Quota sabato + domenica
             </div>
             <div style={{ fontSize: "1.15rem", fontWeight: 700, color: LINK }}>
               {percent(weekendShare(rif), 1)}
               {prec ? (
-                <span style={{ fontWeight: 550, fontSize: "0.88rem", color: "var(--color-text-soft)" }}>
+                <span style={{ fontWeight: 500, fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>
                   {" "}
                   (era {percent(weekendShare(prec), 1)} nel {prec.anno})
                 </span>
@@ -250,9 +250,9 @@ export function SettimanaWidget() {
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 8, right: 8, bottom: 16, left: 8 }}>
             <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
-            <XAxis dataKey="giorno" tick={{ fontSize: 11 }} />
+            <XAxis dataKey="giorno" tick={{ fontSize: 12 }} />
             <YAxis
-              tick={{ fontSize: 11 }}
+              tick={{ fontSize: 12 }}
               width={54}
               tickFormatter={(v) => fmtAsse(Number(v))}
             />
@@ -300,7 +300,7 @@ export function SettimanaWidget() {
                                   anni.findIndex((a) => a.anno === annoSerie),
                                   anni.length
                                 ),
-                                borderRadius: 2,
+                                borderRadius: "var(--radius-sm)",
                                 flexShrink: 0,
                               }}
                             />
@@ -316,7 +316,7 @@ export function SettimanaWidget() {
                               <span
                                 style={{
                                   color: "var(--color-text-muted)",
-                                  fontWeight: 550,
+                                  fontWeight: 500,
                                 }}
                               >
                                 {" "}
@@ -334,7 +334,7 @@ export function SettimanaWidget() {
             <Legend
               verticalAlign="bottom"
               align="center"
-              wrapperStyle={{ paddingTop: 12, fontSize: "0.8rem" }}
+              wrapperStyle={{ paddingTop: 12, fontSize: "0.875rem" }}
             />
             {anniSel.map((a) => {
               const idx = anni.findIndex((x) => x.anno === a.anno);
@@ -354,11 +354,11 @@ export function SettimanaWidget() {
 
       {/* Equivalente tabellare (RULES.md Regola 6) */}
       <div style={{ overflowX: "auto" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.82rem" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.875rem" }}>
           <caption
             style={{
               textAlign: "left",
-              fontSize: "0.78rem",
+              fontSize: "0.875rem",
               color: "var(--color-text-soft)",
               marginBottom: "var(--space-2)",
             }}
@@ -404,9 +404,9 @@ export function SettimanaWidget() {
                         {quota !== null ? (
                           <div
                             style={{
-                              fontSize: "0.72rem",
+                              fontSize: "0.8125rem",
                               color: "var(--color-text-soft)",
-                              fontWeight: 550,
+                              fontWeight: 500,
                             }}
                           >
                             {percent(quota, 1)}

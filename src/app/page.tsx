@@ -88,7 +88,7 @@ export default function HomePage() {
         <article className="panel" id="mappa-regioni">
           <div className="panel-heading">
             <h2>Infortuni per regione</h2>
-            <span style={{ fontSize: "0.68rem", color: "var(--color-text-muted)", fontWeight: 600 }}>
+            <span style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", fontWeight: 600 }}>
               per 1.000 occupati
             </span>
           </div>

@@ -49,7 +49,7 @@ export default function ReportRelazioneAnnualePage() {
             <div style={{ maxWidth: "62ch" }}>
               <p className="eyebrow" style={{ margin: 0 }}>REPORT · RELAZIONE ANNUALE INAIL</p>
               <h1 style={{ fontSize: "clamp(2rem, 7vw, 3.5rem)", lineHeight: 1.06, margin: "var(--space-2) 0 var(--space-3)" }}>Relazione annuale INAIL 2025: meno morti sul lavoro, boom di malattie professionali</h1>
-              <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.86rem" }}><strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-09-23">23 settembre 2026</time>. Fonte: Relazione annuale INAIL 2025, presentata alla Camera dei deputati il 22 settembre 2026.</p>
+              <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.9375rem" }}><strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-09-23">23 settembre 2026</time>. Fonte: Relazione annuale INAIL 2025, presentata alla Camera dei deputati il 22 settembre 2026.</p>
             </div>
             <InfoModalButton>
               <section className="modal-section">
@@ -73,7 +73,7 @@ export default function ReportRelazioneAnnualePage() {
         </header>
 
         <section aria-labelledby="risposta-diretta" style={{ borderLeft: "4px solid var(--color-accent)", padding: "var(--space-4)", background: "var(--color-accent-soft)" }}>
-          <h2 id="risposta-diretta" style={{ margin: "0 0 var(--space-2)", fontSize: "1.2rem" }}>Quanti morti sul lavoro in Italia nel 2025?</h2>
+          <h2 id="risposta-diretta" style={{ margin: "0 0 var(--space-2)", fontSize: "1.1875rem" }}>Quanti morti sul lavoro in Italia nel 2025?</h2>
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>Nel 2025 le denunce di infortunio con esito mortale sono state <strong>1.198</strong>, in calo del 3,3% rispetto alle 1.239 del 2024: 1.189 lavoratori e 9 studenti. Resta però una media di circa <strong>3 vittime al giorno</strong>.</p>
           <p style={{ margin: "var(--space-4) 0 0", fontSize: "1.05rem", lineHeight: 1.6 }}><strong>Quante denunce?</strong> Le denunce complessive di infortunio sono <strong>600.000</strong>, +1,2% sul 2024. Il dato più eclatante è quello delle <strong>malattie professionali: 98.312 denunce</strong>, +11,3%, il picco più alto degli ultimi 26 anni.</p>
         </section>

@@ -130,14 +130,14 @@ export function HeroCongiunturaleKpi() {
         }}
       >
         <div>
-          <div style={{ fontSize: "0.82rem", color: "var(--color-accent)", fontWeight: 650, letterSpacing: "0.05em", textTransform: "uppercase" }}>
+          <div style={{ fontSize: "0.875rem", color: "var(--color-accent)", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>
             Monitoraggio YTD a pari perimetro
           </div>
           <div style={{ fontSize: "1.15rem", fontWeight: 700 }}>
             Dati da inizio anno (YTD), aggiornati a {etichettaMeseFinale} 2026
           </div>
           {dataEstrazioneFonte() && (
-            <div style={{ fontSize: "0.75rem", color: "var(--color-text-muted)", marginTop: 2 }}>
+            <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 2 }}>
               Fonte INAIL, estrazione di {dataEstrazioneFonte()}
             </div>
           )}
@@ -167,9 +167,9 @@ export function HeroCongiunturaleKpi() {
           <div className="metric-label">{modLabel} · dati YTD</div>
           <div style={{ display: "flex", alignItems: "baseline", gap: "var(--space-2)", marginTop: "var(--space-1)" }}>
             <span className="metric" style={{ fontSize: "1.7rem" }}>{exactNumber(kpiMod.anno2026)}</span>
-            <span style={{ fontSize: "0.88rem", color: "var(--color-text-soft)" }}>nel 2026</span>
+            <span style={{ fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>nel 2026</span>
           </div>
-          <div style={{ fontSize: "0.82rem", marginTop: "var(--space-1)", color: "var(--color-text-soft)" }}>
+          <div style={{ fontSize: "0.875rem", marginTop: "var(--space-1)", color: "var(--color-text-soft)" }}>
             vs {exactNumber(kpiMod.anno2025)} nel 2025 (
             <span
               style={{
@@ -198,9 +198,9 @@ export function HeroCongiunturaleKpi() {
             <span className="metric" style={{ fontSize: "1.7rem", color: "var(--color-accent)" }}>
               {exactNumber(mortali.anno2026)}
             </span>
-            <span style={{ fontSize: "0.88rem", color: "var(--color-text-soft)" }}>nel 2026</span>
+            <span style={{ fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>nel 2026</span>
           </div>
-          <div style={{ fontSize: "0.82rem", marginTop: "var(--space-1)", color: "var(--color-text-soft)" }}>
+          <div style={{ fontSize: "0.875rem", marginTop: "var(--space-1)", color: "var(--color-text-soft)" }}>
             vs {exactNumber(mortali.anno2025)} nel 2025 (
             <span
               style={{
@@ -230,9 +230,9 @@ export function HeroCongiunturaleKpi() {
             <span className="metric" style={{ fontSize: "1.7rem", color: "var(--color-accent)" }}>
               {mediaMortali26.toFixed(2)}
             </span>
-            <span style={{ fontSize: "0.88rem", color: "var(--color-text-soft)" }}>al giorno nel 2026</span>
+            <span style={{ fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>al giorno nel 2026</span>
           </div>
-          <div style={{ fontSize: "0.82rem", marginTop: "var(--space-1)", color: "var(--color-text-soft)" }}>
+          <div style={{ fontSize: "0.875rem", marginTop: "var(--space-1)", color: "var(--color-text-soft)" }}>
             vs {mediaMortali25.toFixed(2)} nel 2025 (
             <span
               style={{
@@ -244,7 +244,7 @@ export function HeroCongiunturaleKpi() {
             </span>
             )
           </div>
-          <div style={{ fontSize: "0.78rem", marginTop: "var(--space-1)", color: "var(--color-text-muted)" }}>
+          <div style={{ fontSize: "0.875rem", marginTop: "var(--space-1)", color: "var(--color-text-muted)" }}>
             {modLabel.toLowerCase()} · {mortali.anno2026} esiti sui giorni effettivi disponibili fino a fine {etichettaMeseFinale} 2026
           </div>
         </div>
@@ -261,9 +261,9 @@ export function HeroCongiunturaleKpi() {
           <div className="metric-label">Incidenza nel periodo</div>
           <div style={{ display: "flex", alignItems: "baseline", gap: "var(--space-2)", marginTop: "var(--space-1)" }}>
             <span className="metric" style={{ fontSize: "1.7rem" }}>{inc26}</span>
-            <span style={{ fontSize: "0.82rem", color: "var(--color-text-soft)" }}>per 1.000 occ.</span>
+            <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>per 1.000 occ.</span>
           </div>
-          <div style={{ fontSize: "0.82rem", marginTop: "var(--space-1)", color: "var(--color-text-soft)" }}>
+          <div style={{ fontSize: "0.875rem", marginTop: "var(--space-1)", color: "var(--color-text-soft)" }}>
             vs {inc25} nel 2025 (
             <span style={{ fontWeight: 700, color: Number(deltaInc) > 0 ? "var(--color-accent)" : "var(--color-success)" }}>
               {Number(deltaInc) > 0 ? `+${deltaInc}` : deltaInc} per mille
@@ -284,9 +284,9 @@ export function HeroCongiunturaleKpi() {
           <div className="metric-label">Base Occupati (Denominatore)</div>
           <div style={{ display: "flex", alignItems: "baseline", gap: "var(--space-2)", marginTop: "var(--space-1)" }}>
             <span className="metric" style={{ fontSize: "1.7rem" }}>{occMln}M</span>
-            <span style={{ fontSize: "0.82rem", color: "var(--color-text-soft)" }}>occupati 15-64</span>
+            <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>occupati 15-64</span>
           </div>
-          <div style={{ fontSize: "0.78rem", marginTop: "var(--space-1)", color: "var(--color-text-soft)" }}>
+          <div style={{ fontSize: "0.875rem", marginTop: "var(--space-1)", color: "var(--color-text-soft)" }}>
             Fonte: <strong>Eurostat lfst_r_lfe2emp / ISTAT RCFL</strong>
           </div>
         </div>
@@ -294,7 +294,7 @@ export function HeroCongiunturaleKpi() {
 
       {/* Grafico a barre mensile a confronto 2025 vs 2026 */}
       <div style={{ marginTop: "var(--space-2)" }}>
-        <div style={{ fontSize: "0.9rem", fontWeight: 650, marginBottom: "var(--space-2)" }}>
+        <div style={{ fontSize: "0.9375rem", fontWeight: 600, marginBottom: "var(--space-2)" }}>
           Andamento mensile dei dati YTD fino a {etichettaMeseFinale} ({modLabel.toLowerCase()})
         </div>
         <div style={{ width: "100%", height: 244 }}>
@@ -302,14 +302,14 @@ export function HeroCongiunturaleKpi() {
             <BarChart data={chartData} margin={{ top: 8, right: 12, bottom: 16, left: -10 }}>
               <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
               <XAxis dataKey="mese" tick={{ fontSize: 12 }} />
-              <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => compactNumber(v)} width={50} />
+              <YAxis tick={{ fontSize: 12 }} tickFormatter={(v) => compactNumber(v)} width={50} />
               <Tooltip
                 formatter={(val: unknown, name: unknown) => [
                   `${exactNumber(Number(val))} casi`,
                   `Anno ${String(name)}`,
                 ]}
               />
-              <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
+              <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
               <Bar dataKey="2025" name="Dati YTD 2025" fill={PALETTE[5]} isAnimationActive={false} radius={[2, 2, 0, 0]} />
               <Bar dataKey="2026" name="Dati YTD 2026" fill={MODAL_COLORS.lavoro} isAnimationActive={false} radius={[2, 2, 0, 0]} />
             </BarChart>

@@ -49,7 +49,7 @@ export function VigilanzaViolazioniWidget() {
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
-        <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>{v.nome}</div>
+        <div style={{ fontSize: "1rem", fontWeight: 700 }}>{v.nome}</div>
         <div style={{ display: "flex", gap: "var(--space-1)" }}>
           {(Object.keys(VISTE) as Vista[]).map((k) => (
             <button
@@ -68,12 +68,12 @@ export function VigilanzaViolazioniWidget() {
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chartData} margin={{ top: 18, right: 8, bottom: 16, left: 4 }} barCategoryGap="22%">
             <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
-            <XAxis dataKey="anno" tick={{ fontSize: 11 }} />
-            <YAxis tick={{ fontSize: 11 }} width={54} tickFormatter={formatEtichetta} />
+            <XAxis dataKey="anno" tick={{ fontSize: 12 }} />
+            <YAxis tick={{ fontSize: 12 }} width={54} tickFormatter={formatEtichetta} />
             <Tooltip formatter={(val, name) => [exactNumber(Number(val ?? 0)), String(name)]} cursor={{ fill: "rgba(0,0,0,0.04)" }} />
-            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
+            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
             <Bar dataKey="valore" name={v.nome} fill={v.colore} radius={[3, 3, 0, 0]} maxBarSize={64} isAnimationActive={false}>
-              <LabelList dataKey="valore" position="top" formatter={formatEtichetta} style={{ fontSize: 10, fill: AXIS }} />
+              <LabelList dataKey="valore" position="top" formatter={formatEtichetta} style={{ fontSize: 11, fill: AXIS }} />
             </Bar>
           </BarChart>
         </ResponsiveContainer>

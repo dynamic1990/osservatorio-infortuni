@@ -91,7 +91,7 @@ export default function ReportItinerePage() {
             <div style={{ maxWidth: "62ch" }}>
               <p className="eyebrow" style={{ margin: 0 }}>REPORT · INFORTUNI IN ITINERE</p>
               <h1 style={{ fontSize: "clamp(2rem, 7vw, 3.5rem)", lineHeight: 1.06, margin: "var(--space-2) 0 var(--space-3)" }}>Infortunio in itinere: cos&apos;è, quando è riconosciuto, quanti casi in Italia</h1>
-              <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.86rem" }}>
+              <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.9375rem" }}>
                 <strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-12-10">10 dicembre 2026</time>. Fonte: INAIL, dati consolidati 2021-2025 e dati congiunturali provvisori gennaio-ottobre 2026.
               </p>
             </div>
@@ -118,7 +118,7 @@ export default function ReportItinerePage() {
         </header>
 
         <section aria-labelledby="risposta-diretta" style={{ borderLeft: "4px solid var(--color-accent)", padding: "var(--space-4)", background: "var(--color-accent-soft)" }}>
-          <h2 id="risposta-diretta" style={{ margin: "0 0 var(--space-2)", fontSize: "1.2rem" }}>Cos&apos;è l&apos;infortunio in itinere e quanti casi ci sono?</h2>
+          <h2 id="risposta-diretta" style={{ margin: "0 0 var(--space-2)", fontSize: "1.1875rem" }}>Cos&apos;è l&apos;infortunio in itinere e quanti casi ci sono?</h2>
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>
             L&apos;<strong>infortunio in itinere</strong> è l&apos;infortunio che accade nel percorso tra casa e luogo di lavoro, o negli spostamenti connessi al lavoro nei limiti previsti dalla legge. È tutelato dall&apos;INAIL come infortunio sul lavoro. Nel <strong>2025</strong> le denunce in itinere sono state <strong>106.581</strong>, il 17,7% del totale: in costante crescita da anni.
           </p>
@@ -156,8 +156,8 @@ export default function ReportItinerePage() {
             Le denunce in itinere crescono ogni anno dal 2021: da 84.895 a 106.581 nel 2025, <strong>+25,5% in quattro anni</strong>. La crescita è più marcata nel biennio 2021-2022 (+12,5%), poi prosegue a ritmo più contenuto ma senza inversioni. Nel frattempo la quota sul totale delle denunce è salita dal 15,0% al 17,7%: l&apos;itinere pesa sempre di più sul complesso degli infortuni.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Denunce in itinere per anno, dati INAIL consolidati. Quota = peso sul totale delle denunce di quell&apos;anno.</caption>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "1rem" }}>
+              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.875rem", marginBottom: "var(--space-2)" }}>Denunce in itinere per anno, dati INAIL consolidati. Quota = peso sul totale delle denunce di quell&apos;anno.</caption>
               <thead>
                 <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
                   <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Anno</th>
@@ -180,7 +180,7 @@ export default function ReportItinerePage() {
               </tbody>
             </table>
           </div>
-          <p style={{ color: "var(--color-text-muted)", fontSize: "0.86rem", margin: 0 }}>
+          <p style={{ color: "var(--color-text-muted)", fontSize: "0.9375rem", margin: 0 }}>
             Fonte: INAIL, serie storica consolidata. Il dato congiunturale gennaio-ottobre 2026 (88.439 denunce in itinere, +5,53%, e 272 esiti mortali, +13,8%) è aggiornato nel <Link href="/report/infortuni-1-semestre-2026">report sugli infortuni 2026</Link>.
           </p>
         </Section>
@@ -190,8 +190,8 @@ export default function ReportItinerePage() {
             La Lombardia è la regione con il maggior numero di denunce in itinere: 21.402 nel 2025, circa un quinto del totale nazionale. Seguono Emilia-Romagna, Veneto e Lazio, tutte sopra le 11.000. La classifica riflette in parte la dimensione occupazionale dei territori; per confronti corretti tra regioni di diversa dimensione serve il tasso di incidenza (denunce per occupati), disponibile nella sezione <Link href="/">infortuni</Link>.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Top 10 regioni per denunce in itinere nel 2025, dati INAIL consolidati. Le prime cinque regioni coprono il 62% del totale nazionale.</caption>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "1rem" }}>
+              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.875rem", marginBottom: "var(--space-2)" }}>Top 10 regioni per denunce in itinere nel 2025, dati INAIL consolidati. Le prime cinque regioni coprono il 62% del totale nazionale.</caption>
               <thead>
                 <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
                   <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>#</th>

@@ -52,7 +52,7 @@ export function TrendDoppiaScalaWidget() {
           gap: "var(--space-2)",
         }}
       >
-        <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+        <div style={{ fontSize: "1rem", fontWeight: 700 }}>
           Volumi assoluti e Tasso di Incidenza normalizzato (2020 – 2025)
         </div>
         <FiltroModalita value={modalita} onChange={setModalita} size="sm" />
@@ -69,7 +69,7 @@ export function TrendDoppiaScalaWidget() {
             <YAxis
               yAxisId="left"
               orientation="left"
-              tick={{ fontSize: 11 }}
+              tick={{ fontSize: 12 }}
               tickFormatter={(v) => compactNumber(v)}
               width={55}
             />
@@ -78,7 +78,7 @@ export function TrendDoppiaScalaWidget() {
             <YAxis
               yAxisId="right"
               orientation="right"
-              tick={{ fontSize: 11 }}
+              tick={{ fontSize: 12 }}
               tickFormatter={(v) => `${v}‰`}
               domain={["auto", "auto"]}
               width={45}
@@ -116,7 +116,7 @@ export function TrendDoppiaScalaWidget() {
               }}
             />
 
-            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
+            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
 
             {/* Barra volume (scala sinistra) */}
             <Bar

@@ -37,7 +37,7 @@ export function ItalyMap({ regions, onSelect, selected, title }: ItalyMapProps) 
 
   return (
     <div>
-      {title && <h3 style={{ fontSize: "1rem", margin: "0 0 var(--space-2)" }}>{title}</h3>}
+      {title && <h3 style={{ fontSize: "1.0625rem", margin: "0 0 var(--space-2)" }}>{title}</h3>}
       <svg
         viewBox={italy.viewBox}
         role="img"
@@ -67,7 +67,7 @@ export function ItalyMap({ regions, onSelect, selected, title }: ItalyMapProps) 
           );
         })}
       </svg>
-      <div style={{ fontSize: "0.82rem", color: "var(--color-text-soft)", textAlign: "center", marginTop: "var(--space-2)" }}>
+      <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", textAlign: "center", marginTop: "var(--space-2)" }}>
         {hoverCode ? (
           <>
             <strong>{regioneName(hoverCode)}</strong>

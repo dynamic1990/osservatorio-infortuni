@@ -55,11 +55,14 @@ export function FiltroPerimetroDenuncia({ value, onChange, size = "md" }: Props)
     background: "var(--color-raised)",
   };
 
+  // Attivo: tinta tenue con bordo accento, coerente con .btn-pill.active.
+  // Il nero pieno faceva sembrare ogni filtro un avviso.
   const stile = (attivo: boolean): CSSProperties => ({
     ...base,
-    background: attivo ? "var(--color-text)" : "var(--color-raised)",
-    color: attivo ? "#ffffff" : "var(--color-text-soft)",
-    borderColor: attivo ? "var(--color-text)" : "var(--color-border)",
+    background: attivo ? "var(--color-accent-soft)" : "var(--color-raised)",
+    color: attivo ? "var(--color-accent-strong)" : "var(--color-text-soft)",
+    borderColor: attivo ? "var(--color-accent)" : "var(--color-border)",
+    fontWeight: attivo ? 700 : 600,
   });
 
   return (
@@ -84,7 +87,7 @@ export function FiltroPerimetroDenuncia({ value, onChange, size = "md" }: Props)
         {value.comunicazioni ? "✓ " : ""}Comunicazioni (fino a 3 gg)
       </button>
       {nienteAttivo ? (
-        <span style={{ fontSize: "0.72rem", color: "var(--color-accent)" }}>
+        <span style={{ fontSize: "0.8125rem", color: "var(--color-accent)" }}>
           seleziona almeno un perimetro
         </span>
       ) : null}

@@ -91,7 +91,7 @@ export default function ReportMalattieProfessionaliPage() {
             <div style={{ maxWidth: "62ch" }}>
               <p className="eyebrow" style={{ margin: 0 }}>REPORT · MALATTIE PROFESSIONALI</p>
               <h1 style={{ fontSize: "clamp(2rem, 7vw, 3.5rem)", lineHeight: 1.06, margin: "var(--space-2) 0 var(--space-3)" }}>Malattie professionali più denunciate in Italia</h1>
-              <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.86rem" }}>
+              <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.9375rem" }}>
                 <strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-12-10">10 dicembre 2026</time>. Fonte: INAIL, dati consolidati 2021-2025 e dati congiunturali provvisori gennaio-ottobre 2026.
               </p>
             </div>
@@ -118,7 +118,7 @@ export default function ReportMalattieProfessionaliPage() {
         </header>
 
         <section aria-labelledby="risposta-diretta" style={{ borderLeft: "4px solid var(--color-accent)", padding: "var(--space-4)", background: "var(--color-accent-soft)" }}>
-          <h2 id="risposta-diretta" style={{ margin: "0 0 var(--space-2)", fontSize: "1.2rem" }}>Quali sono le malattie professionali più denunciate in Italia?</h2>
+          <h2 id="risposta-diretta" style={{ margin: "0 0 var(--space-2)", fontSize: "1.1875rem" }}>Quali sono le malattie professionali più denunciate in Italia?</h2>
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>
             Nel <strong>2025</strong> le denunce di malattia professionale in Italia sono state <strong>98.312</strong>: il numero più alto degli ultimi 26 anni, <strong>+11,3%</strong> sul 2024. Le patologie più denunciate sono quelle da <strong>sovraccarico biomeccanico</strong>: ernie e discopatie del rachide (23,6%), patologie della spalla (19,9%) e tunnel carpale (9,9%).
           </p>
@@ -144,8 +144,8 @@ export default function ReportMalattieProfessionaliPage() {
             Le denunce di malattia professionale crescono ogni anno dal 2021: da 55.198 a 98.312 nel 2025, <strong>+78% in quattro anni</strong>. Il balzo più forte è nel biennio 2023-2024 (+19,7% e +21,7%), mentre nel 2025 la crescita rallenta ma resta a doppia cifra (+11,3%). Il dato 2025 è il più alto dal 1999: mai così tante denunce negli ultimi 26 anni.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Denunce di malattia professionale per anno, dati INAIL. Il dato 2025 (98.312) è il record degli ultimi 26 anni.</caption>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "1rem" }}>
+              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.875rem", marginBottom: "var(--space-2)" }}>Denunce di malattia professionale per anno, dati INAIL. Il dato 2025 (98.312) è il record degli ultimi 26 anni.</caption>
               <thead>
                 <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
                   <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Anno</th>
@@ -164,7 +164,7 @@ export default function ReportMalattieProfessionaliPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ color: "var(--color-text-muted)", fontSize: "0.86rem", margin: 0 }}>
+          <p style={{ color: "var(--color-text-muted)", fontSize: "0.9375rem", margin: 0 }}>
             Fonte: INAIL, denunce ricostruite da esiti di istruttoria (riconosciute + rigettate + in istruttoria). Il quadro completo dei dati è nella sezione <Link href="/malattie-professionali">malattie professionali</Link>.
           </p>
         </Section>
@@ -174,8 +174,8 @@ export default function ReportMalattieProfessionaliPage() {
             Le prime tre patologie sono tutte da <strong>sovraccarico biomeccanico</strong> e insieme coprono il <strong>53,4%</strong> delle denunce: ernie e discopatie del rachide, patologie della spalla e sindromi canalicolari come il tunnel carpale. Sono le malattie legate a movimenti ripetuti, sollevamento di carichi e posture, tipiche di manifattura, logistica, edilizia e agricoltura.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Patologie più denunciate nel periodo osservato (gennaio-ottobre 2025 e 2026), raggruppamento clinico ICD-10. Quota = casi sul totale di 175.888.</caption>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "1rem" }}>
+              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.875rem", marginBottom: "var(--space-2)" }}>Patologie più denunciate nel periodo osservato (gennaio-ottobre 2025 e 2026), raggruppamento clinico ICD-10. Quota = casi sul totale di 175.888.</caption>
               <thead>
                 <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
                   <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Patologia</th>
@@ -215,8 +215,8 @@ export default function ReportMalattieProfessionaliPage() {
             Le malattie professionali uccidono più degli infortuni, ma in silenzio: nel quinquennio 2021-2025 i decessi per malattia professionale riconosciuta sono stati <strong>4.853</strong>, con un trend in calo (da 1.134 nel 2021 a 722 nel 2025). Tra questi, <strong>silicosi e asbestosi</strong> restano una presenza costante: 860 decessi nel quinquennio, ultimo retaggio dell&apos;esposizione all&apos;amianto, con latenze che possono superare i 30 anni.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Decessi per malattia professionale riconosciuta, 2021-2025. Silicosi/asbestosi incluse nel totale.</caption>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "1rem" }}>
+              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.875rem", marginBottom: "var(--space-2)" }}>Decessi per malattia professionale riconosciuta, 2021-2025. Silicosi/asbestosi incluse nel totale.</caption>
               <thead>
                 <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
                   <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Anno</th>

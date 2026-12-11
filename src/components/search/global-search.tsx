@@ -318,7 +318,7 @@ export function GlobalSearch() {
               <p style={{ margin: "0 0 4px", fontWeight: 600, color: "var(--color-text)" }}>
                 Nessun risultato trovato
               </p>
-              <p style={{ margin: 0, fontSize: "0.85rem" }}>
+              <p style={{ margin: 0, fontSize: "0.9375rem" }}>
                 Prova con un&apos;altra parola chiave: ad esempio &quot;vigilanza&quot;, &quot;malattie&quot;,
                 &quot;bandi&quot;, &quot;caduta dall&apos;alto&quot;.
               </p>
@@ -370,10 +370,10 @@ export function GlobalSearch() {
                         }}
                       />
                       <span style={{ minWidth: 0, display: "grid", gap: 2 }}>
-                        <span style={{ fontWeight: 650, lineHeight: 1.35 }}>
+                        <span style={{ fontWeight: 600, lineHeight: 1.35 }}>
                           <Evidenzia testo={n.titolo} query={query} />
                         </span>
-                        <span style={{ fontSize: "0.78rem", opacity: 0.72 }}>
+                        <span style={{ fontSize: "0.875rem", opacity: 0.72 }}>
                           Cronaca · {categoriaLabel(n.categoria)}{luogo ? ` · ${luogo}` : ""} ·{" "}
                           {n.fonte} · {dataBreve(n.data)}
                         </span>
@@ -410,10 +410,10 @@ export function GlobalSearch() {
                       }}
                     />
                     <span style={{ minWidth: 0, display: "grid", gap: 2 }}>
-                      <span style={{ fontWeight: 650, lineHeight: 1.35 }}>
+                      <span style={{ fontWeight: 600, lineHeight: 1.35 }}>
                         <Evidenzia testo={entry.title} query={query} />
                       </span>
-                      <span style={{ fontSize: "0.78rem", opacity: 0.72 }}>
+                      <span style={{ fontSize: "0.875rem", opacity: 0.72 }}>
                         {ETICHETTE_TIPO[entry.type]} · <Evidenzia testo={metaRiga(entry)} query={query} />
                       </span>
                     </span>
@@ -433,7 +433,7 @@ export function GlobalSearch() {
             alignItems: "center",
             borderTop: "1px solid var(--color-divider)",
             padding: "8px var(--space-4)",
-            fontSize: "0.74rem",
+            fontSize: "0.8125rem",
             color: "var(--color-text-muted)",
           }}
         >

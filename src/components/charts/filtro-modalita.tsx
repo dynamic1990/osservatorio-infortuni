@@ -41,12 +41,19 @@ export function FiltroModalita({ value, onChange, size = "md" }: Props) {
     background: "var(--color-raised)",
   };
 
+  // Il canale attivo resta riconoscibile dal colore del bordo e del testo,
+  // ma senza riempimento pieno: due pillole saturi accanto ai filtri tenui
+  // sbilanciavano la riga. La mappa colore -> canale resta quella di prima.
   const stile = (attivo: boolean, colore: string): CSSProperties => ({
     ...base,
-    background: attivo ? colore : "var(--color-raised)",
-    color: attivo ? "#ffffff" : "var(--color-text-soft)",
+    background: attivo
+      ? colore === MODAL_COLORS.itinere
+        ? "var(--color-secondary-light)"
+        : "var(--color-accent-soft)"
+      : "var(--color-raised)",
+    color: attivo ? colore : "var(--color-text-soft)",
     borderColor: attivo ? colore : "var(--color-border)",
-    boxShadow: attivo ? "none" : "none",
+    fontWeight: attivo ? 700 : 600,
   });
 
   return (
@@ -68,7 +75,7 @@ export function FiltroModalita({ value, onChange, size = "md" }: Props) {
         {value.itinere ? "✓ " : ""}In itinere
       </button>
       {nienteAttivo ? (
-        <span style={{ fontSize: "0.72rem", color: "var(--color-accent)" }}>
+        <span style={{ fontSize: "0.8125rem", color: "var(--color-accent)" }}>
           seleziona almeno una modalità
         </span>
       ) : null}

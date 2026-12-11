@@ -12,7 +12,7 @@ export function QuotaGenere({
   compact?: boolean;
 }) {
   const tot = maschi + femmine;
-  if (tot <= 0) return <span style={{ fontSize: "0.78rem", color: "var(--color-text-muted)" }}>Genere n.d.</span>;
+  if (tot <= 0) return <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Genere n.d.</span>;
   const pM = Math.round((maschi / tot) * 100);
   const pF = 100 - pM;
 
