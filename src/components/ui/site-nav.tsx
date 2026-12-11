@@ -4,11 +4,12 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, CircleDollarSign, Cross, ExternalLink, FileText, Home, Landmark, Menu, Newspaper, Search, UserSearch, Workflow, X } from "lucide-react";
+import { BookOpen, CircleDollarSign, Compass, Cross, ExternalLink, FileText, Home, Landmark, Menu, Newspaper, Search, UserSearch, Workflow, X } from "lucide-react";
 import { GitHubIcon } from "./social-icons";
 
 const VOCI = [
   { href: "/", label: "Quadro generale", icon: Home, group: "Esplora" },
+  { href: "/temi", label: "Temi", icon: Compass, group: "Esplora" },
   { href: "/cronaca-infortuni", label: "Cronaca di infortuni", icon: Newspaper, group: "Esplora" },
   { href: "/analisi-delle-cause", label: "Analisi delle cause", icon: Workflow, group: "Esplora" },
   { href: "/malattie-professionali", label: "Malattie professionali", icon: Cross, group: "Esplora" },
@@ -131,7 +132,9 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
           aria-label="Navigazione principale"
           className="nav-desktop"
           style={{
-            display: "flex",
+            // Niente display inline: la visibilità la decide .nav-desktop in CSS,
+            // altrimenti un display:flex qui sovrascrive il nascondiglio mobile
+            // e la nav finisce schiacciata dentro la barra a 390px.
             alignItems: "center",
             gap: 2,
             flex: 1,
@@ -140,7 +143,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
             overflow: "hidden",
           }}
         >
-          {VOCI.slice(0, 5).map((v) => (
+          {VOCI.slice(0, 6).map((v) => (
             <Link
               key={v.href}
               href={v.href}

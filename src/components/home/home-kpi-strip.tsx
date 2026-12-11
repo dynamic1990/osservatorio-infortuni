@@ -125,7 +125,7 @@ export function HomeKpiStrip() {
           I numeri principali{" "}
           <small>(ultimo anno consolidato: {ultimo.anno})</small>
         </h2>
-        <a href="#serie-storica">Vai al quadro completo &rarr;</a>
+        <a href="/temi/andamento">Vai al quadro completo &rarr;</a>
       </div>
 
       <div className="kpi-grid">

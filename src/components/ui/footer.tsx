@@ -10,6 +10,7 @@ const COLONNE: { titolo: string; link: { href: string; label: string }[] }[] = [
     titolo: "Esplora",
     link: [
       { href: "/", label: "Quadro generale" },
+      { href: "/temi", label: "Esplora per temi" },
       { href: "/cronaca-infortuni", label: "Cronaca di infortuni" },
       { href: "/analisi-delle-cause", label: "Analisi delle cause" },
       { href: "/malattie-professionali", label: "Malattie professionali" },

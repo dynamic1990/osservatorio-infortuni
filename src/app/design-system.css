@@ -1192,9 +1192,10 @@ h3 {
   justify-content: space-around;
   gap: 15px;
   min-height: 210px;
-  max-height: 230px;
   flex-wrap: nowrap;
-  overflow: hidden;
+  /* Niente max-height né overflow: la didascalia sotto la mappa veniva
+     tagliata a metà dal ritaglio del contenitore. */
+  overflow: visible;
 }
 
 /* La mappa non deve dettare l'altezza del pannello */
@@ -1597,4 +1598,406 @@ h3 {
   text-align: center;
   margin: 6px 0 0;
   line-height: 1.4;
+}
+
+/* ============================================================
+   Pagine tematiche (/temi)
+   Il tema è una pagina, non un blocco della home: hero ridotta che
+   orienta, riga di KPI di apertura (anno corrente vs precedente), poi
+   i pannelli con i grafici. Stessa geometria della home, meno peso.
+   ============================================================ */
+
+.theme-hero {
+  margin-top: 12px;
+  background: linear-gradient(110deg, var(--color-deep) 0%, #0b3454 62%, #174d72 100%);
+  border-radius: var(--radius-lg);
+  color: #ffffff;
+  padding: 34px 4% 30px;
+  isolation: isolate;
+}
+
+.theme-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  margin-bottom: 14px;
+}
+
+.theme-back:hover {
+  color: #ffffff;
+}
+
+.theme-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9dc0d8;
+  margin-bottom: 10px;
+}
+
+.theme-title {
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  margin: 0 0 12px;
+  color: #ffffff;
+}
+
+.theme-title em {
+  font-style: normal;
+  color: #ff7b72;
+}
+
+.theme-desc {
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: #dbe7f1;
+  max-width: 72ch;
+  margin: 0;
+}
+
+.theme-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.theme-kpi {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.theme-kpi-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #a9c6dc;
+  line-height: 1.35;
+}
+
+.theme-kpi strong {
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-kpi-note {
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: #b9cfdf;
+}
+
+.theme-kpi-note.is-up {
+  color: #ffb0a8;
+}
+
+.theme-kpi-note.is-down {
+  color: #93e0bd;
+}
+
+@media (max-width: 900px) {
+  .theme-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .theme-hero {
+    padding: 26px 18px 24px;
+  }
+  .theme-kpi-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .theme-kpi strong {
+    font-size: 1.18rem;
+  }
+}
+
+/* Pannelli dei temi: card che contengono uno o più widget */
+.tema-panel {
+  background: var(--color-raised);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 20px 22px;
+  margin-top: 16px;
+  min-width: 0;
+}
+
+.tema-panel-head {
+  margin-bottom: 14px;
+}
+
+.tema-panel-head h2 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-primary);
+  margin: 0 0 5px;
+}
+
+.tema-panel-head p {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--color-text-soft);
+  margin: 0;
+  max-width: 82ch;
+}
+
+@media (max-width: 640px) {
+  .tema-panel {
+    padding: 16px 13px;
+    border-radius: 16px;
+  }
+  .tema-panel-head h2 {
+    font-size: 1rem;
+  }
+  .tema-panel-head p {
+    font-size: 0.78rem;
+  }
+}
+
+/* Indice dei temi: card cliccabili con numeri calcolati */
+.temi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 860px) {
+  .temi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tema-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--color-raised);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 22px 22px 18px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tema-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.tema-eyebrow {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.tema-title {
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-primary);
+  line-height: 1.25;
+  padding-right: 30px;
+}
+
+.tema-desc {
+  font-size: 0.83rem;
+  line-height: 1.58;
+  color: var(--color-text-soft);
+  margin-bottom: 6px;
+}
+
+.tema-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-divider);
+}
+
+.tema-numbers > span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.tema-numbers strong {
+  font-size: 1.06rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tema-numbers small {
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+
+.tema-arrow {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+/* Rimando a una pagina correlata */
+.tema-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-decoration: none;
+  color: inherit;
+  margin-top: 4px;
+}
+
+.tema-cta:hover {
+  border-color: var(--color-secondary);
+  background: var(--color-secondary-light);
+}
+
+.tema-cta strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.tema-cta small {
+  display: block;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+  margin-top: 2px;
+}
+
+/* Rimando ai temi in home: una fascia, non una card con dodici grafici */
+.home-themes-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  background: var(--color-deep);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  margin-top: 16px;
+}
+
+.home-themes-cta h2 {
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 4px 0 6px;
+  color: #ffffff;
+}
+
+.home-themes-cta p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #c9dde9;
+  margin: 0;
+  max-width: 62ch;
+}
+
+.home-themes-eyebrow {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8fb4cd;
+}
+
+.home-themes-cta .btn-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.home-themes-cta .btn-pill:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .home-themes-cta {
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+  .home-themes-cta h2 {
+    font-size: 1.1rem;
+  }
+}
+
+/* Header mobile: la marca non deve mai sbordare dalla barra.
+   A 390px il logo a 28px più il testo a 0.95rem superano la larghezza utile:
+   il testo si riduce e, se serve, si tronca con i puntini invece di uscire. */
+@media (max-width: 430px) {
+  .site-header {
+    padding: 0 12px !important;
+    gap: 8px !important;
+  }
+  /* La marca resta intera: si riduce il corpo, non si tronca il nome. */
+  .site-header a[href="/"] {
+    font-size: 0.76rem !important;
+    gap: 6px !important;
+  }
+  .site-header img {
+    height: 22px !important;
+  }
+}
+
+/* Riga fonte dei KPI: un URL o un elenco lungo non deve sfondare la card */
+.kpi-fonte {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.kpi-card strong {
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }

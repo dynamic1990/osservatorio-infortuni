@@ -53,6 +53,25 @@ const PAGINE: SearchEntry[] = [
   },
   {
     type: "pagina",
+    title: "Esplora per temi",
+    description:
+      "I dati sugli infortuni letti per tema: andamento nel tempo, territori, comparti produttivi, persone coinvolte, gravità delle lesioni e confronto europeo. Ogni tema ha i suoi indicatori di apertura e i suoi grafici.",
+    href: "/temi",
+    keywords: [
+      "temi",
+      "esplora",
+      "per tema",
+      "andamento",
+      "territori",
+      "comparti",
+      "persone",
+      "gravità",
+      "europa",
+      "navigazione",
+    ],
+  },
+  {
+    type: "pagina",
     title: "Cronaca di infortuni",
     description:
       "Rassegna stampa automatica degli infortuni gravi e mortali sul lavoro in Italia: archivio a 365 giorni, KPI di periodo, mappa regionale e timeline filtrabile per categoria, regione e parole chiave.",
@@ -281,72 +300,72 @@ const GRAFICI: SearchEntry[] = [
     title: "Serie Storica (2014 – 2025)",
     description:
       "Dodici anni di denunce INAIL e casi mortali confrontati con gli occupati ISTAT/Eurostat, dal picco COVID del 2020 al consolidamento post-pandemia.",
-    href: "/#serie-storica",
+    href: "/temi/andamento#serie-storica",
     keywords: ["serie storica", "storico", "andamento", "trend", "dodici anni", "evoluzione", "occupati"],
-    meta: "Quadro generale",
+    meta: "Temi",
   },
   {
     type: "grafico",
     title: "Evoluzione Temporale e Tasso di Incidenza (2020 – 2025)",
     description:
       "L'evoluzione degli infortuni con il tasso di incidenza normalizzato sugli occupati.",
-    href: "/#evoluzione-incidenza",
+    href: "/temi/andamento#evoluzione-incidenza",
     keywords: ["incidenza", "evoluzione", "tasso", "indice", "normalizzato", "occupati"],
-    meta: "Quadro generale",
+    meta: "Temi",
   },
   {
     type: "grafico",
     title: "Mappa Territoriale e Ranking Regionale: Tasso di Incidenza e Gravità",
     description:
       "La mappa del rischio per regione con incidenza e gravità normalizzate sugli occupati, per confrontare territori di dimensioni diverse.",
-    href: "/#mappa-regioni",
+    href: "/temi/territori#mappa-regioni",
     keywords: ["mappa", "regioni", "ranking", "incidenza", "gravità", "territoriale", "rischio", "ranking regionale"],
-    meta: "Quadro generale",
+    meta: "Temi",
   },
   {
     type: "grafico",
     title: "Macro-aree: il rischio per ripartizione geografica",
     description:
       "Il confronto per ripartizione geografica: Nord-Ovest, Nord-Est, Centro, Sud e Isole.",
-    href: "/#macro-aree",
+    href: "/temi/territori#macro-aree",
     keywords: ["macroaree", "macro-aree", "nord", "sud", "centro", "isole", "ripartizione geografica"],
-    meta: "Quadro generale",
+    meta: "Temi",
   },
   {
     type: "grafico",
     title: "Comparti Produttivi e Attività Economiche (Classificazione ATECO)",
     description:
       "Il rischio per comparto produttivo e attività economica secondo la classificazione ATECO.",
-    href: "/#comparti-ateco",
+    href: "/temi/comparti#comparti-ateco",
     keywords: ["ateco", "comparti", "settori", "attività economiche", "industria", "edilizia", "agricoltura", "manifattura"],
-    meta: "Quadro generale",
+    meta: "Temi",
   },
   {
     type: "grafico",
     title: "Distribuzione Demografica: Genere e Fasce d'Età",
     description:
       "Chi sono i lavoratori coinvolti negli infortuni: distribuzione per sesso e classi di età.",
-    href: "/#distribuzione-demografica",
+    href: "/temi/persone#distribuzione-demografica",
     keywords: ["genere", "età", "fasce", "demografia", "sesso", "uomini", "donne", "giovani", "anziani", "classi"],
-    meta: "Quadro generale",
+    meta: "Temi",
   },
   {
     type: "grafico",
     title: "Analisi di Gravità del Danno e Durata dell'Inabilità Temporanea",
     description:
       "La gravità media del danno e la durata dell'inabilità temporanea per evento.",
-    href: "/#gravita-inabilita",
+    href: "/temi/gravita#gravita-inabilita",
     keywords: ["gravità", "danno", "inabilità", "durata", "giorni", "assenze", "indennizzo"],
-    meta: "Quadro generale",
+    meta: "Temi",
   },
   {
     type: "grafico",
     title: "Benchmark Internazionale: il confronto con l'Europa",
     description:
       "Il confronto degli infortuni sul lavoro con i paesi europei, dai dati Eurostat ESAW.",
-    href: "/#benchmark-europa",
+    href: "/temi/europa",
     keywords: ["eurostat", "europa", "benchmark", "internazionale", "confronto", "esaw", "paesi"],
-    meta: "Quadro generale",
+    meta: "Temi",
   },
   {
     type: "grafico",

@@ -81,7 +81,7 @@ export function HomeRegionPanel() {
                 <b>{r.indice.toFixed(2).replace(".", ",")}</b>
               </div>
             ))}
-            <a href="#mappa-regioni">Esplora la mappa &rarr;</a>
+            <a href="/temi/territori">Esplora la mappa &rarr;</a>
           </>
         )}
       </div>
