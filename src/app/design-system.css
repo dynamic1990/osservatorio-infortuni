@@ -1939,3 +1939,23 @@ h3 {
   color: var(--color-text-muted);
   margin-right: 2px;
 }
+
+/* Ricerca su mobile: il placeholder del mockup non entra in 390px.
+   Si riduce il corpo e il padding invece di troncare la frase a metà. */
+@media (max-width: 520px) {
+  .hero-search {
+    padding: 4px 4px 4px 12px;
+    gap: 8px;
+  }
+  .hero-search input {
+    font-size: 0.78rem;
+    padding: 7px 0;
+  }
+  .hero-search button {
+    width: 30px;
+    height: 30px;
+  }
+  .theme-search {
+    max-width: 100%;
+  }
+}

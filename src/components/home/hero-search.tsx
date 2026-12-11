@@ -24,7 +24,7 @@ export function HeroSearch({ compatta = false }: { compatta?: boolean }) {
       <input
         type="search"
         name="q"
-        placeholder={compatta ? "Cerca nel sito" : "Cerca un dato, un settore, una regione..."}
+        placeholder={compatta ? "Cerca nel sito" : "Cerca un dato, un settore, una regione"}
         aria-label="Cerca nel sito"
       />
       <button type="submit" aria-label="Avvia la ricerca">
