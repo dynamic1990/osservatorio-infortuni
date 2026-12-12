@@ -13,7 +13,7 @@ import {
   CartesianGrid,
 } from "recharts";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
-import { compactNumber, exactNumber } from "@/lib/format";
+import { compactNumber, exactNumber, decimale } from "@/lib/format";
 import { GRID, PALETTE } from "@/lib/palette";
 import { FiltroModalita, type ModalitaState } from "./filtro-modalita";
 import { SelettoreAnno } from "./selettore-anno";
@@ -144,7 +144,7 @@ export function DemografiaAnnualeWidget() {
                         <div className="tooltip-title">{p.name} ({anno})</div>
                         <div className="tooltip-row">
                           <span>Infortuni:</span>
-                          <strong>{exactNumber(p.casi)} ({p.quota.toFixed(1)}%)</strong>
+                          <strong>{exactNumber(p.casi)} ({decimale(p.quota, 1)}%)</strong>
                         </div>
                         <div className="tooltip-row">
                           <span>Esiti mortali:</span>
@@ -169,7 +169,7 @@ export function DemografiaAnnualeWidget() {
               <div key={g.key} style={{ flex: 1, padding: "6px 10px", background: "var(--color-raised)", borderRadius: 4, borderLeft: `3px solid ${g.fill}` }}>
                 <div style={{ fontWeight: 600 }}>{g.name}</div>
                 <div style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--color-text)" }}>
-                  {exactNumber(g.casi)} <span style={{ fontSize: "0.875rem", fontWeight: 500 }}>({g.quota.toFixed(1)}%)</span>
+                  {exactNumber(g.casi)} <span style={{ fontSize: "0.875rem", fontWeight: 500 }}>({decimale(g.quota, 1)}%)</span>
                 </div>
                 <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginTop: 2 }}>
                   {g.mortali} decessi
@@ -210,7 +210,7 @@ export function DemografiaAnnualeWidget() {
                         <div className="tooltip-title">Età {label} anni ({anno})</div>
                         <div className="tooltip-row">
                           <span>Infortuni:</span>
-                          <strong>{exactNumber(p.casi)} ({p.quota.toFixed(1)}%)</strong>
+                          <strong>{exactNumber(p.casi)} ({decimale(p.quota, 1)}%)</strong>
                         </div>
                         <div className="tooltip-row">
                           <span>Esiti mortali:</span>

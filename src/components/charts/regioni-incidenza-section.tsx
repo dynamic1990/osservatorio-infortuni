@@ -18,7 +18,7 @@ import { getMultidimensionaleData, RegioneAnnualData } from "@/lib/multidimensio
 import { regioneName } from "@/lib/labels";
 import { getTemporale } from "@/lib/temporale";
 import { MAP_ID_REGIONE } from "@/lib/regioni-map";
-import { compactNumber, exactNumber } from "@/lib/format";
+import { compactNumber, exactNumber, tasso, decimale } from "@/lib/format";
 import { ACCENT, GRID, MAP_EMPTY, PALETTE, RISK_SCALE, AXIS } from "@/lib/palette";
 import { FiltroModalita, type ModalitaState } from "@/components/charts/filtro-modalita";
 import { FiltroPerimetroDenuncia, type PerimetroDenunciaState } from "@/components/charts/filtro-perimetro-denuncia";
@@ -542,12 +542,12 @@ export function RegioniIncidenzaSection() {
                 <div>
                   <div style={{ fontSize: "0.8125rem", color: "var(--color-text-soft)", textTransform: "uppercase" }}>Tasso Incidenza</div>
                   <div style={{ fontSize: "1.25rem", fontWeight: 600, color: "var(--color-accent)" }}>
-                    {activeRegData.indiceIncidenza}‰
+                    {tasso(activeRegData.indiceIncidenza)}‰
                   </div>
                   <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>
                     {activeRegData.indiceIncidenza > annoData.indiceIncidenza
-                      ? `+${(activeRegData.indiceIncidenza - annoData.indiceIncidenza).toFixed(2)} vs media naz.`
-                      : `${(activeRegData.indiceIncidenza - annoData.indiceIncidenza).toFixed(2)} vs media naz.`}
+                      ? `+${decimale(activeRegData.indiceIncidenza - annoData.indiceIncidenza, 2)} vs media naz.`
+                      : `${decimale(activeRegData.indiceIncidenza - annoData.indiceIncidenza, 2)} vs media naz.`}
                   </div>
                 </div>
 
@@ -647,12 +647,12 @@ export function RegioniIncidenzaSection() {
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-2)", fontSize: "0.875rem" }}>
                     <div style={{ background: "var(--color-surface)", padding: "4px 8px", borderRadius: "4px" }}>
                       <strong>P.A. Bolzano / Bozen:</strong><br />
-                      Incidenza: <strong>{provDetails.bolzano.indiceIncidenza}‰</strong> ({exactNumber(provDetails.bolzano.totale)} casi su {compactNumber(provDetails.bolzano.occupati)} occ.)<br />
+                      Incidenza: <strong>{tasso(provDetails.bolzano.indiceIncidenza)}‰</strong> ({exactNumber(provDetails.bolzano.totale)} casi su {compactNumber(provDetails.bolzano.occupati)} occ.)<br />
                       Giornate perse: {compactNumber(provDetails.bolzano.giorni)} (media {provDetails.bolzano.durataMedia} gg)
                     </div>
                     <div style={{ background: "var(--color-surface)", padding: "4px 8px", borderRadius: "4px" }}>
                       <strong>P.A. Trento:</strong><br />
-                      Incidenza: <strong>{provDetails.trento.indiceIncidenza}‰</strong> ({exactNumber(provDetails.trento.totale)} casi su {compactNumber(provDetails.trento.occupati)} occ.)<br />
+                      Incidenza: <strong>{tasso(provDetails.trento.indiceIncidenza)}‰</strong> ({exactNumber(provDetails.trento.totale)} casi su {compactNumber(provDetails.trento.occupati)} occ.)<br />
                       Giornate perse: {compactNumber(provDetails.trento.giorni)} (media {provDetails.trento.durataMedia} gg)
                     </div>
                   </div>
@@ -740,7 +740,7 @@ export function RegioniIncidenzaSection() {
                             <div className="tooltip-title">{p.name} ({anno})</div>
                             <div className="tooltip-row">
                               <span>Tasso di Incidenza:</span>
-                              <strong>{p.indiceIncidenza} per 1.000 occ.</strong>
+                              <strong>{tasso(p.indiceIncidenza)} per 1.000 occ.</strong>
                             </div>
                             <div className="tooltip-row">
                               <span>Letalità:</span>

@@ -21,6 +21,39 @@ export function percent(value?: number | string | null, digits = 1): string {
   return `${(num * 100).toLocaleString("it-IT", { maximumFractionDigits: digits })}%`;
 }
 
+/**
+ * Tasso per 1.000 abitanti/occupati, con decimali fissi e virgola italiana.
+ *
+ * Perche' serve: i valori arrivano gia' arrotondati a due decimali dal
+ * dataset, ma JavaScript li stampa come `47.9` e `35.87`, cioe' con il punto
+ * e con un numero diverso di decimali nella stessa lista. Su una pagina in
+ * italiano il punto e' un separatore delle migliaia: `47.9` si legge
+ * quarantasettemilanovecento. Con questa funzione: `47,90` e `35,87`.
+ */
+export function tasso(valore?: number | string | null, cifre = 2): string {
+  if (valore === undefined || valore === null || valore === "") return "0,00";
+  const num = Number(valore);
+  if (isNaN(num)) return "0,00";
+  return num.toLocaleString("it-IT", {
+    minimumFractionDigits: cifre,
+    maximumFractionDigits: cifre,
+  });
+}
+
+/**
+ * Numero con decimali fissi e virgola italiana, per i casi in cui serve
+ * mostrare il valore con una precisione dichiarata (quote, delta, medie).
+ * `tasso` e questa condividono la regola: mai il punto decimale in pagina.
+ */
+export function decimale(n: number | string | null | undefined, cifre = 1): string {
+  const num = Number(n);
+  if (!Number.isFinite(num)) return (0).toFixed(cifre).replace(".", ",");
+  return num.toLocaleString("it-IT", {
+    minimumFractionDigits: cifre,
+    maximumFractionDigits: cifre,
+  });
+}
+
 export function monthName(mese: number): string {
   const nomi = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
   return nomi[mese - 1] || `m${mese}`;

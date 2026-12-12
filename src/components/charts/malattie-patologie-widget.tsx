@@ -3,7 +3,7 @@
 import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState, useRef } from "react";
 import { getMalattieProfessionaliData } from "@/lib/malattie-professionali";
-import { exactNumber } from "@/lib/format";
+import { exactNumber, decimale } from "@/lib/format";
 import { PALETTE } from "@/lib/palette";
 import { QuotaGenere } from "@/components/charts/quota-genere";
 
@@ -32,7 +32,7 @@ export function MalattiePatologieWidget() {
     righe.push({ label: "Denunce gen-ott", valore: `${exactNumber(c.anno2025)} (2025) · ${exactNumber(c.anno2026)} (2026)` });
     righe.push({
       label: "Variazione vs gen-ott 2025",
-      valore: `${delta >= 0 ? "+" : ""}${exactNumber(delta)} (${deltaPerc !== null ? (deltaPerc >= 0 ? "+" : "") + deltaPerc.toFixed(1) + "%" : "n.d."})`,
+      valore: `${delta >= 0 ? "+" : ""}${exactNumber(delta)} (${deltaPerc !== null ? (deltaPerc >= 0 ? "+" : "") + decimale(deltaPerc, 1) + "%" : "n.d."})`,
     });
     righe.push({ label: "Quota sul totale", valore: `${(c.quota ?? 0).toLocaleString("it-IT", { maximumFractionDigits: 1 })}%` });
     righe.push({ label: "Codici ICD-10 più frequenti", valore: c.topCodici.map((t) => `${t.codice} (${exactNumber(t.casi)})`).join(" · ") || "n.d." });
@@ -94,7 +94,7 @@ export function MalattiePatologieWidget() {
                     padding: "2px 8px",
                   }}
                 >
-                  {deltaPos ? "+" : ""}{exactNumber(Math.abs(delta))} ({deltaPerc !== null ? (deltaPos ? "+" : "") + deltaPerc.toFixed(1) + "%" : "n.d."})
+                  {deltaPos ? "+" : ""}{exactNumber(Math.abs(delta))} ({deltaPerc !== null ? (deltaPos ? "+" : "") + decimale(deltaPerc, 1) + "%" : "n.d."})
                 </span>
                 <span className="pat-freccia" style={{ fontSize: "0.75rem", color: "var(--color-text-soft)", transform: isOpen ? "rotate(180deg)" : "none", transition: "transform 0.15s ease", flexShrink: 0 }} aria-hidden="true">▾</span>
               </button>

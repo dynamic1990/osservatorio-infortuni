@@ -3,7 +3,7 @@
 import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState, useRef } from "react";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
-import { compactNumber, exactNumber } from "@/lib/format";
+import { compactNumber, exactNumber, tasso, decimale } from "@/lib/format";
 import { ACCENT, RISK_SCALE } from "@/lib/palette";
 import { FiltroModalita, ModalitaState } from "./filtro-modalita";
 import { SelettoreAnno } from "./selettore-anno";
@@ -186,13 +186,13 @@ export function AtecoSettoriWidget() {
     // dataset si ferma a casi/lavoro/itinere/mortali, e stampare il campo
     // mancante produceva "undefined per 1.000 occupati".
     if (p.indiceIncidenza !== undefined && p.indiceIncidenza !== null) {
-      righe.push({ label: "Incidenza", valore: `${p.indiceIncidenza} per 1.000 occupati` });
+      righe.push({ label: "Incidenza", valore: `${tasso(p.indiceIncidenza)} per 1.000 occupati` });
     }
     if (p.indiceGravita !== undefined && p.indiceGravita !== null) {
       righe.push({ label: "Giornate perse / 1.000 occupati", valore: `${p.indiceGravita} gg` });
     }
     if (p.quota !== undefined && p.quota !== null) {
-      righe.push({ label: "Quota sul totale", valore: `${p.quota.toFixed(1)}%` });
+      righe.push({ label: "Quota sul totale", valore: `${decimale(p.quota, 1)}%` });
     }
     if (p.occupati !== undefined && p.occupati > 0) {
       righe.push({ label: "Occupati di comparto", valore: exactNumber(p.occupati) });
@@ -388,7 +388,7 @@ export function AtecoSettoriWidget() {
                   {item.nome}
                 </span>
                 <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: "0.9375rem", whiteSpace: "nowrap" }}>
-                  {item.indiceIncidenza}‰
+                  {tasso(item.indiceIncidenza)}‰
                 </span>
                 <span
                   style={{

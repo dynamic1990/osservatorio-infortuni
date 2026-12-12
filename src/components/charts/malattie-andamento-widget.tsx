@@ -14,13 +14,14 @@ import {
   LabelList,
 } from "recharts";
 import { getMalattieProfessionaliData } from "@/lib/malattie-professionali";
-import { exactNumber } from "@/lib/format";
+import { exactNumber, decimale } from "@/lib/format";
 import { ACCENT, AXIS, GRID, PALETTE } from "@/lib/palette";
 
 const formatEtichetta = (v: unknown): string => {
   const n = Number(v ?? 0);
   if (Number.isNaN(n)) return "";
-  return n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
+  // Asse del grafico: anche qui la virgola, non "1.5k".
+  return n >= 1000 ? `${decimale(n / 1000, 1)}k` : String(n);
 };
 
 type Vista = "totale" | "maschi" | "femmine";

@@ -13,7 +13,7 @@ import {
 } from "recharts";
 import { getCongiunturaleData } from "@/lib/multidimensionale";
 import metaRaw from "@/data/generated/inail-infortuni-serie.meta.json";
-import { compactNumber, exactNumber } from "@/lib/format";
+import { compactNumber, exactNumber, decimale } from "@/lib/format";
 import { GRID, MODAL_COLORS, PALETTE } from "@/lib/palette";
 import { FiltroModalita, type ModalitaState } from "@/components/charts/filtro-modalita";
 
@@ -226,19 +226,19 @@ export function HeroCongiunturaleKpi() {
           <div className="metric-label">Media YTD morti sul lavoro al giorno</div>
           <div style={{ display: "flex", alignItems: "baseline", gap: "var(--space-2)", marginTop: "var(--space-1)" }}>
             <span className="metric" style={{ fontSize: "1.7rem", color: "var(--color-accent)" }}>
-              {mediaMortali26.toFixed(2)}
+              {decimale(mediaMortali26, 2)}
             </span>
             <span style={{ fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>al giorno nel 2026</span>
           </div>
           <div style={{ fontSize: "0.875rem", marginTop: "var(--space-1)", color: "var(--color-text-soft)" }}>
-            vs {mediaMortali25.toFixed(2)} nel 2025 (
+            vs {decimale(mediaMortali25, 2)} nel 2025 (
             <span
               style={{
                 fontWeight: 600,
                 color: deltaMedia <= 0 ? "var(--color-success)" : "var(--color-accent)",
               }}
             >
-              {deltaMedia > 0 ? `+${deltaMedia.toFixed(2)}` : deltaMedia.toFixed(2)} al giorno
+              {deltaMedia > 0 ? `+${decimale(deltaMedia, 2)}` : decimale(deltaMedia, 2)} al giorno
             </span>
             )
           </div>

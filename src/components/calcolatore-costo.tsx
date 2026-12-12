@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { regioneName } from "@/lib/labels";
+import { decimale } from "@/lib/format";
 import { SANZIONI_81_08, OSCILLAZIONE_PREMIO, tassoPerMillePerAteco, costoAssenzaInail } from "@/lib/costo-infortunio";
 
 // Conversione RAL mensile -> retribuzione media giornaliera. Convenzione standard:
@@ -403,7 +404,7 @@ export function CalcolatoreCosto() {
     {fatturato > 0 && (
       <Step num="10" title="Contesto dimensionale" desc="Quanto pesa l'evento per una micro o piccola impresa (ISTAT/Sistan 2024).">
         <p style={{ margin: "0 0 var(--space-2)", fontSize: "0.9375rem" }}>
-          In Italia il 76,5% delle imprese ha fino a 5 occupati e il 92,3% fino a 15 (ISTAT/Sistan): sono le micro e piccole imprese dove ogni assenza pesa doppio. Nel tuo caso, lo scenario probabile vale <strong>{((result.probabile / fatturato) * 100).toFixed(1)}% del fatturato annuo</strong> ({euro.format(result.probabile)} su {euro.format(fatturato)}): per una micro-impresa significa mesi di margine assorbiti da un singolo evento.
+          In Italia il 76,5% delle imprese ha fino a 5 occupati e il 92,3% fino a 15 (ISTAT/Sistan): sono le micro e piccole imprese dove ogni assenza pesa doppio. Nel tuo caso, lo scenario probabile vale <strong>{decimale((result.probabile / fatturato) * 100, 1)}% del fatturato annuo</strong> ({euro.format(result.probabile)} su {euro.format(fatturato)}): per una micro-impresa significa mesi di margine assorbiti da un singolo evento.
         </p>
         <p className="source-note" style={{ margin: 0 }}>Confronto dimensionale indicativo: il fatturato è un input tuo; la distribuzione per classe di addetti è ISTAT/Sistan (struttura produttiva). Non è un dato INAIL.</p>
       </Step>
@@ -418,7 +419,7 @@ export function CalcolatoreCosto() {
           ["Costo totale stimato", euro.format(result.probabile)],
           ["Costo medio per infortunio", euro.format(result.nLavoratori > 0 ? result.probabile / result.nLavoratori : 0)],
           ["Costo per giorno di assenza", euro.format(result.giorniTotali > 0 ? result.assenza / result.giorniTotali : 0)],
-          ["Incidenza sul fatturato", `${fatturato > 0 ? `${((result.probabile / fatturato) * 100).toFixed(2)}%` : "n.d."}`],
+          ["Incidenza sul fatturato", `${fatturato > 0 ? `${decimale((result.probabile / fatturato) * 100, 2)}%` : "n.d."}`],
           ["Vs media nazionale INAIL", `${result.nLavoratori > 0 ? `${result.probabile / result.nLavoratori >= MEDIA_INAIL_INFORTUNIO ? "+" : ""}${Math.round((result.probabile / result.nLavoratori) / MEDIA_INAIL_INFORTUNIO * 100 - 100)}%` : "n.d."}`],
           ["Indennità INAIL (assenza)", euro.format(Math.round(result.indennitaInailTotale))],
           ["Costo assenza a carico azienda", euro.format(Math.round(result.assenza))],
