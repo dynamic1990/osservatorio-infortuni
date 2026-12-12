@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import { ThemeHero } from "@/components/temi/theme-hero";
@@ -25,6 +26,10 @@ export const metadata: Metadata = {
 interface Tema {
   href: string;
   eyebrow: string;
+  /** Colore della serie a cui il tema appartiene. Deve stare in PALETTE
+      (src/lib/palette.ts) e superare 4,5:1 su bianco: un'etichetta colorata
+      che non si legge e' peggio di una grigia. */
+  colore: string;
   titolo: string;
   descrizione: string;
   numeri: { valore: string; etichetta: string }[];
@@ -34,6 +39,7 @@ const TEMI: Tema[] = [
   {
     href: "/temi/andamento",
     eyebrow: "Tempo",
+    colore: "#1b5162",
     titolo: "Come cambiano gli infortuni",
     descrizione:
       "Dodici anni di denunce e di casi mortali, con il tasso di incidenza calcolato sugli occupati. Serve a separare il fenomeno dall'andamento dell'occupazione: più denunce possono voler dire più lavoro, non più rischio.",
@@ -45,6 +51,7 @@ const TEMI: Tema[] = [
   {
     href: "/temi/territori",
     eyebrow: "Geografia",
+    colore: "#2f6f9e",
     titolo: "Dove il rischio è più alto",
     descrizione:
       "Mappa e classifica regionale, macro-aree ISTAT, e i motivi per cui una graduatoria territoriale va letta con cautela. La quota di denunce senza settore attribuito cambia molto da regione a regione.",
@@ -56,6 +63,7 @@ const TEMI: Tema[] = [
   {
     href: "/temi/comparti",
     eyebrow: "Economia",
+    colore: "#8a5c14",
     titolo: "Quali lavori fanno male",
     descrizione:
       "Incidenza e giornate perse per sezione ATECO, con il dettaglio per divisione e le cause ricorrenti nei casi Infor.MO. Il denominatore è diverso per ogni settore: gli occupati del settore, non quelli nazionali.",
@@ -67,6 +75,7 @@ const TEMI: Tema[] = [
   {
     href: "/temi/persone",
     eyebrow: "Chi",
+    colore: "#5b4b8a",
     titolo: "Chi si infortuna",
     descrizione:
       "Genere, età, gestione assicurativa e tipo di indennizzo. Il profilo cambia molto tra chi ha meno di sei mesi di esperienza e chi lavora da vent'anni.",
@@ -78,6 +87,7 @@ const TEMI: Tema[] = [
   {
     href: "/temi/gravita",
     eyebrow: "Conseguenze",
+    colore: "#bd2b26",
     titolo: "Quanto pesa un infortunio",
     descrizione:
       "Grado di menomazione, durata dell'inabilità, stagionalità e giorni della settimana. Tre giorni di assenza e una rendita al 16% occupano la stessa riga in un database. Per chi le subisce non sono la stessa cosa.",
@@ -89,6 +99,7 @@ const TEMI: Tema[] = [
   {
     href: "/temi/europa",
     eyebrow: "Confronto",
+    colore: "#00875c",
     titolo: "L'Italia in Europa",
     descrizione:
       "Il tasso standardizzato Eurostat (ESAW) mette i paesi sullo stesso denominatore demografico. Senza, il confronto internazionale misura soprattutto differenze nelle regole di denuncia.",
@@ -116,7 +127,12 @@ export default function TemiPage() {
 
       <nav className="temi-grid" aria-label="Temi di esplorazione">
         {TEMI.map((t) => (
-          <Link key={t.href} href={t.href} className="tema-card">
+          <Link
+            key={t.href}
+            href={t.href}
+            className="tema-card"
+            style={{ "--tema-colore": t.colore } as CSSProperties}
+          >
             <span className="tema-eyebrow">{t.eyebrow}</span>
             <span className="tema-title">{t.titolo}</span>
             <span className="tema-desc">{t.descrizione}</span>

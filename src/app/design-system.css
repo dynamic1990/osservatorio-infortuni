@@ -1948,9 +1948,22 @@ b {
 }
 
 .tema-card:hover {
-  border-color: var(--color-accent-line);
+  border-color: var(--tema-colore, var(--color-accent-line));
   transform: translateY(-2px);
   box-shadow: none;
+}
+
+/* Filetto in alto: da' identita' alla card senza colorarla tutta. Una card
+   a fondo colorato diventa un poster, e sei poster affiancati si annullano
+   a vicenda. Il filetto si legge come segnalibro: stesso colore, stessa
+   posizione, un tema per volta. */
+.tema-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--tema-colore, var(--color-accent));
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
 
 .tema-eyebrow {
@@ -1958,7 +1971,9 @@ b {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  /* Il colore arriva dal tema. Il peso resta 700 perche' e' una
+     micro-etichetta, l'unico posto dove il sistema lo ammette. */
+  color: var(--tema-colore, var(--color-accent));
 }
 
 .tema-title {
@@ -2018,8 +2033,10 @@ b {
   width: 26px;
   height: 26px;
   border-radius: 999px;
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
+  /* La freccia prende il tema: la card resta bianca, il segnale e' il
+     filetto piu' la freccia. Su hover si riempie, come un bottone. */
+  background: color-mix(in srgb, var(--tema-colore, var(--color-accent)) 10%, transparent);
+  color: var(--tema-colore, var(--color-accent));
 }
 
 /* Rimando a una pagina correlata */
