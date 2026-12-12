@@ -2683,7 +2683,20 @@ code {
 .page-hero h1,
 .theme-title,
 .report-hero h1,
-.answer-box h2 {
+.answer-box h2,
+.theme-hero h1,
+.report-hero ~ * h1 {
+  text-wrap: balance;
+}
+
+/* Paragrafi brevi (2-5 righi): qui `pretty` non basta, perche' evita solo
+   la parola singola e lascia comunque un ultimo rigo pieno al 15-20%.
+   `balance` distribuisce i righi in modo uniforme. Il browser lo applica
+   solo fino a 6 righi, poi lo ignora: nessun effetto sui testi lunghi. */
+.answer-box p,
+.brief li,
+.report-meta p,
+.page-kpi-note {
   text-wrap: balance;
 }
 
