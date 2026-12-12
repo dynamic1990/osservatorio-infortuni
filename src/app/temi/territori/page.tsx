@@ -29,7 +29,7 @@ export default function TerritoriTema() {
             è più <em>alto</em>
           </>
         }
-        descrizione="Lombardia, Veneto ed Emilia-Romagna hanno i numeri assoluti più grandi perché sono le regioni con più occupati. Il confronto territoriale ha senso solo sul tasso: infortuni ogni 1.000 occupati, con il denominatore Eurostat dichiarato."
+        descrizione="Lombardia, Veneto ed Emilia-Romagna hanno i numeri assoluti più grandi perché sono le regioni con più occupati. Per confrontarle serve il tasso: infortuni ogni 1.000 occupati, con il denominatore Eurostat dichiarato."
         kpi={[
           {
             etichetta: `Indice nazionale ${territorio.anno}`,

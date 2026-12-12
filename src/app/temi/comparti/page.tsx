@@ -26,7 +26,7 @@ export default function CompartiTema() {
             fanno <em>male</em>
           </>
         }
-        descrizione="Non tutti i settori pesano allo stesso modo. Acqua e rifiuti, trasporti ed edilizia hanno tassi di incidenza che il manifatturiero non ha. Il denominatore è diverso per ogni sezione: gli occupati del settore, non quelli nazionali."
+        descrizione="Acqua e rifiuti, trasporti ed edilizia hanno tassi di incidenza che il manifatturiero non ha. Il denominatore è diverso per ogni sezione: gli occupati del settore, non quelli nazionali."
         kpi={[
           {
             etichetta: "Incidenza più alta",
@@ -50,7 +50,7 @@ export default function CompartiTema() {
         <div className="tema-panel-head">
           <h2>Comparti produttivi e attività economiche</h2>
           <p>
-            Sezioni ATECO A–U ordinate per incidenza. Apri un settore per vedere il trend 2020-2025 e
+            Sezioni ATECO dalla A alla U, ordinate per incidenza. Apri un settore per vedere il trend 2020-2025 e
             il dettaglio per divisione economica a due cifre.
           </p>
         </div>

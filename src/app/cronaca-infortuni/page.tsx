@@ -19,9 +19,9 @@ export default function CronacaInfortuniPage() {
         titolo="Cronaca di infortuni"
         lede={
           <>
-            Gli infortuni gravi e mortali sul lavoro raccontati dalla cronaca italiana, giorno per
-            giorno. Una rassegna automatica interroga le testate nazionali e locali, filtra i fatti
-            pertinenti e li ordina in una timeline.
+            Gli infortuni gravi e mortali raccontati dai giornali italiani, giorno per giorno.
+            Una rassegna automatica legge le testate nazionali e locali, scarta gli articoli che
+            non riguardano il lavoro e mette in ordine i fatti rimasti.
           </>
         }
         meta={

@@ -90,13 +90,13 @@ export default function ReportVigilanzaPage() {
               <p className="eyebrow" style={{ margin: 0 }}>REPORT · VIGILANZA SUL LAVORO</p>
               <h1>Vigilanza sul lavoro in Italia: ispezioni, lavoro nero e violazioni</h1>
               <p className="report-meta">
-                <strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-10-17">17 ottobre 2026</time>. Fonte: INL — Rapporti annuali sull&apos;attività di vigilanza.
+                <strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-10-17">17 ottobre 2026</time>. Fonte: INL, Rapporti annuali sull&apos;attività di vigilanza.
               </p>
             </div>
             <InfoModalButton>
               <section className="modal-section">
                 <h3 className="modal-section-title">1. Fonti dei dati</h3>
-                <p className="modal-text">INL — Rapporti annuali sull&apos;attività di vigilanza in materia di lavoro e previdenziale (Ispettorato nazionale del lavoro, con INPS e INAIL) e Monitoraggi periodici dei provvedimenti di sospensione. Periodo 2021-2025.</p>
+                <p className="modal-text">INL, Rapporti annuali sull&apos;attività di vigilanza in materia di lavoro e previdenziale (Ispettorato nazionale del lavoro, con INPS e INAIL) e Monitoraggi periodici dei provvedimenti di sospensione. Periodo 2021-2025.</p>
               </section>
               <section className="modal-section">
                 <h3 className="modal-section-title">2. Metodo e perimetro</h3>
@@ -272,7 +272,7 @@ export default function ReportVigilanzaPage() {
           ))}
         </section>
 
-        <p className="source-note">Fonte: INL — Rapporti annuali sull&apos;attività di vigilanza e Monitoraggi periodici dei provvedimenti di sospensione, 2021-2025. Ultimo aggiornamento: 17 ottobre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto; la pagina Fonti contiene la metodologia completa.</p>
+        <p className="source-note">Fonte: INL, Rapporti annuali sull&apos;attività di vigilanza e Monitoraggi periodici dei provvedimenti di sospensione, 2021-2025. Ultimo aggiornamento: 17 ottobre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto; la pagina Fonti contiene la metodologia completa.</p>
       </article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     </main>

@@ -18,7 +18,7 @@ export const revalidate = 86_400;
 export const metadata: Metadata = {
   title: "Esplora per temi | Osservatorio Infortuni sul Lavoro",
   description:
-    "I dati sugli infortuni sul lavoro letti per tema: andamento nel tempo, territori, comparti produttivi, persone coinvolte, gravità delle lesioni, confronto europeo e cronaca. Ogni tema ha i suoi numeri di apertura e i suoi grafici, senza doverli cercare in una pagina unica.",
+    "Gli infortuni sul lavoro letti per tema: andamento nel tempo, territori, comparti produttivi, persone coinvolte, gravità delle lesioni e confronto europeo. Ogni tema ha i propri indicatori di apertura e i propri grafici.",
   alternates: { canonical: "/temi" },
 };
 
@@ -36,7 +36,7 @@ const TEMI: Tema[] = [
     eyebrow: "Tempo",
     titolo: "Come cambiano gli infortuni",
     descrizione:
-      "Dodici anni di denunce e di casi mortali, con il tasso di incidenza normalizzato sugli occupati. La domanda è una sola: il fenomeno sta crescendo o calando, al netto di quanta gente lavora.",
+      "Dodici anni di denunce e di casi mortali, con il tasso di incidenza calcolato sugli occupati. Serve a separare il fenomeno dall'andamento dell'occupazione: più denunce possono voler dire più lavoro, non più rischio.",
     numeri: [
       { valore: mille(andamento.casi), etichetta: `denunce ${ANNO_CORRENTE}` },
       { valore: mille(andamento.mortali), etichetta: `casi mortali ${ANNO_CORRENTE}` },
@@ -47,7 +47,7 @@ const TEMI: Tema[] = [
     eyebrow: "Geografia",
     titolo: "Dove il rischio è più alto",
     descrizione:
-      "Mappa e classifica regionale, macro-aree ISTAT e i limiti che rendono una graduatoria territoriale meno ovvia di quanto sembri. Il numero grezzo dice poco: conta il rapporto con chi lavora.",
+      "Mappa e classifica regionale, macro-aree ISTAT, e i motivi per cui una graduatoria territoriale va letta con cautela. La quota di denunce senza settore attribuito cambia molto da regione a regione.",
     numeri: [
       { valore: decimale(territorio.indiceNazionale, 1), etichetta: `infortuni ogni 1.000 occupati (${territorio.anno})` },
       { valore: territorio.nomeMax, etichetta: "regione con l'incidenza più alta" },
@@ -58,7 +58,7 @@ const TEMI: Tema[] = [
     eyebrow: "Economia",
     titolo: "Quali lavori fanno male",
     descrizione:
-      "Incidenza e giornate perse per sezione ATECO, dal dettaglio per divisione alle cause ricorrenti nei casi Infor.MO. Edilizia, trasporti, agricoltura: dove il rischio è strutturale e non casuale.",
+      "Incidenza e giornate perse per sezione ATECO, con il dettaglio per divisione e le cause ricorrenti nei casi Infor.MO. Il denominatore è diverso per ogni settore: gli occupati del settore, non quelli nazionali.",
     numeri: [
       { valore: decimale(settoriTema.indiceMax.indiceIncidenza, 1), etichetta: `${settoriTema.indiceMax.nome}, ogni 1.000 occupati` },
       { valore: `${decimale(settoriTema.quotaSenzaSettore, 1)}%`, etichetta: "denunce senza settore attribuito" },
@@ -69,7 +69,7 @@ const TEMI: Tema[] = [
     eyebrow: "Chi",
     titolo: "Chi si infortuna",
     descrizione:
-      "Genere, età, gestione assicurativa e tipo di indennizzo. E la coda grave del fenomeno: le menomazioni che diventano rendita, non solo giorni di assenza.",
+      "Genere, età, gestione assicurativa e tipo di indennizzo. Il profilo cambia molto tra chi ha meno di sei mesi di esperienza e chi lavora da vent'anni.",
     numeri: [
       { valore: `${decimale(persone.quotaMaschi ?? 0, 1)}%`, etichetta: "dei casi riguarda uomini" },
       { valore: mille(persone.rendita), etichetta: `rendite dirette (${persone.anno})` },
@@ -80,7 +80,7 @@ const TEMI: Tema[] = [
     eyebrow: "Conseguenze",
     titolo: "Quanto pesa un infortunio",
     descrizione:
-      "Grado di menomazione, durata dell'inabilità, stagionalità e giorni della settimana. La differenza tra un infortunio che si chiude in tre giorni e uno che cambia la vita.",
+      "Grado di menomazione, durata dell'inabilità, stagionalità e giorni della settimana. Tre giorni di assenza e una rendita al 16% occupano la stessa riga in un database. Per chi le subisce non sono la stessa cosa.",
     numeri: [
       { valore: mille(persone.capitale), etichetta: "indennizzi in capitale" },
       { valore: mille(persone.rendita), etichetta: "rendite dirette" },
@@ -91,7 +91,7 @@ const TEMI: Tema[] = [
     eyebrow: "Confronto",
     titolo: "L'Italia in Europa",
     descrizione:
-      "Il tasso standardizzato Eurostat mette i paesi sullo stesso denominatore. Serve a rispondere a una domanda scomoda: siamo messi peggio o solo più attenti a registrarli?",
+      "Il tasso standardizzato Eurostat (ESAW) mette i paesi sullo stesso denominatore demografico. Senza, il confronto internazionale misura soprattutto differenze nelle regole di denuncia.",
     numeri: [
       { valore: decimale(benchmarkTema.italia ?? 0, 2), etichetta: `mortali ogni 100.000 occupati (${benchmarkTema.anno})` },
       { valore: `${benchmarkTema.posizione}° su ${benchmarkTema.totalePaesi}`, etichetta: "posizione italiana" },
@@ -106,12 +106,12 @@ export default function TemiPage() {
         eyebrow="Esplorazione per temi"
         titolo={
           <>
-            Sei modi di guardare
+            Gli stessi dati,
             <br />
-            gli stessi <em>numeri</em>
+            sei <em>domande</em>
           </>
         }
-        descrizione={`La home dà il quadro. Qui i dati si aprono per tema, uno alla volta: ogni pagina ha i suoi indicatori di apertura (${ANNO_CORRENTE} contro ${ANNO_PRECEDENTE}), i suoi grafici e i limiti dichiarati. Si sceglie la domanda, non il grafico.`}
+        descrizione={`La home dà il quadro generale. Qui ogni tema apre una parte: andamento, territori, comparti, persone, conseguenze, confronto europeo. Ogni pagina parte dal confronto ${ANNO_CORRENTE} contro ${ANNO_PRECEDENTE} e dichiara i limiti del dato che mostra.`}
       />
 
       <nav className="temi-grid" aria-label="Temi di esplorazione">

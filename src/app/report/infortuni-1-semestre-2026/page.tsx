@@ -41,7 +41,7 @@ export default function ReportArticlePage() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)" }}>
             <div>
               <p className="eyebrow" style={{ margin: 0 }}>REPORT · INFORTUNI</p>
-              <h1>Infortuni sul lavoro 2026: più denunce e, da agosto, più casi mortali</h1>
+              <h1>Infortuni sul lavoro 2026: più denunce e più morti negli ultimi tre mesi</h1>
               <p className="report-meta"><strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-12-10">10 dicembre 2026</time>. Periodo: gennaio-ottobre 2026. Fonte: INAIL, dati congiunturali provvisori, vintage 31/10/2026.</p>
             </div>
             <InfoModalButton>

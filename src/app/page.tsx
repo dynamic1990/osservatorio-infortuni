@@ -40,7 +40,7 @@ function milleStr(n: number): string {
 export const metadata: Metadata = {
   title: "Osservatorio Infortuni sul Lavoro | Dati e Indicatori Statistici INAIL",
   description:
-    "Piattaforma indipendente di trasparenza e monitoraggio statistico sugli infortuni sul lavoro in Italia: dati congiunturali a parità di periodo, media giornaliera dei morti sul lavoro, tassi di incidenza e gravità normalizzati sugli occupati, serie storica, benchmark europeo, mappa del rischio territoriale e comparti produttivi ATECO.",
+    "Dati INAIL sugli infortuni sul lavoro in Italia: denunce, casi mortali e tassi di incidenza calcolati sugli occupati, confrontati a parità di periodo e per regione, settore ATECO e comparto produttivo, con il benchmark Eurostat.",
 };
 
 export default function HomePage() {
@@ -52,16 +52,16 @@ export default function HomePage() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <div className="eyebrow">
-            <span aria-hidden="true">Dati, analisi e conoscenza</span>
+            <span aria-hidden="true">Dati INAIL &middot; ISTAT &middot; Eurostat</span>
           </div>
           <h1 id="hero-title" className="hero-title">
-            Il lavoro, la sicurezza,
+            Infortuni sul lavoro
             <br />
-            i numeri che <em>contano.</em>
+            in Italia, <em>anno per anno</em>
           </h1>
           <p>
-            Il punto di riferimento sugli infortuni sul lavoro in Italia: dati aggiornati,
-            analisi indipendenti e approfondimenti per capire il fenomeno e come ridurlo.
+            Denunce, casi mortali e tassi di incidenza calcolati sugli occupati, dal 2014
+            all&apos;ultimo anno consolidato. Ogni cifra dichiara fonte, periodo e limiti.
           </p>
 
           <HeroSearch />
@@ -76,7 +76,7 @@ export default function HomePage() {
 
           <div className="hero-actions">
             <a className="button button-primary" href="/temi">
-              Esplora i temi <span aria-hidden="true">&rarr;</span>
+              Scegli un tema <span aria-hidden="true">&rarr;</span>
             </a>
             <a className="button button-ghost" href="/progetto">
               Il progetto
@@ -127,8 +127,8 @@ export default function HomePage() {
              orientare chi arriva senza sapere da dove cominciare. */}
       <div className="home-section-head">
         <div>
-          <h2>Esplora per tematiche</h2>
-          <p>Approfondisci il fenomeno da diversi punti di vista.</p>
+          <h2>Esplora per temi</h2>
+          <p>Otto percorsi di lettura, uno per domanda.</p>
         </div>
         <a href="/temi">Vedi tutti i temi &rarr;</a>
       </div>

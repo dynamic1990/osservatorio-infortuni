@@ -22,8 +22,8 @@ export default function MalattieProfessionaliPage() {
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
       <PageHero
         eyebrow="Open Data INAIL · Malattie professionali"
-        titolo="Osservatorio Malattie Professionali"
-        lede="Le malattie professionali raccontano il lato meno visibile della sicurezza sul lavoro: patologie che emergono dopo anni di esposizione a rumore, sovraccarico biomeccanico, polveri e agenti cancerogeni. Denunce protocollate a confronto tra i primi semestri 2025 e 2026, raggruppamento clinico ICD-10, distribuzione territoriale e decessi riconosciuti nel quinquennio 2021-2025."
+        titolo="Malattie professionali"
+        lede="Patologie che emergono dopo anni di esposizione: rumore, sovraccarico biomeccanico, polveri, agenti cancerogeni. Le denunce protocollate nei primi semestri 2025 e 2026, il raggruppamento clinico ICD-10, la distribuzione territoriale e i decessi riconosciuti dal 2021 al 2025."
         meta={<span>Denunce protocollate · aggiornamento semestrale</span>}
         azioni={<InfoModalButton />}
       />

@@ -28,7 +28,7 @@ export default function PersoneTema() {
             <em>infortuna</em>
           </>
         }
-        descrizione="Dietro ogni denuncia c'è una persona con un'età e un contratto. Il profilo cambia molto tra chi ha meno di sei mesi di esperienza e chi lavora da vent'anni, e il modo in cui la pratica si chiude cambia con esso: riconosciuta, respinta, ancora in istruttoria."
+        descrizione="Dietro ogni denuncia c'è una persona con un'età e un contratto. Il profilo cambia molto tra chi ha meno di sei mesi di esperienza e chi lavora da vent'anni, e con il profilo cambia anche l'esito della pratica: riconosciuta, respinta, ancora in istruttoria."
         kpi={[
           {
             etichetta: "Quota uomini",

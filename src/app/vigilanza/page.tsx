@@ -25,7 +25,7 @@ export default function VigilanzaPage() {
       <PageHero
         eyebrow="Statistiche pubbliche · INL · INPS · INAIL"
         titolo="Vigilanza sul lavoro"
-        lede="Quanti controlli arrivano davvero nelle aziende italiane, quanti lavoratori irregolari emergono e quanto si recupera in contributi evasi. La serie storica 2021-2025 dell'attività ispettiva INL, con i dati su lavoro sommerso, sospensioni e violazioni della sicurezza."
+        lede="Quanti controlli ispettivi vengono fatti, quante aziende risultano irregolari e quanto emerge in contributi evasi. La serie 2021-2025 dell'attività di INL, INPS e INAIL, con il dettaglio su lavoro sommerso, sospensioni e violazioni in materia di sicurezza."
         meta={<span>Rapporto annuale INL 2025</span>}
         azioni={<InfoModalVigilanza />}
       />

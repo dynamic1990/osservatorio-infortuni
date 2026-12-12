@@ -32,7 +32,7 @@ export default function AndamentoTema() {
             gli <em>infortuni</em>
           </>
         }
-        descrizione="Prima il confronto con l'anno scorso, poi il trend lungo. I numeri assoluti da soli ingannano: quando l'occupazione cresce, più denunce possono voler dire più lavoro e non più rischio. Per questo accanto ai volumi c'è sempre il tasso rapportato agli occupati."
+        descrizione="Prima il confronto con l'anno precedente, poi la serie lunga. I numeri assoluti da soli ingannano: quando l'occupazione cresce, più denunce possono voler dire più lavoro e non più rischio. Per questo accanto ai volumi c'è sempre il tasso sugli occupati."
         kpi={[
           {
             etichetta: "Denunce",
@@ -76,7 +76,7 @@ export default function AndamentoTema() {
 
       <section className="tema-panel" id="serie-storica">
         <div className="tema-panel-head">
-          <h2>Serie storica (2014 – 2025)</h2>
+          <h2>Serie storica (2014-2025)</h2>
           <p>
             Dodici anni di denunce e casi mortali accanto agli occupati ISTAT/Eurostat. Ogni barra è
             un anno: il picco COVID del 2020 e il consolidamento successivo si leggono lungo l&apos;asse,

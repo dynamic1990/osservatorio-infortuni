@@ -48,7 +48,7 @@ export default function ReportRelazioneAnnualePage() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)" }}>
             <div>
               <p className="eyebrow" style={{ margin: 0 }}>REPORT · RELAZIONE ANNUALE INAIL</p>
-              <h1>Relazione annuale INAIL 2025: meno morti sul lavoro, boom di malattie professionali</h1>
+              <h1>Relazione annuale INAIL 2025: i morti calano, le malattie professionali no</h1>
               <p className="report-meta"><strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-09-23">23 settembre 2026</time>. Fonte: Relazione annuale INAIL 2025, presentata alla Camera dei deputati il 22 settembre 2026.</p>
             </div>
             <InfoModalButton>

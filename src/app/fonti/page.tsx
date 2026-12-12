@@ -21,7 +21,7 @@ export default function FontiPage() {
       <PageHero
         eyebrow="Registro delle fonti · Open Data"
         titolo="Fonti"
-        lede="Ogni numero pubblicato ha una fonte, una data di estrazione, uno stato e dei limiti dichiarati. Qui trovi il registro completo e lo stato di ciascuna fonte."
+        lede="Ogni cifra del sito viene da un file datato e verificato. Qui trovi l'elenco completo: chi pubblica il dato, con che cadenza, e a che punto è l'integrazione."
         meta={
           <>
             <span>INAIL · INL · ISTAT · Eurostat</span>

@@ -28,7 +28,7 @@ export default function GravitaTema() {
             un <em>infortunio</em>
           </>
         }
-        descrizione="Un infortunio non è uguale a un altro. Tre giorni di assenza e una rendita diretta al 16% sono lo stesso record in un database, ma non la stessa cosa nella vita di chi lo subisce. Qui si guarda la coda grave, non il conteggio."
+        descrizione="Tre giorni di assenza e una rendita diretta al 16% sono lo stesso record in un database, ma non la stessa cosa per chi li subisce. Qui si guarda la coda grave del fenomeno, dove l'infortunio lascia una menomazione accertata."
         kpi={[
           {
             etichetta: "Rendite dirette",

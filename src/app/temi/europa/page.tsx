@@ -25,7 +25,7 @@ export default function EuropaTema() {
             in <em>Europa</em>
           </>
         }
-        descrizione="Confrontare i numeri grezzi tra paesi non ha senso: cambiano la popolazione, le regole di denuncia e il perimetro di ciò che viene registrato. Il tasso standardizzato Eurostat (ESAW) depura le differenze demografiche e mette tutti sullo stesso denominatore."
+        descrizione="Confrontare i numeri grezzi tra paesi non regge: cambiano la popolazione, le regole di denuncia e il perimetro di ciò che viene registrato. Il tasso standardizzato Eurostat (ESAW) depura le differenze demografiche e mette tutti sullo stesso denominatore."
         kpi={[
           {
             etichetta: "Italia",

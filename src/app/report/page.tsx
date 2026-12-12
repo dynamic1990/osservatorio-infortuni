@@ -84,8 +84,8 @@ export default function ReportIndexPage() {
       <PageHero
         eyebrow="Report · dati e contesto"
         titolo="Report"
-        lede="Report brevi per chi vuole i numeri senza navigare l'intera app. Ogni report parte da una domanda frequente, risponde con i dati aggiornati e incrocia le fonti dell'Osservatorio: infortuni, malattie professionali, vigilanza, cause e casi mortali."
-        meta={<span>Lettura in cinque minuti · ogni numero con la sua fonte</span>}
+        lede="Un report per ogni domanda che arriva più spesso. Cinque minuti di lettura, i dati aggiornati e il link alla fonte accanto a ogni numero."
+        meta={<span>Sei report · ogni numero con la sua fonte</span>}
       />
 
       <section aria-labelledby="report-esplora">

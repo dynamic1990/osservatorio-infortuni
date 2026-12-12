@@ -90,7 +90,7 @@ export default function ReportItinerePage() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)" }}>
             <div>
               <p className="eyebrow" style={{ margin: 0 }}>REPORT · INFORTUNI IN ITINERE</p>
-              <h1>Infortunio in itinere: cos&apos;è, quando è riconosciuto, quanti casi in Italia</h1>
+              <h1>Infortunio in itinere: cos&apos;è e quanti casi ci sono in Italia</h1>
               <p className="report-meta">
                 <strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-12-10">10 dicembre 2026</time>. Fonte: INAIL, dati consolidati 2021-2025 e dati congiunturali provvisori gennaio-ottobre 2026.
               </p>

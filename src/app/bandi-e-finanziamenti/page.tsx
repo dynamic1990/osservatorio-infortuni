@@ -101,7 +101,7 @@ export default function BandiPrevenzionePage() {
       <PageHero
         eyebrow="Opportunità per le imprese · INAIL · Fondi · Regioni"
         titolo="Bandi e finanziamenti per la prevenzione"
-        lede="Ogni anno lo Stato e gli enti previdenziali mettono a disposizione delle imprese risorse significative per investire in salute e sicurezza. Questo raccoglitore tiene traccia dei bandi aperti, delle scadenze e degli importi, a partire dalle fonti che erogano davvero i contributi."
+        lede="INAIL, fondi interprofessionali e Regioni finanziano la prevenzione ogni anno. Qui trovi i bandi con scadenza e importo, verificati sulle pagine degli enti che erogano i contributi."
         meta={<span>Aggiornato al {AGGIORNATO_AL}</span>}
         azioni={
           <InfoModalButton>
