@@ -1963,6 +1963,11 @@ b {
   inset: 0 0 auto 0;
   height: 3px;
   background: var(--tema-colore, var(--color-accent));
+  /* Il filetto deve combaciare col bordo: senza -1px ai lati resta un filo
+     bianco tra il colore e la cornice, visibile su fondo grigio. */
+  left: -1px;
+  right: -1px;
+  top: -1px;
   border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
 
