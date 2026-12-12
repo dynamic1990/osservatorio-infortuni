@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Source_Sans_3 } from "next/font/google";
+import { DM_Sans, DM_Mono } from "next/font/google";
 import "./globals.css";
 import "./design-system.css";
 import { SiteNav } from "@/components/ui/site-nav";
@@ -11,23 +11,28 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 
 const SITO_URL = "https://www.osservatorioinfortuni.it";
 
-// Due famiglie, non una sola con sei pesi.
-// Archivo per titoli e numeri: grottesco stretto, resta leggibile a 700 senza
-// gonfiarsi come faceva Manrope a 800.
-// Source Sans 3 per il testo: umanista, disegnata per la lettura in piccolo,
-// con aperti piu' ampi a 13-16px.
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-  variable: "--font-archivo",
-});
-
-const sourceSans = Source_Sans_3({
+// Design system Databricks: una famiglia per tutto, piu' un mono per i numeri.
+//
+// DM Sans (400/500/600/700) porta titoli, corpo, bottoni e navigazione. La
+// gerarchia la fa la dimensione, non il peso: i titoli stanno a 400-500, il
+// 700 e' riservato a micro-enfasi. Per questo i titoli non vanno ispessiti.
+//
+// DM Mono non e' decorazione: segna tutto cio' che e' dato o metadato,
+// eyebrow, etichette di tipo, cifre e numeri di pagina. In un osservatorio
+// significa che ogni numero e' riconoscibile come numero prima di essere
+// letto, e le cifre restano allineate in colonna.
+const dmSans = DM_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-source-sans",
+  variable: "--font-dm-sans",
+});
+
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-dm-mono",
 });
 
 // Ambienti di anteprima (restyling) non devono essere indicizzati:
@@ -127,7 +132,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${archivo.variable} ${sourceSans.variable}`}>
+    <html lang="it" className={`${dmSans.variable} ${dmMono.variable}`}>
       <body>
         <script
           type="application/ld+json"

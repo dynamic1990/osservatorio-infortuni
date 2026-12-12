@@ -46,14 +46,18 @@ export function FiltroModalita({ value, onChange, size = "md" }: Props) {
   // sbilanciavano la riga. La mappa colore -> canale resta quella di prima.
   const stile = (attivo: boolean, colore: string): CSSProperties => ({
     ...base,
+    // Qui il colore attivo NON si neutralizza: RULES.md impone che il colore
+    // del filtro coincida con quello della serie, altrimenti il lettore non
+    // sa piu' quale linea sta guardando. Cambia solo lo stato inattivo, che
+    // passa sulla pietra come gli altri filtri.
     background: attivo
       ? colore === MODAL_COLORS.itinere
         ? "var(--color-secondary-light)"
         : "var(--color-accent-soft)"
-      : "var(--color-raised)",
+      : "var(--color-surface-2)",
     color: attivo ? colore : "var(--color-text-soft)",
-    borderColor: attivo ? colore : "var(--color-border)",
-    fontWeight: attivo ? 700 : 600,
+    borderColor: attivo ? colore : "transparent",
+    fontWeight: attivo ? 700 : 500,
   });
 
   return (

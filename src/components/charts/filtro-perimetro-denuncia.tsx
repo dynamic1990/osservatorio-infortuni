@@ -59,10 +59,12 @@ export function FiltroPerimetroDenuncia({ value, onChange, size = "md" }: Props)
   // Il nero pieno faceva sembrare ogni filtro un avviso.
   const stile = (attivo: boolean): CSSProperties => ({
     ...base,
-    background: attivo ? "var(--color-accent-soft)" : "var(--color-raised)",
-    color: attivo ? "var(--color-accent-strong)" : "var(--color-text-soft)",
-    borderColor: attivo ? "var(--color-accent)" : "var(--color-border)",
-    fontWeight: attivo ? 700 : 600,
+    // Stessa grammatica dei .btn-pill: inattivo sulla pietra, attivo bianco
+    // con bordo inchiostro. Il rosso resta all'azione, non al filtro.
+    background: attivo ? "var(--color-raised)" : "var(--color-surface-2)",
+    color: attivo ? "var(--color-text)" : "var(--color-text-soft)",
+    borderColor: attivo ? "var(--color-text)" : "transparent",
+    fontWeight: attivo ? 700 : 500,
   });
 
   return (
