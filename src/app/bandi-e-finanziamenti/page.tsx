@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AGGIORNATO_AL, BANDI_PREVENZIONE, type BandoPrevenzione, type StatoBando } from "@/data/bandi-prevenzione";
 import { InfoModalButton } from "@/components/ui/info-modal";
+import { PageHero } from "@/components/ui/page-hero";
 
 export const revalidate = 86_400;
 
@@ -22,7 +23,7 @@ const STATO_STYLE: Record<StatoBando, { background: string; color: string }> = {
 function BandoCard({ bando }: { bando: BandoPrevenzione }) {
   const stato = STATO_STYLE[bando.stato];
   return (
-    <article className="card" style={{ display: "grid", gap: "var(--space-2)" }}>
+    <article className="doc-section" style={{ display: "grid", gap: "var(--space-2)", paddingTop: "18px" }}>
       <div
         style={{
           display: "flex",
@@ -96,47 +97,13 @@ function BandoCard({ bando }: { bando: BandoPrevenzione }) {
 
 export default function BandiPrevenzionePage() {
   return (
-    <div className="container" style={{ display: "grid", gap: "var(--space-6)", paddingTop: "var(--space-2)" }}>
-      <header
-        style={{
-          background: "var(--color-raised)",
-          border: "1px solid var(--color-divider)",
-          padding: "var(--space-6)",
-        }}
-      >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)", marginBottom: "var(--space-2)" }}>
-          <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", marginBottom: "var(--space-1)" }}>
-              <span
-                style={{
-                  background: "var(--color-accent)",
-                  color: "var(--color-raised)",
-                  fontSize: "0.8125rem",
-                  fontWeight: 700,
-                  padding: "2px 8px",
-                  borderRadius: "4px",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.05em",
-                }}
-              >
-                Opportunità per le imprese
-              </span>
-              <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
-                INAIL &middot; Fondi interprofessionali &middot; Regioni
-              </span>
-            </div>
-            <h1 style={{ fontSize: "1.85rem", fontWeight: 700, margin: "0 0 var(--space-1)", letterSpacing: "-0.02em" }}>
-              Bandi e Finanziamenti per la Prevenzione
-            </h1>
-            <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "1rem", lineHeight: 1.6 }}>
-              Ogni anno lo Stato e gli enti previdenziali mettono a disposizione delle imprese risorse
-              significative per investire in salute e sicurezza. Questo raccoglitore tiene traccia dei bandi
-              aperti, delle scadenze e degli importi, a partire dalle fonti che erogano davvero i contributi.
-            </p>
-            <div style={{ marginTop: "var(--space-2)", fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
-              Aggiornato al {AGGIORNATO_AL}
-            </div>
-          </div>
+    <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+      <PageHero
+        eyebrow="Opportunità per le imprese · INAIL · Fondi · Regioni"
+        titolo="Bandi e finanziamenti per la prevenzione"
+        lede="Ogni anno lo Stato e gli enti previdenziali mettono a disposizione delle imprese risorse significative per investire in salute e sicurezza. Questo raccoglitore tiene traccia dei bandi aperti, delle scadenze e degli importi, a partire dalle fonti che erogano davvero i contributi."
+        meta={<span>Aggiornato al {AGGIORNATO_AL}</span>}
+        azioni={
           <InfoModalButton>
             <section className="modal-section">
               <h3 className="modal-section-title">1. Fonti e verifica</h3>
@@ -156,13 +123,13 @@ export default function BandiPrevenzionePage() {
               <p className="modal-text">Il raccoglitore ha scopo informativo e non sostituisce i testi ufficiali dei bandi. La partecipazione a un bando richiede la lettura integrale dell&apos;avviso e della documentazione allegata sul sito dell&apos;ente erogatore.</p>
             </section>
           </InfoModalButton>
-        </div>
-      </header>
+        }
+      />
 
-      <section className="card" aria-label="Elenco bandi attivi" id="bandi-in-evidenza" style={{ padding: "var(--space-3)" }}>
-        <div className="card-header">
-          <h2 className="card-title">Bandi in evidenza</h2>
-          <p className="card-desc">
+      <section className="doc-section" aria-label="Elenco bandi attivi" id="bandi-in-evidenza">
+        <div className="doc-section-head">
+          <h2>Bandi in evidenza</h2>
+          <p>
             INAIL e i fondi interprofessionali coprono la maggior parte delle risorse disponibili; le Regioni
             aggiungono misure locali. Lo stato di ogni bando è indicato nella scheda; i dettagli sul metodo sono nel pulsante in alto.
           </p>

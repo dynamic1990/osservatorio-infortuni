@@ -142,14 +142,14 @@ const PROFILO_2024 = {
 
 export default function ReportLavoriPericolosiPage() {
   return (
-    <main className="container" style={{ paddingTop: "var(--space-5)", paddingBottom: "var(--space-10)" }}>
-      <article style={{ maxWidth: "76ch", margin: "0 auto", display: "grid", gap: "var(--space-6)" }}>
-        <header style={{ borderBottom: "1px solid var(--color-divider)", paddingBottom: "var(--space-5)" }}>
+    <main className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
+      <article style={{ display: "grid", gap: "var(--space-6)" }}>
+        <header className="report-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)" }}>
-            <div style={{ maxWidth: "62ch" }}>
+            <div>
               <p className="eyebrow" style={{ margin: 0 }}>REPORT · MORTI SUL LAVORO</p>
-              <h1 style={{ fontSize: "clamp(2rem, 7vw, 3.5rem)", lineHeight: 1.06, margin: "var(--space-2) 0 var(--space-3)" }}>Lavori più pericolosi in Italia: settori e cause delle morti sul lavoro</h1>
-              <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.9375rem" }}>
+              <h1>Lavori più pericolosi in Italia: settori e cause delle morti sul lavoro</h1>
+              <p className="report-meta">
                 <strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-10-19">19 ottobre 2026</time>. Fonte: INAIL, archivio Infor.MO, casi mortali analizzati 2010-2024.
               </p>
             </div>
@@ -175,8 +175,8 @@ export default function ReportLavoriPericolosiPage() {
           </div>
         </header>
 
-        <section aria-labelledby="risposta-diretta" style={{ borderLeft: "4px solid var(--color-accent)", padding: "var(--space-4)", background: "var(--color-accent-soft)" }}>
-          <h2 id="risposta-diretta" style={{ margin: "0 0 var(--space-2)", fontSize: "1.1875rem" }}>Quali sono i lavori più pericolosi in Italia?</h2>
+        <section className="answer-box" aria-labelledby="risposta-diretta">
+          <h2 id="risposta-diretta">Quali sono i lavori più pericolosi in Italia?</h2>
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>
             Nei casi mortali analizzati da <strong>Infor.MO 2010-2024</strong> (3.766 casi) i settori in testa sono <strong>costruzioni</strong> (1.084 casi) e <strong>agricoltura</strong> (1.043), quasi appaiate sul periodo. Dal <strong>2021</strong>, però, le costruzioni sono il settore con più casi ogni anno. La causa singola più frequente è la <strong>caduta dall&apos;alto</strong>: 1.217 casi, quasi un caso su tre.
           </p>
@@ -185,9 +185,9 @@ export default function ReportLavoriPericolosiPage() {
           </p>
         </section>
 
-        <section aria-labelledby="in-breve" className="card" style={{ background: "var(--color-surface)" }}>
-          <h2 id="in-breve" style={{ margin: "0 0 var(--space-3)" }}>In breve</h2>
-          <ul style={{ margin: 0, paddingLeft: "1.25rem", display: "grid", gap: "var(--space-2)", lineHeight: 1.5 }}>
+        <section className="brief" aria-labelledby="in-breve">
+          <h2 id="in-breve">In breve</h2>
+          <ul>
             <li>3.766 casi mortali analizzati da Infor.MO nel 2010-2024; sul perimetro confrontabile 2014-2024 sono 2.617 su 14.070 denunce (18,6%)</li>
             <li>Costruzioni (1.084) e agricoltura (1.043) davanti a tutti; costruzioni in testa dal 2021</li>
             <li>Caduta dall&apos;alto di persona: 1.217 casi, 31,7% delle dinamiche registrate</li>
@@ -211,42 +211,42 @@ export default function ReportLavoriPericolosiPage() {
             Sul totale 2010-2024 costruzioni e agricoltura sono quasi appaiate: 1.084 contro 1.043 casi, insieme quasi il 61% delle voci con settore registrato. Molto più staccati trasporti (282) e metallurgia (221). L&apos;andamento nel tempo, però, racconta un cambio di passo: l&apos;agricoltura è in testa fino al 2018, poi cala; dal 2021 le costruzioni la superano e non la lasciano più indietro.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "1rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.875rem", marginBottom: "var(--space-2)" }}>Settori per casi mortali analizzati, periodo 2010-2024. Quote calcolate sulle 3.489 voci con settore registrato (93% dei casi); per 277 casi il settore non è attribuito.</caption>
+            <table className="report-table">
+              <caption>Settori per casi mortali analizzati, periodo 2010-2024. Quote calcolate sulle 3.489 voci con settore registrato (93% dei casi); per 277 casi il settore non è attribuito.</caption>
               <thead>
-                <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Settore</th>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Casi</th>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Quota</th>
+                <tr>
+                  <th>Settore</th>
+                  <th>Casi</th>
+                  <th>Quota</th>
                 </tr>
               </thead>
               <tbody>
                 {SETTORI.map((r) => (
-                  <tr key={r.nome} style={{ borderBottom: "1px solid var(--color-divider)" }}>
-                    <td style={{ padding: "var(--space-2)", fontWeight: 700 }}>{r.nome}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.casi.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.quota}</td>
+                  <tr key={r.nome}>
+                    <td>{r.nome}</td>
+                    <td>{r.casi.toLocaleString("it-IT")}</td>
+                    <td>{r.quota}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "1rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.875rem", marginBottom: "var(--space-2)" }}>Costruzioni vs agricoltura, casi per anno: l&apos;agricoltura guida fino al 2018, le costruzioni dal 2021.</caption>
+            <table className="report-table">
+              <caption>Costruzioni vs agricoltura, casi per anno: l&apos;agricoltura guida fino al 2018, le costruzioni dal 2021.</caption>
               <thead>
-                <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Anno</th>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Costruzioni</th>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Agricoltura</th>
+                <tr>
+                  <th>Anno</th>
+                  <th>Costruzioni</th>
+                  <th>Agricoltura</th>
                 </tr>
               </thead>
               <tbody>
                 {TREND_COS_AGR.map((r) => (
-                  <tr key={r.anno} style={{ borderBottom: "1px solid var(--color-divider)" }}>
-                    <td style={{ padding: "var(--space-2)", fontWeight: 700 }}>{r.anno}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.costruzioni}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.agricoltura}</td>
+                  <tr key={r.anno}>
+                    <td>{r.anno}</td>
+                    <td>{r.costruzioni}</td>
+                    <td>{r.agricoltura}</td>
                   </tr>
                 ))}
               </tbody>
@@ -259,21 +259,21 @@ export default function ReportLavoriPericolosiPage() {
             La <strong>caduta dall&apos;alto di persona</strong> è la dinamica più frequente: 1.217 casi, quasi un terzo delle 3.844 voci registrate. Insieme al <strong>ribaltamento di veicoli o mezzi</strong> (680) e alla <strong>caduta dall&apos;alto di gravi</strong> (548) copre il 63,7% del totale. Sono eventi concentrati nei luoghi di lavoro con lavori in quota o movimentazione di mezzi: cantieri, agricoltura, trasporti.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "1rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.875rem", marginBottom: "var(--space-2)" }}>Dinamiche più frequenti nei casi mortali analizzati, 2010-2024. Quote sulle 3.844 voci con dinamica registrata.</caption>
+            <table className="report-table">
+              <caption>Dinamiche più frequenti nei casi mortali analizzati, 2010-2024. Quote sulle 3.844 voci con dinamica registrata.</caption>
               <thead>
-                <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Dinamica</th>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Casi</th>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Quota</th>
+                <tr>
+                  <th>Dinamica</th>
+                  <th>Casi</th>
+                  <th>Quota</th>
                 </tr>
               </thead>
               <tbody>
                 {DINAMICHE.map((r) => (
-                  <tr key={r.nome} style={{ borderBottom: "1px solid var(--color-divider)" }}>
-                    <td style={{ padding: "var(--space-2)", fontWeight: 700 }}>{r.nome}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.casi.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.quota}</td>
+                  <tr key={r.nome}>
+                    <td>{r.nome}</td>
+                    <td>{r.casi.toLocaleString("it-IT")}</td>
+                    <td>{r.quota}</td>
                   </tr>
                 ))}
               </tbody>
@@ -289,21 +289,21 @@ export default function ReportLavoriPericolosiPage() {
             Nei 7.360 fattori causali registrati, il 45,5% riconduce all&apos;<strong>attività dell&apos;infortunato</strong>: non la fatalità, ma ciò che la persona stava facendo e come. Seguono utensili, macchine e impianti (18,9%) e ambiente (15,1%). Tra i problemi di sicurezza più citati nel 2024 dominano gli <strong>errori procedurali estemporanei</strong> (decisioni prese sul momento, senza procedura seguita) e le <strong>carenze di formazione o addestramento</strong>, più delle mancanze strutturali come barriere o parapetti assenti.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "1rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.875rem", marginBottom: "var(--space-2)" }}>Tipologie di fattori causali, 2010-2024. Totale: 7.360 fattori.</caption>
+            <table className="report-table">
+              <caption>Tipologie di fattori causali, 2010-2024. Totale: 7.360 fattori.</caption>
               <thead>
-                <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Tipologia</th>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Fattori</th>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Quota</th>
+                <tr>
+                  <th>Tipologia</th>
+                  <th>Fattori</th>
+                  <th>Quota</th>
                 </tr>
               </thead>
               <tbody>
                 {FATTORI.map((r) => (
-                  <tr key={r.nome} style={{ borderBottom: "1px solid var(--color-divider)" }}>
-                    <td style={{ padding: "var(--space-2)", fontWeight: 700 }}>{r.nome}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.fattori.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.quota}</td>
+                  <tr key={r.nome}>
+                    <td>{r.nome}</td>
+                    <td>{r.fattori.toLocaleString("it-IT")}</td>
+                    <td>{r.quota}</td>
                   </tr>
                 ))}
               </tbody>
@@ -319,21 +319,21 @@ export default function ReportLavoriPericolosiPage() {
             Il profilo dei 249 casi del 2024 smentisce un luogo comune: non muoiono soprattutto i neoassunti. Il <strong>63% delle vittime aveva oltre tre anni di esperienza</strong> nel ruolo. Tra i rapporti di lavoro prevalgono i dipendenti a tempo indeterminato (93 casi), ma il peso di autonomi, coadiuvanti familiari e <strong>lavoratori irregolari</strong> (21 casi) è molto più alto della loro incidenza sull&apos;occupazione complessiva. Dove la dimensione dell&apos;azienda è indicata, quasi la metà dei casi (60 su 124) riguarda imprese da 2 a 9 addetti: le microimprese, quelle con meno risorse dedicate alla prevenzione.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "1rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.875rem", marginBottom: "var(--space-2)" }}>Dimensione aziendale dei casi 2024, quote sui 124 casi con dato indicato (per 125 il dato non è presente).</caption>
+            <table className="report-table">
+              <caption>Dimensione aziendale dei casi 2024, quote sui 124 casi con dato indicato (per 125 il dato non è presente).</caption>
               <thead>
-                <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Dimensione azienda</th>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Casi</th>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Quota</th>
+                <tr>
+                  <th>Dimensione azienda</th>
+                  <th>Casi</th>
+                  <th>Quota</th>
                 </tr>
               </thead>
               <tbody>
                 {PROFILO_2024.classeAddetti.map((r) => (
-                  <tr key={r.nome} style={{ borderBottom: "1px solid var(--color-divider)" }}>
-                    <td style={{ padding: "var(--space-2)", fontWeight: 700 }}>{r.nome}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.casi}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.quota}</td>
+                  <tr key={r.nome}>
+                    <td>{r.nome}</td>
+                    <td>{r.casi}</td>
+                    <td>{r.quota}</td>
                   </tr>
                 ))}
               </tbody>

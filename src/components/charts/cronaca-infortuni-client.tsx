@@ -79,7 +79,7 @@ function badgeFor(categoria: string): { label: string; bg: string; border: strin
   if (categoria === "grave") {
     return { label: "grave", bg: "var(--color-warning-soft)", border: "var(--color-warning)", fg: "var(--color-warning)" };
   }
-  return { label: "analisi", bg: "var(--color-surface-1)", border: "var(--color-divider)", fg: "var(--color-text-muted)" };
+  return { label: "analisi", bg: "var(--color-surface-2)", border: "var(--color-divider)", fg: "var(--color-text-muted)" };
 }
 
 export function CronacaInfortuniClient() {
@@ -173,10 +173,10 @@ export function CronacaInfortuniClient() {
   return (
     <div style={{ display: "grid", gap: "var(--space-6)" }}>
       {/* Timeline con filtri */}
-      <section className="card" aria-label="Timeline della cronaca" id="cronaca-giorno">
-        <div className="card-header">
-          <h2 className="card-title">La cronaca giorno per giorno</h2>
-          <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
+      <section className="doc-section" aria-label="Timeline della cronaca" id="cronaca-giorno">
+        <div className="doc-section-head" style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "var(--space-3)", flexWrap: "wrap" }}>
+          <h2>La cronaca giorno per giorno</h2>
+          <span className="page-kpi-note">
             {filtrate.length} voci{regione !== "tutte" ? ` in ${regione}` : ""}
           </span>
         </div>
@@ -196,14 +196,7 @@ export function CronacaInfortuniClient() {
             aria-label="Filtra per categoria"
             value={categoria}
             onChange={(e) => setCategoria(e.target.value)}
-            style={{
-              background: "var(--color-surface-2)",
-              border: "1px solid var(--color-divider)",
-              borderRadius: 6,
-              padding: "6px 10px",
-              fontSize: "0.9375rem",
-              color: "inherit",
-            }}
+            className="filter-select"
           >
             <option value="tutte">Tutte le categorie</option>
             <option value="mortale">Mortali</option>
@@ -214,14 +207,7 @@ export function CronacaInfortuniClient() {
             aria-label="Filtra per regione"
             value={regione}
             onChange={(e) => setRegione(e.target.value)}
-            style={{
-              background: "var(--color-surface-2)",
-              border: "1px solid var(--color-divider)",
-              borderRadius: 6,
-              padding: "6px 10px",
-              fontSize: "0.9375rem",
-              color: "inherit",
-            }}
+            className="filter-select"
           >
             <option value="tutte">Tutte le regioni</option>
             {regioniLista.map((r) => (
@@ -232,14 +218,7 @@ export function CronacaInfortuniClient() {
             aria-label="Filtra per periodo"
             value={periodo}
             onChange={(e) => setPeriodo(e.target.value)}
-            style={{
-              background: "var(--color-surface-2)",
-              border: "1px solid var(--color-divider)",
-              borderRadius: 6,
-              padding: "6px 10px",
-              fontSize: "0.9375rem",
-              color: "inherit",
-            }}
+            className="filter-select"
           >
             <option value="tutto">
               Tutto l&apos;archivio ({copertura ? `${copertura.giorni} giorni` : "max 365 giorni"})
@@ -258,16 +237,8 @@ export function CronacaInfortuniClient() {
               setRicerca(e.target.value);
               setLimite(40);
             }}
-            style={{
-              background: "var(--color-surface-2)",
-              border: "1px solid var(--color-divider)",
-              borderRadius: 6,
-              padding: "6px 10px",
-              fontSize: "0.9375rem",
-              color: "inherit",
-              minWidth: 200,
-              flex: "1 1 200px",
-            }}
+            className="filter-input"
+            style={{ minWidth: 200, flex: "1 1 200px" }}
           />
         </div>
 
@@ -285,11 +256,9 @@ export function CronacaInfortuniClient() {
                 style={{
                   display: "grid",
                   gridTemplateColumns: "auto 1fr",
-                  gap: "var(--space-3)",
-                  padding: "var(--space-3) var(--space-4)",
-                  borderRadius: 8,
-                  background: "var(--color-surface-2)",
-                  border: "1px solid var(--color-divider)",
+                  gap: "var(--space-4)",
+                  padding: "var(--space-3) 0",
+                  borderTop: "1px solid var(--color-divider)",
                 }}
               >
                 <div style={{ textAlign: "center", minWidth: 52 }}>
@@ -353,7 +322,7 @@ export function CronacaInfortuniClient() {
                             textTransform: "uppercase",
                             letterSpacing: "0.04em",
                             color: "var(--color-text-soft)",
-                            background: "var(--color-surface-1)",
+                            background: "var(--color-surface-2)",
                             border: "1px solid var(--color-divider)",
                             borderRadius: "var(--radius-md)",
                             padding: "2px 8px",
@@ -407,17 +376,21 @@ export function CronacaInfortuniClient() {
       </section>
 
       {/* 4. Distinzione cronaca vs dati ufficiali */}
-      <section className="card" aria-label="Cronaca e dati ufficiali" id="cronaca-dati-ufficiali">
-        <h2 className="card-title">Cronaca e dati ufficiali: due piani diversi</h2>
-        <p style={{ fontSize: "1rem", color: "var(--color-text-soft)", lineHeight: 1.6, margin: 0 }}>
+      <section className="doc-section" aria-label="Cronaca e dati ufficiali" id="cronaca-dati-ufficiali">
+        <div className="doc-section-head">
+          <h2>Cronaca e dati ufficiali: due piani diversi</h2>
+        </div>
+        <div className="prose">
+        <p>
           Questa pagina raccoglie la <strong>rassegna stampa automatica</strong> degli infortuni gravi e mortali
           sul lavoro: gli articoli dello stesso infortunio vengono <strong>raggruppati in un unico evento</strong>
           (quando più testate raccontano lo stesso fatto, si contano una volta sola).
           I numeri qui sopra <strong>non sono dati INAIL</strong>: sono un indicatore congiunturale della
           cronaca, soggetto alla copertura delle testate. Per le statistiche ufficiali certificate dell&apos;istituto,
           con serie storiche e incidenze, vai alla pagina{" "}
-          <a href="/casi-mortali" style={{ color: "var(--color-link)" }}>Casi mortali e statistiche INAIL</a>.
+          <a href="/casi-mortali">Casi mortali e statistiche INAIL</a>.
         </p>
+        </div>
       </section>
 
       {/* Popup fonti: tutte le testate sullo stesso evento */}
@@ -490,7 +463,7 @@ export function CronacaInfortuniClient() {
                     alignItems: "center",
                     padding: "var(--space-2) var(--space-3)",
                     borderRadius: "var(--radius-md)",
-                    background: "var(--color-surface-1)",
+                    background: "var(--color-surface-2)",
                     textDecoration: "none",
                     color: "var(--color-text)",
                   }}
@@ -498,7 +471,7 @@ export function CronacaInfortuniClient() {
                     e.currentTarget.style.background = "var(--color-raised)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = "var(--color-surface-1)";
+                    e.currentTarget.style.background = "var(--color-surface-2)";
                   }}
                 >
                   <span style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text-soft)", whiteSpace: "nowrap" }}>
@@ -520,7 +493,7 @@ export function CronacaInfortuniClient() {
                       alignItems: "center",
                       padding: "var(--space-2) var(--space-3)",
                       borderRadius: "var(--radius-md)",
-                      background: "var(--color-surface-1)",
+                      background: "var(--color-surface-2)",
                       textDecoration: "none",
                       color: "var(--color-text)",
                     }}
@@ -528,7 +501,7 @@ export function CronacaInfortuniClient() {
                       e.currentTarget.style.background = "var(--color-raised)";
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.background = "var(--color-surface-1)";
+                      e.currentTarget.style.background = "var(--color-surface-2)";
                     }}
                   >
                     <span style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text-soft)", whiteSpace: "nowrap" }}>

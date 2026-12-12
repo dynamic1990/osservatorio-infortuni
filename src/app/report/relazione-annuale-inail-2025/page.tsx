@@ -42,14 +42,14 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 
 export default function ReportRelazioneAnnualePage() {
   return (
-    <main className="container" style={{ paddingTop: "var(--space-5)", paddingBottom: "var(--space-10)" }}>
-      <article style={{ maxWidth: "76ch", margin: "0 auto", display: "grid", gap: "var(--space-6)" }}>
-        <header style={{ borderBottom: "1px solid var(--color-divider)", paddingBottom: "var(--space-5)" }}>
+    <main className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
+      <article style={{ display: "grid", gap: "var(--space-6)" }}>
+        <header className="report-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)" }}>
-            <div style={{ maxWidth: "62ch" }}>
+            <div>
               <p className="eyebrow" style={{ margin: 0 }}>REPORT · RELAZIONE ANNUALE INAIL</p>
-              <h1 style={{ fontSize: "clamp(2rem, 7vw, 3.5rem)", lineHeight: 1.06, margin: "var(--space-2) 0 var(--space-3)" }}>Relazione annuale INAIL 2025: meno morti sul lavoro, boom di malattie professionali</h1>
-              <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.9375rem" }}><strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-09-23">23 settembre 2026</time>. Fonte: Relazione annuale INAIL 2025, presentata alla Camera dei deputati il 22 settembre 2026.</p>
+              <h1>Relazione annuale INAIL 2025: meno morti sul lavoro, boom di malattie professionali</h1>
+              <p className="report-meta"><strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-09-23">23 settembre 2026</time>. Fonte: Relazione annuale INAIL 2025, presentata alla Camera dei deputati il 22 settembre 2026.</p>
             </div>
             <InfoModalButton>
               <section className="modal-section">
@@ -72,15 +72,15 @@ export default function ReportRelazioneAnnualePage() {
           </div>
         </header>
 
-        <section aria-labelledby="risposta-diretta" style={{ borderLeft: "4px solid var(--color-accent)", padding: "var(--space-4)", background: "var(--color-accent-soft)" }}>
-          <h2 id="risposta-diretta" style={{ margin: "0 0 var(--space-2)", fontSize: "1.1875rem" }}>Quanti morti sul lavoro in Italia nel 2025?</h2>
+        <section className="answer-box" aria-labelledby="risposta-diretta">
+          <h2 id="risposta-diretta">Quanti morti sul lavoro in Italia nel 2025?</h2>
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>Nel 2025 le denunce di infortunio con esito mortale sono state <strong>1.198</strong>, in calo del 3,3% rispetto alle 1.239 del 2024: 1.189 lavoratori e 9 studenti. Resta però una media di circa <strong>3 vittime al giorno</strong>.</p>
           <p style={{ margin: "var(--space-4) 0 0", fontSize: "1.05rem", lineHeight: 1.6 }}><strong>Quante denunce?</strong> Le denunce complessive di infortunio sono <strong>600.000</strong>, +1,2% sul 2024. Il dato più eclatante è quello delle <strong>malattie professionali: 98.312 denunce</strong>, +11,3%, il picco più alto degli ultimi 26 anni.</p>
         </section>
 
-        <section aria-labelledby="in-breve" className="card" style={{ background: "var(--color-surface)" }}>
-          <h2 id="in-breve" style={{ margin: "0 0 var(--space-3)" }}>In breve</h2>
-          <ul style={{ margin: 0, paddingLeft: "1.25rem", display: "grid", gap: "var(--space-2)", lineHeight: 1.5 }}>
+        <section className="brief" aria-labelledby="in-breve">
+          <h2 id="in-breve">In breve</h2>
+          <ul>
             <li>1.198 denunce con esito mortale (-3,3% rispetto al 2024)</li>
             <li>600.000 denunce di infortunio complessive (+1,2%)</li>
             <li>104.417 infortuni in itinere (+2,4%), sopra i livelli 2019</li>

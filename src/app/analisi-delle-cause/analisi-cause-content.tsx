@@ -7,6 +7,7 @@ import { FiltroDimensioneAziendale } from "@/components/charts/filtro-dimensione
 import { FiltroSettoreAteco, type AtecoDataset } from "@/components/charts/filtro-settore-ateco";
 import { InformoPerimetro } from "@/components/charts/informo-perimetro";
 import { InfoModalButton } from "@/components/ui/info-modal";
+import { PageHero } from "@/components/ui/page-hero";
 import {
   getInformoAnalisi,
   getInformoGraviAnalisi,
@@ -151,28 +152,13 @@ function Sezione({
 }) {
   return (
     <section
-      className="card"
+      className="doc-section"
       id={id}
-      style={{ padding: "var(--space-5)", display: "grid", gap: "var(--space-4)", minWidth: 0, maxWidth: "100%" }}
+      style={{ display: "grid", gap: "var(--space-4)", minWidth: 0, maxWidth: "100%" }}
     >
-      <div className="card-header" style={{ marginBottom: 0 }}>
-        {occhiello && (
-          <div
-            style={{
-              color: "var(--color-accent)",
-              fontSize: "0.875rem",
-              fontWeight: 600,
-              letterSpacing: "0.05em",
-              textTransform: "uppercase",
-              marginBottom: 4,
-            }}
-          >
-            {occhiello}
-          </div>
-        )}
-        <h2 className="card-title" style={{ margin: 0 }}>
-          {titolo}
-        </h2>
+      <div className="doc-section-head" style={{ marginBottom: 0 }}>
+        {occhiello && <p className="eyebrow" style={{ marginBottom: 4 }}>{occhiello}</p>}
+        <h2>{titolo}</h2>
       </div>
       {children}
     </section>
@@ -326,142 +312,37 @@ export function AnalisiCauseContent() {
     PERIMETRI_INFORMO.find((p) => p.id === perimetro)?.label ?? "Mortali e gravi";
 
   return (
-    <div className="container" style={{ display: "grid", gap: "var(--space-6)", paddingTop: "var(--space-2)" }}>
+    <div className="shell" style={{ paddingBottom: "var(--space-12)", display: "grid", gap: "var(--space-6)" }}>
       {/* Header */}
-      <header
-        style={{
-          background: "var(--color-raised)",
-          border: "1px solid var(--color-divider)",
-          padding: "var(--space-6)",
-        }}
-      >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)", marginBottom: "var(--space-2)" }}>
-          <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", marginBottom: "var(--space-1)" }}>
-              <span
-                style={{
-                  background: "var(--color-accent)",
-                  color: "var(--color-raised)",
-                  fontSize: "0.8125rem",
-                  fontWeight: 700,
-                  padding: "2px 8px",
-                  borderRadius: "4px",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.05em",
-                }}
-              >
-                Analisi delle cause
-              </span>
-              <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
-                Archivio Infor.MO &middot; INAIL &middot; 2010-2024
-              </span>
-            </div>
-            <h1 style={{ fontSize: "1.85rem", fontWeight: 700, margin: "0 0 var(--space-1)", letterSpacing: "-0.02em" }}>
-              Analisi delle cause degli infortuni
-            </h1>
-            <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "1rem", lineHeight: 1.6 }}>
-              {DESCRIZIONI[perimetro]}
-            </p>
-            <p style={{ color: "var(--color-text-soft)", margin: "var(--space-2) 0 0", fontSize: "0.9375rem", lineHeight: 1.6 }}>
-              L&apos;archivio Infor.MO non copre tutti gli infortuni mortali e gravi denunciati
-              all&apos;INAIL: raccoglie solo i casi indagati e analizzati dai Servizi di
-              prevenzione delle ASL. I conteggi di questa pagina vanno quindi letti come
-              casi analizzati, non come totali degli infortuni sul lavoro.
-            </p>
-          </div>
-        </div>
+      <PageHero
+        eyebrow="Analisi delle cause · Archivio Infor.MO · INAIL 2010-2024"
+        titolo="Analisi delle cause degli infortuni"
+        lede={DESCRIZIONI[perimetro]}
+        meta={
+          <>
+            <span>Casi analizzati dalle ASL, non censimento INAIL</span>
+            <span>Dinamica, settore, territorio, profilo</span>
+          </>
+        }
+        azioni={<InfoModalButton />}
+      />
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: "var(--space-3)",
-            borderTop: "1px solid var(--color-divider)",
-            paddingTop: "var(--space-3)",
-            marginTop: "var(--space-3)",
-          }}
-        >
-          <div style={{ display: "grid", gap: 2 }}>
-            <div
-              style={{
-                fontSize: "0.8125rem",
-                fontWeight: 700,
-                textTransform: "uppercase",
-                letterSpacing: "0.05em",
-                color: "var(--color-text-muted)",
-              }}
-            >
-              Attività economica
-            </div>
-            <FiltroSettoreAteco value={sezioneAteco} onChange={setSezioneAteco} perimetro={perimetroQuery} />
-          </div>
-          <div style={{ display: "grid", gap: 2 }}>
-            <div
-              style={{
-                fontSize: "0.8125rem",
-                fontWeight: 700,
-                textTransform: "uppercase",
-                letterSpacing: "0.05em",
-                color: "var(--color-text-muted)",
-              }}
-            >
-              Perimetro dei casi
-            </div>
-            <InformoPerimetro value={perimetroQuery} onChange={setPerimetroQuery} />
-          </div>
-          <InfoModalButton>
-            <section className="modal-section">
-              <h3 className="modal-section-title">1. Fonte dei dati e perimetro</h3>
-              <p className="modal-text">
-                I dati provengono dall&apos;archivio <strong>Infor.MO</strong> di INAIL
-                (InformoWeb), il database pubblico degli infortuni analizzati con
-                il modello Infor.MO: classe di appartenenza del rischio, dinamica
-                dell&apos;evento e fattori causali. I casi sono recuperati via API
-                pubbliche (filtra.do, dettaglio.do, dettagliInfortunio.do,
-                dettaglioFattore.do) per gli eventi con esito mortale o grave nel
-                periodo 2010-2024.
-              </p>
-              <p className="modal-text">
-                <strong>Perimetro:</strong> l&apos;archivio analizza una parte dei casi
-                denunciati, non è il censimento degli infortuni sul lavoro. I
-                totali ufficiali da denunce sono nella pagina Infortuni. Il
-                confronto anno su anno non ha senso su questo sottoinsieme: la
-                variazione misurerebbe la copertura dell&apos;archivio più che il
-                fenomeno reale. Per questo la pagina non presenta delta tra anni.
-              </p>
-            </section>
-            <section className="modal-section">
-              <h3 className="modal-section-title">2. Cosa mostra ogni blocco</h3>
-              <ul className="modal-list">
-                <li><strong>Serie per anno:</strong> i casi analizzati dall&apos;archivio, con la copertura sui casi dell&apos;archivio. In modalità &ldquo;entrambi&rdquo; la pila somma mortali e gravi.</li>
-                <li><strong>Cause, settori, territorio:</strong> prime voci per anno con la classificazione INAIL.</li>
-                <li><strong>Profilo:</strong> popolazioni a rischio, mansioni, sesso, rapporto di lavoro, sede della lesione.</li>
-                <li><strong>Esploratore:</strong> ricerca libera full-text nella narrativa dei casi analizzati con filtri per anno, settore e causa.</li>
-              </ul>
-            </section>
-            <section className="modal-section">
-              <h3 className="modal-section-title">3. Limiti dichiarati</h3>
-              <ul className="modal-list">
-                <li><strong>Campione, non censimento:</strong> i casi analizzati sono una parte degli infortuni denunciati da INAIL nello stesso periodo; la quota esatta è dichiarata dove disponibile. La lettura di cause, settori e profili vale per i casi analizzati, non per tutti gli eventi.</li>
-                <li><strong>Occasione di lavoro / in itinere:</strong> la fonte dell&apos;archivio non distingue i due canali senza filtri dedicati, quindi il canale non è separabile in questa pagina e il dato è presentato in forma complessiva.</li>
-                <li><strong>Classificazione degli analisti:</strong> è la ricostruzione a posteriori degli analisti INAIL, non un esito giudiziale né una attribuzione di colpa.</li>
-                <li><strong>Campi parziali:</strong> età, mansione e azienda sono assenti o parziali per una quota di casi; la copertura per vista è indicata dove serve.</li>
-                <li><strong>Serie nazionale gravi:</strong> INAIL non pubblica una serie dei denunciati gravi con lo stesso perimetro dell&apos;archivio, quindi per i gravi non è possibile il confronto con un totale nazionale.</li>
-              </ul>
-            </section>
-            <section className="modal-section">
-              <h3 className="modal-section-title">4. Aggiornamento</h3>
-              <p className="modal-text">
-                I dati sono estratti e aggiornati con gli script ETL
-                (scripts/etl/estrai_informo.py e estrai_informo_dettaglio.py); la
-                data di generazione del dataset è riportata nel registro fonti.
-              </p>
-            </section>
-          </InfoModalButton>
+      {/* I due filtri che governano tutta la pagina. Stanno subito sotto la
+          testata, non dentro una card: sono controlli del documento. */}
+      <section
+        className="doc-section"
+        aria-label="Filtri della pagina"
+        style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "var(--space-4)" }}
+      >
+        <div style={{ display: "grid", gap: 4 }}>
+          <span className="page-kpi-label">Attività economica</span>
+          <FiltroSettoreAteco value={sezioneAteco} onChange={setSezioneAteco} perimetro={perimetroQuery} />
         </div>
-      </header>
+        <div style={{ display: "grid", gap: 4 }}>
+          <span className="page-kpi-label">Perimetro dei casi</span>
+          <InformoPerimetro value={perimetroQuery} onChange={setPerimetroQuery} />
+        </div>
+      </section>
 
       {/* 3. Approfondimenti: cause, settori, territorio */}
       <Sezione occhiello="Le cause" titolo={`Perché si verificano: modalità di accadimento (${labelPerimetro.toLowerCase()})`} id="tipologie-incidente">
@@ -568,7 +449,7 @@ export function AnalisiCauseContent() {
       <Sezione occhiello="I fattori" titolo="I fattori causali" id="fattori-causali">
         <InformoVociLista
           titolo="Tipologie di fattori"
-          sottotitolo={"Classificazione INAIL del fattore: attività dell&apos;infortunato, attività di terzi, utensili/macchine/impianti, ambiente, DPI, materiali (per anno o somma di periodo)"}
+          sottotitolo="Classificazione INAIL del fattore: attività dell'infortunato, attività di terzi, utensili/macchine/impianti, ambiente, DPI, materiali (per anno o somma di periodo)"
           serie={analisiEffettiva.fattori.perTipo}
           limite={8}
           colore={INFORM_COLORS.corrente}

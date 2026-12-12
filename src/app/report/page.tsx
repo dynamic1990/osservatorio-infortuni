@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { IconNews } from "@tabler/icons-react";
 import ReportExplorer, { type ReportItem } from "@/components/report/report-explorer";
+import { PageHero } from "@/components/ui/page-hero";
 
 export const metadata: Metadata = {
   title: "Report | Osservatorio Infortuni sul Lavoro",
@@ -80,40 +80,17 @@ const REPORT: ReportItem[] = [
 
 export default function ReportIndexPage() {
   return (
-    <main
-      className="container"
-      style={{
-        display: "grid",
-        gap: "var(--space-6)",
-        paddingTop: "var(--space-5)",
-        paddingBottom: "var(--space-8)",
-      }}
-    >
-      <header style={{ borderLeft: "4px solid var(--color-accent)", paddingLeft: "var(--space-4)" }}>
-        <p className="eyebrow" style={{ margin: 0 }}>REPORT · DATI E CONTESTO</p>
-        <h1 style={{ margin: "var(--space-2) 0 var(--space-2)" }}>Report</h1>
-        <p style={{ margin: 0, fontSize: "1rem", lineHeight: 1.7 }}>
-          Report brevi per chi vuole i numeri senza navigare l&apos;intera app. Ogni report parte da una domanda
-          frequente, risponde con i dati aggiornati e incrocia le fonti dell&apos;Osservatorio: infortuni,
-          malattie professionali, vigilanza, cause e casi mortali. Lettura in cinque minuti, ogni numero con la
-          sua fonte. I report sono redatti a partire dai dataset ufficiali INAIL e INL, con metodo, periodo di
-          riferimento e link alla fonte citati per ogni dato.
-        </p>
-      </header>
+    <main className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
+      <PageHero
+        eyebrow="Report · dati e contesto"
+        titolo="Report"
+        lede="Report brevi per chi vuole i numeri senza navigare l'intera app. Ogni report parte da una domanda frequente, risponde con i dati aggiornati e incrocia le fonti dell'Osservatorio: infortuni, malattie professionali, vigilanza, cause e casi mortali."
+        meta={<span>Lettura in cinque minuti · ogni numero con la sua fonte</span>}
+      />
 
       <section aria-labelledby="report-esplora">
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "var(--space-2)",
-            marginBottom: "var(--space-3)",
-          }}
-        >
-          <IconNews aria-hidden="true" size={22} strokeWidth={1.8} />
-          <h2 id="report-esplora" style={{ margin: 0, fontSize: "1.45rem" }}>
-            Esplora i report
-          </h2>
+        <div className="doc-section-head">
+          <h2 id="report-esplora">Esplora i report</h2>
         </div>
         <ReportExplorer reports={REPORT} latestDate="17 ottobre 2026" />
       </section>

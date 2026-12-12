@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CalcolatoreCosto } from "@/components/calcolatore-costo";
 import { InfoModalButton } from "@/components/ui/info-modal";
+import { PageHero } from "@/components/ui/page-hero";
 
 export const revalidate = 86_400;
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const KPI_AZIENDA_INAIL_2023 = [
-  { valore: "≈ 33.000 €", label: "Costo medio complessivo per infortunio con prestazione INAIL. È il benchmark più utile per stimare l&apos;ordine di grandezza di un evento aziendale" },
+  { valore: "≈ 33.000 €", label: "Costo medio complessivo per infortunio con prestazione INAIL. È il benchmark più utile per stimare l'ordine di grandezza di un evento aziendale" },
   { valore: "≈ 61.000 €", label: "Costo medio complessivo per malattia professionale con prestazione INAIL" },
 ];
 
@@ -22,14 +23,13 @@ const KPI_COLLETTIVITA_INAIL_2023 = [
 ];
 
 export default function CalcolatorePage() {
-  return <main className="container" style={{ paddingTop: "var(--space-5)", display: "grid", gap: "var(--space-5)" }}>
-    <header style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "var(--space-4)", flexWrap: "wrap" }}>
-      <div style={{ borderLeft: "4px solid var(--color-accent)", paddingLeft: "var(--space-4)" }}>
-        <p className="eyebrow">Strumento per HSE e direzione</p>
-        <h1 style={{ margin: 0 }}>Quanto costa un infortunio all&apos;azienda?</h1>
-        <p className="lead" style={{ margin: 0 }}>Una stima trasparente del costo della non sicurezza, costruita sulla metodologia e sui parametri ufficiali INAIL. Seleziona settore e regione per precompilare i valori, oppure inserisci i dati del tuo evento, e confronta tre scenari.</p>
-      </div>
-      <InfoModalButton>
+  return <main className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)", display: "grid", gap: "var(--space-6)" }}>
+    <PageHero
+      eyebrow="Strumento per HSE e direzione"
+      titolo="Quanto costa un infortunio all'azienda?"
+      lede="Una stima trasparente del costo della non sicurezza, costruita sulla metodologia e sui parametri ufficiali INAIL. Seleziona settore e regione per precompilare i valori, oppure inserisci i dati del tuo evento, e confronta tre scenari."
+      azioni={
+        <InfoModalButton>
         <section className="modal-section">
           <h3 className="modal-section-title">1. La metodologia INAIL di riferimento</h3>
           <p className="modal-text">
@@ -73,28 +73,29 @@ export default function CalcolatorePage() {
             Fonti: INAIL, <em>Il costo dei danni da lavoro per l&apos;azienda Italia</em> (Consulenza statistico attuariale, 2026, dati 2023); dataset multidimensionale INAIL (anno 2024) per la precompilazione di durata media, casi e incidenza per settore e regione. Il calcolatore non produce una tariffa ufficiale e non determina responsabilità, sanzioni o rimborsi: ogni caso va valutato con legale, consulente del lavoro e medico legale.
           </p>
         </section>
-      </InfoModalButton>
-    </header>
+        </InfoModalButton>
+      }
+    />
 
-    <section className="card" aria-label="KPI ufficiali INAIL" id="costo-infortunio">
-      <h2 className="card-title">Il costo di un infortunio: azienda, Stato e collettività</h2>
+    <section className="doc-section" aria-label="KPI ufficiali INAIL" id="costo-infortunio">
+      <h2>Il costo di un infortunio: azienda, Stato e collettività</h2>
       <p>La ricerca INAIL distingue il costo complessivo dell&apos;evento e le sue componenti. Per sensibilizzare il datore di lavoro è utile partire dal costo medio per evento, poi mostrare quanto l&apos;infortunio pesa sul sistema pubblico e sulla collettività.</p>
-      <h3 style={{ fontSize: "1.0625rem", marginBottom: "var(--space-2)" }}>Il riferimento per l&apos;azienda</h3>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "var(--space-3)" }}>
+      <h3 className="doc-section-head" style={{ fontSize: "0.9375rem", fontWeight: 600, margin: "var(--space-4) 0 var(--space-2)" }}>Il riferimento per l&apos;azienda</h3>
+      <div className="page-kpi">
         {KPI_AZIENDA_INAIL_2023.map((kpi) => (
-          <div key={kpi.label} style={{ padding: "var(--space-3)", background: "var(--color-surface)", border: "1px solid var(--color-accent)" }}>
-            <strong style={{ display: "block", fontSize: "1.35rem" }}>{kpi.valore}</strong>
-            <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>{kpi.label}</span>
+          <div key={kpi.label} className="page-kpi-cell is-accent">
+            <strong className="page-kpi-value">{kpi.valore}</strong>
+            <span className="page-kpi-note">{kpi.label}</span>
           </div>
         ))}
       </div>
       <p className="source-note" style={{ marginTop: "var(--space-2)" }}>Attenzione: la media INAIL è un costo complessivo macroeconomico, non una fattura a carico dell&apos;azienda. La quota realmente sostenuta dall&apos;impresa varia in base ad assenze, sostituzione, fermo, gestione, danni materiali e conseguenze dell&apos;evento.</p>
-      <h3 style={{ fontSize: "1.0625rem", marginBottom: "var(--space-2)" }}>Il costo per Stato e collettività</h3>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "var(--space-3)" }}>
+      <h3 className="doc-section-head" style={{ fontSize: "0.9375rem", fontWeight: 600, margin: "var(--space-4) 0 var(--space-2)" }}>Il costo per Stato e collettività</h3>
+      <div className="page-kpi">
         {KPI_COLLETTIVITA_INAIL_2023.map((kpi) => (
-          <div key={kpi.label} style={{ padding: "var(--space-3)", background: "var(--color-surface)", border: "1px solid var(--color-divider)" }}>
-            <strong style={{ display: "block", fontSize: "1.2rem" }}>{kpi.valore}</strong>
-            <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>{kpi.label}</span>
+          <div key={kpi.label} className="page-kpi-cell">
+            <strong className="page-kpi-value">{kpi.valore}</strong>
+            <span className="page-kpi-note">{kpi.label}</span>
           </div>
         ))}
       </div>
@@ -103,8 +104,8 @@ export default function CalcolatorePage() {
       </p>
     </section>
 
-    <section className="card" aria-label="Come usare il calcolatore" id="come-usarlo" style={{ fontSize: "0.9375rem", lineHeight: 1.55 }}>
-      <h2 className="card-title">Come usarlo</h2>
+    <section className="doc-section prose" aria-label="Come usare il calcolatore" id="come-usarlo">
+      <h2>Come usarlo</h2>
       <ol style={{ margin: 0, paddingLeft: "1.2rem", display: "grid", gap: "var(--space-1)" }}>
         <li>Seleziona settore ATECO e regione (opzionali) per precompilare la durata media delle assenze dai dati INAIL, oppure lascia vuoto e inserisci i tuoi valori.</li>
         <li>Aggiungi i lavoratori infortunati con <strong>+ Aggiungi un altro lavoratore</strong>: per ciascuno inserisci giorni di assenza e RAL mensile lorda. Il calcolo dell&apos;assenza segue le regole INAIL (giorno evento + 3 giorni di carenza a carico azienda, poi indennità INAIL 60%/75% con eventuale integrazione CCNL).</li>
@@ -115,10 +116,10 @@ export default function CalcolatorePage() {
       </ol>
     </section>
 
-    <section className="card" aria-label="Calcolatore del costo dell'infortunio"><CalcolatoreCosto /></section>
+    <section className="doc-section" aria-label="Calcolatore del costo dell'infortunio"><CalcolatoreCosto /></section>
 
-    <section className="card" id="come-leggere" style={{ fontSize: "0.9375rem", lineHeight: 1.55 }}>
-      <h2 className="card-title">Come leggere il risultato</h2>
+    <section className="doc-section prose" id="come-leggere">
+      <h2>Come leggere il risultato</h2>
       <p>Il risultato è una stima orientativa, non una tariffa ufficiale: modifica i valori precompilati per adattarli alla tua azienda. Le componenti per immagine, eventi gravi e sanzioni sono prudenziali e non rappresentano importi dovuti.</p>
     </section>
 

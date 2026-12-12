@@ -48,50 +48,30 @@ export function InformoKpi() {
         </div>
       </div>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
-          gap: "var(--space-3)",
-        }}
-      >
-        <div className="card" style={{ padding: "var(--space-4)" }}>
-          <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>Casi 2024</div>
-          <div className="metric-value" style={{ fontSize: "2rem", color: "var(--color-text)" }}>
-            {totale?.toLocaleString("it-IT") ?? "—"}
-          </div>
-          <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
-            analizzati nell&apos;anno, sul totale dell&apos;archivio
-          </div>
+      <div className="page-kpi">
+        <div className="page-kpi-cell">
+          <span className="page-kpi-label">Casi 2024</span>
+          <strong className="page-kpi-value">{totale?.toLocaleString("it-IT") ?? "—"}</strong>
+          <span className="page-kpi-note">analizzati nell&apos;anno, sul totale dell&apos;archivio</span>
         </div>
 
-        <div className="card" style={{ padding: "var(--space-4)" }}>
-          <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
-            Dettaglio completo
-          </div>
-          <div className="metric-value" style={{ color: "var(--color-accent)" }}>
-            {corrente.copertura !== undefined
-              ? `${corrente.copertura.toLocaleString("it-IT")}%`
-              : "—"}
-          </div>
-          <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
-            dei casi dell&apos;archivio con dinamica e fattori
-          </div>
+        <div className="page-kpi-cell is-accent">
+          <span className="page-kpi-label">Dettaglio completo</span>
+          <strong className="page-kpi-value">
+            {corrente.copertura !== undefined ? `${corrente.copertura.toLocaleString("it-IT")}%` : "—"}
+          </strong>
+          <span className="page-kpi-note">dei casi dell&apos;archivio con dinamica e fattori</span>
         </div>
 
-        <div className="card" style={{ padding: "var(--space-4)" }}>
-          <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
-            Quota sul totale nazionale
-          </div>
-          <div className="metric-value" style={{ color: "var(--color-text)" }}>
-            {data.quotaPeriodo !== undefined
-              ? `${data.quotaPeriodo.toLocaleString("it-IT")}%`
-              : "—"}
-          </div>
-          <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
-            dei {data.totaleMortaliNazionali?.toLocaleString("it-IT") ?? "—"} morti
-            denunciati 2014-2024 (serie INAIL)
-          </div>
+        <div className="page-kpi-cell">
+          <span className="page-kpi-label">Quota sul totale nazionale</span>
+          <strong className="page-kpi-value">
+            {data.quotaPeriodo !== undefined ? `${data.quotaPeriodo.toLocaleString("it-IT")}%` : "—"}
+          </strong>
+          <span className="page-kpi-note">
+            dei {data.totaleMortaliNazionali?.toLocaleString("it-IT") ?? "—"} morti denunciati
+            2014-2024 (serie INAIL)
+          </span>
         </div>
       </div>
 

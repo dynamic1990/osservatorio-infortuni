@@ -6,6 +6,7 @@ import { MalattieRegioniWidget } from "@/components/charts/malattie-regioni-widg
 import { MalattieDecessiWidget } from "@/components/charts/malattie-decessi-widget";
 import { MalattieEsitiWidget } from "@/components/charts/malattie-esiti-widget";
 import { InfoModalButton } from "@/components/ui/info-modal";
+import { PageHero } from "@/components/ui/page-hero";
 
 export const revalidate = 86_400;
 
@@ -18,61 +19,25 @@ export const metadata: Metadata = {
 
 export default function MalattieProfessionaliPage() {
   return (
-    <div className="container" style={{ display: "grid", gap: "var(--space-6)", paddingTop: "var(--space-2)" }}>
-      {/* Header */}
-      <header
-        style={{
-          background: "var(--color-raised)",
-          border: "1px solid var(--color-divider)",
-          padding: "var(--space-6)",
-        }}
-      >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)", marginBottom: "var(--space-2)" }}>
-          <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", marginBottom: "var(--space-1)" }}>
-              <span
-                style={{
-                  background: "var(--color-accent)",
-                  color: "var(--color-raised)",
-                  fontSize: "0.8125rem",
-                  fontWeight: 700,
-                  padding: "2px 8px",
-                  borderRadius: "4px",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.05em",
-                }}
-              >
-                Malattie professionali
-              </span>
-              <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
-                Open Data INAIL
-              </span>
-            </div>
-            <h1 style={{ fontSize: "1.85rem", fontWeight: 700, margin: "0 0 var(--space-1)", letterSpacing: "-0.02em" }}>
-              Osservatorio Malattie Professionali
-            </h1>
-            <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "1rem", lineHeight: 1.6 }}>
-              Le malattie professionali raccontano il lato meno visibile della sicurezza sul lavoro:
-              patologie che emergono dopo anni di esposizione a rumore, sovraccarico biomeccanico,
-              polveri e agenti cancerogeni. Denunce protocollate a confronto tra i primi semestri
-              2025 e 2026, raggruppamento clinico ICD-10, distribuzione territoriale e decessi
-              riconosciuti nel quinquennio 2021-2025.
-            </p>
-          </div>
-          <InfoModalButton />
-        </div>
-      </header>
+    <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+      <PageHero
+        eyebrow="Open Data INAIL · Malattie professionali"
+        titolo="Osservatorio Malattie Professionali"
+        lede="Le malattie professionali raccontano il lato meno visibile della sicurezza sul lavoro: patologie che emergono dopo anni di esposizione a rumore, sovraccarico biomeccanico, polveri e agenti cancerogeni. Denunce protocollate a confronto tra i primi semestri 2025 e 2026, raggruppamento clinico ICD-10, distribuzione territoriale e decessi riconosciuti nel quinquennio 2021-2025."
+        meta={<span>Denunce protocollate · aggiornamento semestrale</span>}
+        azioni={<InfoModalButton />}
+      />
 
       {/* KPI di sintesi */}
-      <section className="card" aria-label="Sintesi malattie professionali">
+      <section className="doc-section" aria-label="Sintesi malattie professionali">
         <MalattieKpi />
       </section>
 
       {/* Andamento mensile confronto semestri */}
-      <section className="card" aria-label="Andamento mensile denunce" id="denunce-mensili">
-        <div className="card-header">
-          <h2 className="card-title">Denunce mensili: gennaio-ottobre 2025 vs 2026</h2>
-          <p className="card-desc">
+      <section className="doc-section" aria-label="Andamento mensile denunce" id="denunce-mensili">
+        <div className="doc-section-head">
+          <h2>Denunce mensili: gennaio-ottobre 2025 vs 2026</h2>
+          <p>
             Il confronto mese per mese a pari periodo mostra un aumento diffuso delle denunce di
             malattia professionale protocollate nei primi dieci mesi del 2026 rispetto allo stesso periodo
             del 2025.
@@ -82,10 +47,10 @@ export default function MalattieProfessionaliPage() {
       </section>
 
       {/* Patologie */}
-      <section className="card" aria-label="Patologie denunciate" id="patologie-comuni">
-        <div className="card-header">
-          <h2 className="card-title">Le patologie più denunciate</h2>
-          <p className="card-desc">
+      <section className="doc-section" aria-label="Patologie denunciate" id="patologie-comuni">
+        <div className="doc-section-head">
+          <h2>Le patologie più denunciate</h2>
+          <p>
             I codici ICD-10 del dataset INAIL sono raggruppati in categorie cliniche leggibili:
             il quadro è dominato dalle malattie muscolo-scheletriche da sovraccarico biomeccanico,
             seguite da ipoacusia da rumore e sindromi canalicolari. Tocca una voce per i codici
@@ -96,10 +61,10 @@ export default function MalattieProfessionaliPage() {
       </section>
 
       {/* Mappa regionale */}
-      <section className="card" aria-label="Distribuzione territoriale" id="distribuzione-territoriale">
-        <div className="card-header">
-          <h2 className="card-title">Distribuzione territoriale delle denunce</h2>
-          <p className="card-desc">
+      <section className="doc-section" aria-label="Distribuzione territoriale" id="distribuzione-territoriale">
+        <div className="doc-section-head">
+          <h2>Distribuzione territoriale delle denunce</h2>
+          <p>
             La geografia delle denunce riflette la sede INAIL competente per la protocollazione:
             un indicatore dell&apos;attività di denuncia e gestione, non della distribuzione del rischio.
           </p>
@@ -108,10 +73,10 @@ export default function MalattieProfessionaliPage() {
       </section>
 
       {/* Decessi */}
-      <section className="card" aria-label="Decessi per malattia professionale" id="decessi-malattia">
-        <div className="card-header">
-          <h2 className="card-title">Decessi per malattia professionale riconosciuta</h2>
-          <p className="card-desc">
+      <section className="doc-section" aria-label="Decessi per malattia professionale" id="decessi-malattia">
+        <div className="doc-section-head">
+          <h2>Decessi per malattia professionale riconosciuta</h2>
+          <p>
             L&apos;eredità più pesante delle esposizioni professionali: i decessi riconosciuti
             dall&apos;INAIL nel quinquennio 2021-2025, con il peso delle malattie da amianto
             (silicosi e asbestosi) che continuano a manifestarsi a distanza di decenni.
@@ -121,10 +86,10 @@ export default function MalattieProfessionaliPage() {
       </section>
 
       {/* Esiti delle denunce */}
-      <section className="card" aria-label="Esiti delle denunce malattie professionali" id="riconoscimento-denunce" style={{ overflow: "hidden" }}>
-        <div className="card-header">
-          <h2 className="card-title">Quante denunce vengono riconosciute?</h2>
-          <p className="card-desc">
+      <section className="doc-section" aria-label="Esiti delle denunce malattie professionali" id="riconoscimento-denunce">
+        <div className="doc-section-head">
+          <h2>Quante denunce vengono riconosciute?</h2>
+          <p>
             Le denunce raccontano metà della storia: l&apos;esito arriva dopo. Qui il conteggio
             esatto delle pratiche riconosciute, rigettate e ancora in istruttoria, per anno di
             denuncia, alla rilevazione semestrale INAIL del 30/04/2026. Il dato verrà aggiornato

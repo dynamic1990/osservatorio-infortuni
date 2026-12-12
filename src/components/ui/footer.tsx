@@ -61,7 +61,7 @@ export function Footer() {
         paddingBottom: "var(--space-6)",
       }}
     >
-      <div className="container">
+      <div className="shell">
         <div className="footer-grid">
           {/* Colonna brand */}
           <div style={{ alignContent: "start" }}>

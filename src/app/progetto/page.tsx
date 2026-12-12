@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IconExternalLink } from "@tabler/icons-react";
 import { LinkedInIcon } from "@/components/ui/social-icons";
+import { PageHero } from "@/components/ui/page-hero";
 
 export const metadata: Metadata = {
   title: "Il progetto",
@@ -75,52 +76,67 @@ const sections = [
 
 export default function ProgettoPage() {
   return (
-    <main className="container" style={{ display: "grid", gap: "var(--space-5)", paddingTop: "var(--space-4)" }}>
-      <header className="card" style={{ borderTop: "4px solid var(--color-accent)" }}>
-        <p className="eyebrow" style={{ margin: 0 }}>METODO · DATI · TRASPARENZA</p>
-        <h1 style={{ margin: "var(--space-2) 0 var(--space-2)", fontSize: "clamp(1.8rem, 4vw, 2.6rem)", letterSpacing: "-0.03em" }}>
-          Il progetto
-        </h1>
-        <p style={{ margin: 0, color: "var(--color-text-soft)", fontSize: "1.05rem", lineHeight: 1.6 }}>
-          Un osservatorio indipendente per leggere gli infortuni sul lavoro con numeri verificabili,
-          fonti visibili e limiti dichiarati.
-        </p>
-      </header>
+    <main className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)", display: "grid", gap: "var(--space-6)" }}>
+      <PageHero
+        eyebrow="Metodo · dati · trasparenza"
+        titolo="Il progetto"
+        lede="Un osservatorio indipendente per leggere gli infortuni sul lavoro con numeri verificabili, fonti visibili e limiti dichiarati."
+      />
 
-      <section aria-label="La portata del progetto" className="grid-kpi">
+      <section aria-label="La portata del progetto" className="page-kpi">
         {CONTATORI.map((c) => (
-          <div className="card" key={c.label} style={{ borderTop: "3px solid var(--color-accent)" }}>
-            <div className="metric-value" style={{ color: "var(--color-accent)" }}>{c.valore}</div>
-            <div className="metric-label">{c.label}</div>
-            <div className="metric-sub">{c.sub}</div>
+          <div className="page-kpi-cell" key={c.label}>
+            <span className="page-kpi-label">{c.label}</span>
+            <strong className="page-kpi-value">{c.valore}</strong>
+            <span className="page-kpi-note">{c.sub}</span>
           </div>
         ))}
       </section>
 
-      <section className="card" style={{ background: "var(--color-surface-2)" }}>
-        <h2 className="card-title" style={{ marginTop: 0 }}>Un team di agenti AI</h2>
-        <p style={{ margin: 0, color: "var(--color-text-soft)", lineHeight: 1.65 }}>
+      <section className="doc-section">
+        <div className="doc-section-head">
+          <h2>Un team di agenti AI</h2>
+        </div>
+        <div className="prose">
+        <p>
           Il progetto è costruito con un&apos;infrastruttura basata su OpenClaw e modelli linguistici di grandi dimensioni: un agente orchestratore coordina il lavoro, mentre agenti specializzati presidiano le aree del progetto. Ogni agente ha un ruolo definito: chi architetta le pipeline dei dati, chi vigila sulla qualità analitica, chi disegna l&apos;interfaccia, chi cura la comunicazione, chi supervisiona il lavoro complessivo. È una squadra digitale che lavora in parallelo, con verifiche incrociate: i numeri passano dal controllo di qualità prima di essere pubblicati.
         </p>
+        </div>
       </section>
 
       {sections.map((section, index) => (
-        <section className="card" key={section.title}>
-          <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "var(--space-3)", alignItems: "start" }}>
-            <span aria-hidden="true" style={{ color: "var(--color-accent)", fontWeight: 700, fontSize: "0.875rem", paddingTop: 3 }}>
+        <section className="doc-section" key={section.title}>
+          <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "var(--space-4)", alignItems: "start" }}>
+            <span
+              aria-hidden="true"
+              style={{
+                fontFamily: "var(--font-numeric)",
+                color: "var(--color-accent)",
+                fontWeight: 500,
+                fontSize: "0.8125rem",
+                paddingTop: 4,
+              }}
+            >
               {String(index + 1).padStart(2, "0")}
             </span>
             <div>
-              <h2 className="card-title" style={{ marginTop: 0 }}>{section.title}</h2>
-              <p style={{ margin: 0, color: "var(--color-text-soft)", lineHeight: 1.65 }}>{section.body}</p>
+              <h2 style={{ margin: "0 0 6px", fontSize: "1.0625rem", fontWeight: 600, letterSpacing: "-0.02em" }}>
+                {section.title}
+              </h2>
+              <p style={{ margin: 0, color: "var(--color-text-soft)", lineHeight: 1.68, fontSize: "0.9375rem" }}>
+                {section.body}
+              </p>
             </div>
           </div>
         </section>
       ))}
 
-      <section className="card" style={{ background: "var(--color-surface-2)" }}>
-        <h2 className="card-title" style={{ marginTop: 0 }}>Chi cura il progetto</h2>
-        <p style={{ margin: 0, color: "var(--color-text-soft)", lineHeight: 1.65 }}>
+      <section className="doc-section">
+        <div className="doc-section-head">
+          <h2>Chi cura il progetto</h2>
+        </div>
+        <div className="prose">
+        <p>
           Sono Damiano Salvati, ingegnere della sicurezza, RSPP e lead auditor dei sistemi di gestione.
           Mi occupo di salute e sicurezza sul lavoro, analisi dei dati e progettazione di strumenti che
           rendano le informazioni pubbliche più leggibili e verificabili.
@@ -140,11 +156,15 @@ export default function ProgettoPage() {
             salvati.damiano@gmail.com
           </a>
         </p>
+        </div>
       </section>
 
-      <section className="card" style={{ background: "var(--color-surface-2)" }}>
-        <h2 className="card-title" style={{ marginTop: 0 }}>Documentazione per chi vuole verificare</h2>
-        <p style={{ color: "var(--color-text-soft)", lineHeight: 1.6 }}>
+      <section className="doc-section">
+        <div className="doc-section-head">
+          <h2>Documentazione per chi vuole verificare</h2>
+        </div>
+        <div className="prose">
+        <p>
           Il repository contiene il codice, gli script ETL, i contratti dei dati e la documentazione
           delle scelte metodologiche. Le istruzioni per eseguire il progetto e il controllo leggero
           delle fonti sono nel README.
@@ -152,6 +172,7 @@ export default function ProgettoPage() {
         <a href="https://github.com/dynamic1990/osservatorio-infortuni" target="_blank" rel="noreferrer">
           Apri il repository open source <IconExternalLink aria-hidden="true" size={16} strokeWidth={1.8} />
         </a>
+        </div>
       </section>
 
     </main>

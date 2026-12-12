@@ -2358,3 +2358,443 @@ b {
     padding: 6px;
   }
 }
+
+/* ------------------------------------------------------------------------
+   Testata di pagina (v3.1)
+   Le pagine interne nascevano con un header a riquadro, badge rosso pieno e
+   titolo a 700: il linguaggio di un template, non quello della home. Qui la
+   testata diventa l'apertura di un documento: niente cornice, niente badge
+   riempito, hairline in chiusura. Stessa geometria di .theme-hero, cosi' un
+   tema e una pagina interna non sembrano due prodotti diversi.
+   ------------------------------------------------------------------------ */
+.page-hero {
+  padding: 30px 0 24px;
+  border-bottom: 1px solid var(--color-divider);
+  display: grid;
+  gap: 10px;
+}
+
+.page-hero .eyebrow {
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0;
+}
+
+.page-hero h1 {
+  font-size: clamp(26px, 3.1vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  margin: 0;
+  color: var(--color-text);
+  max-width: 24ch;
+}
+
+.page-hero .lede {
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--color-text-soft);
+  margin: 0;
+  max-width: 74ch;
+}
+
+.page-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 2px;
+  font-family: var(--font-numeric);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.page-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+/* Il bottone metodologia dentro una testata e' un link, non un bottone:
+   in questa pagina non c'e' nulla da "attivare", c'e' da leggere. */
+.page-hero-actions .btn-info-header {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-divider);
+  border-radius: 0;
+  color: var(--color-text-soft);
+  padding: 4px 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.page-hero-actions .btn-info-header:hover {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+/* Fascia KPI: hairline, nessuna scatola. Una pagina di dati non ha bisogno
+   di quattro riquadri grigi per dire quattro numeri. */
+.page-kpi {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--color-divider);
+  margin-top: 20px;
+}
+
+.page-kpi-cell {
+  padding: 14px 18px 0;
+  border-left: 1px solid var(--color-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+/* Ogni cella che apre una riga non ha il bordo che la separa dal vuoto, e
+   ogni riga oltre la prima si separa con una hairline. Serve perche' la
+   fascia non ha sempre quattro voci: /progetto ne ha sei. */
+.page-kpi-cell:nth-child(4n + 1) {
+  border-left: 0;
+  padding-left: 0;
+}
+
+@media (min-width: 901px) {
+  .page-kpi-cell:nth-child(n + 5) {
+    border-top: 1px solid var(--color-divider);
+    padding-top: 14px;
+    margin-top: 2px;
+  }
+}
+
+.page-kpi-label {
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.page-kpi-value {
+  font-family: var(--font-numeric);
+  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-kpi-note {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.page-kpi-cell.is-accent .page-kpi-value {
+  color: var(--color-accent);
+}
+
+/* Sezione di documento: sostituisce la card bordata nelle pagine interne.
+   Stesso ritmo di .tema-panel, cosi' home, temi e pagine interne leggono
+   come capitoli dello stesso rapporto. */
+.doc-section {
+  border-top: 1px solid var(--color-divider);
+  padding-top: 24px;
+  min-width: 0;
+}
+
+.doc-section > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.doc-section-head {
+  margin-bottom: 14px;
+}
+
+.doc-section-head h2 {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  color: var(--color-text);
+  margin: 0 0 5px;
+}
+
+.doc-section-head p {
+  font-size: 0.875rem;
+  line-height: 1.62;
+  color: var(--color-text-soft);
+  margin: 0;
+  max-width: 84ch;
+}
+
+/* Prosa lunga (report, progetto): misura di lettura, non larghezza piena */
+.prose {
+  max-width: 72ch;
+}
+
+.prose p {
+  margin: 0 0 14px;
+  line-height: 1.68;
+}
+
+.prose h2 {
+  font-size: 1.1875rem;
+  margin: 26px 0 8px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .page-kpi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .page-kpi-cell:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  /* A due colonne la riga cambia ogni due celle: il bordo superiore va
+     sulle righe dispari, non dalla terza in poi. Con sei voci la regola
+     "n+3" disegnava una riga in mezzo al nulla. */
+  .page-kpi-cell:nth-child(n + 3):nth-child(odd) {
+    border-top: 1px solid var(--color-divider);
+    padding-top: 14px;
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page-hero {
+    padding: 18px 0 18px;
+  }
+  .page-kpi {
+    grid-template-columns: 1fr;
+  }
+  .page-kpi-cell {
+    border-left: 0;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--color-divider);
+  }
+  .page-kpi-cell:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Report (v3.1)
+   I sei report avevano testata a 3,5rem, articolo in 76ch e una card
+   "In breve" su fondo grigio: un formato da rivista dentro un sistema che
+   parla per hairline. Qui il report diventa un capitolo lungo: stessa scala
+   tipografica delle altre pagine, sintesi iniziale a barra laterale, tabelle
+   con righe sottili invece del bordo da 2px.
+   ------------------------------------------------------------------------ */
+.report-hero {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--color-divider);
+  display: grid;
+  gap: 10px;
+}
+
+.report-hero h1 {
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  margin: 0;
+}
+
+.report-hero .report-meta {
+  margin: 0;
+  font-family: var(--font-numeric);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* Risposta diretta: la domanda del titolo, in evidenza senza strillo */
+.answer-box {
+  border-left: 2px solid var(--color-accent);
+  padding: 4px 0 4px 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.answer-box h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.answer-box p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--color-text);
+}
+
+/* Sintesi iniziale: lista compatta con hairline, non una card grigia */
+.brief {
+  border-top: 1px solid var(--color-divider);
+  border-bottom: 1px solid var(--color-divider);
+  padding: 16px 0;
+  display: grid;
+  gap: 8px;
+}
+
+.brief h2 {
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.brief ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.brief li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.brief li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 1px;
+  background: var(--color-accent);
+}
+
+/* Tabelle dei report: righe sottili, cifre allineate, intestazione leggibile */
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.report-table caption {
+  text-align: left;
+  color: var(--color-text-soft);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.report-table th {
+  text-align: left;
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--color-text);
+  white-space: nowrap;
+}
+
+.report-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--color-divider);
+  /* Cifre tabellari in tutta la tabella: senza, "104,02" e "106,581" non
+     cadono sulla stessa colonna e il confronto verticale si perde. Il mono
+     non serve qui: bastano le cifre a larghezza fissa. */
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Le colonne restano a sinistra, ognuna sotto la sua intestazione: con
+   cinque colonne su 1312px l'allineamento a destra staccava il valore
+   dall'etichetta e la tabella si leggeva a salti. Le cifre tabellari
+   bastano a tenere le colonne ferme. Una tabella di report non e' un
+   rendiconto contabile: si legge per riga. */
+/* Larghezza contenuta: su tutta la pagina cinque colonne di valori brevi
+   si sparpagliavano e l'occhio doveva saltare da un capo all'altro per
+   leggere una riga. 860px tengono intestazione e valore vicini. */
+.report-table {
+  max-width: 860px;
+}
+
+.report-table td:first-child,
+.report-table th:first-child {
+  padding-left: 0;
+}
+
+.report-table tbody tr:last-child td {
+  border-bottom: 1px solid var(--color-text);
+}
+
+/* Filtri di pagina: stessa geometria di .btn-pill (pietra, raggio 2, nessun
+   bordo visibile a riposo). Prima ogni filtro aveva raggio 6 e bordo grigio,
+   quindi la stessa funzione si presentava in due modi diversi nella stessa
+   pagina. Un filtro e' un filtro ovunque stia. */
+.filter-select {
+  appearance: none;
+  background-color: var(--color-surface-2);
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-text-soft) 50%),
+    linear-gradient(135deg, var(--color-text-soft) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 8px 30px 8px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-text);
+  min-height: 38px;
+  cursor: pointer;
+}
+
+.filter-select:hover {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.filter-input {
+  background: var(--color-surface-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-text);
+  min-height: 38px;
+}
+
+.filter-input:hover,
+.filter-input:focus {
+  background: var(--color-raised);
+  border-color: var(--color-text);
+  outline: none;
+}
+
+.filter-input::placeholder {
+  color: var(--color-text-muted);
+}

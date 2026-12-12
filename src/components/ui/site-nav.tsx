@@ -40,7 +40,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
         }}
       >
         <div
-          className="container"
+          className="shell"
           style={{
             display: "flex",
             justifyContent: "center",
