@@ -142,7 +142,7 @@ export default function HomePage() {
           </span>
           <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
-        <a className="shortcut" href="/temi/andamento">
+        <a className="shortcut" href="/temi/andamento#serie-storica">
           <span className="shortcut-icon"><IconTemaMortali  /></span>
           <span className="shortcut-text">
             <b>Morti sul lavoro</b>
@@ -174,7 +174,7 @@ export default function HomePage() {
           </span>
           <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
         </a>
-        <a className="shortcut" href="/temi/gravita">
+        <a className="shortcut" href="/temi/gravita#giorno-settimana">
           <span className="shortcut-icon"><IconTemaQuando  /></span>
           <span className="shortcut-text">
             <b>Quando accadono</b>

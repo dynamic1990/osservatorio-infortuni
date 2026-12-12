@@ -885,7 +885,10 @@ b {
   display: block;
   font-style: normal;
   font-weight: 400;
-  color: var(--color-text-soft);
+  /* Su navy, --color-text-soft sta a 3,18:1: sotto la soglia AA per un testo
+     da 15px. --color-ink-subtle arriva a 6,57:1 e resta una didascalia, non
+     un titolo: cambia il contrasto, non la gerarchia. */
+  color: var(--color-ink-subtle);
   font-size: 0.9375rem;
 }
 
