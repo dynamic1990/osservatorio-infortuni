@@ -3026,8 +3026,14 @@ b {
 .author-photo {
   width: 132px;
   height: 132px;
+  /* Cornice tonda: il ritratto e' un volto, non un riquadro di documento.
+     Il cerchio stacca la persona dal blocco di testo senza bordi aggiunti.
+     Eccezione dichiarata alla geometria squadrata, come i punti di stato:
+     la forma tonda qui non decora, identifica una persona. */
+  border-radius: 50%;
   background: var(--color-surface-2);
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .author-body h2 {
