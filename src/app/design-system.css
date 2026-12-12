@@ -2169,6 +2169,124 @@ b {
   color: var(--color-accent);
 }
 
+/* Pallino colore nell'opzione: sostituisce la legenda che le pastiglie
+   facevano da sole, dove il colore del bottone era il colore della serie. */
+.anno-select-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: 2px;
+}
+
+/* Uscita del menu multiplo. Dentro la lista, come ultima riga: fuori si
+   sovrapporrebbe alle voci. */
+.anno-select-done-row {
+  position: sticky;
+  bottom: 0;
+  margin-top: 4px;
+  padding-top: 4px;
+  background: var(--color-raised);
+  border-top: 1px solid var(--color-divider);
+}
+
+.anno-select-done {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-accent-strong);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.anno-select-done:hover {
+  background: var(--color-accent-soft);
+}
+
+.anno-select-option {
+  gap: 8px;
+}
+
+.anno-select-option > span:not(.anno-select-swatch) {
+  flex: 1;
+}
+
+/* Nota del grafico: chiusa di default, si apre con un bottone.
+   Il trigger deve sembrare un legame, non un pulsante d'azione: testo
+   piccolo, colore tenue, nessun bordo pieno. */
+.nota-grafico {
+  border-top: 1px solid var(--color-divider);
+  margin-top: 14px;
+  padding-top: 10px;
+}
+
+.nota-grafico-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  /* Voce di <details>: il triangolo nativo lo disegna il browser, qui si usa
+     una freccia sola per lato. */
+  list-style: none;
+}
+
+.nota-grafico-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.nota-grafico-toggle::marker {
+  content: "";
+}
+
+/* Freccia: ruota sullo stato nativo di <details>. */
+.nota-grafico-freccia {
+  transition: transform 0.15s ease;
+}
+
+.nota-grafico[open] .nota-grafico-freccia {
+  transform: rotate(180deg);
+}
+
+
+.nota-grafico-toggle:hover {
+  color: var(--color-accent);
+}
+
+.nota-grafico-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.nota-grafico-testo {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--color-text-soft);
+  max-width: 78ch;
+}
+
+.nota-grafico-testo p {
+  margin: 0 0 8px;
+}
+
+.nota-grafico-testo p:last-child {
+  margin-bottom: 0;
+}
+
 /* Su touch le righe devono stare sopra i 44px, altrimenti si sbaglia voce.
    Il menu resta compatto: cresce solo dove si tocca davvero. */
 @media (max-width: 640px) {

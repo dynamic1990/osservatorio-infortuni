@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo } from "react";
 import { getInformoAnalisi, serieAnno } from "@/lib/informo-casi";
 
@@ -94,7 +95,7 @@ export function InformoKpi() {
         </div>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Perimetro dei casi Infor.MO">
         Fonte: INAIL, archivio Infor.MO (InformoWeb), casi con tipoEvento mortale
         analizzati con il modello Informo. L&apos;archivio copre il 2010-2024, ma il
         confronto con le denunce nazionali è calcolato sul solo 2014-2024, l&apos;unico
@@ -105,7 +106,7 @@ export function InformoKpi() {
         denunciati. La copertura &ldquo;dettaglio completo&rdquo; misura invece quanti casi
         dell&apos;archivio hanno la scheda di analisi, ed è indipendente dal totale
         nazionale.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

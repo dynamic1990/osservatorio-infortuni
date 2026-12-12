@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useCallback, useMemo, useState } from "react";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { exactNumber, compactNumber } from "@/lib/format";
@@ -177,9 +178,9 @@ export function MacroAreaWidget() {
         })}
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Le macro-aree ISTAT e il calcolo del tasso">
         Macro-aree secondo la ripartizione geografica ISTAT. <strong>Tasso di incidenza</strong> = (Infortuni / Occupati residenti) &times; 1.000, con denominatore ISTAT/Eurostat (<code>lfst_r_lfe2emp</code>). Il delta confronta l&apos;anno selezionato con il precedente: aumento in rosso, calo in verde. La disaggregazione per modalità (lavoro/itinere) usa lo stesso denominatore occupazionale totale, come per i settori ATECO.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
 import {
   ResponsiveContainer,
@@ -118,11 +119,11 @@ export function GravitaDurataWidget() {
         </ResponsiveContainer>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Come si leggono durata e gravità">
         {dim === "gravita"
           ? "Grado di menomazione accertato a fine pratica (fonte: campo GradoMenomazione, cadenza semestrale). Le soglie seguono la normativa INAIL: franchigia 0-5%, indennizzo in capitale 6-15%, rendita oltre il 15%. La quota 'nessuna menomazione' comprende i casi senza danno biologico permanente."
           : "Giorni di inabilità indennizzati (fonte: campo GiorniIndennizzati, cadenza semestrale). Classi di durata costruite per la lettura del rischio: oltre 90 giorni indica infortuni con impatto produttivo e sanitario prolungato."}
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

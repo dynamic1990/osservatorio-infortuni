@@ -1,6 +1,8 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
+import { SelettoreAnno } from "./selettore-anno";
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from "recharts";
 import { getVigilanzaData, type TipologieViolazioni } from "@/lib/vigilanza";
 import { exactNumber } from "@/lib/format";
@@ -58,17 +60,11 @@ export function VigilanzaTipologieWidget() {
         <div style={{ fontSize: "1rem", fontWeight: 700 }}>
           Composizione delle violazioni registrate nell&apos;anno {anno}
         </div>
-        <div style={{ display: "flex", gap: "var(--space-1)", flexWrap: "wrap" }}>
-          {anni.map((a) => (
-            <button
-              key={a}
-              onClick={() => setAnno(a)}
-              className={`btn-pill ${anno === a ? "active" : ""}`}
-            >
-              {a}
-            </button>
-          ))}
-        </div>
+        <SelettoreAnno
+          anni={anni.map(String)}
+          valore={String(anno)}
+          onChange={(a) => setAnno(Number(a))}
+        />
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "var(--space-4)", alignItems: "center" }}>
@@ -168,7 +164,7 @@ export function VigilanzaTipologieWidget() {
         </div>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Fonte e definizione dei fenomeni indagati">
         Fonte: INL, tabella <em>“Principali fenomeni indagati”</em> dei Rapporti annuali sull&apos;attività di vigilanza.
         Le voci <strong>lavoratori in nero</strong>, <strong>caporalato</strong> e <strong>fenomeni interpositori</strong>
         contano i lavoratori cui si riferiscono gli atti ispettivi, le altre contano le violazioni accertate per
@@ -176,7 +172,7 @@ export function VigilanzaTipologieWidget() {
         crescita dal 2023 riflette anche il potenziamento dell&apos;azione ispettiva. Nel 2021 la colonna “orario di
         lavoro” non era rilevata separatamente (valore non disponibile). Le tipologie oltre la sesta in ordine di
         grandezza sono aggregate nella voce <em>Altre tipologie</em>.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
 import {
   ResponsiveContainer,
@@ -87,12 +88,11 @@ export function MalattieAndamentoWidget() {
         </ResponsiveContainer>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Fonte della serie mensile">
         Fonte: INAIL Open Data, dataset <em>DatiMensiliMalattieProfessionaliDataProt</em> (denunce protocollate nel
         mese). I CSV ufficiali coprono gennaio-ottobre sia per il 2025 sia per il 2026. Il confronto
         è a pari periodo e non va esteso all&apos;intero anno. Il toggle consente di isolare la componente di genere.
-
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

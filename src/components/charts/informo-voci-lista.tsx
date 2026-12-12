@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { SelettoreAnno } from "./selettore-anno";
+import { NotaGrafico } from "./nota-grafico";
 import {
   ANNI_INFORMO,
   ANNO_DEFAULT,
@@ -111,18 +113,6 @@ export function InformoVociLista({
     return d > 0 ? "var(--color-accent)" : d < 0 ? "var(--color-success)" : "var(--color-text-muted)";
   };
 
-  const toggleAnno = (a: number) => {
-    if (!multiAnno) {
-      setAnno(a);
-      return;
-    }
-    setSelezionati((prev) => {
-      const has = prev.includes(a);
-      if (has && prev.length === 1) return prev; // mai zero anni
-      return has ? prev.filter((x) => x !== a) : [...prev, a].sort((x, y) => x - y);
-    });
-  };
-
   const etichettaPeriodo = aggregato
     ? `${attivi[0]}-${attivi[attivi.length - 1]} · ${attivi.length} anni · ${totalePeriodoVisibile?.toLocaleString("it-IT") ?? "—"} ${unita}`
     : null;
@@ -145,29 +135,22 @@ export function InformoVociLista({
           )}
         </div>
         <div style={{ display: "flex", gap: "var(--space-1)", flexWrap: "wrap", alignItems: "center" }}>
-          {multiAnno && (
-            <span
-              style={{
-                fontSize: "0.8125rem",
-                color: "var(--color-text-soft)",
-                marginRight: "var(--space-1)",
-                whiteSpace: "nowrap",
-              }}
-            >
-              Seleziona uno o più anni
-            </span>
+          {multiAnno ? (
+            <SelettoreAnno
+              multiplo
+              anni={anni.map(String)}
+              valori={selezionati.map(String)}
+              onChangeMulti={(nuovi) => setSelezionati(nuovi.map(Number))}
+              label="Anni"
+            />
+          ) : (
+            <SelettoreAnno
+              anni={anni.map(String)}
+              valore={String(anno)}
+              onChange={(a) => setAnno(Number(a))}
+              label="Anno"
+            />
           )}
-          {anni.map((a) => (
-            <button
-              key={a}
-              onClick={() => toggleAnno(a)}
-              className={`btn-pill ${attivi.includes(a) ? "active" : ""}`}
-              aria-pressed={attivi.includes(a)}
-              title={multiAnno ? (attivi.includes(a) ? "Rimuovi dalla selezione" : "Aggiungi alla selezione") : undefined}
-            >
-              {a}
-            </button>
-          ))}
         </div>
       </div>
 
@@ -272,15 +255,23 @@ export function InformoVociLista({
         )}
       </div>
 
-      <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
+      <NotaGrafico
+        titolo={aggregato ? "Come si sommano più anni" : "Come leggere i delta di questa lista"}
+      >
         {aggregato ? (
-          <>Somma dei conteggi sugli anni selezionati, con quota sul totale delle voci del periodo. Un caso può avere più voci classificate, quindi il numero di voci può superare quello dei casi. Unità: {unita}.</>
+          <p>
+            Somma dei conteggi sugli anni selezionati, con quota sul totale delle voci del periodo. Un caso
+            può avere più voci classificate, quindi il numero di voci può superare quello dei casi. Unità:{" "}
+            {unita}.
+          </p>
         ) : (
-          <>Delta in rosso/verde come variazione dell&apos;anno selezionato rispetto
-            all&apos;anno precedente; &ldquo;nuovo&rdquo; indica una voce assente dalla
-            serie precedente. {unita && `Unità: ${unita}.`}</>
+          <p>
+            Il delta è la variazione dell&apos;anno selezionato rispetto all&apos;anno precedente, in valore
+            assoluto e in percentuale; &ldquo;nuovo&rdquo; segnala una voce assente dalla serie precedente.
+            Unità: {unita}.
+          </p>
         )}
-      </div>
+      </NotaGrafico>
     </div>
   );
 }

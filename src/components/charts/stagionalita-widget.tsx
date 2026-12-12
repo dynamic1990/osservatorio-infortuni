@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
 import {
   ResponsiveContainer,
@@ -83,14 +84,14 @@ export function StagionalitaWidget() {
         </ResponsiveContainer>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Come leggere la distribuzione mensile">
         Distribuzione per mese di accadimento nell&apos;anno selezionato, dato consolidato INAIL 2020-2025
         (tutte le regioni). Totale anno: <strong>{totAnno.toLocaleString("it-IT")}</strong> casi, picco mensile{" "}
         <strong>{max.toLocaleString("it-IT")}</strong> ({meseMax}), minimo <strong>{min.toLocaleString("it-IT")}</strong>.
         La stagionalità produttiva (edilizia, agricoltura) spiega gli andamenti: utile per pianificare le
         campagne di prevenzione. Per gli anni 2014-2019 la disaggregazione mensile non è esposta dalle API
         INAIL; resta disponibile la serie annuale consolidata nella sezione dedicata.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

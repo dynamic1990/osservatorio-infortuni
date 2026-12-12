@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useCallback, useMemo, useState } from "react";
 import italy from "@svg-maps/italy";
 import {
@@ -851,11 +852,14 @@ export function RegioniIncidenzaSection() {
         </div>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Come si calcolano incidenza, letalità e giornate perse">
+        <p>
         Metodologia di calcolo: <strong>Tasso di Incidenza</strong> = (Infortuni / Occupati residenti) &times; 1.000. <strong>Letalità</strong> = (Infortuni mortali / Infortuni denunciati) &times; 100. <strong>Durata media per caso</strong> = Giornate di inabilità indennizzate / Casi con giornate indennizzate. <strong>Giornate perse / 1.000 occupati</strong> = (Giornate di inabilità indennizzate / Occupati residenti) &times; 1.000: misura l&apos;impatto complessivo sul territorio, non la gravità del singolo evento. Letalità e durata media sono calcolate su infortuni in occasione di lavoro e in itinere insieme, quindi non cambiano con il filtro di modalità. Denominatori occupazionali: ISTAT ed Eurostat NUTS2 (<code>lfst_r_lfe2emp</code>). La linea tratteggiata rossa indica il benchmark della media nazionale ponderata.
-      </p>
+        </p>
+      </NotaGrafico>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Denunce e comunicazioni: cosa cambia nel perimetro">
+        <p>
         <strong>Perimetro delle denunce.</strong> Il totale INAIL comprende due cose diverse. Le <em>denunce</em>
         sono gli infortuni con prognosi oltre 3 giorni (escluso quello dell&apos;evento): è l&apos;atto che apre la
         pratica assicurativa, obbligatorio per il datore. Le <em>comunicazioni</em> sono gli infortuni con
@@ -864,7 +868,8 @@ export function RegioniIncidenzaSection() {
         leggere i due insiemi separatamente o insieme. I casi in franchigia non contengono infortuni mortali
         (0 su {franchigiaNazionale()} nel {anno}) e hanno zero giornate indennizzate: durata media e giornate
         perse non cambiano con il perimetro, mentre incidenza, letalità e volumi sì.
-      </p>
+        </p>
+      </NotaGrafico>
     </div>
   );
 }

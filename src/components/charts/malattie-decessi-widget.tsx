@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
 import {
   ResponsiveContainer,
@@ -155,13 +156,13 @@ export function MalattieDecessiWidget() {
         <QuotaGenere maschi={totM} femmine={totF} compact />
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Fonte e limite del dato sui decessi">
         Fonte: INAIL Open Data, dataset <em>DatiSemestraliMalattieProfessionaliDataDec</em> (decessi per malattia
         professionale riconosciuta, esiti di casi protocollati). Serie per anno di morte nel quinquennio 2021-2025.
         La vista &quot;Amianto&quot; isola i decessi da silicosi e asbestosi, malattie che emergono a distanza di anni
         dall&apos;esposizione. Ranking regionale e dato di genere si riferiscono all&apos;anno selezionato ({annoSel}),
         per seguire l&apos;evoluzione senza appiattirla sull&apos;aggregato quinquennale.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

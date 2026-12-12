@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
 import {
   ResponsiveContainer,
@@ -21,6 +22,7 @@ import {
 import { exactNumber, percent } from "@/lib/format";
 import { ACCENT, GRID, LINK } from "@/lib/palette";
 import { FiltroModalita, type ModalitaState } from "./filtro-modalita";
+import { SelettoreAnno } from "./selettore-anno";
 
 type Tipo = "casi" | "mortali";
 type Scala = "assoluto" | "media";
@@ -54,15 +56,7 @@ export function SettimanaWidget() {
     [anni, selezionati]
   );
 
-  const toggleAnno = (anno: number) => {
-    setSelezionati((prev) =>
-      prev.includes(anno)
-        ? prev.length > 1
-          ? prev.filter((a) => a !== anno)
-          : prev
-        : [...prev, anno].sort((a, b) => a - b)
-    );
-  };
+;
 
   // Riga per giorno, una colonna per anno selezionato.
   const data = useMemo(() => {
@@ -159,30 +153,21 @@ export function SettimanaWidget() {
         </div>
       </div>
 
-      {/* Selettore anni multiplo */}
-      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-1)", flexWrap: "wrap" }}>
-        <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", marginRight: 4 }}>
-          Anni:
-        </span>
-        {anni.map((a) => {
-          const attivo = selezionati.includes(a.anno);
-          return (
-            <button
-              key={a.anno}
-              type="button"
-              onClick={() => toggleAnno(a.anno)}
-              className={`btn-pill ${attivo ? "active" : ""}`}
-              aria-pressed={attivo}
-              style={
-                attivo
-                  ? { background: coloreAnno(anni.indexOf(a), anni.length), borderColor: coloreAnno(anni.indexOf(a), anni.length) }
-                  : { borderColor: coloreAnno(anni.indexOf(a), anni.length), color: coloreAnno(anni.indexOf(a), anni.length) }
-              }
-            >
-              {a.anno}
-            </button>
-          );
-        })}
+      {/* Selettore anni multiplo. Il colore resta legenda della serie, qui
+          come pallino accanto all'anno: senza, nel grafico ci sarebbero sei
+          linee e nessun modo di sapere quale anno sia quale. */}
+      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
+        <SelettoreAnno
+          multiplo
+          anni={anni.map((a) => String(a.anno))}
+          valori={selezionati.map(String)}
+          onChangeMulti={(nuovi) => setSelezionati(nuovi.map(Number))}
+          colore={(a) => {
+            const i = anni.findIndex((x) => String(x.anno) === a);
+            return coloreAnno(i, anni.length);
+          }}
+          label="Anni"
+        />
       </div>
 
       {/* Riga di sintesi: anno di riferimento vs anno precedente */}
@@ -431,7 +416,7 @@ export function SettimanaWidget() {
         </table>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Fonte e limite del dato settimanale">
         Fonte: open data INAIL, dataset semestrali per regione con dettaglio record
         (<em>DataAccadimento</em>), 20 regioni, {exactNumber(dati.recordUsati)} denunce elaborate.
         Il giorno della settimana è derivato dalla data di accadimento: nessun record scartato per
@@ -444,7 +429,7 @@ export function SettimanaWidget() {
         confronta giorni confrontabili; l&apos;indice in tabella rapporta ogni giorno alla media
         Lun–Ven (1,00 = giorno feriale medio). Non è un tasso di incidenza su occupati: il
         denominatore occupati per singolo giorno non è disponibile nella fonte.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

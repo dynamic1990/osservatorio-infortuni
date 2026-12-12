@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
 import { IconExternalLink } from "@tabler/icons-react";
 import newsRaw from "@/data/generated/news-infortuni.json";
@@ -187,12 +188,12 @@ export function NewsInfortuniWidget() {
         )}
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Come funziona il radar delle notizie">
         Radar automatico da Google News RSS. Un punteggio interno di rilevanza combina
         contesto lavorativo, evento, esito, luogo e penalità per sport, incidenti stradali
         non lavorativi ed eventi non professionali. Ogni voce rimanda all&apos;articolo originale;
         i dati ufficiali restano quelli INAIL.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

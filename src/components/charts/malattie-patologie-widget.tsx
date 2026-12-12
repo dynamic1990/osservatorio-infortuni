@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState, useRef } from "react";
 import { getMalattieProfessionaliData } from "@/lib/malattie-professionali";
 import { exactNumber } from "@/lib/format";
@@ -122,12 +123,12 @@ export function MalattiePatologieWidget() {
         })}
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Come sono raggruppate le patologie">
         Raggruppamento clinico dei codici ICD-10 presenti nel dataset INAIL delle denunce protocollate. Le barre
         mostrano le denunce di gennaio-ottobre 2026; il badge accanto riporta la variazione assoluta e percentuale
         rispetto allo stesso periodo del 2025. Le patologie muscolo-scheletriche (capitolo M) dominano il quadro;
         i tumori professionali e le patologie da polveri emergono per gravità anche se numericamente minori.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

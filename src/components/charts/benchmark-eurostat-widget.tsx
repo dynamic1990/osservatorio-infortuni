@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo } from "react";
 import {
   ResponsiveContainer,
@@ -150,13 +151,13 @@ export function BenchmarkEurostatWidget() {
         </ResponsiveContainer>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Fonte e perimetro del confronto europeo">
         Fonte: Eurostat ESAW (European Statistics on Accidents at Work), dataset hsw_mi01.
         Tasso di incidenza standardizzato per 100.000 occupati, infortuni mortali, tutti i settori
         (NACE Rev. 2, Sezioni A, C-N), sesso totale. La standardizzazione elimina l&apos;effetto della
         diversa struttura demografica tra paesi. Ultimo anno consolidato disponibile: {dati.ultimoAnno}.
         Dati estratti il {longDate(dati.generatedAt)}.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

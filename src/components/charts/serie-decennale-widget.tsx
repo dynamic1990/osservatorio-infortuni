@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
 import {
   ResponsiveContainer,
@@ -149,7 +150,8 @@ export function SerieDecennaleWidget() {
         </div>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Da dove vengono i dati e perché il 2014-2019 non si divide tra lavoro e itinere">
+        <p>
         Dati estratti il {longDate(dati.generatedAt)}. Il periodo 2014-2019 deriva dalla serie storica ufficiale INAIL, che pubblica il dato
         complessivo delle denunce senza distinguere tra infortuni in occasione di lavoro e in
         itinere. Per questi anni la ripartizione tra le due modalità non è disponibile. Dal 2020
@@ -158,10 +160,12 @@ export function SerieDecennaleWidget() {
         2020-2025. Il denominatore occupati 15-64 è ISTAT/Eurostat (lfst_r_lfe2emp). Il dato 2020
         include i casi COVID riconosciuti come infortunio (picco dei casi mortali). La serie
         consente di leggere il rischio reale separandolo dalle oscillazioni della platea occupazionale.
-      </p>
+        </p>
+      </NotaGrafico>
 
-      <p className="source-note">
-        <strong>Il picco del 2022 non è un peggioramento della sicurezza.</strong> Le denunce passano da
+      <NotaGrafico titolo="Perché il picco del 2022 non è un peggioramento della sicurezza">
+        <p>
+        Il picco del 2022 non è un peggioramento della sicurezza. Le denunce passano da
         564.418 a 703.535 (+24,6%) e l&apos;anno successivo scendono a 590.316: nessuna serie reale si muove
         così. La spiegazione è nei contagi da Covid-19 denunciati come infortunio sul lavoro, che secondo
         l&apos;INAIL passano da circa 49.000 nel 2021 a 120.000 nel 2022 (una denuncia su sei, contro una su
@@ -172,7 +176,8 @@ export function SerieDecennaleWidget() {
         composizione dei contagi, non con un cambiamento delle modalità di accadimento degli infortuni
         tradizionali. Il picco del 2020 nei casi mortali ha la stessa natura. Fonte della spiegazione:
         INAIL, Dati Inail dell&apos;11 ottobre 2023.
-      </p>
+        </p>
+      </NotaGrafico>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { IconChevronDown, IconChevronLeft, IconChevronRight, IconChevronUp, IconRefresh } from "@tabler/icons-react";
 import { ANNI_INFORMO, ANNO_DEFAULT, type PerimetroInformo } from "@/lib/informo-casi";
@@ -629,7 +630,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
         </nav>
       )}
 
-      <p className="source-note">
+      <NotaGrafico titolo="La forma sintetica dei casi Infor.MO">
         Il catalogo mostra i casi nella forma sintetica dell&apos;archivio
         Infor.MO: la narrativa è la ricostruzione della dinamica fatta da INAIL,
         non una sentenza. I testi contengono riferimenti a terzi e imprese:
@@ -637,7 +638,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
         identificazione di persone o aziende.{" "}
         {tipo === "tutti" &&
           "Con \"Tutti gli infortuni\" i casi dei due archivi sono uniti: l'etichetta mortali/gravi distingue la provenienza del singolo caso."}
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

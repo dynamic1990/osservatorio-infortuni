@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { SelettoreAnno } from "./selettore-anno";
 import {
   ResponsiveContainer,
   BarChart,
@@ -64,8 +65,6 @@ export function VigilanzaViolazioniDettaglioWidget() {
     return righe.slice(0, 12);
   }, [dati, vista, anno]);
 
-  const anni = vista === "settori" ? anniSettori : anniAteco;
-
   const maxViolazioni = useMemo(() => Math.max(...chartData.map((d) => d.violazioni), 1), [chartData]);
   const totaleAnno = useMemo(() => chartData.reduce((a, d) => a + d.violazioni, 0), [chartData]);
 
@@ -89,9 +88,11 @@ export function VigilanzaViolazioniDettaglioWidget() {
             </button>
           ))}
           <span style={{ width: 8 }} />
-          {anni.map((a) => (
-            <button key={a} onClick={() => setAnno(a)} className={`btn-pill ${anno === a ? "active" : ""}`}>{a}</button>
-          ))}
+          <SelettoreAnno
+            anni={(vista === "ateco" ? anniAteco : anniSettori).map(String)}
+            valore={String(anno)}
+            onChange={(a) => setAnno(Number(a))}
+          />
         </div>
       </div>
 

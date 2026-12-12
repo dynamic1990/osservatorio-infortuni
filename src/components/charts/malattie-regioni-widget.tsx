@@ -1,6 +1,8 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
+import { SelettoreAnno } from "./selettore-anno";
 import { getMalattieProfessionaliData, type RegioneMalattie } from "@/lib/malattie-professionali";
 import { ItalyMap } from "@/components/charts/italy-map";
 import { exactNumber } from "@/lib/format";
@@ -31,13 +33,12 @@ export function MalattieRegioniWidget() {
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
         <div style={{ fontSize: "0.9375rem", fontWeight: 700 }}>Denunce per regione (sede INAIL di protocollazione)</div>
-        <div style={{ display: "flex", gap: "var(--space-1)" }}>
-          {([["2025", "I sem 2025"], ["2026", "I sem 2026"]] as const).map(([v, label]) => (
-            <button key={v} onClick={() => setAnno(v)} className={`btn-pill ${anno === v ? "active" : ""}`}>
-              {label}
-            </button>
-          ))}
-        </div>
+        <SelettoreAnno
+          anni={["2025", "2026"]}
+          valore={anno}
+          onChange={(a) => setAnno(a as Anno)}
+          label="Semestre"
+        />
       </div>
 
       <div className="grid-map-panel">
@@ -80,9 +81,9 @@ export function MalattieRegioniWidget() {
         </div>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="La regione è la sede INAIL, non il domicilio">
         La ripartizione per regione si basa sulla <strong>sede INAIL competente per la protocollazione</strong> della denuncia (dove il caso è gestito amministrativamente), non sul luogo di lavoro o sulla residenza del lavoratore. Il dato va letto come indicatore dell&apos;attività di denuncia, non della distribuzione territoriale del rischio.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

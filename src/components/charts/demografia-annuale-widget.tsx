@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
 import {
   ResponsiveContainer,
@@ -232,9 +233,9 @@ export function DemografiaAnnualeWidget() {
         inventare denominatori: se serve l'incidenza, va prima aggiunta una fonte
         dati approvata (nessuna chiamata API senza consenso).
       */}
-      <p className="source-note">
+      <NotaGrafico titolo="Come si compone il dato demografico">
         Dati demografici consolidati INAIL anno {anno} (sono la somma delle modalità lavoro e itinere selezionate). Gli esiti mortali non sono splittati per modalità nel dataset multidimensionale. La lettura corretta della frequenza infortunistica richiederebbe il confronto con la popolazione occupata per genere ed età censita da ISTAT.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

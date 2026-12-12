@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState, useRef } from "react";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { compactNumber, exactNumber } from "@/lib/format";
@@ -592,9 +593,9 @@ export function AtecoSettoriWidget() {
         </div>
       )}
 
-      <p className="source-note">
+      <NotaGrafico titolo="Come si calcola l'incidenza per comparto">
         Classificazione ATECO 2007: l&apos;incidenza settoriale è calcolata rapportando gli infortuni INAIL per macro-sezione (A–U) agli occupati 15-64 rilevati da ISTAT/Eurostat (Rilevazione sulle forze di lavoro, lfst_r_lfe2emp). Per il solo 2025 il dato di settore è una proiezione, ottenuta applicando ai valori 2024 la crescita degli occupati totali: per quell&apos;anno l&apos;incidenza va letta come stima. Il dettaglio per divisione (2 cifre) usa la decodifica ufficiale INAIL e mostra il trend 2020 – {multidim.anniDisponibili?.[multidim.anniDisponibili.length - 1]} per ciascuna divisione. Il filtro modalità consente di separare gli infortuni in occasione di lavoro da quelli in itinere per ciascun comparto. Casi non attribuiti a specifico settore (ND): {exactNumber(casiND)} ({percND}% del totale {modalita.lavoro && modalita.itinere ? "complessivo" : "della modalità selezionata"}).
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

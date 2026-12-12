@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
 import {
   ResponsiveContainer,
@@ -79,7 +80,7 @@ export function VigilanzaViolazioniWidget() {
         </ResponsiveContainer>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Fonte e definizione delle violazioni">
         Fonte: INL, <em>Rapporti annuali sull&apos;attività di vigilanza</em> (2021-2025). Le <strong>violazioni penali in materia
         di salute e sicurezza</strong> sono quelle accertate dal personale ispettivo nell&apos;ambito del D.Lgs. 81/2008 (la serie
         2021-2022 si riferisce alle violazioni penali contestate, da confrontare con le note metodologiche di ciascun rapporto).
@@ -87,7 +88,7 @@ export function VigilanzaViolazioniWidget() {
         <strong>lavoratori irregolari</strong> sono il totale complessivo INL+INPS+INAIL (dal 2022; per il 2021 il dato non è
         pubblicato in forma aggregata). I valori riflettono l&apos;attività ispettiva svolta e la programmazione dei controlli:
         non sono misure della diffusione assoluta del fenomeno.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

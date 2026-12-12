@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
 import {
   ResponsiveContainer,
@@ -141,14 +142,14 @@ export function VigilanzaTrendWidget() {
         </ResponsiveContainer>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Fonte e copertura della serie">
         Fonte: INL, <em>Rapporti annuali sull&apos;attività di vigilanza in materia di lavoro e previdenziale</em> (2021-2025).
         I controlli avviati includono le ispezioni del personale INL (compresi i Carabinieri per la Tutela del Lavoro),
         INPS e INAIL, oltre a verifiche e accertamenti tecnici. Il tasso di irregolarità è il rapporto tra ispezioni
         definite con esito irregolare e totale delle ispezioni definite. Le sospensioni sono i provvedimenti adottati
         ai sensi dell&apos;art. 14 D.Lgs. 81/2008; la quota per gravi violazioni in materia di sicurezza segue l&apos;allegato I
         del Testo Unico.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

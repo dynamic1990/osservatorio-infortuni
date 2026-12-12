@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
 import {
   ResponsiveContainer,
@@ -143,9 +144,9 @@ export function TrendDoppiaScalaWidget() {
         </ResponsiveContainer>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Le due scale: perché non si confrontano a occhio">
         Doppia scala: le barre (asse sinistro) indicano il volume degli eventi per le modalità selezionate (lavoro e/o itinere), mentre la linea (asse destro) rappresenta il tasso di incidenza reale calcolato rapportando i casi a 1.000 lavoratori occupati (fonte ISTAT ed Eurostat). Permette di distinguere la reale variazione del rischio dalle oscillazioni della platea occupazionale.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

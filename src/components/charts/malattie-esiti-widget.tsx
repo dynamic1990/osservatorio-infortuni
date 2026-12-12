@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { SelettoreAnno } from "./selettore-anno";
 import {
   ResponsiveContainer,
   BarChart,
@@ -181,18 +182,11 @@ export function MalattieEsitiWidget() {
       <div>
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexWrap: "wrap", marginBottom: "var(--space-2)" }}>
           <div style={{ fontSize: "0.9375rem", fontWeight: 700 }}>Riconoscimento per patologia</div>
-          <div style={{ display: "flex", gap: "4px", flexWrap: "wrap" }}>
-            {["2021", "2022", "2023", "2024", "2025"].map((a) => (
-              <button
-                key={a}
-                type="button"
-                className={`btn-pill ${annoFiltro === a ? "active" : ""}`}
-                onClick={() => setAnnoFiltro(a)}
-              >
-                {a}
-              </button>
-            ))}
-          </div>
+          <SelettoreAnno
+            anni={["2021", "2022", "2023", "2024", "2025"]}
+            valore={annoFiltro}
+            onChange={setAnnoFiltro}
+          />
         </div>
         <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", marginBottom: "var(--space-2)" }}>
           Patologie ordinate per tasso di riconoscimento decrescente, anno {annoFiltro}, sui casi definiti
