@@ -433,7 +433,7 @@ export function RegioniIncidenzaSection() {
           }}
         >
           <div style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "var(--space-2)" }}>
-            <div style={{ fontSize: "0.9375rem", fontWeight: 700 }}>
+            <div style={{ fontSize: "0.9375rem", fontWeight: 600 }}>
               {metrica === "totale"
                 ? ambito === "lavoro"
                   ? "Volume infortuni in occasione di lavoro"
@@ -506,7 +506,7 @@ export function RegioniIncidenzaSection() {
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: "1.05rem", fontWeight: 700 }}>
+                <span style={{ fontSize: "1.05rem", fontWeight: 600 }}>
                   {regioneName(activeRegData.regione)} ({anno})
                 </span>
                 {selectedReg && (
@@ -536,7 +536,7 @@ export function RegioniIncidenzaSection() {
               >
                 <div>
                   <div style={{ fontSize: "0.8125rem", color: "var(--color-text-soft)", textTransform: "uppercase" }}>Tasso Incidenza</div>
-                  <div style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--color-accent)" }}>
+                  <div style={{ fontSize: "1.25rem", fontWeight: 600, color: "var(--color-accent)" }}>
                     {activeRegData.indiceIncidenza}‰
                   </div>
                   <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>
@@ -548,7 +548,7 @@ export function RegioniIncidenzaSection() {
 
                 <div>
                   <div style={{ fontSize: "0.8125rem", color: "var(--color-text-soft)", textTransform: "uppercase" }}>Infortuni Totali</div>
-                  <div style={{ fontSize: "1.25rem", fontWeight: 700 }}>
+                  <div style={{ fontSize: "1.25rem", fontWeight: 600 }}>
                     {exactNumber(activeRegData.totale)}
                   </div>
                   <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>
@@ -558,7 +558,7 @@ export function RegioniIncidenzaSection() {
 
                 <div>
                   <div style={{ fontSize: "0.8125rem", color: "var(--color-text-soft)", textTransform: "uppercase" }}>Giornate Perse</div>
-                  <div style={{ fontSize: "1.25rem", fontWeight: 700 }}>
+                  <div style={{ fontSize: "1.25rem", fontWeight: 600 }}>
                     {compactNumber(activeRegData.giorni)}
                   </div>
                   <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>
@@ -581,7 +581,7 @@ export function RegioniIncidenzaSection() {
               >
                 <div>
                   <div style={{ fontSize: "0.8125rem", color: "var(--color-text-soft)", textTransform: "uppercase" }}>Esiti Mortali</div>
-                  <div style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--color-accent)" }}>
+                  <div style={{ fontSize: "1.15rem", fontWeight: 600, color: "var(--color-accent)" }}>
                     {exactNumber(ambito === "lavoro" ? (rigaSerieAnno?.mortaliLavoro ?? activeRegData.mortali) : ambito === "itinere" ? (rigaSerieAnno?.mortaliItinere ?? activeRegData.mortali) : activeRegData.mortali)}
                   </div>
                   <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>
@@ -596,7 +596,7 @@ export function RegioniIncidenzaSection() {
                 </div>
                 <div>
                   <div style={{ fontSize: "0.8125rem", color: "var(--color-text-soft)", textTransform: "uppercase" }}>Danno Permanente</div>
-                  <div style={{ fontSize: "1.15rem", fontWeight: 700 }}>
+                  <div style={{ fontSize: "1.15rem", fontWeight: 600 }}>
                     {exactNumber(activeRegData.menomati)}
                   </div>
                   <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>
@@ -625,7 +625,7 @@ export function RegioniIncidenzaSection() {
                           minWidth: 58,
                         }}
                       >
-                        <div style={{ fontWeight: 700 }}>{r.anno}</div>
+                        <div style={{ fontWeight: 600 }}>{r.anno}</div>
                         <div>{compactNumber(r.totale)}</div>
                       </div>
                     ))}
@@ -636,7 +636,7 @@ export function RegioniIncidenzaSection() {
               {/* Dettaglio Province Autonome se è Trentino-Alto Adige */}
               {activeRegData.regione === "04" && provDetails && provDetails.bolzano && provDetails.trento && (
                 <div style={{ marginTop: "var(--space-2)", paddingTop: "var(--space-2)", borderTop: "1px dashed var(--color-divider)" }}>
-                  <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text-soft)", marginBottom: 4 }}>
+                  <div style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--color-text-soft)", marginBottom: 4 }}>
                     Dettaglio per Provincia Autonoma ({anno}):
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-2)", fontSize: "0.875rem" }}>
@@ -677,7 +677,7 @@ export function RegioniIncidenzaSection() {
           {/* Ranking scrollabile con slider e controlli */}
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "var(--space-2)" }}>
-              <div style={{ fontSize: "0.9375rem", fontWeight: 700 }}>
+              <div style={{ fontSize: "0.9375rem", fontWeight: 600 }}>
                 Ranking Territoriale ({METRICA_LABEL[metrica]}
               </div>
               <label style={{ fontSize: "0.875rem", display: "flex", alignItems: "center", gap: 4, cursor: "pointer", color: "var(--color-text-soft)" }}>
@@ -818,7 +818,7 @@ export function RegioniIncidenzaSection() {
           padding: "var(--space-3)",
         }}
       >
-        <div style={{ fontSize: "1rem", fontWeight: 700, marginBottom: 4 }}>
+        <div className="chart-title" style={{ marginBottom: 4 }}>
           Perché il confronto Nord / Sud cambia a seconda della metrica
         </div>
         <p style={{ margin: "0 0 var(--space-2)", fontSize: "0.875rem", color: "var(--color-text-soft)", lineHeight: 1.55 }}>

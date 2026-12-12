@@ -133,7 +133,7 @@ export function HeroCongiunturaleKpi() {
           <div style={{ fontSize: "0.875rem", color: "var(--color-accent)", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>
             Monitoraggio YTD a pari perimetro
           </div>
-          <div style={{ fontSize: "1.15rem", fontWeight: 700 }}>
+          <div style={{ fontSize: "1.15rem", fontWeight: 600 }}>
             Dati da inizio anno (YTD), aggiornati a {etichettaMeseFinale} 2026
           </div>
           {dataEstrazioneFonte() && (
@@ -173,7 +173,7 @@ export function HeroCongiunturaleKpi() {
             vs {exactNumber(kpiMod.anno2025)} nel 2025 (
             <span
               style={{
-                fontWeight: 700,
+                fontWeight: 600,
                 color: kpiMod.delta > 0 ? "var(--color-accent)" : "var(--color-success)",
               }}
             >
@@ -203,7 +203,7 @@ export function HeroCongiunturaleKpi() {
             vs {exactNumber(mortali.anno2025)} nel 2025 (
             <span
               style={{
-                fontWeight: 700,
+                fontWeight: 600,
                 color: mortali.delta <= 0 ? "var(--color-success)" : "var(--color-accent)",
               }}
             >
@@ -234,7 +234,7 @@ export function HeroCongiunturaleKpi() {
             vs {mediaMortali25.toFixed(2)} nel 2025 (
             <span
               style={{
-                fontWeight: 700,
+                fontWeight: 600,
                 color: deltaMedia <= 0 ? "var(--color-success)" : "var(--color-accent)",
               }}
             >
@@ -262,7 +262,7 @@ export function HeroCongiunturaleKpi() {
           </div>
           <div style={{ fontSize: "0.875rem", marginTop: "var(--space-1)", color: "var(--color-text-soft)" }}>
             vs {inc25} nel 2025 (
-            <span style={{ fontWeight: 700, color: Number(deltaInc) > 0 ? "var(--color-accent)" : "var(--color-success)" }}>
+            <span style={{ fontWeight: 600, color: Number(deltaInc) > 0 ? "var(--color-accent)" : "var(--color-success)" }}>
               {Number(deltaInc) > 0 ? `+${deltaInc}` : deltaInc} per mille
             </span>
             )

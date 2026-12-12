@@ -75,7 +75,7 @@ export default function ReportRelazioneAnnualePage() {
         <section className="answer-box" aria-labelledby="risposta-diretta">
           <h2 id="risposta-diretta">Quanti morti sul lavoro in Italia nel 2025?</h2>
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>Nel 2025 le denunce di infortunio con esito mortale sono state <strong>1.198</strong>, in calo del 3,3% rispetto alle 1.239 del 2024: 1.189 lavoratori e 9 studenti. Resta però una media di circa <strong>3 vittime al giorno</strong>.</p>
-          <p style={{ margin: "var(--space-4) 0 0", fontSize: "1.05rem", lineHeight: 1.6 }}><strong>Quante denunce?</strong> Le denunce complessive di infortunio sono <strong>600.000</strong>, +1,2% sul 2024. Il dato più eclatante è quello delle <strong>malattie professionali: 98.312 denunce</strong>, +11,3%, il picco più alto degli ultimi 26 anni.</p>
+          <p style={{ margin: "var(--space-4) 0 0" }}><strong>Quante denunce?</strong> Le denunce complessive di infortunio sono <strong>600.000</strong>, +1,2% sul 2024. Il dato più eclatante è quello delle <strong>malattie professionali: 98.312 denunce</strong>, +11,3%, il picco più alto degli ultimi 26 anni.</p>
         </section>
 
         <section className="brief" aria-labelledby="in-breve">

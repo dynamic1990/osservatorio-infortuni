@@ -102,7 +102,7 @@ export function VigilanzaSospensioniSettoreWidget() {
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
         <div>
-          <div style={{ fontSize: "1rem", fontWeight: 700 }}>
+          <div className="chart-title">
             Sospensioni dell&apos;attività imprenditoriale (art. 14)
           </div>
           <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>

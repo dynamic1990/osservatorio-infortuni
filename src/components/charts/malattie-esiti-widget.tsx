@@ -181,7 +181,7 @@ export function MalattieEsitiWidget() {
       {/* Riconoscimento per patologia, con filtro per anno */}
       <div>
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexWrap: "wrap", marginBottom: "var(--space-2)" }}>
-          <div style={{ fontSize: "0.9375rem", fontWeight: 700 }}>Riconoscimento per patologia</div>
+          <div style={{ fontSize: "0.9375rem", fontWeight: 600 }}>Riconoscimento per patologia</div>
           <SelettoreAnno
             anni={["2021", "2022", "2023", "2024", "2025"]}
             valore={annoFiltro}
@@ -205,7 +205,7 @@ export function MalattieEsitiWidget() {
                 className="pat-row"
                 style={{ padding: "7px 2px", borderBottom: "1px solid var(--color-border)", flexWrap: "wrap" }}
               >
-                <span className="pat-codice" style={{ minWidth: 44, height: 24, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: "var(--radius-sm)", background: colore, color: "var(--color-raised)", fontWeight: 700, fontSize: "0.8125rem", padding: "0 6px", flexShrink: 0 }}>
+                <span className="pat-codice" style={{ minWidth: 44, height: 24, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: "var(--radius-sm)", background: colore, color: "var(--color-raised)", fontWeight: 600, fontSize: "0.8125rem", padding: "0 6px", flexShrink: 0 }}>
                   {p.codice.slice(0, 6)}
                 </span>
                 <span className="pat-main" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
@@ -216,7 +216,7 @@ export function MalattieEsitiWidget() {
                     {p.riconosciute.toLocaleString("it-IT")} riconosciute / {def.toLocaleString("it-IT")} definite
                   </span>
                 </span>
-                <span className="pat-valore" style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums", fontSize: "0.9375rem", whiteSpace: "nowrap", flexShrink: 0 }}>
+                <span className="pat-valore" style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: "0.9375rem", whiteSpace: "nowrap", flexShrink: 0 }}>
                   {p.tassoPerc.toLocaleString("it-IT")}%
                 </span>
                 <span className="pat-bar" style={{ display: "block", height: 5, borderRadius: 3, marginTop: 2, background: `linear-gradient(to right, ${colore} ${Math.min(p.tassoPerc, 100)}%, rgba(0,0,0,0.07) ${Math.min(p.tassoPerc, 100)}%)` }} />

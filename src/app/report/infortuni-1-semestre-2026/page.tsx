@@ -71,7 +71,7 @@ export default function ReportArticlePage() {
         <section className="answer-box" aria-labelledby="risposta-diretta">
           <h2 id="risposta-diretta">Quanti infortuni sul lavoro in Italia nel 2026?</h2>
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>Nei primi dieci mesi del 2026 sono state denunciate all&apos;INAIL <strong>518.886 infortuni sul lavoro</strong>, contro i 497.341 dello stesso periodo del 2025: 21.545 in più, <strong>+4,33%</strong>. Dati provvisori, riferiti alle denunce e non agli infortuni riconosciuti, su tutte e 20 le regioni.</p>
-          <p style={{ margin: "var(--space-4) 0 0", fontSize: "1.06rem", lineHeight: 1.6 }}><strong>Quanti morti sul lavoro?</strong> Le denunce con esito mortale sono <strong>951</strong>, contro 896 del 2025: 55 in più, <strong>+6,14%</strong>. Sono poco più di <strong>3 al giorno</strong>. Il terzo trimestre spiega quasi tutto l&apos;aumento: luglio-settembre passa da 250 a 287 casi (+14,8%), mentre il primo semestre era quasi piatto (+1,04%).</p>
+          <p style={{ margin: "var(--space-4) 0 0" }}><strong>Quanti morti sul lavoro?</strong> Le denunce con esito mortale sono <strong>951</strong>, contro 896 del 2025: 55 in più, <strong>+6,14%</strong>. Sono poco più di <strong>3 al giorno</strong>. Il terzo trimestre spiega quasi tutto l&apos;aumento: luglio-settembre passa da 250 a 287 casi (+14,8%), mentre il primo semestre era quasi piatto (+1,04%).</p>
         </section>
 
         <section className="brief" aria-labelledby="in-breve">

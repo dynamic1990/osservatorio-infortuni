@@ -180,7 +180,7 @@ export default function ReportLavoriPericolosiPage() {
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>
             Nei casi mortali analizzati da <strong>Infor.MO 2010-2024</strong> (3.766 casi) i settori in testa sono <strong>costruzioni</strong> (1.084 casi) e <strong>agricoltura</strong> (1.043), quasi appaiate sul periodo. Dal <strong>2021</strong>, però, le costruzioni sono il settore con più casi ogni anno. La causa singola più frequente è la <strong>caduta dall&apos;alto</strong>: 1.217 casi, quasi un caso su tre.
           </p>
-          <p style={{ margin: "var(--space-4) 0 0", fontSize: "1.05rem", lineHeight: 1.6 }}>
+          <p style={{ margin: "var(--space-4) 0 0" }}>
             <strong>Attenzione al perimetro:</strong> l&apos;archivio Infor.MO approfondisce 3.766 casi dal 2010 al 2024. Il confronto con le denunce nazionali è possibile solo dal 2014, quando inizia la serie INAIL utilizzata qui: 2.617 casi analizzati su 14.070 denunce con esito mortale, il <strong>18,6%</strong>. È il campione più ricco disponibile su cause e dinamiche, non il censimento di tutte le morti sul lavoro.
           </p>
         </section>

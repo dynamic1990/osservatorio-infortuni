@@ -71,7 +71,7 @@ export function VigilanzaPanoramicaWidget() {
           border: "1px solid var(--color-divider)",
         }}
       >
-        <div style={{ fontSize: "0.9375rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", color: "var(--color-text-soft)", marginBottom: "var(--space-2)" }}>
+        <div style={{ fontSize: "0.9375rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em", color: "var(--color-text-soft)", marginBottom: "var(--space-2)" }}>
           Patente a crediti nei cantieri (art. 27 D.Lgs. 81/2008)
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "var(--space-3)" }}>

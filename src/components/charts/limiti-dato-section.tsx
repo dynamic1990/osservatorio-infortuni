@@ -139,7 +139,7 @@ export function LimitiDatoSection() {
 
       {/* 1. Dispersione incidenza / letalità */}
       <section aria-label="Dispersione tra incidenza e letalità">
-        <h3 style={{ fontSize: "1.0625rem", fontWeight: 700, margin: "0 0 var(--space-1)" }}>
+        <h3 style={{ fontSize: "1.0625rem", fontWeight: 600, margin: "0 0 var(--space-1)" }}>
           Dove si denuncia di più non si muore di più
         </h3>
         <p className="card-desc" style={{ marginBottom: "var(--space-3)" }}>
@@ -221,7 +221,7 @@ export function LimitiDatoSection() {
 
       {/* 2. Quota di casi senza settore */}
       <section aria-label="Quota di casi senza settore attribuito">
-        <h3 style={{ fontSize: "1.0625rem", fontWeight: 700, margin: "0 0 var(--space-1)" }}>
+        <h3 style={{ fontSize: "1.0625rem", fontWeight: 600, margin: "0 0 var(--space-1)" }}>
           Un terzo delle denunce non ha un settore attribuito
         </h3>
         <p className="card-desc" style={{ marginBottom: "var(--space-3)" }}>
@@ -267,7 +267,7 @@ export function LimitiDatoSection() {
 
       {/* 3. Tasso di rigetto */}
       <section aria-label="Tasso di rigetto delle denunce">
-        <h3 style={{ fontSize: "1.0625rem", fontWeight: 700, margin: "0 0 var(--space-1)" }}>
+        <h3 style={{ fontSize: "1.0625rem", fontWeight: 600, margin: "0 0 var(--space-1)" }}>
           Una denuncia su sette non arriva a un riconoscimento
         </h3>
         <p className="card-desc" style={{ marginBottom: "var(--space-3)" }}>

@@ -53,7 +53,7 @@ export function MalattiePatologieWidget() {
 
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
-      <div style={{ fontSize: "0.9375rem", fontWeight: 700 }}>
+      <div style={{ fontSize: "0.9375rem", fontWeight: 600 }}>
         Patologie denunciate per gruppo clinico (ICD-10): gennaio-ottobre 2026, variazione vs 2025
       </div>
 
@@ -75,17 +75,17 @@ export function MalattiePatologieWidget() {
                 style={{ padding: "10px 12px", border: "none", background: "transparent", cursor: "pointer", textAlign: "left", font: "inherit", color: "var(--color-text)" }}
               >
                 <span className="pat-num" style={{ minWidth: 22, fontSize: "0.8125rem", fontWeight: 600, color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>{idx + 1}</span>
-                <span className="pat-codice" style={{ minWidth: 30, height: 30, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: "var(--radius-md)", background: colorFor(idx), color: "var(--color-raised)", fontWeight: 700, fontSize: "0.8125rem", padding: "0 5px", flexShrink: 0 }}>{c.key.slice(0, 6)}</span>
+                <span className="pat-codice" style={{ minWidth: 30, height: 30, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: "var(--radius-md)", background: colorFor(idx), color: "var(--color-raised)", fontWeight: 600, fontSize: "0.8125rem", padding: "0 5px", flexShrink: 0 }}>{c.key.slice(0, 6)}</span>
                 <span className="pat-main">
                   <span className="pat-nome">{c.nome}</span>
                   <span className="pat-bar" style={{ display: "block", height: 4, borderRadius: "var(--radius-sm)", marginTop: 5, background: `linear-gradient(to right, ${colorFor(idx)} ${larghezza}%, rgba(0,0,0,0.07) ${larghezza}%)` }} />
                 </span>
-                <span className="pat-valore" style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums", fontSize: "0.9375rem", whiteSpace: "nowrap", flexShrink: 0 }}>{exactNumber(v)}</span>
+                <span className="pat-valore" style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: "0.9375rem", whiteSpace: "nowrap", flexShrink: 0 }}>{exactNumber(v)}</span>
                 <span
                   className="pat-delta"
                   style={{
                     fontSize: "0.75rem",
-                    fontWeight: 700,
+                    fontWeight: 600,
                     whiteSpace: "nowrap",
                     color: deltaPos ? "var(--color-accent)" : "var(--color-success)",
                     background: deltaPos ? "var(--color-accent-soft)" : "var(--color-success-soft)",
@@ -101,7 +101,7 @@ export function MalattiePatologieWidget() {
 
               {isOpen && (
                 <div ref={dettaglioRef} style={{ borderTop: "1px solid var(--color-divider)", padding: "var(--space-3) var(--space-4)", background: "var(--color-raised)" }}>
-                  <div style={{ fontSize: "0.875rem", fontWeight: 700, marginBottom: "var(--space-2)" }}>
+                  <div style={{ fontSize: "0.875rem", fontWeight: 600, marginBottom: "var(--space-2)" }}>
                     <span style={{ color: "var(--color-accent)" }}>{c.key}</span> · {c.nome}
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "var(--space-2)" }}>

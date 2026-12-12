@@ -96,7 +96,7 @@ export function DemografiaAnnualeWidget() {
           paddingBottom: "var(--space-3)",
         }}
       >
-        <div style={{ fontSize: "1rem", fontWeight: 700 }}>
+        <div className="chart-title">
           Distribuzione per Genere e Classi Anagrafiche ({anno})
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
@@ -116,7 +116,7 @@ export function DemografiaAnnualeWidget() {
             border: "1px solid var(--color-divider)",
           }}
         >
-          <div style={{ fontSize: "0.9375rem", fontWeight: 700, marginBottom: "var(--space-2)" }}>
+          <div style={{ fontSize: "0.9375rem", fontWeight: 600, marginBottom: "var(--space-2)" }}>
             Genere dell&apos;infortunato ({anno})
           </div>
 
@@ -163,7 +163,7 @@ export function DemografiaAnnualeWidget() {
             {genereData.map((g) => (
               <div key={g.key} style={{ flex: 1, padding: "6px 10px", background: "var(--color-raised)", borderRadius: 4, borderLeft: `3px solid ${g.fill}` }}>
                 <div style={{ fontWeight: 600 }}>{g.name}</div>
-                <div style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--color-text)" }}>
+                <div style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--color-text)" }}>
                   {exactNumber(g.casi)} <span style={{ fontSize: "0.875rem", fontWeight: 500 }}>({g.quota.toFixed(1)}%)</span>
                 </div>
                 <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginTop: 2 }}>
@@ -183,7 +183,7 @@ export function DemografiaAnnualeWidget() {
             border: "1px solid var(--color-divider)",
           }}
         >
-          <div style={{ fontSize: "0.9375rem", fontWeight: 700, marginBottom: "var(--space-2)" }}>
+          <div style={{ fontSize: "0.9375rem", fontWeight: 600, marginBottom: "var(--space-2)" }}>
             Fasce d&apos;età all&apos;accadimento ({anno})
           </div>
 

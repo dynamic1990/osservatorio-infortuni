@@ -115,7 +115,7 @@ export function SettimanaWidget() {
         }}
       >
         <div>
-          <div style={{ fontSize: "1rem", fontWeight: 700 }}>
+          <div className="chart-title">
             Denunce per giorno della settimana
           </div>
           <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
@@ -195,7 +195,7 @@ export function SettimanaWidget() {
             <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
               Δ vs {rif.anno - 1}
             </div>
-            <div style={{ fontSize: "1.15rem", fontWeight: 700 }}>
+            <div style={{ fontSize: "1.15rem", fontWeight: 600 }}>
               {delta === null ? (
                 <span style={{ color: "var(--color-text-soft)" }}>serie non disponibile</span>
               ) : (
@@ -217,7 +217,7 @@ export function SettimanaWidget() {
             <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
               Quota sabato + domenica
             </div>
-            <div style={{ fontSize: "1.15rem", fontWeight: 700, color: LINK }}>
+            <div style={{ fontSize: "1.15rem", fontWeight: 600, color: LINK }}>
               {percent(weekendShare(rif), 1)}
               {prec ? (
                 <span style={{ fontWeight: 500, fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>
@@ -375,7 +375,7 @@ export function SettimanaWidget() {
               const voce = serieRif.find((g) => g.giorno === giorno);
               return (
                 <tr key={giorno} style={{ borderBottom: "1px solid var(--color-divider)" }}>
-                  <th scope="row" style={{ textAlign: "left", fontWeight: 700 }}>
+                  <th scope="row" style={{ textAlign: "left", fontWeight: 600 }}>
                     {giorno}
                   </th>
                   {anniSel.map((a) => {

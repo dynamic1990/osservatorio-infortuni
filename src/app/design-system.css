@@ -1176,9 +1176,9 @@ b {
   }
 
   .hero-title {
-    font-size: clamp(24px, 6.9vw, 30px);
+    font-size: clamp(24px, 6.9vw, 31px);
     line-height: 1.14;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.015em;
     margin-bottom: 9px;
   }
 
@@ -1192,14 +1192,19 @@ b {
   /* CTA: due pulsanti impilati, il terzo diventa link testuale.
      Nessun affiancamento forzato sotto i 640px. */
   .hero-actions {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
     margin-bottom: 18px;
   }
 
+  .hero-actions .button-primary {
+    flex: 1 1 auto;
+  }
+
   .hero-actions .button {
-    width: 100%;
+    width: auto;
     justify-content: center;
     padding: 10px 16px;
     font-size: 12px;
@@ -1749,12 +1754,15 @@ b {
 }
 
 .theme-title {
-  font-size: clamp(26px, 3.2vw, 40px);
+  /* Stessa scala di .page-hero h1: e' lo stesso ruolo, quindi lo stesso
+     titolo. Se un giorno cambia, cambia in entrambi i posti. */
+  font-size: clamp(26px, 3.1vw, 38px);
   line-height: 1.1;
   letter-spacing: -0.015em;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0 0 10px;
   color: var(--color-text);
+  max-width: 26ch;
 }
 
 .theme-title em {
@@ -1763,7 +1771,7 @@ b {
 }
 
 .theme-desc {
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   line-height: 1.62;
   color: var(--color-text-soft);
   max-width: 76ch;
@@ -1793,26 +1801,28 @@ b {
 }
 
 .theme-kpi-label {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--color-text-muted);
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .theme-kpi strong {
-  font-size: 1.28rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-family: var(--font-numeric);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   color: var(--color-text);
-  line-height: 1.25;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
 .theme-kpi-note {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   color: var(--color-text-muted);
 }
@@ -2582,6 +2592,31 @@ b {
   font-weight: 600;
 }
 
+/* Variante a tre colonne: /progetto ha sei contatori, e con quattro
+   colonne ne restano due soli nella seconda riga, lasciando mezzo rigo
+   vuoto. Tre per due li legge come un blocco unico. */
+.page-kpi--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.page-kpi--3 .page-kpi-cell:nth-child(4n + 1) {
+  border-left: 1px solid var(--color-divider);
+  padding-left: 18px;
+}
+
+.page-kpi--3 .page-kpi-cell:nth-child(3n + 1) {
+  border-left: 0;
+  padding-left: 0;
+}
+
+@media (min-width: 901px) {
+  .page-kpi--3 .page-kpi-cell:nth-child(n + 4) {
+    border-top: 1px solid var(--color-divider);
+    padding-top: 14px;
+    margin-top: 2px;
+  }
+}
+
 @media (max-width: 900px) {
   .page-kpi {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2971,4 +3006,115 @@ b {
   height: 8px;
   margin-top: 6px;
   display: block;
+}
+
+/* ------------------------------------------------------------------------
+   Scheda autore (v3.3)
+   Su un sito di dati la firma non e' un dettaglio biografico: e' la ragione
+   per cui un numero vale piu' di un altro. Sta in cima a /progetto, prima
+   dei contatori, perche' si presenta la persona prima del lavoro.
+   ------------------------------------------------------------------------ */
+.author-card {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 28px;
+  align-items: start;
+  padding: 4px 0 24px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.author-photo {
+  width: 132px;
+  height: 132px;
+  background: var(--color-surface-2);
+  overflow: hidden;
+}
+
+.author-body h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+  letter-spacing: -0.015em;
+}
+
+.author-body p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-text-soft);
+  margin: 0;
+  max-width: 68ch;
+}
+
+.author-body .eyebrow {
+  margin-bottom: 6px;
+}
+
+.author-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 14px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+}
+
+.author-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-divider);
+  padding-bottom: 2px;
+}
+
+.author-links a:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+  .author-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .author-photo {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+/* Stato di un bando: quadratino + parola. Il colore da solo non basta (chi
+   non lo distingue non leggerebbe nulla), la parola da sola perde il
+   segnale immediato. Insieme fanno entrambe le cose. */
+.bando-stato {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bando-stato-dot {
+  width: 6px;
+  height: 6px;
+  display: block;
+  border-radius: 50%;
+}
+
+/* Titolo interno di un grafico. Prima era scritto a mano in sedici file con
+   fontSize 1rem e peso 700: il peso 700 nel sistema e' riservato alle
+   micro-etichette, e un titolo a 700 in mezzo a un grafico diventa una grida.
+   Il serif a 600 lo distingue dal corpo senza alzare la voce. */
+.chart-title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--color-text);
 }

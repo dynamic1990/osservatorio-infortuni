@@ -121,7 +121,7 @@ export default function ReportVigilanzaPage() {
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>
             Nel <strong>2025</strong> l&apos;Ispettorato nazionale del lavoro, con INPS e INAIL, ha definito <strong>112.768 ispezioni</strong>: il valore più alto del quinquennio, con <strong>83.488 aziende irregolari</strong> (il <strong>74%</strong> di quelle ispezionate). Sono stati trovati <strong>22.503 lavoratori in nero</strong> e recuperati <strong>1,29 miliardi di euro</strong>.
           </p>
-          <p style={{ margin: "var(--space-4) 0 0", fontSize: "1.05rem", lineHeight: 1.6 }}>
+          <p style={{ margin: "var(--space-4) 0 0" }}>
             Il dato più netto: dopo lo <strong>scatto del 2024</strong> (controlli +42%), le violazioni in materia di <strong>sicurezza sul lavoro</strong> sono passate da 17.643 a <strong>89.851</strong> in cinque anni, <strong>+409%</strong>.
           </p>
         </section>

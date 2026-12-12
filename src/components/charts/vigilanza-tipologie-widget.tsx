@@ -57,7 +57,7 @@ export function VigilanzaTipologieWidget() {
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
-        <div style={{ fontSize: "1rem", fontWeight: 700 }}>
+        <div className="chart-title">
           Composizione delle violazioni registrate nell&apos;anno {anno}
         </div>
         <SelettoreAnno
@@ -123,7 +123,7 @@ export function VigilanzaTipologieWidget() {
             <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>
               Totale {anno}
             </div>
-            <div style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--color-text)" }}>
+            <div style={{ fontSize: "1.5rem", fontWeight: 600, color: "var(--color-text)" }}>
               {exactNumber(totale)}
             </div>
           </div>
@@ -155,7 +155,7 @@ export function VigilanzaTipologieWidget() {
                 }}
               />
               <span style={{ flex: 1, fontWeight: 500, lineHeight: 1.35 }}>{f.nome}</span>
-              <span style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{exactNumber(f.valore)}</span>
+              <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{exactNumber(f.valore)}</span>
               <span style={{ width: 64, textAlign: "right", color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>
                 {perc(f.valore).toLocaleString("it-IT", { maximumFractionDigits: 1 })}%
               </span>

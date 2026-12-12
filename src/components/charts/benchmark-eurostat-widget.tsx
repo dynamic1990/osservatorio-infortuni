@@ -79,7 +79,7 @@ export function BenchmarkEurostatWidget() {
 
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
-      <div style={{ fontSize: "1rem", fontWeight: 700 }}>
+      <div className="chart-title">
         Benchmark europeo: infortuni mortali ogni 100.000 occupati (ESAW, anno {dati.ultimoAnno})
       </div>
 
@@ -95,10 +95,10 @@ export function BenchmarkEurostatWidget() {
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--space-2)" }}>
-              <span style={{ fontWeight: 700, fontSize: "0.9375rem" }}>
+              <span style={{ fontWeight: 600, fontSize: "0.9375rem" }}>
                 {p.isItaly ? "🇮🇹 Italia" : p.isEU ? "🇪🇺 UE-27" : p.nome}
               </span>
-              <span style={{ fontWeight: 700, fontSize: "1.05rem", color: p.isItaly ? "var(--color-accent)" : "inherit" }}>
+              <span style={{ fontWeight: 600, fontSize: "1.05rem", color: p.isItaly ? "var(--color-accent)" : "inherit" }}>
                 {p.tassoIncidenzaStandardizzato.toLocaleString("it-IT")}
               </span>
             </div>

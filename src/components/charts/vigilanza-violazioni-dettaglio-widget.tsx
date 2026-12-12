@@ -72,7 +72,7 @@ export function VigilanzaViolazioniDettaglioWidget() {
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
         <div>
-          <div style={{ fontSize: "1rem", fontWeight: 700 }}>
+          <div className="chart-title">
             Violazioni accertate in materia di salute e sicurezza
           </div>
           <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
@@ -150,7 +150,7 @@ export function VigilanzaViolazioniDettaglioWidget() {
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexWrap: "wrap" }}>
-        <div style={{ fontWeight: 700, fontSize: "1.1rem" }}>{exactNumber(totaleAnno)} violazioni SSL</div>
+        <div style={{ fontWeight: 600, fontSize: "1.1rem" }}>{exactNumber(totaleAnno)} violazioni SSL</div>
         <div style={{ fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>
           {vista === "settori"
             ? "Quota massima nel grafico: " + exactNumber(maxViolazioni) + " violazioni."

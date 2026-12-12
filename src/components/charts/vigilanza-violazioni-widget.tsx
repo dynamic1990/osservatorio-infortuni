@@ -50,7 +50,7 @@ export function VigilanzaViolazioniWidget() {
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
-        <div style={{ fontSize: "1rem", fontWeight: 700 }}>{v.nome}</div>
+        <div className="chart-title">{v.nome}</div>
         <div style={{ display: "flex", gap: "var(--space-1)" }}>
           {(Object.keys(VISTE) as Vista[]).map((k) => (
             <button

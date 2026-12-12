@@ -129,7 +129,7 @@ export function InformoVociLista({
         }}
       >
         <div>
-          <div style={{ fontSize: "1rem", fontWeight: 700 }}>{titolo}</div>
+          <div className="chart-title">{titolo}</div>
           {sottotitolo && (
             <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>{sottotitolo}</div>
           )}
@@ -219,7 +219,7 @@ export function InformoVociLista({
                     maxWidth: "100%",
                   }}
                 >
-                  <span style={{ fontWeight: 700 }}>{v.count.toLocaleString("it-IT")}</span>
+                  <span style={{ fontWeight: 600 }}>{v.count.toLocaleString("it-IT")}</span>
                   {aggregato ? (
                     <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
                       {(v.quota ?? 0).toFixed(1).replace(".", ",")}%

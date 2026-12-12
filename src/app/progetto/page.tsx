@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { IconExternalLink } from "@tabler/icons-react";
+import Image from "next/image";
+import { IconExternalLink, IconMail } from "@tabler/icons-react";
 import { LinkedInIcon } from "@/components/ui/social-icons";
 import { PageHero } from "@/components/ui/page-hero";
 
@@ -83,7 +84,40 @@ export default function ProgettoPage() {
         lede="Un osservatorio indipendente sugli infortuni sul lavoro. Il metodo, le fonti, i controlli automatici e chi lo porta avanti."
       />
 
-      <section aria-label="La portata del progetto" className="page-kpi">
+      {/* Chi scrive, prima di cosa ha scritto. Su un osservatorio la
+          credibilita' arriva dalla firma, quindi sta sopra i numeri: chi sei,
+          cosa fai, come verificare quello che leggi. La foto e' un ritratto
+          reale, non un'illustrazione. */}
+      <section className="author-card" aria-labelledby="autore">
+        <div className="author-photo">
+          <Image
+            src="/img/damiano-salvati.jpg"
+            alt="Damiano Salvati"
+            width={132}
+            height={132}
+            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          />
+        </div>
+        <div className="author-body">
+          <p className="eyebrow" id="autore">Chi cura il progetto</p>
+          <h2>Damiano Salvati</h2>
+          <p>
+            Ingegnere della sicurezza, RSPP e lead auditor dei sistemi di gestione. Mi occupo di
+            salute e sicurezza sul lavoro e di analisi dei dati. Il sito nasce dal lavoro che
+            faccio ogni giorno: leggere fonti pubbliche e renderle utilizzabili.
+          </p>
+          <div className="author-links">
+            <a href="https://www.linkedin.com/in/damiano-salvati" target="_blank" rel="noopener noreferrer">
+              <LinkedInIcon size={18} /> LinkedIn
+            </a>
+            <a href="mailto:salvati.damiano@gmail.com">
+              <IconMail aria-hidden="true" size={17} strokeWidth={1.9} /> salvati.damiano@gmail.com
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="La portata del progetto" className="page-kpi page-kpi--3">
         {CONTATORI.map((c) => (
           <div className="page-kpi-cell" key={c.label}>
             <span className="page-kpi-label">{c.label}</span>
@@ -133,34 +167,6 @@ export default function ProgettoPage() {
           </div>
         </section>
       ))}
-
-      <section className="doc-section">
-        <div className="doc-section-head">
-          <h2>Chi cura il progetto</h2>
-        </div>
-        <div className="prose">
-        <p>
-          Sono Damiano Salvati, ingegnere della sicurezza, RSPP e lead auditor dei sistemi di gestione.
-          Mi occupo di salute e sicurezza sul lavoro e di analisi dei dati. Questo sito nasce dal
-          lavoro che faccio ogni giorno: leggere fonti pubbliche e renderle utilizzabili.
-        </p>
-        <a
-          href="https://www.linkedin.com/in/damiano-salvati"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ display: "inline-flex", alignItems: "center", gap: "0.5em", marginTop: "var(--space-3)", color: "var(--color-link)", textDecoration: "none", fontWeight: 600 }}
-        >
-          <LinkedInIcon size={22} />
-          Per domande o collaborazioni, scrivimi su LinkedIn <IconExternalLink aria-hidden="true" size={16} strokeWidth={1.8} />
-        </a>
-        <p style={{ margin: "var(--space-2) 0 0", color: "var(--color-text-soft)", fontSize: "1rem", lineHeight: 1.6 }}>
-          Oppure scrivimi direttamente:{" "}
-          <a href="mailto:salvati.damiano@gmail.com" style={{ color: "var(--color-link)", fontWeight: 600 }}>
-            salvati.damiano@gmail.com
-          </a>
-        </p>
-        </div>
-      </section>
 
       <section className="doc-section">
         <div className="doc-section-head">

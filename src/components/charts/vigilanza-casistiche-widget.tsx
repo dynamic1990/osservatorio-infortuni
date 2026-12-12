@@ -58,7 +58,7 @@ export function VigilanzaCasisticheWidget() {
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
         <div>
-          <div style={{ fontSize: "1rem", fontWeight: 700 }}>
+          <div className="chart-title">
             Le carenze che fanno scattare la sospensione (2025)
           </div>
           <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
@@ -123,7 +123,7 @@ export function VigilanzaCasisticheWidget() {
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexWrap: "wrap" }}>
-        <div style={{ fontWeight: 700, fontSize: "1.1rem" }}>
+        <div style={{ fontWeight: 600, fontSize: "1.1rem" }}>
           {exactNumber(totale)} motivazioni
         </div>
         <p className="source-note" style={{ margin: 0 }}>

@@ -49,11 +49,13 @@ const TIPOGRAFIA: TypeRow[] = [
   { ruolo: "H1 pagina", famiglia: "serif", size: "clamp(26-38px)", weight: 600, uso: "PageHero e ThemeHero" },
   { ruolo: "H2 sezione", famiglia: "serif", size: "19px", weight: 600, uso: "titoli di sezione nei documenti" },
   { ruolo: "H3 / card", famiglia: "serif", size: "17px", weight: 600, uso: "titoli di blocco" },
+  { ruolo: "Titolo grafico", famiglia: "serif", size: "17px", weight: 600, uso: ".chart-title, uno per widget" },
   { ruolo: "Lede", famiglia: "sans", size: "15px", weight: 400, uso: "sottotitolo della testata" },
   { ruolo: "Corpo", famiglia: "sans", size: "15px", weight: 400, uso: "paragrafi, note" },
   { ruolo: "Didascalia", famiglia: "sans", size: "12-13px", weight: 400, uso: "fonte, periodo, note sotto i grafici" },
   { ruolo: "Etichetta mono", famiglia: "mono", size: "11px", weight: 500, uso: "eyebrow, colonne di tabella, unita' di misura" },
   { ruolo: "Cifra", famiglia: "mono", size: "16-36px", weight: 400, uso: "KPI, valori, numeri di pagina" },
+  { ruolo: "Cifra grande", famiglia: "sans", size: "60-96px", weight: 500, uso: "solo la cifra d'apertura della home" },
 ];
 
 function SwatchGrid({ items }: { items: Swatch[] }) {

@@ -12,12 +12,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/bandi-e-finanziamenti" },
 };
 
-const STATO_STYLE: Record<StatoBando, { background: string; color: string }> = {
-  Aperto: { background: "var(--color-accent)", color: "var(--color-raised)" },
-  "In scadenza": { background: "var(--color-accent)", color: "var(--color-raised)" },
-  "Prossima apertura": { background: "var(--color-divider)", color: "var(--color-text)" },
-  Chiuso: { background: "var(--color-divider)", color: "var(--color-text-muted)" },
-  "Da verificare": { background: "var(--color-surface)", color: "var(--color-text-muted)" },
+// Lo stato e' un'informazione, non un allarme: si legge come testo colorato
+// con un quadratino davanti. Prima era una pastiglia piena, e una pastiglia
+// rossa "APERTO" gridava piu' del titolo del bando.
+const STATO_STYLE: Record<StatoBando, { color: string }> = {
+  Aperto: { color: "var(--color-accent)" },
+  "In scadenza": { color: "var(--color-warning)" },
+  "Prossima apertura": { color: "var(--color-secondary)" },
+  Chiuso: { color: "var(--color-text-muted)" },
+  "Da verificare": { color: "var(--color-text-muted)" },
 };
 
 function BandoCard({ bando }: { bando: BandoPrevenzione }) {
@@ -33,45 +36,27 @@ function BandoCard({ bando }: { bando: BandoPrevenzione }) {
           gap: "var(--space-2)",
         }}
       >
-        <span
-          style={{
-            fontWeight: 700,
-            fontSize: "0.875rem",
-            color: "var(--color-text-muted)",
-            textTransform: "uppercase",
-            letterSpacing: "0.05em",
-          }}
-        >
+        <span className="page-kpi-label">
           {bando.ente} &middot; {bando.regione}
         </span>
-        <span
-          style={{
-            background: stato.background,
-            color: stato.color,
-            fontSize: "0.8125rem",
-            fontWeight: 700,
-            padding: "2px 8px",
-            borderRadius: "4px",
-            textTransform: "uppercase",
-            letterSpacing: "0.05em",
-          }}
-        >
+        <span className="bando-stato" style={{ color: stato.color }}>
+          <span aria-hidden="true" className="bando-stato-dot" style={{ background: stato.color }} />
           {bando.stato}
         </span>
       </div>
-      <h3 style={{ fontSize: "1.15rem", fontWeight: 700, margin: 0, letterSpacing: "-0.01em" }}>{bando.titolo}</h3>
-      <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "1rem" }}>{bando.descrizione}</p>
+      <h3 style={{ margin: 0 }}>{bando.titolo}</h3>
+      <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "0.9375rem", lineHeight: 1.65 }}>{bando.descrizione}</p>
       {(bando.dotazione || bando.contributo) && (
         <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "var(--space-1) var(--space-3)", margin: 0, fontSize: "0.9375rem" }}>
           {bando.dotazione && (
             <>
-              <dt style={{ fontWeight: 700, color: "var(--color-text-muted)" }}>Dotazione</dt>
+              <dt style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-muted)" }}>Dotazione</dt>
               <dd style={{ margin: 0 }}>{bando.dotazione}</dd>
             </>
           )}
           {bando.contributo && (
             <>
-              <dt style={{ fontWeight: 700, color: "var(--color-text-muted)" }}>Contributo</dt>
+              <dt style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-muted)" }}>Contributo</dt>
               <dd style={{ margin: 0 }}>{bando.contributo}</dd>
             </>
           )}
@@ -87,7 +72,7 @@ function BandoCard({ bando }: { bando: BandoPrevenzione }) {
         href={bando.link}
         target="_blank"
         rel="noopener noreferrer"
-        style={{ justifySelf: "start", fontWeight: 700, fontSize: "0.9375rem", textDecoration: "underline" }}
+        style={{ justifySelf: "start", fontWeight: 500, fontSize: "0.875rem" }}
       >
         Vai al bando ufficiale &rarr;
       </a>

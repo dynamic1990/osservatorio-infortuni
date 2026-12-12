@@ -53,7 +53,7 @@ export function TrendDoppiaScalaWidget() {
           gap: "var(--space-2)",
         }}
       >
-        <div style={{ fontSize: "1rem", fontWeight: 700 }}>
+        <div className="chart-title">
           Volumi assoluti e Tasso di Incidenza normalizzato (2020 – 2025)
         </div>
         <FiltroModalita value={modalita} onChange={setModalita} size="sm" />

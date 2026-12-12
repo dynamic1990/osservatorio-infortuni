@@ -84,7 +84,7 @@ function Delta({ prev, curr }: { prev?: number; curr?: number }) {
   const segno = pct > 0 ? "+" : "";
   const colore = pct > 0 ? "var(--color-accent)" : "var(--color-success)";
   return (
-    <span style={{ fontSize: "0.8125rem", fontWeight: 700, color: colore, flexShrink: 0 }}>
+    <span style={{ fontSize: "0.8125rem", fontWeight: 600, color: colore, flexShrink: 0 }}>
       {segno}{pct.toFixed(1).replace(".", ",")}%
     </span>
   );
@@ -335,7 +335,7 @@ export function FiltroDimensioneAziendale({ perimetro = { mortali: true, gravi: 
                 <div>
                   <strong style={{ fontSize: "0.9375rem", display: "block" }}>{cluster.nome}</strong>
                   <div style={{ marginTop: 6, display: "flex", gap: 8, alignItems: "baseline" }}>
-                    <span style={{ fontSize: "1.35rem", lineHeight: 1, fontWeight: 700, color: "var(--color-accent)" }}>
+                    <span style={{ fontSize: "1.35rem", lineHeight: 1, fontWeight: 600, color: "var(--color-accent)" }}>
                       {casi.toLocaleString("it-IT")}
                     </span>
                     <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>casi nel {anno}</span>

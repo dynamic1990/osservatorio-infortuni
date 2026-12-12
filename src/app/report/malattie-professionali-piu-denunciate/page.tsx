@@ -122,7 +122,7 @@ export default function ReportMalattieProfessionaliPage() {
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>
             Nel <strong>2025</strong> le denunce di malattia professionale in Italia sono state <strong>98.312</strong>: il numero più alto degli ultimi 26 anni, <strong>+11,3%</strong> sul 2024. Le patologie più denunciate sono quelle da <strong>sovraccarico biomeccanico</strong>: ernie e discopatie del rachide (23,6%), patologie della spalla (19,9%) e tunnel carpale (9,9%).
           </p>
-          <p style={{ margin: "var(--space-4) 0 0", fontSize: "1.05rem", lineHeight: 1.6 }}>
+          <p style={{ margin: "var(--space-4) 0 0" }}>
             Nei <strong>primi dieci mesi del 2026</strong> le denunce sono <strong>94.394</strong>, <strong>+15,8%</strong> sullo stesso periodo del 2025 (81.494). La crescita resta sopra il 15% anche allargando la finestra: nel primo semestre l&apos;aumento era +16,7%.
           </p>
         </section>

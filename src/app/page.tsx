@@ -67,7 +67,7 @@ export default function HomePage() {
               unico capitale e' la credibilita', la firma non e' vanita': e'
               la ragione per cui un numero vale piu' di un altro. */}
           <p className="hero-byline">
-            A cura di <strong>Damiano Salvati</strong>, ingegnere della sicurezza e RSPP
+            A cura di <strong>Damiano Salvati</strong>, ingegnere della sicurezza
           </p>
 
           <HeroSearch />

@@ -268,7 +268,7 @@ export function CronacaInfortuniClient() {
                   <div
                     style={{
                       fontSize: "1.1rem",
-                      fontWeight: 700,
+                      fontWeight: 600,
                       color: n.categoria === "mortale" ? "var(--color-accent)" : "var(--color-text)",
                     }}
                   >
@@ -288,7 +288,7 @@ export function CronacaInfortuniClient() {
                     <span
                       style={{
                         fontSize: "0.8125rem",
-                        fontWeight: 700,
+                        fontWeight: 600,
                         textTransform: "uppercase",
                         letterSpacing: "0.05em",
                         padding: "2px 7px",
@@ -318,7 +318,7 @@ export function CronacaInfortuniClient() {
                         <span
                           style={{
                             fontSize: "0.8125rem",
-                            fontWeight: 700,
+                            fontWeight: 600,
                             textTransform: "uppercase",
                             letterSpacing: "0.04em",
                             color: "var(--color-text-soft)",
@@ -429,7 +429,7 @@ export function CronacaInfortuniClient() {
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "var(--space-3)" }}>
               <div style={{ minWidth: 0 }}>
-                <h3 style={{ fontSize: "1.0625rem", fontWeight: 700, margin: 0 }}>{popupFonti.titolo}</h3>
+                <h3 style={{ fontSize: "1.0625rem", fontWeight: 600, margin: 0 }}>{popupFonti.titolo}</h3>
                 <span style={{ display: "block", fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 4 }}>
                   {numFontiPerEvento(popupFonti)} testate raccontano questo evento · {formatDataCompleta(popupFonti.data)}
                 </span>
@@ -474,7 +474,7 @@ export function CronacaInfortuniClient() {
                     e.currentTarget.style.background = "var(--color-surface-2)";
                   }}
                 >
-                  <span style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text-soft)", whiteSpace: "nowrap" }}>
+                  <span style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--color-text-soft)", whiteSpace: "nowrap" }}>
                     {popupFonti.fonte}
                   </span>
                   <span style={{ flex: 1, fontSize: "0.875rem", lineHeight: 1.3 }}>{popupFonti.titolo}</span>
@@ -504,7 +504,7 @@ export function CronacaInfortuniClient() {
                       e.currentTarget.style.background = "var(--color-surface-2)";
                     }}
                   >
-                    <span style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text-soft)", whiteSpace: "nowrap" }}>
+                    <span style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--color-text-soft)", whiteSpace: "nowrap" }}>
                       {f.fonte}
                     </span>
                     <span style={{ flex: 1, fontSize: "0.875rem", lineHeight: 1.3 }}>{f.titolo}</span>

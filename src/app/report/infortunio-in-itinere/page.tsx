@@ -122,7 +122,7 @@ export default function ReportItinerePage() {
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>
             L&apos;<strong>infortunio in itinere</strong> è l&apos;infortunio che accade nel percorso tra casa e luogo di lavoro, o negli spostamenti connessi al lavoro nei limiti previsti dalla legge. È tutelato dall&apos;INAIL come infortunio sul lavoro. Nel <strong>2025</strong> le denunce in itinere sono state <strong>106.581</strong>, il 17,7% del totale: in costante crescita da anni.
           </p>
-          <p style={{ margin: "var(--space-4) 0 0", fontSize: "1.05rem", lineHeight: 1.6 }}>
+          <p style={{ margin: "var(--space-4) 0 0" }}>
             Nei <strong>primi dieci mesi del 2026</strong> le denunce in itinere sono <strong>88.439</strong>, <strong>+5,53%</strong> sullo stesso periodo del 2025, con <strong>272 casi mortali</strong> (+13,8%). È la componente che cresce più delle denunce complessive (+4,33%), e molto di più sugli esiti mortali: l&apos;itinere pesa il 17% delle denunce ma il 29% dei morti.
           </p>
         </section>

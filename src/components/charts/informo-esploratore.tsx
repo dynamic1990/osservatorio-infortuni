@@ -219,7 +219,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
         }}
       >
         <div>
-          <div style={{ fontSize: "1rem", fontWeight: 700 }}>
+          <div className="chart-title">
             Esplora le singole dinamiche
           </div>
           <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
@@ -437,7 +437,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
                         style={{
                           display: "inline-block",
                           fontSize: "0.8125rem",
-                          fontWeight: 700,
+                          fontWeight: 600,
                           textTransform: "uppercase",
                           letterSpacing: "0.04em",
                           padding: "1px 6px",
@@ -501,7 +501,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
                   </dl>
                   {c.dinamica && (
                     <div style={{ display: "grid", gap: 4 }}>
-                      <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text-muted)", textTransform: "uppercase" }}>
+                      <div style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--color-text-muted)", textTransform: "uppercase" }}>
                         Dinamica
                       </div>
                       <p style={{ margin: 0, fontSize: "0.87rem", lineHeight: 1.55, whiteSpace: "pre-wrap" }}>
@@ -511,7 +511,7 @@ export function InformoEsploratore({ perimetro = "mortali" }: { perimetro?: Peri
                   )}
                   {c.fattori?.length > 0 && (
                     <div style={{ display: "grid", gap: "var(--space-2)" }}>
-                      <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text-muted)", textTransform: "uppercase" }}>
+                      <div style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--color-text-muted)", textTransform: "uppercase" }}>
                         Fattori causali
                       </div>
                       {c.fattori.map((f, i) => (

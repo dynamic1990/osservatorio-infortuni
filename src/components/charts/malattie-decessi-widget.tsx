@@ -58,7 +58,7 @@ export function MalattieDecessiWidget() {
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
-        <div style={{ fontSize: "1rem", fontWeight: 700 }}>
+        <div className="chart-title">
           Decessi per malattia professionale riconosciuta ({anni[0]} – {anni[anni.length - 1]})
         </div>
         <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
@@ -147,7 +147,7 @@ export function MalattieDecessiWidget() {
         {regioniVista.slice(0, 8).map((r) => (
           <div key={r.codice} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderBottom: "1px solid var(--color-border)", padding: "6px 2px", fontSize: "0.9375rem" }}>
             <span style={{ fontWeight: 500 }}>{r.nome}</span>
-            <span style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{exactNumber(r.casi)}</span>
+            <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{exactNumber(r.casi)}</span>
           </div>
         ))}
       </div>

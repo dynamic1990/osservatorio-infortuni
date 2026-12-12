@@ -65,8 +65,8 @@ export function Footer() {
         <div className="footer-grid">
           {/* Colonna brand */}
           <div style={{ alignContent: "start" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", fontWeight: 700, fontSize: "1.05rem", letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>
-              <Image src="/icon.png" alt="Logo Osservatorio Infortuni" width={40} height={40} style={{ borderRadius: 8, display: "block", flex: "0 0 auto" }} />
+            <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "1rem", whiteSpace: "nowrap" }}>
+              <Image src="/icon.png" alt="Logo Osservatorio Infortuni" width={32} height={32} style={{ borderRadius: 0, display: "block", flex: "0 0 auto" }} />
               <span>
                 Osservatorio <span style={{ color: "var(--color-accent)" }}>Infortuni</span>
               </span>
@@ -78,9 +78,10 @@ export function Footer() {
             <nav key={col.titolo} aria-label={col.titolo} style={{ display: "grid", gap: "var(--space-2)", alignContent: "start" }}>
               <div
                 style={{
-                  fontSize: "0.8125rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.06em",
+                  fontFamily: "var(--font-numeric)",
+                  fontSize: "0.6875rem",
+                  fontWeight: 500,
+                  letterSpacing: "0.09em",
                   textTransform: "uppercase",
                   color: "var(--color-text-muted)",
                 }}
@@ -95,8 +96,8 @@ export function Footer() {
                       style={{
                         color: "var(--color-text)",
                         textDecoration: "none",
-                        fontSize: "1rem",
-                        fontWeight: 500,
+                        fontSize: "0.875rem",
+                        fontWeight: 400,
                         transition: "color 0.15s ease",
                       }}
                       onMouseEnter={(e) => {
@@ -118,9 +119,10 @@ export function Footer() {
           <div style={{ display: "grid", gap: "var(--space-2)", alignContent: "start" }}>
             <div
               style={{
-                fontSize: "0.8125rem",
-                fontWeight: 700,
-                letterSpacing: "0.06em",
+                fontFamily: "var(--font-numeric)",
+                fontSize: "0.6875rem",
+                fontWeight: 500,
+                letterSpacing: "0.09em",
                 textTransform: "uppercase",
                 color: "var(--color-text-muted)",
               }}
@@ -138,7 +140,7 @@ export function Footer() {
                 width: "fit-content",
                 color: BLU_LINKEDIN,
                 textDecoration: "none",
-                fontSize: "1rem",
+                fontSize: "0.875rem",
                 fontWeight: 600,
                 transition: "color 0.15s ease",
               }}
@@ -161,7 +163,7 @@ export function Footer() {
                 width: "fit-content",
                 color: "var(--color-text)",
                 textDecoration: "none",
-                fontSize: "1rem",
+                fontSize: "0.875rem",
                 fontWeight: 400,
                 transition: "color 0.15s ease",
               }}
@@ -191,9 +193,10 @@ export function Footer() {
         >
           <div
             style={{
-              fontSize: "0.8125rem",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
+              fontFamily: "var(--font-numeric)",
+              fontSize: "0.6875rem",
+              fontWeight: 500,
+              letterSpacing: "0.09em",
               textTransform: "uppercase",
               color: "var(--color-text-muted)",
             }}
@@ -217,8 +220,8 @@ export function Footer() {
                   style={{
                     color: "var(--color-text)",
                     textDecoration: "none",
-                    fontSize: "0.9375rem",
-                    fontWeight: 500,
+                    fontSize: "0.8125rem",
+                    fontWeight: 400,
                   }}
                   onMouseEnter={(e) => {
                     (e.currentTarget as HTMLAnchorElement).style.color = "var(--color-accent)";
@@ -234,7 +237,7 @@ export function Footer() {
           </ul>
         </nav>
 
-        <p style={{ fontSize: "0.875rem", lineHeight: 1.55, color: "var(--color-text-muted)", margin: "var(--space-4) 0 0", padding: "var(--space-4) 0 0", borderTop: "1px solid var(--color-divider)", width: "100%" }}>
+        <p style={{ fontSize: "0.75rem", lineHeight: 1.55, color: "var(--color-text-muted)", margin: "var(--space-4) 0 0", padding: "var(--space-4) 0 0", borderTop: "1px solid var(--color-divider)", width: "100%" }}>
           Codice rilasciato sotto licenza GNU AGPL-3.0. I dati provengono dalle fonti pubbliche citate (vedi Fonti) e restano soggetti alle licenze degli enti proprietari.
         </p>
       </div>

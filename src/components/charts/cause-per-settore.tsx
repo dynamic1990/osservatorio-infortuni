@@ -120,7 +120,7 @@ export function CausePerSettore() {
                 <span
                   style={{
                     fontSize: "0.875rem",
-                    fontWeight: 700,
+                    fontWeight: 600,
                     color: "var(--color-accent)",
                     border: "1px solid var(--color-divider)",
                     borderRadius: "999px",

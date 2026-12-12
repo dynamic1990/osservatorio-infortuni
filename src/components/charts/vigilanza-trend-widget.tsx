@@ -53,7 +53,7 @@ export function VigilanzaTrendWidget() {
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
-        <div style={{ fontSize: "1rem", fontWeight: 700 }}>
+        <div className="chart-title">
           {isSospensioni ? "Provvedimenti di sospensione dell'attività imprenditoriale" : "Controlli avviati e tasso di irregolarità"}
         </div>
         <div style={{ display: "flex", gap: "var(--space-1)" }}>
