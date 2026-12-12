@@ -14,6 +14,7 @@ export function BackToTop() {
 
   return (
     <button
+      className="back-to-top"
       type="button"
       aria-label="Torna all'inizio della pagina"
       title="Torna su"

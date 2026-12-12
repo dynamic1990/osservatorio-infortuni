@@ -151,17 +151,17 @@ export function HeroCongiunturaleKpi() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-          gap: "var(--space-3)",
+          gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+          gap: 0,
+          borderTop: "1px solid var(--color-divider)",
         }}
       >
         {/* KPI 1: Numero Infortuni congiunturali */}
         <div
           style={{
-            background: "var(--color-surface)",
-            padding: "var(--space-3)",
-            borderRadius: "var(--radius-md)",
-            border: "1px solid var(--color-divider)",
+            background: "transparent",
+            padding: "12px 16px 0",
+            borderLeft: "1px solid var(--color-divider)",
           }}
         >
           <div className="metric-label">{modLabel} · dati YTD</div>
@@ -187,10 +187,9 @@ export function HeroCongiunturaleKpi() {
         {/* KPI 2: Infortuni Mortali */}
         <div
           style={{
-            background: "var(--color-surface)",
-            padding: "var(--space-3)",
-            borderRadius: "var(--radius-md)",
-            border: "1px solid var(--color-divider)",
+            background: "transparent",
+            padding: "12px 16px 0",
+            borderLeft: "1px solid var(--color-divider)",
           }}
         >
           <div className="metric-label">Esiti mortali denunciati</div>
@@ -219,10 +218,9 @@ export function HeroCongiunturaleKpi() {
         {/* Media YTD morti al giorno */}
         <div
           style={{
-            background: "var(--color-surface)",
-            padding: "var(--space-3)",
-            borderRadius: "var(--radius-md)",
-            border: "1px solid var(--color-divider)",
+            background: "transparent",
+            padding: "12px 16px 0",
+            borderLeft: "1px solid var(--color-divider)",
           }}
         >
           <div className="metric-label">Media YTD morti sul lavoro al giorno</div>
@@ -252,10 +250,9 @@ export function HeroCongiunturaleKpi() {
         {/* KPI 3: Incidenza nel periodo osservato per 1.000 occupati */}
         <div
           style={{
-            background: "var(--color-surface)",
-            padding: "var(--space-3)",
-            borderRadius: "var(--radius-md)",
-            border: "1px solid var(--color-divider)",
+            background: "transparent",
+            padding: "12px 16px 0",
+            borderLeft: "1px solid var(--color-divider)",
           }}
         >
           <div className="metric-label">Incidenza nel periodo</div>
@@ -275,10 +272,9 @@ export function HeroCongiunturaleKpi() {
         {/* KPI 4: Base occupazionale / Denominatore */}
         <div
           style={{
-            background: "var(--color-surface)",
-            padding: "var(--space-3)",
-            borderRadius: "var(--radius-md)",
-            border: "1px solid var(--color-divider)",
+            background: "transparent",
+            padding: "12px 16px 0",
+            borderLeft: "1px solid var(--color-divider)",
           }}
         >
           <div className="metric-label">Base Occupati (Denominatore)</div>

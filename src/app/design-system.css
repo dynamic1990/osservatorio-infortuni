@@ -57,9 +57,13 @@
   /* Tipografia. Una famiglia per tutto, un mono per i dati.
      DM Sans: gerarchia per dimensione, non per peso (titoli 400-500).
      DM Mono: eyebrow, etichette, cifre, numeri di pagina. */
+  /* Interfaccia e testo rapido: bottoni, filtri, didascalie, navigazione. */
   --font-sans: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: var(--font-dm-sans), "DM Sans", Georgia, serif;
+  /* Testata e prosa: un serif da lettura. Il contrasto con il sans e' il
+     segnale che dice "questo e' un documento, non un cruscotto". */
+  --font-display: var(--font-source-serif), "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-source-serif), "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* Ogni cifra: riconoscibile come dato prima della lettura. */
   --font-numeric: var(--font-dm-mono), "DM Mono", ui-monospace, "SF Mono", monospace;
 
   /* Scala: minimo leggibile 12px. Il mono si usa a 12-16px. */
@@ -124,6 +128,10 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
+  /* Un serif da testo non regge il tracking negativo del sans: a -0.04em le
+     grazie si toccano. Il serif si tiene a -0.01em e si distingue per la
+     forma, non per il peso. */
+  letter-spacing: -0.01em;
   /* Nel sistema la gerarchia la fa la dimensione, non il peso: i titoli
      stanno a 500. Il 700 e' riservato a etichette e micro-enfasi, e usarlo
      qui renderebbe ogni titolo una grida. */
@@ -193,7 +201,7 @@ b {
   font-weight: 700;
   margin: 0 0 var(--space-1);
   color: var(--color-primary);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.005em;
   line-height: 1.25;
 }
 
@@ -767,10 +775,26 @@ b {
 .hero-title {
   font-size: clamp(30px, 4vw, 52px);
   line-height: 1.06;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.015em;
   margin: 0 0 14px;
   font-weight: 700;
   color: var(--color-text);
+}
+
+/* Firma dell'autore: sotto il lede, prima della ricerca. Piccola, in sans,
+   con il nome in semibold. Non e' una vanity line: e' l'attribuzione. */
+.hero-byline {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  margin: -6px 0 16px;
+  max-width: 520px;
+}
+
+.hero-byline strong {
+  color: var(--color-text);
+  font-weight: 600;
 }
 
 .hero-title em {
@@ -868,7 +892,7 @@ b {
   font-size: clamp(60px, 7.5vw, 96px);
   line-height: 0.96;
   font-weight: 500;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
   color: var(--color-accent);
   font-variant-numeric: tabular-nums;
 }
@@ -1727,7 +1751,7 @@ b {
 .theme-title {
   font-size: clamp(26px, 3.2vw, 40px);
   line-height: 1.1;
-  letter-spacing: -0.042em;
+  letter-spacing: -0.015em;
   font-weight: 700;
   margin: 0 0 10px;
   color: var(--color-text);
@@ -1930,7 +1954,7 @@ b {
 .tema-title {
   font-size: 1.3125rem;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.005em;
   line-height: 1.28;
   color: var(--color-text);
   line-height: 1.25;
@@ -2390,7 +2414,7 @@ b {
 .page-hero h1 {
   font-size: clamp(26px, 3.1vw, 38px);
   line-height: 1.1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.015em;
   font-weight: 600;
   margin: 0;
   color: var(--color-text);
@@ -2612,7 +2636,7 @@ b {
 .report-hero h1 {
   font-size: clamp(1.9rem, 4.2vw, 2.9rem);
   line-height: 1.1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.015em;
   font-weight: 600;
   margin: 0;
 }
@@ -2800,4 +2824,151 @@ b {
 
 .filter-input::placeholder {
   color: var(--color-text-muted);
+}
+
+/* ------------------------------------------------------------------------
+   Stampa (v3.2)
+   I sei report sono documenti: chi li legge li stampa o li salva in PDF.
+   A schermo servono nav, ricerca, bottoni e collegamenti alla ricerca
+   globale; su carta sono solo rumore. Il resto non viene ridotto a scala di
+   grigi da un browser: si toglie il colore dove non porta informazione e si
+   tiene dove la porta (l'esito mortale).
+   ------------------------------------------------------------------------ */
+@media print {
+  .site-header,
+  .hero-search,
+  .hero-quick,
+  .hero-actions,
+  .btn-info-header,
+  .back-to-top,
+  .filter-select,
+  .filter-input,
+  [role="dialog"],
+  nav[aria-label="Sezioni del sito"],
+  footer nav {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+
+  .shell,
+  .container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Titoli: il serif regge la stampa meglio del sans, e su carta il testo
+     nero pieno non ha bisogno del navy. */
+  h1, h2, h3, h4 {
+    color: #000 !important;
+    break-after: avoid;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: none;
+  }
+
+  /* Un link non deve perdere l'indirizzo: chi legge su carta non puo'
+     cliccare. Si stampa solo per i link esterni, quelli interni non servono. */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #444;
+    word-break: break-all;
+  }
+
+  /* Sezioni: niente hairline decorative ripetute a ogni pagina. */
+  .doc-section,
+  .tema-panel,
+  .page-hero,
+  .report-hero {
+    break-inside: avoid;
+    border-top: 0 !important;
+    padding-top: 12pt !important;
+  }
+
+  .page-hero,
+  .report-hero {
+    border-bottom: 1px solid #000 !important;
+  }
+
+  /* Tabelle: su carta le righe alternate e i bordi grigi spariscono, ma la
+     testata no: e' quella che dice cosa si sta leggendo. */
+  .report-table th {
+    border-bottom: 1pt solid #000 !important;
+    color: #000 !important;
+  }
+
+  .report-table td {
+    border-bottom: 0.5pt solid #999 !important;
+  }
+
+  /* Grafici: il contenitore non deve spezzarsi a meta' tra due pagine. */
+  .recharts-responsive-container,
+  .card,
+  .panel {
+    break-inside: avoid;
+  }
+
+  /* Il fondo scuro della hero costa tonnellate di inchiostro e non dice
+     nulla: su carta diventa un riquadro bordato. */
+  .hero-umber {
+    background: #fff !important;
+    border: 1pt solid #000;
+    color: #000 !important;
+  }
+
+  .hero-umber-cifra {
+    color: #000 !important;
+  }
+
+  .hero-umber-testo,
+  .hero-umber-testo em,
+  .hero-umber-nota {
+    color: #000 !important;
+  }
+}
+
+/* Note sotto un grafico che spiegano una rottura della serie. Non sono una
+   legenda: la legenda dice cosa e' una linea, questa dice perche' un anno
+   non e' come gli altri. */
+.chart-notes {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--color-divider);
+  display: grid;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-text-soft);
+}
+
+.chart-notes li {
+  display: grid;
+  grid-template-columns: 8px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.chart-notes strong {
+  color: var(--color-text);
+  font-family: var(--font-numeric);
+  font-weight: 500;
+}
+
+.chart-note-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  display: block;
 }

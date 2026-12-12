@@ -1,59 +1,93 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
+// Riferimento interno dei token. Prima questa pagina mostrava una palette
+// (ds-primary #032f50, ds-accent #de0d1a) che nel sito non esiste piu': chi
+// la apriva vedeva un sistema che non era quello del codice. Un documento di
+// design che non corrisponde al CSS e' peggio di nessun documento, perche'
+// qualcuno lo prendera' per buono.
+//
+// Qui i valori sono letti dai token effettivi in design-system.css. Se cambi
+// un token la, aggiorna questa tabella: e' l'unico posto dove i due lati si
+// incontrano.
 
 export const metadata: Metadata = {
-  title: "Design System v1.0 — token",
+  title: "Design system · riferimento interno",
   robots: { index: false, follow: false },
 };
 
-type Swatch = { name: string; token: string; hex: string; note?: string };
+type Swatch = { nome: string; token: string; hex: string; nota?: string; scuro?: boolean };
+type TypeRow = { ruolo: string; famiglia: string; size: string; weight: number; uso: string };
 
-const PRIMARIA: Swatch[] = [
-  { name: "Primary", token: "--ds-primary", hex: "#032F50", note: "inchiostro portante, titoli, KPI" },
-  { name: "Deep", token: "--ds-deep", hex: "#011B32", note: "testo pieno, footer" },
-  { name: "Secondary", token: "--ds-secondary", hex: "#4687B1", note: "serie dati secondarie" },
-  { name: "Secondary light", token: "--ds-secondary-light", hex: "#DBE9F4", note: "sfondi tenui, hover" },
-  { name: "Accent", token: "--ds-accent", hex: "#DE0D1A", note: "allerta, esiti mortali" },
-  { name: "Accent light", token: "--ds-accent-light", hex: "#FEDFDF", note: "fondo badge critici" },
+const SUPERFICI: Swatch[] = [
+  { nome: "Canvas", token: "--color-bg", hex: "#ffffff", nota: "fondo pagina" },
+  { nome: "Carta calda", token: "--color-surface", hex: "#f9f7f4", nota: "fasce di prova" },
+  { nome: "Pietra", token: "--color-surface-2", hex: "#eeede9", nota: "filtri a riposo" },
+  { nome: "Navy profondo", token: "--color-navy-deep", hex: "#0b2026", nota: "unico blocco scuro della home", scuro: true },
+  { nome: "Navy pannello", token: "--color-navy-panel", hex: "#143d4a", nota: "separatori su navy", scuro: true },
 ];
 
-const STATO: Swatch[] = [
-  { name: "Success", token: "--ds-success", hex: "#159C74" },
-  { name: "Success bg", token: "--ds-success-bg", hex: "#D7F0EA" },
-  { name: "Danger", token: "--ds-danger", hex: "#D14848" },
-  { name: "Danger bg", token: "--ds-danger-bg", hex: "#FDE7E9" },
-  { name: "Warning", token: "--ds-warning", hex: "#ECA13B" },
-  { name: "Info", token: "--ds-info", hex: "#317EB2" },
+const INCHIOSTRO: Swatch[] = [
+  { nome: "Inchiostro", token: "--color-text", hex: "#1b3139" },
+  { nome: "Corpo", token: "--color-text-soft", hex: "#5a6f77" },
+  { nome: "Didascalia", token: "--color-text-muted", hex: "#5a6f77" },
+  { nome: "Ink pale", token: "--color-ink-pale", hex: "#c4ccd6", scuro: true },
+  { nome: "Ink subtle", token: "--color-ink-subtle", hex: "#90a5b1", scuro: true },
 ];
 
-const TIPOGRAFIA = [
-  { label: "Hero", spec: "54 / 800", size: "54px", weight: 800, sample: "1.041" },
-  { label: "H1 / Pagina", spec: "44 / 800", size: "44px", weight: 800, sample: "Osservatorio Infortuni" },
-  { label: "H2 / Sezione", spec: "32 / 700", size: "32px", weight: 700, sample: "Andamento degli infortuni" },
-  { label: "H3 / Card", spec: "20 / 700", size: "20px", weight: 700, sample: "Infortuni per regione" },
-  { label: "Body", spec: "16 / 400", size: "16px", weight: 400, sample: "Dati, analisi e tendenze per un lavoro più sicuro." },
-  { label: "Caption", spec: "13 / 500", size: "13px", weight: 500, sample: "Fonte: INAIL, open data. Ultimo aggiornamento novembre 2026." },
+const ACCENTI: Swatch[] = [
+  { nome: "Rosso dato", token: "--color-accent", hex: "#eb1600", nota: "azione e dato. 4,52:1 su bianco" },
+  { nome: "Rosso scuro", token: "--color-accent-strong", hex: "#bd2b26" },
+  { nome: "Rosso tenue", token: "--color-accent-soft", hex: "#fdeeea" },
+  { nome: "Link", token: "--color-link", hex: "#016bc1", nota: "5,42:1 su bianco" },
+  { nome: "Successo", token: "--color-success", hex: "#00875c", nota: "4,55:1 su bianco" },
+  { nome: "Avviso", token: "--color-warning", hex: "#8a5c14" },
 ];
 
-function SwatchRow({ items }: { items: Swatch[] }) {
+const TIPOGRAFIA: TypeRow[] = [
+  { ruolo: "Hero", famiglia: "serif", size: "clamp(30-52px)", weight: 700, uso: "una volta per pagina, il titolo del documento" },
+  { ruolo: "H1 pagina", famiglia: "serif", size: "clamp(26-38px)", weight: 600, uso: "PageHero e ThemeHero" },
+  { ruolo: "H2 sezione", famiglia: "serif", size: "19px", weight: 600, uso: "titoli di sezione nei documenti" },
+  { ruolo: "H3 / card", famiglia: "serif", size: "17px", weight: 600, uso: "titoli di blocco" },
+  { ruolo: "Lede", famiglia: "sans", size: "15px", weight: 400, uso: "sottotitolo della testata" },
+  { ruolo: "Corpo", famiglia: "sans", size: "15px", weight: 400, uso: "paragrafi, note" },
+  { ruolo: "Didascalia", famiglia: "sans", size: "12-13px", weight: 400, uso: "fonte, periodo, note sotto i grafici" },
+  { ruolo: "Etichetta mono", famiglia: "mono", size: "11px", weight: 500, uso: "eyebrow, colonne di tabella, unita' di misura" },
+  { ruolo: "Cifra", famiglia: "mono", size: "16-36px", weight: 400, uso: "KPI, valori, numeri di pagina" },
+];
+
+function SwatchGrid({ items }: { items: Swatch[] }) {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "16px" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "var(--space-3)" }}>
       {items.map((s) => (
-        <div key={s.token}>
-          <div className="ds-swatch" style={{ background: s.hex }} />
-          <div style={{ marginTop: 8, fontSize: 13, fontWeight: 700 }}>{s.name}</div>
-          <div style={{ fontSize: 12, color: "var(--ds-ink-muted)", fontFamily: "ui-monospace, monospace" }}>{s.hex}</div>
-          {s.note ? <div style={{ fontSize: 12, color: "var(--ds-ink-soft)" }}>{s.note}</div> : null}
+        <div key={s.token} style={{ display: "grid", gap: 4 }}>
+          <div
+            style={{
+              background: s.hex,
+              height: 56,
+              border: "1px solid var(--color-divider)",
+            }}
+          />
+          <span style={{ fontSize: "0.8125rem", fontWeight: 600 }}>{s.nome}</span>
+          <code style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", color: "var(--color-text-muted)" }}>
+            {s.hex}
+          </code>
+          <code style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", color: "var(--color-text-muted)" }}>
+            {s.token}
+          </code>
+          {s.nota ? <span style={{ fontSize: "0.75rem", color: "var(--color-text-soft)" }}>{s.nota}</span> : null}
         </div>
       ))}
     </div>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Block({ titolo, children }: { titolo: string; children: React.ReactNode }) {
   return (
-    <section style={{ marginBottom: 56 }}>
-      <h2 className="ds-h2" style={{ marginBottom: 20, color: "var(--ds-primary)" }}>{title}</h2>
+    <section className="doc-section">
+      <div className="doc-section-head">
+        <h2>{titolo}</h2>
+      </div>
       {children}
     </section>
   );
@@ -61,103 +95,156 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function DesignSystemPage() {
   return (
-    <div className="ds-scope">
-      <div className="ds-container" style={{ paddingTop: 48, paddingBottom: 80 }}>
-        <div style={{ marginBottom: 12, fontSize: 13, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--ds-secondary)" }}>
-          Anteprima interna — non indicizzata
-        </div>
-        <h1 className="ds-hero" style={{ color: "var(--ds-primary)", marginBottom: 12 }}>
-          Design System v1.0
-        </h1>
-        <p style={{ maxWidth: 620, color: "var(--ds-ink-soft)", marginBottom: 56 }}>
-          Token ricostruiti dalla tavola di redesign. I valori esadecimali sono campionati dai
-          riempimenti dei campioni; verifica quelli che non corrispondono al file originale.
+    <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+      <header className="page-hero">
+        <p className="eyebrow">Riferimento interno, non indicizzato</p>
+        <h1>Design system</h1>
+        <p className="lede">
+          I token che il sito usa davvero, letti da design-system.css. Tre famiglie con tre ruoli:
+          serif per la testata e la prosa, sans per l&apos;interfaccia, mono per ogni cifra.
         </p>
+      </header>
 
-        <Section title="Palette primaria">
-          <SwatchRow items={PRIMARIA} />
-        </Section>
+      <Block titolo="Superfici">
+        <SwatchGrid items={SUPERFICI} />
+        <p style={{ fontSize: "0.8125rem", color: "var(--color-text-soft)", marginTop: "var(--space-3)" }}>
+          Le sezioni si separano con hairline da 1px, non con bordi o ombre. Gli ombreggi restano
+          solo sui menu a comparsa, dove separano davvero.
+        </p>
+      </Block>
 
-        <Section title="Palette di stato">
-          <SwatchRow items={STATO} />
-        </Section>
+      <Block titolo="Inchiostro">
+        <SwatchGrid items={INCHIOSTRO} />
+        <p style={{ fontSize: "0.8125rem", color: "var(--color-text-soft)", marginTop: "var(--space-3)" }}>
+          Inchiostro navy-verdastro, mai nero puro. Corpo e didascalia condividono il valore
+          (#5a6f77): si distinguono per corpo e contesto, non per colore.
+        </p>
+      </Block>
 
-        <Section title="Tipografia — Manrope 400–800">
-          <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-            {TIPOGRAFIA.map((t) => (
-              <div key={t.label} style={{ display: "flex", alignItems: "baseline", gap: 24, borderBottom: "1px solid var(--ds-border)", paddingBottom: 16 }}>
-                <div style={{ width: 150, flexShrink: 0 }}>
-                  <div style={{ fontSize: 13, fontWeight: 700 }}>{t.label}</div>
-                  <div style={{ fontSize: 12, color: "var(--ds-ink-muted)", fontFamily: "ui-monospace, monospace" }}>{t.spec}</div>
+      <Block titolo="Accenti e stato">
+        <SwatchGrid items={ACCENTI} />
+        <p style={{ fontSize: "0.8125rem", color: "var(--color-text-soft)", marginTop: "var(--space-3)" }}>
+          Un solo rosso per azione e dato, con il contrasto minimo dichiarato accanto. Il filtro
+          canale lavoro/itinere fa eccezione e tiene il colore della serie, perche&apos; senza non si
+          saprebbe quale linea si sta guardando.
+        </p>
+      </Block>
+
+      <Block titolo="Tipografia">
+        <div style={{ display: "grid", gap: 0, borderTop: "1px solid var(--color-divider)" }}>
+          {TIPOGRAFIA.map((t) => (
+            <div
+              key={t.ruolo}
+              style={{
+                display: "grid",
+                gridTemplateColumns: "120px 1fr",
+                gap: "var(--space-3)",
+                alignItems: "baseline",
+                padding: "12px 0",
+                borderBottom: "1px solid var(--color-divider)",
+              }}
+            >
+              <div>
+                <div style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", color: "var(--color-text-muted)", textTransform: "uppercase", letterSpacing: "0.08em" }}>
+                  {t.famiglia}
                 </div>
-                <div style={{ fontSize: t.size, fontWeight: t.weight, letterSpacing: "-0.02em", color: "var(--ds-primary)", lineHeight: 1.1 }}>
-                  {t.sample}
+                <div style={{ fontSize: "0.8125rem", fontWeight: 600 }}>{t.ruolo}</div>
+              </div>
+              <div>
+                <div
+                  style={{
+                    fontFamily: t.famiglia === "serif" ? "var(--font-display)" : t.famiglia === "mono" ? "var(--font-numeric)" : "var(--font-sans)",
+                    fontSize: t.size.replace("clamp(30-52px)", "34px").replace("clamp(26-38px)", "26px"),
+                    fontWeight: t.weight,
+                    lineHeight: 1.15,
+                    marginBottom: 2,
+                  }}
+                >
+                  Infortuni sul lavoro in Italia
+                </div>
+                <div style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", color: "var(--color-text-muted)" }}>
+                  {t.size} · peso {t.weight} · {t.uso}
                 </div>
               </div>
-            ))}
-          </div>
-        </Section>
+            </div>
+          ))}
+        </div>
+      </Block>
 
-        <Section title="Componenti — KPI card">
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
-            <div className="ds-card">
-              <div className="ds-caption">Infortuni mortali, anno corrente</div>
-              <div className="ds-kpi-value">1.041</div>
-              <div style={{ fontSize: 13, color: "var(--ds-danger)", fontWeight: 600 }}>+3,9% sull&apos;anno precedente</div>
+      <Block titolo="Componenti">
+        <div style={{ display: "grid", gap: "var(--space-4)" }}>
+          <div>
+            <div style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-muted)", marginBottom: 8 }}>
+              Fascia KPI
             </div>
-            <div className="ds-card">
-              <div className="ds-caption">Infortuni denunciati</div>
-              <div className="ds-kpi-value">590.241</div>
-              <div style={{ fontSize: 13, color: "var(--ds-muted, var(--ds-ink-muted))", fontWeight: 600 }}>dato consolidato</div>
-            </div>
-            <div className="ds-card">
-              <div className="ds-caption">Infortuni ogni 10.000 occupati</div>
-              <div className="ds-kpi-value">69,3</div>
-              <div style={{ fontSize: 13, color: "var(--ds-success)", fontWeight: 600 }}>−1,2% sull&apos;anno precedente</div>
-            </div>
-          </div>
-        </Section>
-
-        <Section title="Componenti — pulsanti">
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <button className="ds-btn ds-btn-primary">Esplora i dati</button>
-            <button className="ds-btn ds-btn-secondary">Scarica il dataset</button>
-            <button className="ds-btn ds-btn-accent">Vedi i casi mortali</button>
-          </div>
-        </Section>
-
-        <Section title="Spaziature, griglia, raggi">
-          <div className="ds-card" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px,1fr))", gap: 24 }}>
-            <div>
-              <div className="ds-caption">Griglia</div>
-              <div style={{ fontSize: 15, fontWeight: 600 }}>12 colonne</div>
-            </div>
-            <div>
-              <div className="ds-caption">Container max</div>
-              <div style={{ fontSize: 15, fontWeight: 600 }}>1440 px</div>
-            </div>
-            <div>
-              <div className="ds-caption">Spaziature</div>
-              <div style={{ fontSize: 15, fontWeight: 600 }}>4 · 8 · 12 · 16 · 24 · 32 · 48 px</div>
-            </div>
-            <div>
-              <div className="ds-caption">Raggi</div>
-              <div style={{ fontSize: 15, fontWeight: 600 }}>8 · 14 · 20 · 26 px</div>
-            </div>
-          </div>
-        </Section>
-
-        <Section title="Raggi in pratica">
-          <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-            {[8, 14, 20, 26].map((r) => (
-              <div key={r} style={{ width: 120 }}>
-                <div style={{ height: 72, background: "var(--ds-secondary-light)", borderRadius: r, border: "1px solid var(--ds-border)" }} />
-                <div style={{ fontSize: 12, marginTop: 8, color: "var(--ds-ink-muted)", fontFamily: "ui-monospace, monospace" }}>{r}px</div>
+            <div className="page-kpi">
+              <div className="page-kpi-cell">
+                <span className="page-kpi-label">Infortuni denunciati</span>
+                <strong className="page-kpi-value">600.640</strong>
+                <span className="page-kpi-note">2025 · INAIL</span>
               </div>
-            ))}
+              <div className="page-kpi-cell">
+                <span className="page-kpi-label">Casi mortali</span>
+                <strong className="page-kpi-value">1.198</strong>
+                <span className="page-kpi-note">2025 · INAIL</span>
+              </div>
+              <div className="page-kpi-cell is-accent">
+                <span className="page-kpi-label">Ogni 1.000 occupati</span>
+                <strong className="page-kpi-value">25,8</strong>
+                <span className="page-kpi-note">denunce 2025</span>
+              </div>
+            </div>
           </div>
-        </Section>
-      </div>
+
+          <div>
+            <div style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-muted)", marginBottom: 8 }}>
+              Filtri e bottoni
+            </div>
+            <div style={{ display: "flex", gap: "var(--space-2)", flexWrap: "wrap", alignItems: "center" }}>
+              <button className="filter-select" type="button">2025</button>
+              <button className="btn-pill" type="button">Inattivo</button>
+              <button className="btn-pill active" type="button">Attivo</button>
+              <Link className="button button-primary" href="/">Azione</Link>
+              <Link className="button button-ghost" href="/">Secondaria</Link>
+            </div>
+          </div>
+
+          <div>
+            <div style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-muted)", marginBottom: 8 }}>
+              Tabella
+            </div>
+            <table className="report-table">
+              <caption>Esempio di tabella di report: cifre tabellari, hairline, larghezza contenuta.</caption>
+              <thead>
+                <tr>
+                  <th>Anno</th>
+                  <th>Denunce</th>
+                  <th>Casi mortali</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>2023</td><td>590.316</td><td>1.212</td></tr>
+                <tr><td>2024</td><td>593.637</td><td>1.239</td></tr>
+                <tr><td>2025</td><td>600.640</td><td>1.198</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </Block>
+
+      <Block titolo="Regole di accessibilità">
+        <div className="prose">
+          <p>
+            Testo sotto i 18px non scende sotto 4,5:1 di contrasto. Il rosso dato sta a 4,52:1 su
+            bianco, il link a 5,42:1, il successo a 4,55:1. Su fondo navy il corpo grigio non si usa:
+            sta a 3,18:1, e al suo posto va ink-subtle (6,57:1).
+          </p>
+          <p>
+            Le aree cliccabili hanno un minimo di 44px su touch. Il focus resta visibile con un contorno
+            da 2px in colore accento, con offset.
+          </p>
+        </div>
+      </Block>
     </div>
   );
 }

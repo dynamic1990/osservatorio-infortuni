@@ -11,8 +11,9 @@ import {
   YAxis,
   Tooltip,
   CartesianGrid,
+  Cell,
   Legend,
-  Brush,
+  ReferenceArea,
 } from "recharts";
 import serieDecennale from "@/data/generated/inail-serie-decennale.json";
 import { longDate } from "@/lib/format";
@@ -59,8 +60,8 @@ export function SerieDecennaleWidget() {
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
-        <div style={{ fontSize: "1rem", fontWeight: 700 }}>
-          Serie storica consolidata (2014 – 2025)
+        <div style={{ fontFamily: "var(--font-display)", fontSize: "1.125rem", fontWeight: 600, letterSpacing: "-0.01em" }}>
+          Serie storica consolidata, 2014-2025
         </div>
         <div style={{ display: "flex", gap: "var(--space-1)" }}>
           {(["totale", "mortali"] as const).map((m) => (
@@ -75,22 +76,26 @@ export function SerieDecennaleWidget() {
         </div>
       </div>
 
+      {/* Solo il grafico, dentro l'altezza fissa: le note stanno fuori, in un
+          fratello, altrimenti finiscono sopra il testo successivo. */}
       <div style={{ width: "100%", height: 354 }}>
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={serieCorrente} margin={{ top: 12, right: 16, bottom: 16, left: 4 }}>
             <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
-            <XAxis dataKey="anno" tick={{ fontSize: 12 }} />
+            <XAxis dataKey="anno" tick={{ fontSize: 11, fontFamily: "var(--font-numeric)", fill: "#5a6f77" }} tickLine={false} />
             <YAxis
               yAxisId="left"
               orientation="left"
-              tick={{ fontSize: 12 }}
+              tick={{ fontSize: 11, fontFamily: "var(--font-numeric)", fill: "#5a6f77" }}
+              tickLine={false}
               tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : v)}
               width={60}
             />
             <YAxis
               yAxisId="right"
               orientation="right"
-              tick={{ fontSize: 12 }}
+              tick={{ fontSize: 11, fontFamily: "var(--font-numeric)", fill: "#5a6f77" }}
+              tickLine={false}
               tickFormatter={(v) => `${v}‰`}
               width={48}
             />
@@ -122,33 +127,64 @@ export function SerieDecennaleWidget() {
               }}
             />
             <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
+            {/* Barre neutre, non rosse. Dodici barre in accento fanno un muro
+                e tolgono al rosso il suo significato, che e' "guarda qui".
+                L'accento resta sulle barre che portano un'eccezione: il 2020
+                dei contagi e il 2022 del cambio di perimetro. */}
+            <ReferenceArea
+              yAxisId="left"
+              x1={2021.5}
+              x2={2022.5}
+              fill="var(--color-accent-soft)"
+              fillOpacity={0.7}
+              ifOverflow="hidden"
+            />
             {modalita === "totale" ? (
               <>
-                <Bar yAxisId="left" dataKey="casi" name="Denunce (asse sin.)" fill={ACCENT} radius={[3, 3, 0, 0]} isAnimationActive={false} />
-                <Line yAxisId="right" type="monotone" dataKey="incidenza" name="Incidenza ‰ (asse des.)" stroke={PALETTE[1]} strokeWidth={3} dot={{ r: 4, fill: PALETTE[1] }} isAnimationActive={false} />
+                <Bar yAxisId="left" dataKey="casi" name="Denunce (asse sin.)" fill="#c7d2d6" radius={[0, 0, 0, 0]} isAnimationActive={false} maxBarSize={44}>
+                  {chartData.map((d) => (
+                    <Cell key={d.anno} fill={d.anno === 2022 ? ACCENT : "#c7d2d6"} />
+                  ))}
+                </Bar>
+                <Line yAxisId="right" type="monotone" dataKey="incidenza" name="Incidenza ‰ (asse des.)" stroke={PALETTE[1]} strokeWidth={2} dot={{ r: 3, fill: PALETTE[1] }} isAnimationActive={false} />
               </>
             ) : (
               <>
-                <Bar yAxisId="left" dataKey="mortali" name="Casi mortali (asse sin.)" fill={ACCENT} radius={[3, 3, 0, 0]} isAnimationActive={false} />
-                <Line yAxisId="right" type="monotone" dataKey="indiceMortali" name="Incidenza mortalità ‰ (asse des.)" stroke={PALETTE[1]} strokeWidth={3} dot={{ r: 4, fill: PALETTE[1] }} isAnimationActive={false} />
+                <Bar yAxisId="left" dataKey="mortali" name="Casi mortali (asse sin.)" fill="#c7d2d6" radius={[0, 0, 0, 0]} isAnimationActive={false} maxBarSize={44}>
+                  {chartData.map((d) => (
+                    <Cell key={d.anno} fill={d.anno === 2020 ? ACCENT : "#c7d2d6"} />
+                  ))}
+                </Bar>
+                <Line yAxisId="right" type="monotone" dataKey="indiceMortali" name="Incidenza mortalità ‰ (asse des.)" stroke={PALETTE[1]} strokeWidth={2} dot={{ r: 3, fill: PALETTE[1] }} isAnimationActive={false} />
               </>
             )}
-            <Brush
-              dataKey="anno"
-              height={28}
-              stroke="var(--color-text-muted)"
-              fill="#f5f5f5"
-              travellerWidth={2}
-              startIndex={0}
-              endIndex={chartData.length - 1}
-            />
           </ComposedChart>
         </ResponsiveContainer>
-        {/* Slider di esplorazione: trascinare per zoomare/sfogliare gli anni */}
-        <div style={{ marginTop: "var(--space-1)", fontSize: "0.875rem", color: "var(--color-text-muted)", textAlign: "center" }}>
-          Usa lo slider per esplorare il periodo con più dettaglio (trascina le maniglie o la barra).
-        </div>
+
       </div>
+
+      {/* Le due rotture di serie, dette sotto l'asse invece che dentro l'area
+          del grafico: dentro venivano tagliate dal bordo alto e coprivano la
+          linea. Il quadratino colorato lega la frase alla barra che la
+          riguarda, cosi' non serve ripetere l'anno. */}
+      <ul className="chart-notes">
+        <li>
+          <span className="chart-note-dot" style={{ background: ACCENT }} aria-hidden="true" />
+          <span>
+            <strong>2022</strong>, 703.535 denunce: +24,6% sul 2021. Circa 120.000 sono
+            contagi Covid denunciati come infortunio sul lavoro. Al netto dei contagi la
+            crescita scende al +13,2%.
+          </span>
+        </li>
+        <li>
+          <span className="chart-note-dot" style={{ background: "#c7d2d6" }} aria-hidden="true" />
+          <span>
+            <strong>2020</strong>: l&apos;anno del lockdown. Meno denunce per il lavoro
+            sospeso, ma 1.742 casi mortali, il massimo della serie, per i decessi Covid
+            riconosciuti.
+          </span>
+        </li>
+      </ul>
 
       <NotaGrafico titolo="Da dove vengono i dati e perché il 2014-2019 non si divide tra lavoro e itinere">
         <p>
