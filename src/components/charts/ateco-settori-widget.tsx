@@ -118,8 +118,13 @@ export function AtecoSettoriWidget() {
       .filter((d) => d.key !== "ND")
       .map((d) => {
         const f = filtraItem(d);
-        return { ...d, casi: f.casi, lavoro: f.lavoro, itinere: f.itinere };
+        return { ...d, casi: f.casi, lavoro: f.lavoro, itinere: f.itinere, quota: 0 };
       });
+    // Quota sul totale attribuito: denominatore coerente con la lista
+    // mostrata, cosi' le quote delle divisioni sommano a 100 e non a 0.
+    const totDivisioni = lista.reduce((acc, d) => acc + (d.casi || 0), 0) || 1;
+    for (const d of lista) d.quota = ((d.casi || 0) / totDivisioni) * 100;
+
     const query = cerca.trim().toLowerCase();
     if (query) {
       return lista.filter((d) => {
@@ -164,12 +169,20 @@ export function AtecoSettoriWidget() {
       const media = p.durataMedia ? ` (media ${Number(p.durataMedia).toLocaleString("it-IT", { maximumFractionDigits: 1 })} gg/caso)` : "";
       righe.push({ label: "Giornate di inabilità", valore: `${compactNumber(p.giorni)} gg${media}` });
     }
-    righe.push({ label: "Incidenza", valore: `${p.indiceIncidenza} per 1.000 occupati` });
-    if (p.indiceGravita !== undefined) {
-      righe.push({ label: "Giornate perse / 1.000 occupati", valore: `${p.indiceGravita ?? 0} gg` });
+    // Queste voci esistono solo per le macro-sezioni: li' la sorgente porta
+    // occupati, giornate e indici calcolati. Sulle divisioni a due cifre il
+    // dataset si ferma a casi/lavoro/itinere/mortali, e stampare il campo
+    // mancante produceva "undefined per 1.000 occupati".
+    if (p.indiceIncidenza !== undefined && p.indiceIncidenza !== null) {
+      righe.push({ label: "Incidenza", valore: `${p.indiceIncidenza} per 1.000 occupati` });
     }
-    righe.push({ label: "Quota sul totale", valore: `${(p.quota || 0).toFixed(1)}%` });
-    if (p.occupati !== undefined) {
+    if (p.indiceGravita !== undefined && p.indiceGravita !== null) {
+      righe.push({ label: "Giornate perse / 1.000 occupati", valore: `${p.indiceGravita} gg` });
+    }
+    if (p.quota !== undefined && p.quota !== null) {
+      righe.push({ label: "Quota sul totale", valore: `${p.quota.toFixed(1)}%` });
+    }
+    if (p.occupati !== undefined && p.occupati > 0) {
       righe.push({ label: "Occupati di comparto", valore: exactNumber(p.occupati) });
     }
     return righe;
@@ -423,9 +436,17 @@ export function AtecoSettoriWidget() {
           {divisioniOrdinate.map((item, idx) => {
             const chiave = (item.key || "") as string;
             const isOpen = aperto === chiave;
+            // `item.key` e' gia' la chiave piena della serie ("Q 86"), la
+            // stessa usata in atecoDivisioneSerie. Qualunque prefisso
+            // ricostruito a mano produce una chiave inesistente.
+            const chiaveSerie = chiave;
+            // Il massimo della lista e' gia' il primo elemento (ordinamento
+            // per casi decrescenti), quindi una sola divisione basta: la barra
+            // era normalizzata due volte e risultava larga pochi millesimi di
+            // punto su ogni riga.
             const maxValore = divisioniOrdinate[0]?.casi || 1;
             const t = Math.min(1, (item.casi || 0) / maxValore);
-            const totSerie = serieTot[chiave] || {};
+            const totSerie = serieTot[chiaveSerie] || {};
             const trendPunti = (multidim.anniDisponibili || []).map((a) => totSerie[a] || 0);
             const maxTrend = Math.max(...trendPunti, 1);
             return (
@@ -448,7 +469,7 @@ export function AtecoSettoriWidget() {
                     left: 0,
                     top: 0,
                     bottom: 0,
-                    width: `${Math.min(100, (t / maxValore) * 100)}%`,
+                    width: `${Math.min(100, t * 100)}%`,
                     background: "var(--color-accent-soft)",
                     pointerEvents: "none",
                   }}

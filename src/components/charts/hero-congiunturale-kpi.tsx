@@ -291,7 +291,7 @@ export function HeroCongiunturaleKpi() {
       {/* Grafico a barre mensile a confronto 2025 vs 2026 */}
       <div style={{ marginTop: "var(--space-2)" }}>
         <div style={{ fontSize: "0.9375rem", fontWeight: 600, marginBottom: "var(--space-2)" }}>
-          Andamento mensile dei dati YTD fino a {etichettaMeseFinale} ({modLabel.toLowerCase()})
+          Denunce per mese, da gennaio a {etichettaMeseFinale} ({modLabel.toLowerCase()})
         </div>
         <div style={{ width: "100%", height: 244 }}>
           <ResponsiveContainer width="100%" height="100%">
@@ -302,17 +302,17 @@ export function HeroCongiunturaleKpi() {
               <Tooltip
                 formatter={(val: unknown, name: unknown) => [
                   `${exactNumber(Number(val))} casi`,
-                  `Anno ${String(name)}`,
+                  `${String(name)}`,
                 ]}
               />
               <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
-              <Bar dataKey="2025" name="Dati YTD 2025" fill={PALETTE[5]} isAnimationActive={false} radius={[2, 2, 0, 0]} />
-              <Bar dataKey="2026" name="Dati YTD 2026" fill={MODAL_COLORS.lavoro} isAnimationActive={false} radius={[2, 2, 0, 0]} />
+              <Bar dataKey="2025" name="2025" fill={PALETTE[5]} isAnimationActive={false} radius={[2, 2, 0, 0]} />
+              <Bar dataKey="2026" name="2026" fill={MODAL_COLORS.lavoro} isAnimationActive={false} radius={[2, 2, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
         <div className="source-note" style={{ marginTop: "var(--space-2)" }}>
-          Nota metodologica: confronto a pari periodo ({etichettaPeriodo}) su tutte le 20 regioni. Ogni anno è letto alla propria rilevazione (fine {etichettaMeseFinale}), quindi il confronto è a pari ritardo dalla fine del periodo e non su dati definitivi. I dati 2025 e 2026 sono denunce mensili provvisorie soggette a consolidamento e non sono sommati alle serie storiche consolidate 2021-2025.
+          Nota metodologica: ogni barra è il flusso denunciato in quel mese, non un cumulato; la somma delle barre dà il totale del periodo. Confronto a pari periodo ({etichettaPeriodo}) su tutte le 20 regioni. Ogni anno è letto alla propria rilevazione (fine {etichettaMeseFinale}), quindi il confronto è a pari ritardo dalla fine del periodo e non su dati definitivi. I dati 2025 e 2026 sono denunce mensili provvisorie soggette a consolidamento e non sono sommati alle serie storiche consolidate 2021-2025.
         </div>
       </div>
     </div>

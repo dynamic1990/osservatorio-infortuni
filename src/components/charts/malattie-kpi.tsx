@@ -20,7 +20,17 @@ export function MalattieKpi() {
   const delta = sem.delta;
   const deltaPerc = sem.deltaPerc;
   const trendUp = delta >= 0;
-  const genere = dati.nazionale.perGenere;
+  // La ripartizione di genere va calcolata sullo stesso periodo del valore
+  // mostrato (gen-ott 2026). `dati.nazionale.perGenere` copre il biennio
+  // sommato: usarla sotto un totale del solo 2026 dava 130.566 maschi su
+  // 94.394 denunce, cioe' un rapporto impossibile.
+  const genere = useMemo(() => {
+    const serie = dati.nazionale.serieMensile.filter((r) => r.anno === "2026");
+    return {
+      M: serie.reduce((a, r) => a + r.maschi, 0),
+      F: serie.reduce((a, r) => a + r.femmine, 0),
+    };
+  }, [dati]);
   const decessi = dati.decessi;
 
   // Quota malattie muscolo-scheletriche (capitolo M ICD-10)
@@ -42,15 +52,19 @@ export function MalattieKpi() {
 
   const kpi: KpiItem[] = [
     {
-      label: "Denunce nel periodo",
-      value: exactNumber(dati.nazionale.totale),
-      sub: "gen-set 2025 e gen-set 2026 (CSV INAIL)",
+      // Prima mostrava la somma dei due anni (175.888) etichettata "denunce
+      // nel periodo": un numero che non esiste in nessuna rilevazione INAIL,
+      // perche' sommava gennaio-ottobre 2025 a gennaio-ottobre 2026. La
+      // Regola 1 vieta esattamente questo. Ora i due periodi stanno separati.
+      label: "Denunce gen-ott 2026",
+      value: exactNumber(sem.anno2026),
+      sub: `gen-ott 2025: ${exactNumber(sem.anno2025)} · ${sem.etichetta}`,
       split: <QuotaGenere maschi={genere.M ?? 0} femmine={genere.F ?? 0} compact />,
     },
     {
-      label: "Gen-set 2026 vs 2025",
+      label: "2026 vs 2025, stesso periodo",
       value: `${deltaPerc !== null && deltaPerc > 0 ? "+" : ""}${(deltaPerc ?? 0).toLocaleString("it-IT", { maximumFractionDigits: 1 })}%`,
-      sub: `${trendUp ? "+" : ""}${exactNumber(delta)} denunce`,
+      sub: `${trendUp ? "+" : ""}${exactNumber(delta)} denunce in piu'`,
       accent: trendUp,
     },
     {

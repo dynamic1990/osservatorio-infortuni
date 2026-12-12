@@ -23,7 +23,7 @@ export default function MalattieProfessionaliPage() {
       <PageHero
         eyebrow="Open Data INAIL · Malattie professionali"
         titolo="Malattie professionali"
-        lede="Patologie che emergono dopo anni di esposizione: rumore, sovraccarico biomeccanico, polveri, agenti cancerogeni. Le denunce protocollate nei primi semestri 2025 e 2026, il raggruppamento clinico ICD-10, la distribuzione territoriale e i decessi riconosciuti dal 2021 al 2025."
+        lede="Patologie che emergono dopo anni di esposizione: rumore, sovraccarico biomeccanico, polveri, agenti cancerogeni. Le denunce protocollate nei primi dieci mesi del 2025 e del 2026, il raggruppamento clinico ICD-10, la distribuzione territoriale e i decessi riconosciuti dal 2021 al 2025."
         meta={<span>Denunce protocollate · aggiornamento semestrale</span>}
         azioni={<InfoModalButton />}
       />

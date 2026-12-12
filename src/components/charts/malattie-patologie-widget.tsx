@@ -29,9 +29,9 @@ export function MalattiePatologieWidget() {
     const delta = c.anno2026 - c.anno2025;
     const deltaPerc = c.anno2025 > 0 ? (delta / c.anno2025) * 100 : null;
     const righe: RigaDettaglio[] = [];
-    righe.push({ label: "Denunce gen-set", valore: `${exactNumber(c.anno2025)} (2025) · ${exactNumber(c.anno2026)} (2026)` });
+    righe.push({ label: "Denunce gen-ott", valore: `${exactNumber(c.anno2025)} (2025) · ${exactNumber(c.anno2026)} (2026)` });
     righe.push({
-      label: "Variazione vs gen-set 2025",
+      label: "Variazione vs gen-ott 2025",
       valore: `${delta >= 0 ? "+" : ""}${exactNumber(delta)} (${deltaPerc !== null ? (deltaPerc >= 0 ? "+" : "") + deltaPerc.toFixed(1) + "%" : "n.d."})`,
     });
     righe.push({ label: "Quota sul totale", valore: `${(c.quota ?? 0).toLocaleString("it-IT", { maximumFractionDigits: 1 })}%` });

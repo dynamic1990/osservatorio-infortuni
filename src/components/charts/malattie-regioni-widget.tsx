@@ -50,8 +50,8 @@ export function MalattieRegioniWidget() {
             <div style={{ background: "var(--color-accent-soft)", border: "1px solid var(--color-divider)", borderRadius: "var(--radius-md)", padding: "var(--space-3) var(--space-4)", fontSize: "0.9375rem" }}>
               <strong>{sel.nome}</strong> · {exactNumber(valore(sel, anno))} denunce
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-2)", marginTop: "var(--space-2)" }}>
-                <div><div style={{ fontSize: "0.75rem", color: "var(--color-text-soft)", textTransform: "uppercase" }}>I sem 2025</div><div style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{exactNumber(sel.anno2025)}</div></div>
-                <div><div style={{ fontSize: "0.75rem", color: "var(--color-text-soft)", textTransform: "uppercase" }}>I sem 2026</div><div style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{exactNumber(sel.anno2026)}</div></div>
+                <div><div style={{ fontSize: "0.75rem", color: "var(--color-text-soft)", textTransform: "uppercase" }}>gen-ott 2025</div><div style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{exactNumber(sel.anno2025)}</div></div>
+                <div><div style={{ fontSize: "0.75rem", color: "var(--color-text-soft)", textTransform: "uppercase" }}>gen-ott 2026</div><div style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{exactNumber(sel.anno2026)}</div></div>
               </div>
               {sel.deltaPerc !== null && (
                 <div style={{ marginTop: "var(--space-2)", fontSize: "0.875rem" }}>
