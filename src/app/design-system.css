@@ -404,6 +404,40 @@ b {
   max-width: 100%;
 }
 
+/* Nome della sezione o divisione ATECO.
+   Prima era nowrap + puntini: su telefono "Commercio all'ingrosso e
+   dettaglio" perdeva 81px di testo e diventava "Commercio all'ingr...".
+   Su schermo largo il nowrap serve, perche' tiene allineati i valori a
+   destra. Quindi: tronco solo se c'e' spazio per stare su un rigo, altrimenti
+   vado a capo. Il nome di un settore non e' un dato numerico, non si abbrevia. */
+.ateco-nome {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+@media (min-width: 700px) and (max-width: 1023px) {
+  /* Fascia stretta ma non telefono: la riga e' ancora corta, meglio due righi
+     che un nome troncato. */
+  .ateco-nome {
+    white-space: normal;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Da qui la colonna e' larga: un solo rigo, troncato solo se davvero
+     lunghissimo (e in quel caso il pannello aperto mostra il nome intero). */
+  .ateco-nome {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 /* Contenuto delle card: mai più largo del contenitore, mai scroll orizzontale. */
 .card > * {
   min-width: 0;
@@ -2601,6 +2635,40 @@ b {
 /* Prosa lunga (report, progetto): misura di lettura, non larghezza piena */
 .prose {
   max-width: 72ch;
+}
+
+/* --- Rimandi a capo ----------------------------------------------------
+   Il browser, lasciato solo, spezza il testo nel punto peggiore: spesso
+   lascia una parola orfana sull'ultimo rigo ("...e i limiti"). Non e' un
+   errore di CSS, e' l'algoritmo di default (wrap) che non guarda avanti.
+   `pretty` invece evita gli orfani e distribuisce meglio l'ultimo rigo.
+   Supportato da Chromium 117+ e Safari 17.5+: dove manca, resta il
+   comportamento di prima. Nessun rischio.
+   Non lo applico ai titoli piccoli ne' ai dati numerici: li' il rigo e'
+   volutamente secco e la spaziatura conta piu' dell'estetica. */
+.prose p,
+.prose li,
+.answer-box p,
+.brief li,
+.tema-desc,
+.bando-desc,
+.hero-copy > p,
+.hero-byline,
+.page-hero .lede,
+.chart-notes li {
+  text-wrap: pretty;
+}
+
+/* I titoli grandi invece con `balance`, che divide il testo in righi di
+   lunghezza simile. Su un h1 da 52px un rigo pieno e uno da tre parole
+   si vede subito. Il limite del browser e' 6 righi, oltre non fa nulla:
+   per questo lo tengo solo sui titoli. */
+.hero-title,
+.page-hero h1,
+.theme-title,
+.report-hero h1,
+.answer-box h2 {
+  text-wrap: balance;
 }
 
 .prose p {

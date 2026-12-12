@@ -18,7 +18,13 @@ import { ACCENT, GRID } from "@/lib/palette";
 
 export function MalattieEsitiWidget() {
   const dati = useMemo(() => getEsitiMalattieData(), []);
-  const [annoFiltro, setAnnoFiltro] = useState<string>("2025");
+  // Anno predefinito: il piu' recente presente nel dataset, non il 2025 fisso.
+  const [annoFiltro, setAnnoFiltro] = useState<string>(() => {
+    const anni = Object.keys(dati)
+      .filter((k) => /^\d{4}$/.test(k))
+      .sort();
+    return anni[anni.length - 1] || "2025";
+  });
 
   const anno2025 = dati["2025"];
   const istruttoriaPerc = dati.istruttoriaPerc2025;

@@ -50,7 +50,12 @@ interface PuntoDispersione {
 
 export function LimitiDatoSection() {
   const multidim = useMemo(() => getMultidimensionaleData(), []);
-  const [anno, setAnno] = useState<string>("2025");
+  // Anno predefinito: l'ultimo pubblicato, non il 2025 scritto a mano.
+  // Un anno cablato invecchia in silenzio: quando arriveranno i dati 2026
+  // il grafico avrebbe continuato a mostrare il 2025 senza errori.
+  const [anno, setAnno] = useState<string>(
+    () => multidim.anniDisponibili[multidim.anniDisponibili.length - 1]
+  );
 
   const annoData = useMemo(
     () => multidim.perAnno[anno] || multidim.consolidatoTotale,

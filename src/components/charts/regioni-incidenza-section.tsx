@@ -87,7 +87,12 @@ function formattaMetrica(m: Metrica, v: number): string {
 
 export function RegioniIncidenzaSection() {
   const multidim = useMemo(() => getMultidimensionaleData(), []);
-  const [anno, setAnno] = useState<string>("2025");
+  // Anno predefinito: l'ultimo pubblicato, non il 2025 scritto a mano.
+  // Un anno cablato invecchia in silenzio: quando arriveranno i dati 2026
+  // il grafico avrebbe continuato a mostrare il 2025 senza errori.
+  const [anno, setAnno] = useState<string>(
+    () => multidim.anniDisponibili[multidim.anniDisponibili.length - 1]
+  );
   const [metrica, setMetrica] = useState<Metrica>("incidenza");
   const [modalita, setModalita] = useState<ModalitaState>({ lavoro: true, itinere: true });
   const [perimetro, setPerimetro] = useState<PerimetroDenunciaState>({ denunce: true, comunicazioni: true });
