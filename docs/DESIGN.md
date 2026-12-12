@@ -1,52 +1,222 @@
 # Osservatorio Infortuni — Design System
 
-## Riferimento ufficiale
+Questo documento descrive il sistema **che il codice usa**. I valori sono quelli
+in `src/app/design-system.css` e `src/app/layout.tsx`; se divergono, ha ragione
+il codice e va corretto questo file.
 
-**Design system adottato: WIRED** (scelta di progetto, 04/09/2026).
+Il riferimento vivo è la pagina interna `/design-system`, che mostra i campioni
+leggendoli dai token reali.
 
-- Fonte: `awesome-design-md` (https://github.com/VoltAgent/awesome-design-md) → file ufficiale copiato in `docs/design-system/wired-DESIGN.md`.
-- Direzione: **"il registro pubblico"**: documento di giornale autorevole, carta chiara, inchiostro scuro, densità editoriale. La domanda sceglie la forma (linea per trend, barre per confronti, mappa per geografia, tabella per valori esatti).
-- **Accento rosso semantico**: `#f36458` (mutuato dal design system di riferimento, delibera di progetto) usato con parsimonia per: esiti mortali, peggioramenti (delta negativi,, evidenza principale. Non un rosso "allarme" pieno: tenue, corallino, misurato.
+## Cosa cambiato e perché
 
-## Palette (token in `src/app/design-system.css`)
+Il progetto ha attraversato tre riferimenti: WIRED (settembre 2026),
+Databricks (dicembre 2026) e, dalla stessa settimana, una sintesi con una
+voce editoriale propria.
 
-- `--color-bg` (canvas): bianco carta `#ffffff` (soft `#f5f5f5` per bande alternate)
-- `--color-raised` (surface card): bianco `#ffffff`
-- `--color-surface`: grigio carta `#f5f5f5`
-- `--color-text` (ink): nero profondo `#1a1a1a`
-- `--color-text-soft`: grigio corpo `#757575`
-- `--color-text-muted`: grigio didascalia più chiaro
-- `--color-divider` / `--color-border` (hairline): `#e0e0e0`
-- `--color-accent` (evidenza, serie primaria, filtri modalità): **rosso `#f36458`**
-- `--color-link`: blu inchiostro `#057dbc` (link testuali e linee di incidenza)
-- `--color-success` (miglioramenti, delta positivi): verde `#1e7a4e`
-- `--color-warning`: ambra, uso limitato
-- Serie/grafici: palette secondaria derivata da inchiostro e link, senza colori a mano nei componenti.
+La lezione di quelle migrazioni è una sola, e vale più dell'estetica: **un
+documento di design che non corrisponde al CSS è peggio di nessun documento**,
+perché qualcuno lo prenderà per buono. Il vecchio DESIGN.md dichiarava carta
+bianca e grazie mentre il CSS implementava navy e raggi da 20px. La
+contraddizione non era un dettaglio: era la causa dell'effetto "fatto da una
+macchina", perché due sistemi convivevano e nessuno dei due vinceva.
+
+Oggi c'è un sistema solo. I debiti residui sono dichiarati in fondo.
+
+## Base
+
+Nome interno: **v3.3**, "inchiesta e registro".
+
+- **Registro**: la pagina è un documento pubblico, non una landing. Niente
+  slogan, niente card decorative, niente ombre.
+- **Inchiesta**: la gerarchia racconta cosa conta. Un numero senza la sua fonte,
+  il suo periodo e i suoi limiti non è un dato, è un'illustrazione.
+- **Ingegneria**: le regole sono verificabili. I contrasti sono calcolati, le
+  scale sono contate, i valori stanno nei token.
+
+### Base dichiarata e varianti (Regola 5 di `RULES.md`)
+
+La Regola 5 chiede un riferimento esplicito e vieta i sistemi ibridi. Qui la
+base è dichiarata e le varianti sono tre, elencate, non accidentali:
+
+- **Base**: Databricks — https://getdesign.md/databricks/design-md
+  (griglia, geometria squadrata, superfici per fasce, mono per i dati).
+- **Variante 1**: hairline al posto delle card, da WIRED
+  (https://getdesign.md/wired/design-md) e Palantir.
+- **Variante 2**: il rosso riservato al dato invece che all'azione generica.
+- **Variante 3**: serif nei titoli. Databricks usa una sola famiglia; qui la
+  separazione fra titolo e corpo è il segno che la pagina è un documento.
+
+Se una variante nuova serve, va aggiunta a questo elenco. Una variante non
+dichiarata è un'incoerenza.
+
+## Colori
+
+Token in `src/app/design-system.css`. Nessun valore esadecimale va scritto nei
+componenti.
+
+### Superfici
+
+| Token | Valore | Uso |
+|---|---|---|
+| `--color-bg` | `#ffffff` | fondo pagina |
+| `--color-surface` | `#f9f7f4` | carta calda, fasce |
+| `--color-surface-2` | `#eeede9` | pietra: filtri a riposo |
+| `--color-raised` | `#ffffff` | superficie di un pannello |
+| `--color-navy-deep` | `#0b2026` | unico blocco scuro della home |
+| `--color-navy-panel` | `#143d4a` | separatori dentro il navy |
+
+Le sezioni si separano con **hairline da 1px**, non con bordi o ombre. Le ombre
+restano solo sui menu a comparsa, dove separano davvero.
+
+### Inchiostro
+
+| Token | Valore | Contrasto su bianco |
+|---|---|---|
+| `--color-text` | `#1b3139` | 13,59:1 |
+| `--color-text-soft` | `#5a6f77` | 5,28:1 |
+| `--color-text-muted` | `#5a6f77` | 5,28:1 |
+| `--color-ink-pale` | `#c4ccd6` | 10,37:1 su navy |
+| `--color-ink-subtle` | `#90a5b1` | 6,57:1 su navy |
+
+Inchiostro navy-verdastro, mai nero puro. Corpo e didascalia condividono il
+valore: si distinguono per corpo e contesto, non per colore.
+
+### Accento e stato
+
+| Token | Valore | Contrasto |
+|---|---|---|
+| `--color-accent` | `#eb1600` | 4,52:1 su bianco |
+| `--color-accent-strong` | `#bd2b26` | uso su fondi tenui |
+| `--color-accent-soft` | `#fdeeea` | fondo di evidenza |
+| `--color-link` | `#016bc1` | 5,42:1 su bianco |
+| `--color-success` | `#00875c` | 4,55:1 su bianco |
+| `--color-warning` | `#8a5c14` | uso limitato |
+
+**Un solo rosso**, per azione e per dato. Non è decorazione: segna il punto in
+cui il colore porta informazione numerica. Nei grafici indica l'eccezione, non
+ogni serie: dodici barre rosse fanno un muro e tolgono al rosso il significato.
+
+**Eccezione dichiarata**: il filtro canale lavoro/itinere tiene il colore della
+serie che controlla, come impone `RULES.md`. Neutralizzarlo romperebbe la
+coerenza filtro↔linea.
 
 ## Tipografia
 
-- **Display / titoli / testate**: serif editoriale Georgia / Times New Roman (fallback di WiredDisplay, Perché il font proprietario Wired non è caricabile): peso 400-700, narrow e deciso.
+Tre famiglie, tre ruoli. Non è varietà: è la separazione fra ciò che si legge,
+ciò che si tocca e ciò che si conta.
 
-- **Body / UI / etichette / legende**: sans Helvetica Neue / Arial / system-ui, peso 400-600. Numeri tabulari per le metriche.
-. - **Micro-etichette**: uppercase, letter-spacing, per le eyebrow08 (es. "MONITORAGGIO YTD").
-- Scala tipografica del file WIRED come riferimento (display 26-64px, body 14-17px, caption 12px.
+| Famiglia | Ruolo | Uso |
+|---|---|---|
+| Source Serif 4 | display | titoli, prosa lunga, testate |
+| DM Sans | interfaccia | bottoni, filtri, didascalie, lede, corpo |
+| DM Mono | dato | ogni cifra, etichette, unità, colonne |
+
+Prima DM Sans faceva titoli e corpo, quindi un titolo era solo un paragrafo più
+grande. Il serif è ciò che rende la pagina un documento.
+
+### Scala
+
+| Ruolo | Classe | Valore | Peso |
+|---|---|---|---|
+| Hero | `.hero-title` | clamp(30–52px) | 700 |
+| Titolo pagina | `.page-hero h1`, `.theme-title` | clamp(26–38px) | 600 |
+| Titolo report | `.report-hero h1` | clamp(1.9–2.9rem) | 600 |
+| Titolo sezione | `.doc-section-head h2` | 1.1875rem | 600 |
+| Titolo blocco | `.card-title`, `.author-body h2` | 1.0625–1.5rem | 600 |
+| Titolo grafico | `.chart-title` | 1.0625rem | 600 |
+| Lede | `.lede`, `.theme-desc` | 0.9375rem | 400 |
+| Corpo | — | 0.9375rem | 400 |
+| Didascalia | `.page-kpi-note`, `.source-note` | 0.75–0.8125rem | 400 |
+| Etichetta mono | `.page-kpi-label`, `.eyebrow` | 0.6875rem | 500 |
+| Cifra | `.page-kpi-value`, `.kpi-card strong` | 1.35–2.05rem | 400–500 |
+
+### Pesi: tre, non cinque
+
+- **400** testo corrente
+- **500** etichette in mono, cifre
+- **600** titoli ed enfasi
+
+Il **700** non si usa sui titoli. Nel sistema è riservato alle micro-etichette
+in maiuscolo. Su un titolo alza la voce senza aggiungere informazione: sedici
+widget lo usavano, e la pagina sembrava gridare tutta allo stesso volume.
+
+### Tracking
+
+I titoli in serif stanno a **-0.015em** (i grandi) e **-0.005em** (i blocchi).
+Il tracking negativo del sans (-0.04em) non si trasferisce: a quella misura le
+grazie del serif si toccano.
+
+## Geometria e spaziatura
+
+- **Raggi**: 0 su bottoni, input, card, ricerca e filtri. Squadrato è il segno
+  di un rapporto pubblico, non di un prodotto consumer. Restano arrotondati
+  solo gli elementi flottanti (il pulsante "torna su", i punti di stato).
+- **Griglia**: contenitore `1312px`, gutter `48px` desktop / `24px` mobile.
+  Un solo contenitore: `.shell`. Il vecchio `.container` a `48px` conviveva con
+  `.shell` a `64px`, e la testata era rientrata rispetto al testo.
+- **Spaziatura**: token da `--space-1` (4px) a `--space-12` (48px). Nessun
+  valore in pixel nei componenti.
 
 ## Componenti
 
-- **Angoli**: squadrati (0-4px); nessuna ombra decorativa, nessun bagliore.
+- **Testata di pagina** (`PageHero`): eyebrow mono, titolo, lede, metadati,
+  hairline in chiusura. Nessuna cornice, nessun badge pieno. Un badge rosso su
+  una pagina che non chiede niente è un falso allarme.
+- **Fascia KPI** (`.page-kpi`): hairline verticali, nessuna scatola. Quattro
+  numeri non hanno bisogno di quattro riquadri. Variante `--3` per sei voci.
+- **Sezione di documento** (`.doc-section`, `.tema-panel`): hairline in alto,
+  titolo, descrizione, contenuto. Stesso ritmo fra home, temi e pagine interne.
+- **Grafico**: `.chart-title` in serif, tick in mono, barre squadrate, legenda
+  staccata. Le rotture di serie si annotano **sotto l'asse** con `.chart-notes`,
+  mai dentro l'area del grafico: dentro vengono tagliate dal bordo e coprono la
+  linea.
+- **Tabella** (`.report-table`): cifre tabellari, intestazione mono maiuscola,
+  larghezza massima `860px`. A tutta pagina cinque colonne di valori brevi si
+  sparpagliano e l'occhio salta.
+- **Filtri** (`.filter-select`, `.btn-pill`): pietra a riposo, bordo inchiostro
+  quando attivi. Un filtro è un filtro ovunque stia.
+- **Stato** (`.bando-stato`): quadratino più parola. Il colore da solo non basta
+  a chi non lo distingue, la parola da sola perde il segnale immediato.
 
-- **Card**: bordo hairline 1px `#e0e0e0`, superficie bianca, padding generoso (griglia verticale da `--space-*`).
-- **Filtri/pulsanti**: pill, bordo hairline o bordo colore per stati attivi; stato attivo = riempimento colore assegnato al canale che controlla (regola 4 RULES.md); hover leggero.
+## Accessibilità
 
-- **Titolazione sezioni**: maiuscola con lettering, riga dividere sottile, distacco generoso dal grafico/legenda sottostante (verificare in desktop e mobile).
-- **Legende grafici**: distacco esplicito dal grafico (padding verticale dedicato, mai aderente), leggibili anche su mobile.
+- Testo sotto i 18px: minimo **4,5:1**. I valori dichiarati stanno nella
+  tabella dei colori e vanno ricalcolati se cambia un token.
+- Su fondo navy non si usa `--color-text-soft` (3,18:1): al suo posto
+  `--color-ink-subtle` (6,57:1).
+- Aree cliccabili: minimo **44px** su touch.
+- Focus visibile: contorno 2px in `--color-accent` con offset.
+- Nessuna informazione affidata al solo colore.
 
+## Stampa
 
+`@media print` in fondo a `design-system.css`. I sei report sono documenti:
+su carta spariscono nav, ricerca, bottoni e filtri; i link esterni stampano
+l'indirizzo; la fascia navy diventa un riquadro bordato per non bruciare
+inchiostro. Verificato sul report in itinere: 4 pagine leggibili.
 
-## Regole di visualizzazione
+## Debito dichiarato
 
-- Valgono le regole in `docs/RULES.md`, in particolare: nessun aggregato multi-anno, app come lettura dei trend(primo dato = più recente vs anno precedente, poi trend storico, poi approfondimenti), separazione occasione/itinere, coerenza cromatica filtri↔serie, design system unico su tutta l'app, leggibilità prima della spettacolarità.
+Cose che il sistema non ha ancora e che non vanno spacciate per fatte:
 
-## Note migrazione
+1. **Stili inline.** Restano oltre mille oggetti `style={{}}` nei componenti,
+   soprattutto nei grafici. Finché i token vivono dentro i componenti invece
+   che nel foglio, ogni modifica costa il doppio. La migrazione va fatta a
+   blocchi, partendo dai widget più visti.
+2. **Dark mode.** Non esiste. Non è una dimenticanza: il sito è pensato per la
+   carta, e un tema scuro richiederebbe di ricalcolare tutti i contrasti, non
+   solo invertire i colori.
+3. **`prefers-reduced-motion`.** Non gestito. Le animazioni sono poche (i
+   grafici sono statici), ma i menu a comparsa hanno transizioni.
+4. **Numerazione delle sezioni** (`/0.1`, `/0.2`): valutata, non adottata.
+5. **Identità visiva propria.** Il sistema è coerente ma ancora derivato. Il
+   passo successivo è scegliere una griglia editoriale di riferimento (per
+   esempio una testata di data journalism) e costruire da lì, invece di
+   applicare un sistema nato per un'altra azienda.
 
-Tutto il CSS esistente (DVNS-based) va migrato ai token WIRED in un unico giro, senza stili ibridi (regola 5. Verificare distacco tra titoli e legende dei grafici (desktop + mobile).
+## Regole che vengono da `RULES.md`
+
+Valgono senza eccezioni: nessun aggregato multi-anno, l'app è uno strumento di
+lettura dei trend, separazione fra occasione di lavoro e itinere, coerenza
+cromatica filtro↔serie, un solo design system su tutta l'app, leggibilità prima
+della spettacolarità.
