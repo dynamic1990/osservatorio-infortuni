@@ -2646,17 +2646,33 @@ b {
    comportamento di prima. Nessun rischio.
    Non lo applico ai titoli piccoli ne' ai dati numerici: li' il rigo e'
    volutamente secco e la spaziatura conta piu' dell'estetica. */
-.prose p,
-.prose li,
+/* Applicato a tutto il testo di lettura, non solo alle classi note: su
+   /bandi i paragrafi sono <p> senza classe e la regola precedente non li
+   raggiungeva (misurato: 7 righe orfane, identiche con e senza la regola).
+   Esclusi i numeri e le etichette, dove il rigo deve restare secco. */
+.shell p,
+.shell li,
+.shell dd,
+.shell blockquote,
 .answer-box p,
-.brief li,
-.tema-desc,
-.bando-desc,
-.hero-copy > p,
-.hero-byline,
-.page-hero .lede,
-.chart-notes li {
+.report-hero p {
   text-wrap: pretty;
+}
+
+/* Eccezioni: dati, etichette, didascalie corte. Un importo o un codice
+   spezzato a meta' e' peggio di una riga orfana. */
+.kpi-value,
+.page-kpi-value,
+.theme-kpi-value,
+.report-table td,
+.report-table th,
+.eyebrow,
+.tag,
+.badge,
+time,
+.num,
+code {
+  text-wrap: nowrap;
 }
 
 /* I titoli grandi invece con `balance`, che divide il testo in righi di
