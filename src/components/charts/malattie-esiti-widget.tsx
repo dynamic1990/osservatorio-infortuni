@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { SelettoreAnno } from "./selettore-anno";
 import {
   ResponsiveContainer,
   BarChart,
@@ -13,6 +14,7 @@ import {
 } from "recharts";
 import { getEsitiMalattieData } from "@/lib/malattie-esiti";
 import { exactNumber } from "@/lib/format";
+import { ACCENT, GRID } from "@/lib/palette";
 
 export function MalattieEsitiWidget() {
   const dati = useMemo(() => getEsitiMalattieData(), []);
@@ -125,9 +127,9 @@ export function MalattieEsitiWidget() {
       <div style={{ width: "100%", height: 280, minWidth: 0, overflow: "hidden" }}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={serie} margin={{ top: 8, right: 8, bottom: 8, left: 4 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
-            <XAxis dataKey="anno" tick={{ fontSize: 11 }} />
-            <YAxis tick={{ fontSize: 11 }} width={52} />
+            <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
+            <XAxis dataKey="anno" tick={{ fontSize: 12 }} />
+            <YAxis tick={{ fontSize: 12 }} width={52} />
             <Tooltip
               content={({ active, payload }) => {
                 if (!active || !payload || !payload.length || !payload[0].payload) return null;
@@ -168,9 +170,9 @@ export function MalattieEsitiWidget() {
               }}
               cursor={{ fill: "rgba(0,0,0,0.04)" }}
             />
-            <Legend wrapperStyle={{ fontSize: "0.78rem" }} />
+            <Legend wrapperStyle={{ fontSize: "0.875rem" }} />
             <Bar dataKey="riconosciute" name="Riconosciute" stackId="est" fill="#1e7a4e" radius={[0, 0, 0, 0]} isAnimationActive={false} maxBarSize={56} />
-            <Bar dataKey="rigettate" name="Rigettate" stackId="est" fill="#f36458" radius={[0, 0, 0, 0]} isAnimationActive={false} maxBarSize={56} />
+            <Bar dataKey="rigettate" name="Rigettate" stackId="est" fill={ACCENT} radius={[0, 0, 0, 0]} isAnimationActive={false} maxBarSize={56} />
             <Bar dataKey="inIstruttoria" name="In istruttoria" stackId="est" fill="#9a6700" radius={[4, 4, 0, 0]} isAnimationActive={false} maxBarSize={56} />
           </BarChart>
         </ResponsiveContainer>
@@ -179,27 +181,20 @@ export function MalattieEsitiWidget() {
       {/* Riconoscimento per patologia, con filtro per anno */}
       <div>
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexWrap: "wrap", marginBottom: "var(--space-2)" }}>
-          <div style={{ fontSize: "0.9rem", fontWeight: 700 }}>Riconoscimento per patologia</div>
-          <div style={{ display: "flex", gap: "4px", flexWrap: "wrap" }}>
-            {["2021", "2022", "2023", "2024", "2025"].map((a) => (
-              <button
-                key={a}
-                type="button"
-                className={`btn-pill ${annoFiltro === a ? "active" : ""}`}
-                onClick={() => setAnnoFiltro(a)}
-              >
-                {a}
-              </button>
-            ))}
-          </div>
+          <div style={{ fontSize: "0.9375rem", fontWeight: 600 }}>Riconoscimento per patologia</div>
+          <SelettoreAnno
+            anni={["2021", "2022", "2023", "2024", "2025"]}
+            valore={annoFiltro}
+            onChange={setAnnoFiltro}
+          />
         </div>
-        <div style={{ fontSize: "0.82rem", color: "var(--color-text-soft)", marginBottom: "var(--space-2)" }}>
+        <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", marginBottom: "var(--space-2)" }}>
           Patologie ordinate per tasso di riconoscimento decrescente, anno {annoFiltro}, sui casi definiti
           con patologia accertata.
         </div>
         <div style={{ display: "grid", gap: "var(--space-2)" }}>
           {patologieAnno.length === 0 && (
-            <div style={{ fontSize: "0.86rem", color: "var(--color-text-soft)" }}>Nessuna patologia con casi definiti sufficienti per questo anno.</div>
+            <div style={{ fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>Nessuna patologia con casi definiti sufficienti per questo anno.</div>
           )}
           {patologieAnno.slice(0, 15).map((p) => {
             const def = p.riconosciute + p.rigettate;
@@ -210,18 +205,18 @@ export function MalattieEsitiWidget() {
                 className="pat-row"
                 style={{ padding: "7px 2px", borderBottom: "1px solid var(--color-border)", flexWrap: "wrap" }}
               >
-                <span className="pat-codice" style={{ minWidth: 44, height: 24, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: "var(--radius-sm)", background: colore, color: "var(--color-raised)", fontWeight: 750, fontSize: "0.62rem", padding: "0 6px", flexShrink: 0 }}>
+                <span className="pat-codice" style={{ minWidth: 44, height: 24, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: "var(--radius-sm)", background: colore, color: "var(--color-raised)", fontWeight: 600, fontSize: "0.8125rem", padding: "0 6px", flexShrink: 0 }}>
                   {p.codice.slice(0, 6)}
                 </span>
                 <span className="pat-main" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
                   <span className="pat-nome">
                     {p.nome}
                   </span>
-                  <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+                  <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
                     {p.riconosciute.toLocaleString("it-IT")} riconosciute / {def.toLocaleString("it-IT")} definite
                   </span>
                 </span>
-                <span className="pat-valore" style={{ fontWeight: 750, fontVariantNumeric: "tabular-nums", fontSize: "0.86rem", whiteSpace: "nowrap", flexShrink: 0 }}>
+                <span className="pat-valore" style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: "0.9375rem", whiteSpace: "nowrap", flexShrink: 0 }}>
                   {p.tassoPerc.toLocaleString("it-IT")}%
                 </span>
                 <span className="pat-bar" style={{ display: "block", height: 5, borderRadius: 3, marginTop: 2, background: `linear-gradient(to right, ${colore} ${Math.min(p.tassoPerc, 100)}%, rgba(0,0,0,0.07) ${Math.min(p.tassoPerc, 100)}%)` }} />
@@ -229,7 +224,7 @@ export function MalattieEsitiWidget() {
             );
           })}
         </div>
-        <div style={{ fontSize: "0.8rem", color: "var(--color-text-soft)", marginTop: "var(--space-2)" }}>
+        <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", marginTop: "var(--space-2)" }}>
           {dati.notaPatologie} Inoltre {dati.nonDeterminati.rigettatiNonD.toLocaleString("it-IT")} pratiche
           rigettate e {dati.nonDeterminati.riconosciutiNonD.toLocaleString("it-IT")} riconosciute (tutti gli anni)
           hanno ICD non determinato (escluse dal tasso per patologia).
@@ -237,7 +232,7 @@ export function MalattieEsitiWidget() {
       </div>
 
       {/* Nota metodologica */}
-      <div style={{ background: "var(--color-surface)", borderRadius: "var(--radius-md)", padding: "var(--space-3) var(--space-4)", fontSize: "0.84rem", color: "var(--color-text-soft)" }}>
+      <div style={{ background: "var(--color-surface)", borderRadius: "var(--radius-md)", padding: "var(--space-3) var(--space-4)", fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>
         <strong style={{ color: "var(--color-text)" }}>Come leggere questo numero.</strong>{" "}
         I valori sono il conteggio esatto delle pratiche alla rilevazione del {dati.dataRilevazione}
         (dataset open data INAIL, cadenza semestrale), non stime: ogni denuncia ha un esito

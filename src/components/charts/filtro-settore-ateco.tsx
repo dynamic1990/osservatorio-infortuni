@@ -109,10 +109,10 @@ export function FiltroSettoreAteco({ value, onChange, perimetro, disabled }: Pro
 
   const styleBase: React.CSSProperties = {
     border: "1px solid var(--color-divider)",
-    borderRadius: 2,
+    borderRadius: "var(--radius-sm)",
     background: "var(--color-raised)",
     color: "var(--color-text)",
-    fontSize: "0.85rem",
+    fontSize: "0.9375rem",
     fontWeight: 600,
     padding: "6px 10px",
     cursor: "pointer",
@@ -145,7 +145,7 @@ export function FiltroSettoreAteco({ value, onChange, perimetro, disabled }: Pro
         ))}
       </select>
       {label !== "Tutte le attività" && (
-        <span style={{ fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+        <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
           {label}
         </span>
       )}

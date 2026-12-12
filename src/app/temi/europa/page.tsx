@@ -1,0 +1,69 @@
+import type { Metadata } from "next";
+import { ThemeHero } from "@/components/temi/theme-hero";
+import { BenchmarkEurostatWidget } from "@/components/charts/benchmark-eurostat-widget";
+import { benchmarkTema } from "@/lib/temi";
+import { decimale } from "@/components/home/format-home";
+
+export const revalidate = 86_400;
+
+export const metadata: Metadata = {
+  title: "L'Italia in Europa: benchmark Eurostat | Osservatorio Infortuni",
+  description:
+    "Il tasso di incidenza standardizzato Eurostat (ESAW) mette i paesi europei sullo stesso denominatore. Dove si colloca l'Italia nella sicurezza sul lavoro rispetto a Francia, Spagna, Germania e media UE-27.",
+  alternates: { canonical: "/temi/europa" },
+};
+
+export default function EuropaTema() {
+  return (
+    <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+      <ThemeHero
+        eyebrow="Confronto"
+        titolo={
+          <>
+            L&apos;Italia
+            <br />
+            in <em>Europa</em>
+          </>
+        }
+        descrizione="Confrontare i numeri grezzi tra paesi non regge: cambiano la popolazione, le regole di denuncia e il perimetro di ciò che viene registrato. Il tasso standardizzato Eurostat (ESAW) depura le differenze demografiche e mette tutti sullo stesso denominatore."
+        kpi={[
+          {
+            etichetta: "Italia",
+            valore: decimale(benchmarkTema.italia ?? 0, 2),
+            nota: `mortali ogni 100.000 occupati · ${benchmarkTema.anno}`,
+          },
+          {
+            etichetta: "Posizione",
+            valore: `${benchmarkTema.posizione}° su ${benchmarkTema.totalePaesi}`,
+            nota: "dal tasso più alto al più basso",
+          },
+        ]}
+      />
+
+      <section className="tema-panel">
+        <div className="tema-panel-head">
+          <h2>Benchmark europeo</h2>
+          <p>
+            Serie storica per i paesi di confronto e classifica dell&apos;ultimo anno disponibile.
+            La media UE-27 è la linea di riferimento: sopra significa più mortali per occupato,
+            sotto meno.
+          </p>
+        </div>
+        <BenchmarkEurostatWidget />
+      </section>
+
+      <section className="tema-panel">
+        <div className="tema-panel-head">
+          <h2>Come si legge questo confronto</h2>
+          <p>
+            Il tasso ESAW copre i soli infortuni mortali e usa la popolazione occupata come
+            denominatore. Un paese che denuncia di più può sembrare peggiore pur avendo lo stesso
+            rischio reale: la propensione alla denuncia è una variabile che il tasso non corregge.
+            Il confronto serve a collocare l&apos;Italia in un ordine di grandezza, non a stabilire
+            una graduatoria di merito.
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}

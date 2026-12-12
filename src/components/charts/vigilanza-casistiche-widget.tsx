@@ -18,6 +18,7 @@ import {
   SETTORI_ORDINE,
 } from "@/lib/vigilanza-dettaglio";
 import { exactNumber } from "@/lib/format";
+import { AXIS, GRID, PALETTE } from "@/lib/palette";
 
 /** Perché si sospende: casistiche delle gravi violazioni SSL (art. 14). */
 export function VigilanzaCasisticheWidget() {
@@ -57,10 +58,10 @@ export function VigilanzaCasisticheWidget() {
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
         <div>
-          <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+          <div className="chart-title">
             Le carenze che fanno scattare la sospensione (2025)
           </div>
-          <div style={{ fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+          <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
             {settore === "Tutti i settori"
               ? "Motivazioni delle 3.708 sospensioni per gravi violazioni SSL (art. 14, D.Lgs. 81/2008)"
               : `Motivazioni nel settore ${settore}`}
@@ -82,9 +83,9 @@ export function VigilanzaCasisticheWidget() {
       <div style={{ width: "100%", height: 340 }}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chartData} layout="vertical" margin={{ top: 4, right: 48, bottom: 4, left: 8 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" horizontal={false} />
-            <XAxis type="number" tick={{ fontSize: 11 }} allowDecimals={false} />
-            <YAxis type="category" dataKey="nome" width={236} tick={{ fontSize: 11 }} />
+            <CartesianGrid strokeDasharray="3 3" stroke={GRID} horizontal={false} />
+            <XAxis type="number" tick={{ fontSize: 12 }} allowDecimals={false} />
+            <YAxis type="category" dataKey="nome" width={236} tick={{ fontSize: 12 }} />
             <Tooltip
               content={({ active, payload }) => {
                 if (!active || !payload || !payload.length) return null;
@@ -97,7 +98,7 @@ export function VigilanzaCasisticheWidget() {
                       <span>Sospensioni con questa carenza:</span>
                       <strong>
                         {exactNumber(casi)}{" "}
-                        <span style={{ color: "var(--color-text-muted)", fontWeight: 550 }}>
+                        <span style={{ color: "var(--color-text-muted)", fontWeight: 500 }}>
                           ({totale > 0 ? Math.round((casi * 100) / totale) : 0}%)
                         </span>
                       </strong>
@@ -114,15 +115,15 @@ export function VigilanzaCasisticheWidget() {
               }}
               cursor={{ fill: "rgba(0,0,0,0.04)" }}
             />
-            <Bar dataKey="casi" name="Motivazioni" fill="#057dbc" radius={[0, 3, 3, 0]} maxBarSize={22} isAnimationActive={false}>
-              <LabelList dataKey="casi" position="right" formatter={(v: unknown) => exactNumber(Number(v ?? 0))} style={{ fontSize: 11, fill: "#757575" }} />
+            <Bar dataKey="casi" name="Motivazioni" fill={PALETTE[1]} radius={[0, 3, 3, 0]} maxBarSize={22} isAnimationActive={false}>
+              <LabelList dataKey="casi" position="right" formatter={(v: unknown) => exactNumber(Number(v ?? 0))} style={{ fontSize: 11, fill: AXIS }} />
             </Bar>
           </BarChart>
         </ResponsiveContainer>
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexWrap: "wrap" }}>
-        <div style={{ fontWeight: 700, fontSize: "1.1rem" }}>
+        <div style={{ fontWeight: 600, fontSize: "1.1rem" }}>
           {exactNumber(totale)} motivazioni
         </div>
         <p className="source-note" style={{ margin: 0 }}>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
+import { SelettoreAnno } from "./selettore-anno";
 
 // Tipi del dataset precalcolato (informo-cluster-dimensionali.json)
 interface VoceQuota {
@@ -64,7 +65,7 @@ const stilePulsanteNav = {
   justifyContent: "center",
   gap: 6,
   font: "inherit",
-  fontSize: "0.82rem",
+  fontSize: "0.875rem",
   fontWeight: 600,
   padding: "6px 14px",
   borderRadius: "6px",
@@ -77,13 +78,13 @@ const stilePulsanteNav = {
 // Delta % tra due conteggi, con segno e colore (migliora = verde, peggiora = accent)
 function Delta({ prev, curr }: { prev?: number; curr?: number }) {
   if (prev === undefined || curr === undefined || prev === 0) {
-    return <span style={{ fontSize: "0.72rem", color: "var(--color-text-soft)" }}>n.d.</span>;
+    return <span style={{ fontSize: "0.8125rem", color: "var(--color-text-soft)" }}>n.d.</span>;
   }
   const pct = ((curr - prev) / prev) * 100;
   const segno = pct > 0 ? "+" : "";
   const colore = pct > 0 ? "var(--color-accent)" : "var(--color-success)";
   return (
-    <span style={{ fontSize: "0.72rem", fontWeight: 700, color: colore, flexShrink: 0 }}>
+    <span style={{ fontSize: "0.8125rem", fontWeight: 600, color: colore, flexShrink: 0 }}>
       {segno}{pct.toFixed(1).replace(".", ",")}%
     </span>
   );
@@ -229,24 +230,19 @@ export function FiltroDimensioneAziendale({ perimetro = { mortali: true, gravi: 
     <div style={{ display: "grid", gap: "var(--space-4)", minWidth: 0, width: "100%", maxWidth: "100%" }}>
       {/* Filtri: anno a pulsanti + vista */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-3)", alignItems: "center" }}>
-        <div style={{ display: "grid", gap: 4, fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+        <div style={{ display: "grid", gap: 4, fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
           <span>Anno</span>
           <div style={{ display: "flex", gap: "var(--space-1)", flexWrap: "wrap" }}>
-            {anniDisponibili.map((a) => (
-              <button
-                key={a}
-                type="button"
-                onClick={() => setAnno(a)}
-                className={`btn-pill ${anno === a ? "active" : ""}`}
-                aria-pressed={anno === a}
-              >
-                {a}
-              </button>
-            ))}
+            <SelettoreAnno
+              anni={anniDisponibili.map(String)}
+              valore={String(anno)}
+              onChange={(a) => setAnno(Number(a))}
+              label="Anno"
+            />
           </div>
         </div>
 
-        <div style={{ display: "grid", gap: 4, fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+        <div style={{ display: "grid", gap: 4, fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
           <span>Analisi</span>
           <div style={{ display: "flex", gap: "var(--space-1)", flexWrap: "wrap" }}>
             {VISTE.map((v) => (
@@ -283,7 +279,7 @@ export function FiltroDimensioneAziendale({ perimetro = { mortali: true, gravi: 
 
       {/* Dimensioni: pulsanti che portano alla card corrispondente */}
       <div style={{ display: "flex", gap: "var(--space-1)", flexWrap: "wrap", alignItems: "center" }}>
-        <span style={{ fontSize: "0.78rem", color: "var(--color-text-soft)", marginRight: 4 }}>Dimensione</span>
+        <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", marginRight: 4 }}>Dimensione</span>
         {clusterOrdinati.map((cluster, i) => (
           <button
             key={cluster.id}
@@ -337,12 +333,12 @@ export function FiltroDimensioneAziendale({ perimetro = { mortali: true, gravi: 
                 }}
               >
                 <div>
-                  <strong style={{ fontSize: "0.88rem", display: "block" }}>{cluster.nome}</strong>
+                  <strong style={{ fontSize: "0.9375rem", display: "block" }}>{cluster.nome}</strong>
                   <div style={{ marginTop: 6, display: "flex", gap: 8, alignItems: "baseline" }}>
-                    <span style={{ fontSize: "1.35rem", lineHeight: 1, fontWeight: 800, color: "var(--color-accent)" }}>
+                    <span style={{ fontSize: "1.35rem", lineHeight: 1, fontWeight: 600, color: "var(--color-accent)" }}>
                       {casi.toLocaleString("it-IT")}
                     </span>
-                    <span style={{ fontSize: "0.75rem", color: "var(--color-text-soft)" }}>casi nel {anno}</span>
+                    <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>casi nel {anno}</span>
                     <Delta prev={casiPrev} curr={casi} />
                   </div>
                 </div>
@@ -354,7 +350,7 @@ export function FiltroDimensioneAziendale({ perimetro = { mortali: true, gravi: 
                       const prev = vociPrev.find((p) => p.nome === v.nome)?.count;
                       return (
                         <li key={v.nome} style={{ display: "grid", gap: 3 }}>
-                          <div style={{ display: "flex", justifyContent: "space-between", gap: "var(--space-2)", fontSize: "0.75rem" }}>
+                          <div style={{ display: "flex", justifyContent: "space-between", gap: "var(--space-2)", fontSize: "0.875rem" }}>
                             <span style={{ color: "var(--color-text-soft)" }}>{v.nome}</span>
                             <span style={{ display: "flex", gap: 6, alignItems: "baseline", flexShrink: 0 }}>
                               <strong>{v.quota.toLocaleString("it-IT", { maximumFractionDigits: 1 })}%</strong>
@@ -383,7 +379,7 @@ export function FiltroDimensioneAziendale({ perimetro = { mortali: true, gravi: 
             aria-label="Card precedente"
             style={{ ...stilePulsanteNav, opacity: indice <= 0 ? 0.4 : 1, cursor: indice <= 0 ? "default" : "pointer" }}
           >
-            <ChevronLeft size={16} /> Precedente
+            <IconChevronLeft strokeWidth={1.6} size={16} /> Precedente
           </button>
           <button
             type="button"
@@ -392,7 +388,7 @@ export function FiltroDimensioneAziendale({ perimetro = { mortali: true, gravi: 
             aria-label="Card successiva"
             style={{ ...stilePulsanteNav, opacity: indice >= totaleCard - 1 ? 0.4 : 1, cursor: indice >= totaleCard - 1 ? "default" : "pointer" }}
           >
-            Successiva <ChevronRight size={16} />
+            Successiva <IconChevronRight strokeWidth={1.6} size={16} />
           </button>
         </div>
       </div>

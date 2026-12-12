@@ -4,20 +4,21 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, CircleDollarSign, Cross, ExternalLink, FileText, Home, Landmark, Menu, Newspaper, Search, UserSearch, Workflow, X } from "lucide-react";
+import { IconBook, IconCoin, IconCompass, IconFirstAidKit, IconExternalLink, IconFileText, IconHome, IconBuildingBank, IconMenu2, IconNews, IconSearch, IconUserSearch, IconSitemap, IconX } from "@tabler/icons-react";
 import { GitHubIcon } from "./social-icons";
 
 const VOCI = [
-  { href: "/", label: "Quadro generale", icon: Home, group: "Esplora" },
-  { href: "/cronaca-infortuni", label: "Cronaca di infortuni", icon: Newspaper, group: "Esplora" },
-  { href: "/analisi-delle-cause", label: "Analisi delle cause", icon: Workflow, group: "Esplora" },
-  { href: "/malattie-professionali", label: "Malattie professionali", icon: Cross, group: "Esplora" },
-  { href: "/vigilanza", label: "Vigilanza", icon: UserSearch, group: "Esplora" },
-  { href: "/bandi-e-finanziamenti", label: "Bandi e finanziamenti", icon: Landmark, group: "Esplora" },
-  { href: "/calcolatore-costo-infortunio", label: "Costo dell'infortunio", icon: CircleDollarSign, group: "Strumenti" },
-  { href: "/report", label: "Report", icon: Newspaper, group: "Strumenti" },
-  { href: "/fonti", label: "Fonti e metodo", icon: BookOpen, group: "Trasparenza" },
-  { href: "/progetto", label: "Il progetto", icon: FileText, group: "Trasparenza" },
+  { href: "/", label: "Quadro generale", icon: IconHome, group: "Esplora" },
+  { href: "/temi", label: "Temi", icon: IconCompass, group: "Esplora" },
+  { href: "/cronaca-infortuni", label: "Cronaca di infortuni", icon: IconNews, group: "Esplora" },
+  { href: "/analisi-delle-cause", label: "Analisi delle cause", icon: IconSitemap, group: "Esplora" },
+  { href: "/malattie-professionali", label: "Malattie professionali", icon: IconFirstAidKit, group: "Esplora" },
+  { href: "/vigilanza", label: "Vigilanza", icon: IconUserSearch, group: "Esplora" },
+  { href: "/bandi-e-finanziamenti", label: "Bandi e finanziamenti", icon: IconBuildingBank, group: "Esplora" },
+  { href: "/calcolatore-costo-infortunio", label: "Costo dell'infortunio", icon: IconCoin, group: "Strumenti" },
+  { href: "/report", label: "Report", icon: IconNews, group: "Strumenti" },
+  { href: "/fonti", label: "Fonti e metodo", icon: IconBook, group: "Trasparenza" },
+  { href: "/progetto", label: "Il progetto", icon: IconFileText, group: "Trasparenza" },
 ];
 
 export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
@@ -39,7 +40,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
         }}
       >
         <div
-          className="container"
+          className="shell"
           style={{
             display: "flex",
             justifyContent: "center",
@@ -63,7 +64,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
                       background: "var(--color-text)",
                       color: "var(--color-raised)",
                       borderColor: "var(--color-text)",
-                      fontWeight: 650,
+                      fontWeight: 600,
                     }
                   : {
                       background: "var(--color-raised)",
@@ -81,57 +82,80 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
     );
   }
 
-  // Header: logo + hamburger, drawer laterale con le voci
+  // Header: barra navy arrotondata (prototipo), logo originale invariato.
+  // Desktop: navigazione orizzontale. Mobile: hamburger con drawer laterale.
   return (
-    <header
-      style={{
-        background: "var(--color-raised)",
-        borderBottom: "1px solid var(--color-divider)",
-        position: "sticky",
-        top: 0,
-        zIndex: 50,
-      }}
-    >
-      <div
-        className="container"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "var(--space-3)",
-          paddingTop: "var(--space-3)",
-          paddingBottom: "var(--space-3)",
-        }}
-      >
+    <header style={{ position: "sticky", top: 0, zIndex: 50, paddingTop: 8, paddingBottom: 2 }}>
+      <div className="shell">
+        <div
+          className="site-header"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 20,
+            padding: "0 22px",
+            minHeight: 76,
+          }}
+        >
         <Link
           href="/"
           onClick={() => setAperto(false)}
           style={{
             display: "inline-flex",
             alignItems: "center",
-            gap: "var(--space-2)",
-            fontWeight: 800,
-            fontSize: "1.05rem",
-            letterSpacing: "-0.01em",
+            gap: 10,
+            fontWeight: 700,
+            fontSize: "1.25rem",
+            letterSpacing: "-0.025em",
             textDecoration: "none",
             whiteSpace: "nowrap",
             color: "var(--color-text)",
+            flexShrink: 0,
           }}
         >
           <Image
             src="/logo-icon.png"
             alt=""
-            width={30}
-            height={30}
+            width={36}
+            height={36}
             priority
             aria-hidden
-            style={{ display: "block", height: 30, width: "auto" }}
+            style={{ display: "block", height: 36, width: "auto" }}
           />
           <span>
             Osservatorio <span style={{ color: "var(--color-accent)" }}>Infortuni</span>
           </span>
         </Link>
-        <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
+
+        {/* Navigazione orizzontale: solo desktop */}
+        <nav
+          aria-label="Navigazione principale"
+          className="nav-desktop"
+          style={{
+            // Niente display inline: la visibilità la decide .nav-desktop in CSS,
+            // altrimenti un display:flex qui sovrascrive il nascondiglio mobile
+            // e la nav finisce schiacciata dentro la barra a 390px.
+            alignItems: "center",
+            gap: 2,
+            flex: 1,
+            justifyContent: "center",
+            minWidth: 0,
+            overflow: "hidden",
+          }}
+        >
+          {VOCI.slice(0, 6).map((v) => (
+            <Link
+              key={v.href}
+              href={v.href}
+              aria-current={attiva(v.href) ? "page" : undefined}
+              className={`nav-link${attiva(v.href) ? " is-active" : ""}`}
+            >
+              {v.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", marginLeft: "auto" }}>
           <button
             type="button"
             aria-label="Cerca nel sito (Ctrl+K)"
@@ -141,17 +165,17 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              width: 38,
-              height: 38,
-              borderRadius: 10,
-              border: "1px solid var(--color-divider)",
-              background: "var(--color-surface)",
+              width: 34,
+              height: 34,
+              borderRadius: 999,
+              border: "1px solid var(--color-border)",
+              background: "var(--color-raised)",
               cursor: "pointer",
               padding: 0,
-              color: "var(--color-text-muted)",
+              color: "var(--color-text-soft)",
             }}
           >
-            <Search aria-hidden="true" size={19} strokeWidth={1.8} />
+            <IconSearch aria-hidden="true" size={17} strokeWidth={1.9} />
           </button>
           <button
             aria-expanded={aperto}
@@ -162,17 +186,19 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
               justifyContent: "center",
               alignItems: "center",
               gap: 4,
-              width: 38,
-              height: 38,
-              borderRadius: 10,
-              border: "1px solid var(--color-divider)",
-              background: "var(--color-surface)",
+              width: 34,
+              height: 34,
+              borderRadius: 999,
+              border: "1px solid var(--color-border)",
+              background: "var(--color-raised)",
               cursor: "pointer",
               padding: 0,
+              color: "var(--color-text)",
             }}
           >
-            <Menu aria-hidden="true" size={20} strokeWidth={1.8} />
+            <IconMenu2 aria-hidden="true" size={18} strokeWidth={1.9} />
           </button>
+        </div>
         </div>
       </div>
 
@@ -215,8 +241,8 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
               }}
             >
               <div>
-                <span style={{ fontWeight: 800, fontSize: "0.95rem", display: "block" }}>Esplora l&apos;osservatorio</span>
-                <span style={{ color: "var(--color-text-muted)", fontSize: "0.75rem" }}>Dati, strumenti e metodo</span>
+                <span style={{ fontWeight: 700, fontSize: "1rem", display: "block" }}>Esplora l&apos;osservatorio</span>
+                <span style={{ color: "var(--color-text-muted)", fontSize: "0.875rem" }}>Dati, strumenti e metodo</span>
               </div>
               <button
                 type="button"
@@ -224,7 +250,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
                 onClick={() => setAperto(false)}
                 style={{ border: "none", background: "transparent", cursor: "pointer", fontSize: "1.2rem", color: "var(--color-text)", padding: 4 }}
               >
-                <X aria-hidden="true" size={20} strokeWidth={1.8} />
+                <IconX aria-hidden="true" size={20} strokeWidth={1.8} />
               </button>
             </div>
             <div
@@ -243,7 +269,7 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
             >
               {["Esplora", "Strumenti", "Trasparenza"].map((group) => (
                 <div key={group}>
-                  <div style={{ color: "var(--color-text-muted)", fontSize: "0.7rem", fontWeight: 750, letterSpacing: "0.1em", textTransform: "uppercase", padding: "6px 12px 3px" }}>{group}</div>
+                  <div style={{ color: "var(--color-text-muted)", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", padding: "6px 12px 3px" }}>{group}</div>
                   {VOCI.filter((v) => v.group === group).map((v) => (
                 <Link
                   key={v.href}
@@ -256,10 +282,10 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
                     textDecoration: "none",
                     color: attiva(v.href) ? "var(--color-raised)" : "var(--color-text)",
                     background: attiva(v.href) ? "var(--color-text)" : "transparent",
-                    fontWeight: attiva(v.href) ? 800 : 600,
+                    fontWeight: attiva(v.href) ? 700 : 500,
                     padding: "6px 12px",
                     borderRadius: 8,
-                    fontSize: "0.95rem",
+                    fontSize: "1rem",
                   }}
                 >
                   <v.icon aria-hidden="true" size={18} strokeWidth={1.8} style={{ width: 22, opacity: attiva(v.href) ? 1 : 0.65 }} />
@@ -273,9 +299,9 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setAperto(false)}
-                style={{ display: "flex", alignItems: "center", gap: 8, margin: "auto 12px 0", padding: "2px 10px", border: "1px solid var(--color-text)", color: "var(--color-text)", textDecoration: "none", fontWeight: 700, fontSize: "0.85rem" }}
+                style={{ display: "flex", alignItems: "center", gap: 8, margin: "auto 12px 0", padding: "2px 10px", border: "1px solid var(--color-text)", color: "var(--color-text)", textDecoration: "none", fontWeight: 700, fontSize: "0.9375rem" }}
               >
-                <GitHubIcon size={15} /> Codice sorgente su GitHub <ExternalLink aria-hidden="true" size={13} strokeWidth={1.8} style={{ marginLeft: "auto" }} />
+                <GitHubIcon size={15} /> Codice sorgente su GitHub <IconExternalLink aria-hidden="true" size={13} strokeWidth={1.8} style={{ marginLeft: "auto" }} />
               </a>
             </div>
           </nav>

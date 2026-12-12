@@ -1,7 +1,8 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { IconExternalLink } from "@tabler/icons-react";
 import newsRaw from "@/data/generated/news-infortuni.json";
 
 interface Notizia {
@@ -85,7 +86,7 @@ export function NewsInfortuniWidget() {
           flexWrap: "wrap",
         }}
       >
-        <span style={{ fontSize: "0.82rem", color: "var(--color-text-soft)" }}>
+        <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
           <strong>{notizie.length}</strong> segnalazioni pertinenti sul lavoro negli ultimi 7 giorni
           <span style={{ color: "var(--color-text-muted)" }}>
             {" · Aggiornato: "}
@@ -105,13 +106,13 @@ export function NewsInfortuniWidget() {
               width: 30,
               height: 30,
               cursor: "pointer",
-              fontSize: "0.95rem",
+              fontSize: "1rem",
               lineHeight: 1,
             }}
           >
             {"\u25C0"}
           </button>
-          <span style={{ fontSize: "0.78rem", color: "var(--color-text-muted)", whiteSpace: "nowrap" }}>
+          <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", whiteSpace: "nowrap" }}>
             {slideSicura + 1} / {totaleSlides}
           </span>
           <button
@@ -124,7 +125,7 @@ export function NewsInfortuniWidget() {
               width: 30,
               height: 30,
               cursor: "pointer",
-              fontSize: "0.95rem",
+              fontSize: "1rem",
               lineHeight: 1,
             }}
           >
@@ -157,12 +158,12 @@ export function NewsInfortuniWidget() {
                 border: "1px solid var(--color-divider)",
               }}
             >
-              <span style={{ fontSize: "0.9rem", lineHeight: 1.35 }}>
+              <span style={{ fontSize: "0.9375rem", lineHeight: 1.35 }}>
                 {n.titolo}
                 <span
                   style={{
                     display: "block",
-                    fontSize: "0.75rem",
+                    fontSize: "0.875rem",
                     color: "var(--color-text-muted)",
                     marginTop: 2,
                   }}
@@ -176,23 +177,23 @@ export function NewsInfortuniWidget() {
                   {n.fonte} · {formatData(n.data)}
                 </span>
               </span>
-              <ExternalLink aria-hidden="true" size={15} strokeWidth={1.8} style={{ color: "var(--color-text-muted)" }} />
+              <IconExternalLink aria-hidden="true" size={15} strokeWidth={1.8} style={{ color: "var(--color-text-muted)" }} />
             </a>
           );
         })}
         {visibili.length === 0 && (
-          <div style={{ fontSize: "0.85rem", color: "var(--color-text-muted)" }}>
+          <div style={{ fontSize: "0.9375rem", color: "var(--color-text-muted)" }}>
             Nessuna segnalazione pertinente rilevata negli ultimi 7 giorni.
           </div>
         )}
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Come funziona il radar delle notizie">
         Radar automatico da Google News RSS. Un punteggio interno di rilevanza combina
         contesto lavorativo, evento, esito, luogo e penalità per sport, incidenti stradali
         non lavorativi ed eventi non professionali. Ogni voce rimanda all&apos;articolo originale;
         i dati ufficiali restano quelli INAIL.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

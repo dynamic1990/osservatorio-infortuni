@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo } from "react";
 import { getInformoAnalisi, serieAnno } from "@/lib/informo-casi";
 
@@ -32,69 +33,49 @@ export function InformoKpi() {
         <div>
           <div
             style={{
-              fontSize: "0.82rem",
+              fontSize: "0.875rem",
               color: "var(--color-accent)",
-              fontWeight: 650,
+              fontWeight: 600,
               letterSpacing: "0.05em",
               textTransform: "uppercase",
             }}
           >
             Casi mortali analizzati (Infor.MO)
           </div>
-          <div style={{ fontSize: "0.88rem", color: "var(--color-text-soft)" }}>
+          <div style={{ fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>
             Archivio INAIL · casi mortali · 2024
           </div>
         </div>
       </div>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
-          gap: "var(--space-3)",
-        }}
-      >
-        <div className="card" style={{ padding: "var(--space-4)" }}>
-          <div style={{ fontSize: "0.8rem", color: "var(--color-text-soft)" }}>Casi 2024</div>
-          <div className="metric-value" style={{ fontSize: "2rem", color: "var(--color-text)" }}>
-            {totale?.toLocaleString("it-IT") ?? "—"}
-          </div>
-          <div style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>
-            analizzati nell&apos;anno, sul totale dell&apos;archivio
-          </div>
+      <div className="page-kpi">
+        <div className="page-kpi-cell">
+          <span className="page-kpi-label">Casi 2024</span>
+          <strong className="page-kpi-value">{totale?.toLocaleString("it-IT") ?? "—"}</strong>
+          <span className="page-kpi-note">analizzati nell&apos;anno, sul totale dell&apos;archivio</span>
         </div>
 
-        <div className="card" style={{ padding: "var(--space-4)" }}>
-          <div style={{ fontSize: "0.8rem", color: "var(--color-text-soft)" }}>
-            Dettaglio completo
-          </div>
-          <div className="metric-value" style={{ color: "var(--color-accent)" }}>
-            {corrente.copertura !== undefined
-              ? `${corrente.copertura.toLocaleString("it-IT")}%`
-              : "—"}
-          </div>
-          <div style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>
-            dei casi dell&apos;archivio con dinamica e fattori
-          </div>
+        <div className="page-kpi-cell is-accent">
+          <span className="page-kpi-label">Dettaglio completo</span>
+          <strong className="page-kpi-value">
+            {corrente.copertura !== undefined ? `${corrente.copertura.toLocaleString("it-IT")}%` : "—"}
+          </strong>
+          <span className="page-kpi-note">dei casi dell&apos;archivio con dinamica e fattori</span>
         </div>
 
-        <div className="card" style={{ padding: "var(--space-4)" }}>
-          <div style={{ fontSize: "0.8rem", color: "var(--color-text-soft)" }}>
-            Quota sul totale nazionale
-          </div>
-          <div className="metric-value" style={{ color: "var(--color-text)" }}>
-            {data.quotaPeriodo !== undefined
-              ? `${data.quotaPeriodo.toLocaleString("it-IT")}%`
-              : "—"}
-          </div>
-          <div style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>
-            dei {data.totaleMortaliNazionali?.toLocaleString("it-IT") ?? "—"} morti
-            denunciati 2014-2024 (serie INAIL)
-          </div>
+        <div className="page-kpi-cell">
+          <span className="page-kpi-label">Quota sul totale nazionale</span>
+          <strong className="page-kpi-value">
+            {data.quotaPeriodo !== undefined ? `${data.quotaPeriodo.toLocaleString("it-IT")}%` : "—"}
+          </strong>
+          <span className="page-kpi-note">
+            dei {data.totaleMortaliNazionali?.toLocaleString("it-IT") ?? "—"} morti denunciati
+            2014-2024 (serie INAIL)
+          </span>
         </div>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Perimetro dei casi Infor.MO">
         Fonte: INAIL, archivio Infor.MO (InformoWeb), casi con tipoEvento mortale
         analizzati con il modello Informo. L&apos;archivio copre il 2010-2024, ma il
         confronto con le denunce nazionali è calcolato sul solo 2014-2024, l&apos;unico
@@ -105,7 +86,7 @@ export function InformoKpi() {
         denunciati. La copertura &ldquo;dettaglio completo&rdquo; misura invece quanti casi
         dell&apos;archivio hanno la scheda di analisi, ed è indipendente dal totale
         nazionale.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

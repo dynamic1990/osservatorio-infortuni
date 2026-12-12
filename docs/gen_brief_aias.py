@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Genera il brief aggiornato per l'incontro con il direttore AIAS."""
+from pathlib import Path
+
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -130,5 +132,8 @@ bullet("Laboratorio Sicurezza Industriale: ambiente separato, in sviluppo.")
 bullet("Regola privacy: nessun caso singolo pubblicato, solo aggregazioni.")
 bullet("Dopo l'incontro: inviare questo documento come promemoria e annotare i prossimi passi.")
 
-doc.save("<workspace-agente>")
+# Path relativo allo script: nessun percorso della macchina di chi lo esegue
+# deve finire in un file pubblico. Il documento va in docs/, accanto a questo.
+OUT_DOCX = Path(__file__).resolve().parent / "Brief-incontro-AIAS-2026-10-15.docx"
+doc.save(str(OUT_DOCX))
 print("Salvato OK")

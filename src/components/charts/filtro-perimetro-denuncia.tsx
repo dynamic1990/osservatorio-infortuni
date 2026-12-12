@@ -45,8 +45,8 @@ export function FiltroPerimetroDenuncia({ value, onChange, size = "md" }: Props)
   };
 
   const base: CSSProperties = {
-    border: "1px solid var(--color-text)",
-    borderRadius: 2,
+    border: "1px solid var(--color-border)",
+    borderRadius: "var(--radius-full)",
     cursor: "pointer",
     transition: "all 0.15s ease",
     fontWeight: 600,
@@ -55,18 +55,21 @@ export function FiltroPerimetroDenuncia({ value, onChange, size = "md" }: Props)
     background: "var(--color-raised)",
   };
 
+  // Attivo: tinta tenue con bordo accento, coerente con .btn-pill.active.
+  // Il nero pieno faceva sembrare ogni filtro un avviso.
   const stile = (attivo: boolean): CSSProperties => ({
     ...base,
-    background: attivo ? "var(--color-text)" : "var(--color-raised)",
-    color: attivo ? "var(--color-raised)" : "var(--color-text)",
-    borderColor: "var(--color-text)",
+    // Stessa grammatica dei .btn-pill: inattivo sulla pietra, attivo bianco
+    // con bordo inchiostro. Il rosso resta all'azione, non al filtro.
+    background: attivo ? "var(--color-raised)" : "var(--color-surface-2)",
+    color: attivo ? "var(--color-text)" : "var(--color-text-soft)",
+    borderColor: attivo ? "var(--color-text)" : "transparent",
+    fontWeight: attivo ? 700 : 500,
   });
 
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
-      <span style={{ fontSize: "0.82rem", color: "var(--color-text-soft)", fontWeight: 600 }}>
-        Perimetro:
-      </span>
+    <div className="filtro-pills">
+      <span className="filtro-label">Perimetro</span>
       <button
         type="button"
         onClick={() => toggle("denunce")}
@@ -86,7 +89,7 @@ export function FiltroPerimetroDenuncia({ value, onChange, size = "md" }: Props)
         {value.comunicazioni ? "✓ " : ""}Comunicazioni (fino a 3 gg)
       </button>
       {nienteAttivo ? (
-        <span style={{ fontSize: "0.72rem", color: "var(--color-accent)" }}>
+        <span style={{ fontSize: "0.8125rem", color: "var(--color-accent)" }}>
           seleziona almeno un perimetro
         </span>
       ) : null}

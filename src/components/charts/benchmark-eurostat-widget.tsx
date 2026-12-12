@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo } from "react";
 import {
   ResponsiveContainer,
@@ -13,6 +14,7 @@ import {
 } from "recharts";
 import benchmarkRaw from "@/data/generated/eurostat-benchmark.json";
 import { longDate } from "@/lib/format";
+import { GRID } from "@/lib/palette";
 
 interface BenchmarkPayload {
   schemaVersion: number;
@@ -77,7 +79,7 @@ export function BenchmarkEurostatWidget() {
 
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
-      <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+      <div className="chart-title">
         Benchmark europeo: infortuni mortali ogni 100.000 occupati (ESAW, anno {dati.ultimoAnno})
       </div>
 
@@ -93,14 +95,14 @@ export function BenchmarkEurostatWidget() {
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--space-2)" }}>
-              <span style={{ fontWeight: 700, fontSize: "0.9rem" }}>
+              <span style={{ fontWeight: 600, fontSize: "0.9375rem" }}>
                 {p.isItaly ? "🇮🇹 Italia" : p.isEU ? "🇪🇺 UE-27" : p.nome}
               </span>
-              <span style={{ fontWeight: 800, fontSize: "1.05rem", color: p.isItaly ? "var(--color-accent)" : "inherit" }}>
+              <span style={{ fontWeight: 600, fontSize: "1.05rem", color: p.isItaly ? "var(--color-accent)" : "inherit" }}>
                 {p.tassoIncidenzaStandardizzato.toLocaleString("it-IT")}
               </span>
             </div>
-            <div style={{ fontSize: "0.75rem", color: "var(--color-text-muted)" }}>
+            <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
               morti / 100.000 occupati
             </div>
           </div>
@@ -110,9 +112,9 @@ export function BenchmarkEurostatWidget() {
       <div style={{ width: "100%", height: 320 }}>
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={chartData} margin={{ top: 12, right: 16, bottom: 16, left: 4 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
-            <XAxis dataKey="anno" tick={{ fontSize: 11 }} />
-            <YAxis tick={{ fontSize: 11 }} width={48} />
+            <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
+            <XAxis dataKey="anno" tick={{ fontSize: 12 }} />
+            <YAxis tick={{ fontSize: 12 }} width={48} />
             <Tooltip
               content={({ active, payload, label }) => {
                 if (!active || !payload || !payload.length) return null;
@@ -131,7 +133,7 @@ export function BenchmarkEurostatWidget() {
                 );
               }}
             />
-            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
+            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
             {PAESI_FOCUS.map((codice) => (
               <Line
                 key={codice}
@@ -149,13 +151,13 @@ export function BenchmarkEurostatWidget() {
         </ResponsiveContainer>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Fonte e perimetro del confronto europeo">
         Fonte: Eurostat ESAW (European Statistics on Accidents at Work), dataset hsw_mi01.
         Tasso di incidenza standardizzato per 100.000 occupati, infortuni mortali, tutti i settori
         (NACE Rev. 2, Sezioni A, C-N), sesso totale. La standardizzazione elimina l&apos;effetto della
         diversa struttura demografica tra paesi. Ultimo anno consolidato disponibile: {dati.ultimoAnno}.
         Dati estratti il {longDate(dati.generatedAt)}.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

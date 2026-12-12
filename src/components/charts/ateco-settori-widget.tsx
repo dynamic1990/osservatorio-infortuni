@@ -1,10 +1,12 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState, useRef } from "react";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { compactNumber, exactNumber } from "@/lib/format";
-import { RISK_SCALE } from "@/lib/palette";
+import { ACCENT, RISK_SCALE } from "@/lib/palette";
 import { FiltroModalita, ModalitaState } from "./filtro-modalita";
+import { SelettoreAnno } from "./selettore-anno";
 
 // Scala di rischio unica dell'app (RULES.md Regola 4): interpolazione continua
 // tra il primo e l'ultimo gradino di RISK_SCALE (palette.ts), niente colori locali.
@@ -110,14 +112,26 @@ export function AtecoSettoriWidget() {
   // ---- Vista divisioni (2 cifre): tutte le 86, con ricerca e trend ----
   const serieTot = multidim.atecoDivisioneSerie || {};
 
+  // Sezioni ATECO in cui i contagi Covid-19 hanno alterato la serie 2020-2022.
+  // Non e' solo la sanita': misurando la caduta 2022-2023 dalle sorgenti grezze,
+  // Q perde il 61%, H (trasporto e magazzinaggio) il 32%, O (amministrazione
+  // pubblica) il 29%. Il totale economia perde il 16%. Sono le tre sezioni in
+  // cui i contagi denunciati come infortunio pesavano di piu'.
+  const anniCovid = ["Q", "H", "O"];
+
   // Divisioni filtrate per testo (codice, nome, sezione) e per modalità selezionata
   const divisioniData = useMemo(() => {
     const lista = (annoData.atecoDivisioni || [])
       .filter((d) => d.key !== "ND")
       .map((d) => {
         const f = filtraItem(d);
-        return { ...d, casi: f.casi, lavoro: f.lavoro, itinere: f.itinere };
+        return { ...d, casi: f.casi, lavoro: f.lavoro, itinere: f.itinere, quota: 0 };
       });
+    // Quota sul totale attribuito: denominatore coerente con la lista
+    // mostrata, cosi' le quote delle divisioni sommano a 100 e non a 0.
+    const totDivisioni = lista.reduce((acc, d) => acc + (d.casi || 0), 0) || 1;
+    for (const d of lista) d.quota = ((d.casi || 0) / totDivisioni) * 100;
+
     const query = cerca.trim().toLowerCase();
     if (query) {
       return lista.filter((d) => {
@@ -162,12 +176,20 @@ export function AtecoSettoriWidget() {
       const media = p.durataMedia ? ` (media ${Number(p.durataMedia).toLocaleString("it-IT", { maximumFractionDigits: 1 })} gg/caso)` : "";
       righe.push({ label: "Giornate di inabilità", valore: `${compactNumber(p.giorni)} gg${media}` });
     }
-    righe.push({ label: "Incidenza", valore: `${p.indiceIncidenza} per 1.000 occupati` });
-    if (p.indiceGravita !== undefined) {
-      righe.push({ label: "Giornate perse / 1.000 occupati", valore: `${p.indiceGravita ?? 0} gg` });
+    // Queste voci esistono solo per le macro-sezioni: li' la sorgente porta
+    // occupati, giornate e indici calcolati. Sulle divisioni a due cifre il
+    // dataset si ferma a casi/lavoro/itinere/mortali, e stampare il campo
+    // mancante produceva "undefined per 1.000 occupati".
+    if (p.indiceIncidenza !== undefined && p.indiceIncidenza !== null) {
+      righe.push({ label: "Incidenza", valore: `${p.indiceIncidenza} per 1.000 occupati` });
     }
-    righe.push({ label: "Quota sul totale", valore: `${(p.quota || 0).toFixed(1)}%` });
-    if (p.occupati !== undefined) {
+    if (p.indiceGravita !== undefined && p.indiceGravita !== null) {
+      righe.push({ label: "Giornate perse / 1.000 occupati", valore: `${p.indiceGravita} gg` });
+    }
+    if (p.quota !== undefined && p.quota !== null) {
+      righe.push({ label: "Quota sul totale", valore: `${p.quota.toFixed(1)}%` });
+    }
+    if (p.occupati !== undefined && p.occupati > 0) {
       righe.push({ label: "Occupati di comparto", valore: exactNumber(p.occupati) });
     }
     return righe;
@@ -200,19 +222,16 @@ export function AtecoSettoriWidget() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
-          {multidim.anniDisponibili.map((a) => (
-            <button
-              key={a}
-              onClick={() => {
-                setAnno(a);
-                setAperto(null);
-                setTrendDiv(null);
-              }}
-              className={`btn-pill ${anno === a ? "active" : ""}`}
-            >
-              {a}
-            </button>
-          ))}
+          <SelettoreAnno
+            anni={multidim.anniDisponibili}
+            valore={anno}
+            onChange={(a) => {
+              setAnno(a);
+              setAperto(null);
+              setTrendDiv(null);
+            }}
+            label="Anno"
+          />
         </div>
 
         <FiltroModalita
@@ -235,7 +254,7 @@ export function AtecoSettoriWidget() {
           flexWrap: "wrap",
         }}
       >
-        <div style={{ display: "flex", gap: "var(--space-2)", fontSize: "0.8rem" }}>
+        <div style={{ display: "flex", gap: "var(--space-2)", fontSize: "0.875rem" }}>
           <button
             type="button"
             onClick={() => setVista("macro")}
@@ -268,10 +287,10 @@ export function AtecoSettoriWidget() {
                 borderRadius: "var(--radius-md)",
                 background: "var(--color-surface)",
                 color: "var(--color-text)",
-                fontSize: "0.82rem",
+                fontSize: "0.875rem",
               }}
             />
-            <span style={{ position: "absolute", left: 9, top: 5, fontSize: "0.8rem", color: "var(--color-text-soft)" }} aria-hidden="true">
+            <span style={{ position: "absolute", left: 9, top: 5, fontSize: "0.875rem", color: "var(--color-text-soft)" }} aria-hidden="true">
               🔍
             </span>
           </div>
@@ -279,13 +298,13 @@ export function AtecoSettoriWidget() {
       </div>
 
       {/* Intestazione lista - adatta al tipo di vista */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "var(--space-2)", fontSize: "0.88rem", fontWeight: 700 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "var(--space-2)", fontSize: "0.9375rem", fontWeight: 600 }}>
         <span>
           {vista === "macro"
             ? "Tasso di Incidenza per Settore ATECO (Infortuni ogni 1.000 occupati)"
             : "Dettaglio per Divisione ATECO (2 cifre)"}
         </span>
-        <span style={{ fontSize: "0.78rem", color: "var(--color-text-soft)", fontWeight: 400 }}>
+        <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", fontWeight: 400 }}>
           {vista === "macro"
             ? "Ordinati per incidenza, tocca un settore per il dettaglio"
             : `${divisioniOrdinate.length} divisioni · tocca una divisione per il dettaglio e il trend`}
@@ -302,18 +321,32 @@ export function AtecoSettoriWidget() {
             <div
               key={item.key}
               style={{
-                background: "var(--color-surface)",
-                borderRadius: "var(--radius-md)",
+                background: "var(--color-raised)",
+                borderRadius: "var(--radius-sm)",
                 border: "1px solid var(--color-divider)",
-                borderLeft: `4px solid ${riskColor(t)}`,
                 overflow: "hidden",
+                position: "relative",
               }}
             >
+              {/* Barra proporzionale: l'incidenza si vede prima di leggerla */}
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: `${Math.min(100, t * 100)}%`,
+                  background: "var(--color-accent-soft)",
+                  pointerEvents: "none",
+                }}
+              />
               <button
                 type="button"
                 onClick={() => toggle(item.key)}
                 aria-expanded={isOpen}
                 style={{
+                  position: "relative",
                   display: "flex",
                   alignItems: "center",
                   gap: "var(--space-3)",
@@ -327,7 +360,7 @@ export function AtecoSettoriWidget() {
                   color: "var(--color-text)",
                 }}
               >
-                <span style={{ minWidth: 22, fontSize: "0.72rem", fontWeight: 650, color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>
+                <span style={{ minWidth: 22, fontSize: "0.8125rem", fontWeight: 600, color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>
                   {idx + 1}
                 </span>
                 <span
@@ -340,21 +373,21 @@ export function AtecoSettoriWidget() {
                     borderRadius: "var(--radius-md)",
                     background: riskColor(t),
                     color: "var(--color-raised)",
-                    fontWeight: 750,
-                    fontSize: "0.85rem",
+                    fontWeight: 600,
+                    fontSize: "0.9375rem",
                   }}
                 >
                   {item.key}
                 </span>
-                <span style={{ flex: 1, fontWeight: 650, fontSize: "0.8rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <span style={{ flex: 1, fontWeight: 600, fontSize: "0.875rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {item.nome}
                 </span>
-                <span style={{ fontWeight: 750, fontVariantNumeric: "tabular-nums", fontSize: "0.88rem", whiteSpace: "nowrap" }}>
+                <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: "0.9375rem", whiteSpace: "nowrap" }}>
                   {item.indiceIncidenza}‰
                 </span>
                 <span
                   style={{
-                    fontSize: "0.7rem",
+                    fontSize: "0.75rem",
                     color: "var(--color-text-soft)",
                     transform: isOpen ? "rotate(180deg)" : "none",
                     transition: "transform 0.15s ease",
@@ -374,7 +407,7 @@ export function AtecoSettoriWidget() {
                     background: "var(--color-raised)",
                   }}
                 >
-                  <div style={{ fontSize: "0.82rem", fontWeight: 700, marginBottom: "var(--space-2)" }}>
+                  <div style={{ fontSize: "0.875rem", fontWeight: 600, marginBottom: "var(--space-2)" }}>
                     <span style={{ color: "var(--color-accent)" }}>{item.key}</span> · {item.nome}
                   </div>
                   <div
@@ -385,11 +418,11 @@ export function AtecoSettoriWidget() {
                     }}
                   >
                     {righeDettaglio(item).map((r) => (
-                      <div key={r.label} style={{ fontSize: "0.82rem" }}>
-                        <div style={{ fontSize: "0.7rem", color: "var(--color-text-soft)", textTransform: "uppercase", letterSpacing: "0.03em" }}>
+                      <div key={r.label} style={{ fontSize: "0.875rem" }}>
+                        <div style={{ fontSize: "0.75rem", color: "var(--color-text-soft)", textTransform: "uppercase", letterSpacing: "0.03em" }}>
                           {r.label}
                         </div>
-                        <div style={{ fontWeight: 650, fontVariantNumeric: "tabular-nums" }}>{r.valore}</div>
+                        <div style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{r.valore}</div>
                       </div>
                     ))}
                   </div>
@@ -403,33 +436,57 @@ export function AtecoSettoriWidget() {
         /* Lista divisioni ATECO (2 cifre) */
         <div style={{ display: "grid", gap: "var(--space-2)" }}>
           {divisioniOrdinate.length === 0 && (
-            <div style={{ padding: "var(--space-4)", color: "var(--color-text-soft)", fontSize: "0.85rem" }}>
+            <div style={{ padding: "var(--space-4)", color: "var(--color-text-soft)", fontSize: "0.9375rem" }}>
               Nessuna divisione corrisponde alla ricerca.
             </div>
           )}
           {divisioniOrdinate.map((item, idx) => {
             const chiave = (item.key || "") as string;
             const isOpen = aperto === chiave;
-            const t = Math.min(1, (item.casi || 0) / (divisioniOrdinate[0]?.casi || 1));
-            const totSerie = serieTot[chiave] || {};
+            // `item.key` e' gia' la chiave piena della serie ("Q 86"), la
+            // stessa usata in atecoDivisioneSerie. Qualunque prefisso
+            // ricostruito a mano produce una chiave inesistente.
+            const chiaveSerie = chiave;
+            // Il massimo della lista e' gia' il primo elemento (ordinamento
+            // per casi decrescenti), quindi una sola divisione basta: la barra
+            // era normalizzata due volte e risultava larga pochi millesimi di
+            // punto su ogni riga.
+            const maxValore = divisioniOrdinate[0]?.casi || 1;
+            const t = Math.min(1, (item.casi || 0) / maxValore);
+            const totSerie = serieTot[chiaveSerie] || {};
             const trendPunti = (multidim.anniDisponibili || []).map((a) => totSerie[a] || 0);
             const maxTrend = Math.max(...trendPunti, 1);
             return (
               <div
                 key={chiave}
                 style={{
-                  background: "var(--color-surface)",
-                  borderRadius: "var(--radius-md)",
+                  background: "var(--color-raised)",
+                  borderRadius: "var(--radius-sm)",
                   border: "1px solid var(--color-divider)",
-                  borderLeft: `4px solid ${riskColor(t)}`,
                   overflow: "hidden",
+                  position: "relative",
                 }}
               >
+                {/* Barra proporzionale sotto la riga: il valore si vede prima
+                    di leggerlo, e resta confrontabile tra settori. */}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: 0,
+                    bottom: 0,
+                    width: `${Math.min(100, t * 100)}%`,
+                    background: "var(--color-accent-soft)",
+                    pointerEvents: "none",
+                  }}
+                />
                 <button
                   type="button"
                   onClick={() => toggle(chiave)}
                   aria-expanded={isOpen}
                   style={{
+                    position: "relative",
                     display: "flex",
                     alignItems: "center",
                     gap: "var(--space-3)",
@@ -443,7 +500,7 @@ export function AtecoSettoriWidget() {
                     color: "var(--color-text)",
                   }}
                 >
-                  <span style={{ minWidth: 22, fontSize: "0.72rem", fontWeight: 650, color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>
+                  <span style={{ minWidth: 22, fontSize: "0.8125rem", fontWeight: 600, color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>
                     {idx + 1}
                   </span>
                   <span
@@ -453,23 +510,23 @@ export function AtecoSettoriWidget() {
                       borderRadius: "var(--radius-md)",
                       background: riskColor(t),
                       color: "var(--color-raised)",
-                      fontWeight: 750,
-                      fontSize: "0.8rem",
+                      fontWeight: 600,
+                      fontSize: "0.875rem",
                       whiteSpace: "nowrap",
                     }}
                   >
                     {chiave}
                   </span>
-                  <span style={{ flex: 1, fontWeight: 600, fontSize: "0.78rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  <span style={{ flex: 1, fontWeight: 600, fontSize: "0.875rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {item.nome}
-                    <span style={{ color: "var(--color-text-soft)", fontSize: "0.68rem" }}> · {item.sezioneNome}</span>
+                    <span style={{ color: "var(--color-text-soft)", fontSize: "0.8125rem" }}> · {item.sezioneNome}</span>
                   </span>
-                  <span style={{ fontWeight: 750, fontVariantNumeric: "tabular-nums", fontSize: "0.85rem", whiteSpace: "nowrap" }}>
+                  <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: "0.9375rem", whiteSpace: "nowrap" }}>
                     {exactNumber(item.casi)}
                   </span>
                   <span
                     style={{
-                      fontSize: "0.7rem",
+                      fontSize: "0.75rem",
                       color: "var(--color-text-soft)",
                       transform: isOpen ? "rotate(180deg)" : "none",
                       transition: "transform 0.15s ease",
@@ -489,7 +546,7 @@ export function AtecoSettoriWidget() {
                       background: "var(--color-raised)",
                     }}
                   >
-                    <div style={{ fontSize: "0.82rem", fontWeight: 700, marginBottom: "var(--space-2)" }}>
+                    <div style={{ fontSize: "0.875rem", fontWeight: 600, marginBottom: "var(--space-2)" }}>
                       <span style={{ color: "var(--color-accent)" }}>{chiave}</span> · {item.nome}
                     </div>
                     <div
@@ -500,11 +557,11 @@ export function AtecoSettoriWidget() {
                       }}
                     >
                       {righeDettaglio(item).map((r) => (
-                        <div key={r.label} style={{ fontSize: "0.82rem" }}>
-                          <div style={{ fontSize: "0.7rem", color: "var(--color-text-soft)", textTransform: "uppercase", letterSpacing: "0.03em" }}>
+                        <div key={r.label} style={{ fontSize: "0.875rem" }}>
+                          <div style={{ fontSize: "0.75rem", color: "var(--color-text-soft)", textTransform: "uppercase", letterSpacing: "0.03em" }}>
                             {r.label}
                           </div>
-                          <div style={{ fontWeight: 650, fontVariantNumeric: "tabular-nums" }}>{r.valore}</div>
+                          <div style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{r.valore}</div>
                         </div>
                       ))}
                     </div>
@@ -514,14 +571,36 @@ export function AtecoSettoriWidget() {
                       if (!conDati) return null;
                       return (
                         <div style={{ marginTop: "var(--space-3)" }}>
-                          <div style={{ fontSize: "0.78rem", fontWeight: 700, marginBottom: "var(--space-1)" }}>
+                          <div style={{ fontSize: "0.875rem", fontWeight: 600, marginBottom: "var(--space-1)" }}>
                             Andamento {chiave} ({multidim.anniDisponibili?.[0]} – {multidim.anniDisponibili?.[multidim.anniDisponibili.length - 1]})
                           </div>
+                          {/* 2020-2022 contengono i contagi Covid denunciati come
+                              infortunio: senza dirlo, il crollo del 2023 si legge
+                              come un crollo degli infortuni veri. Vale soprattutto
+                              per sanita' (Q) e assistenza sociale. */}
+                          {anniCovid.includes(chiave.split(" ")[0]) && (
+                            <div
+                              style={{
+                                fontSize: "0.8125rem",
+                                color: "var(--color-text-soft)",
+                                borderLeft: "2px solid var(--color-accent)",
+                                paddingLeft: "var(--space-2)",
+                                marginBottom: "var(--space-2)",
+                                lineHeight: 1.5,
+                              }}
+                            >
+                              Il calo dal 2022 al 2023 è in gran parte l&apos;uscita dei contagi Covid-19
+                              dal perimetro delle denunce: nel 2022 INAIL ne ha registrati 315.055 in
+                              tutta l&apos;economia, il 63,3% nel settore sanità e assistenza sociale.
+                              Gli anni 2020-2022 non sono confrontabili con il 2023-2025 su questa
+                              serie.
+                            </div>
+                          )}
                           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "var(--space-2)" }}>
                             {multidim.anniDisponibili?.map((a) => (
-                              <div key={a} style={{ fontSize: "0.82rem" }}>
-                                <div style={{ fontSize: "0.66rem", color: "var(--color-text-soft)" }}>{a}</div>
-                                <div style={{ fontWeight: 650, fontVariantNumeric: "tabular-nums" }}>{exactNumber(totSerie[a] || 0)}</div>
+                              <div key={a} style={{ fontSize: "0.875rem" }}>
+                                <div style={{ fontSize: "0.8125rem", color: "var(--color-text-soft)" }}>{a}</div>
+                                <div style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{exactNumber(totSerie[a] || 0)}</div>
                               </div>
                             ))}
                           </div>
@@ -537,12 +616,12 @@ export function AtecoSettoriWidget() {
                               const x = i * (100 / Math.max(1, trendPunti.length - 1));
                               const y = v === 0 ? 28 : 28 - (v / maxTrend) * 26;
                               return (
-                                <circle key={i} cx={x} cy={y} r="1.6" fill="#f36458" />
+                                <circle key={i} cx={x} cy={y} r="1.6" fill={ACCENT} />
                               );
                             })}
                             <polyline
                               fill="none"
-                              stroke="#f36458"
+                              stroke={ACCENT}
                               strokeWidth="1.4"
                               strokeLinejoin="round"
                               strokeLinecap="round"
@@ -564,9 +643,9 @@ export function AtecoSettoriWidget() {
         </div>
       )}
 
-      <p className="source-note">
+      <NotaGrafico titolo="Come si calcola l'incidenza per comparto">
         Classificazione ATECO 2007: l&apos;incidenza settoriale è calcolata rapportando gli infortuni INAIL per macro-sezione (A–U) agli occupati 15-64 rilevati da ISTAT/Eurostat (Rilevazione sulle forze di lavoro, lfst_r_lfe2emp). Per il solo 2025 il dato di settore è una proiezione, ottenuta applicando ai valori 2024 la crescita degli occupati totali: per quell&apos;anno l&apos;incidenza va letta come stima. Il dettaglio per divisione (2 cifre) usa la decodifica ufficiale INAIL e mostra il trend 2020 – {multidim.anniDisponibili?.[multidim.anniDisponibili.length - 1]} per ciascuna divisione. Il filtro modalità consente di separare gli infortuni in occasione di lavoro da quelli in itinere per ciascun comparto. Casi non attribuiti a specifico settore (ND): {exactNumber(casiND)} ({percND}% del totale {modalita.lavoro && modalita.itinere ? "complessivo" : "della modalità selezionata"}).
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

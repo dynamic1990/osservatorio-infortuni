@@ -1,10 +1,12 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useCallback, useMemo, useState } from "react";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { exactNumber, compactNumber } from "@/lib/format";
 import { PALETTE } from "@/lib/palette";
 import { FiltroModalita, ModalitaState } from "./filtro-modalita";
+import { SelettoreAnno } from "./selettore-anno";
 
 // Macro-aree ISTAT (ripartizioni geografiche ufficiali).
 // Codici regione come da dataset multidimensionale INAIL.
@@ -98,11 +100,7 @@ export function MacroAreaWidget() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
-          {multidim.anniDisponibili.map((a) => (
-            <button key={a} onClick={() => setAnno(a)} className={`btn-pill ${anno === a ? "active" : ""}`}>
-              {a}
-            </button>
-          ))}
+          <SelettoreAnno anni={multidim.anniDisponibili} valore={anno} onChange={setAnno} label="Anno" />
         </div>
         <FiltroModalita value={modalita} onChange={setModalita} size="sm" />
       </div>
@@ -130,19 +128,19 @@ export function MacroAreaWidget() {
                 gap: "var(--space-2)",
               }}
             >
-              <div style={{ fontSize: "0.88rem", fontWeight: 750 }}>{r.area}</div>
+              <div style={{ fontSize: "0.9375rem", fontWeight: 600 }}>{r.area}</div>
               <div>
-                <div style={{ fontSize: "1.7rem", fontWeight: 800, fontVariantNumeric: "tabular-nums", lineHeight: 1.1 }}>
+                <div style={{ fontSize: "1.7rem", fontWeight: 600, fontVariantNumeric: "tabular-nums", lineHeight: 1.1 }}>
                   {r.indice.toLocaleString("it-IT", { maximumFractionDigits: 2 })}
-                  <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--color-text-soft)" }}>‰</span>
+                  <span style={{ fontSize: "0.9375rem", fontWeight: 600, color: "var(--color-text-soft)" }}>‰</span>
                 </div>
-                <div style={{ fontSize: "0.74rem", color: "var(--color-text-soft)" }}>incidenza per 1.000 occupati</div>
+                <div style={{ fontSize: "0.8125rem", color: "var(--color-text-soft)" }}>incidenza per 1.000 occupati</div>
               </div>
               {r.delta !== undefined && r.deltaPerc !== undefined ? (
                 <div
                   style={{
-                    fontSize: "0.8rem",
-                    fontWeight: 700,
+                    fontSize: "0.875rem",
+                    fontWeight: 600,
                     color: peggiora ? "var(--color-accent)" : "var(--color-success)",
                   }}
                 >
@@ -151,9 +149,9 @@ export function MacroAreaWidget() {
                   {r.deltaPerc.toLocaleString("it-IT", { maximumFractionDigits: 1 })}%)
                 </div>
               ) : (
-                <div style={{ fontSize: "0.74rem", color: "var(--color-text-muted)" }}>Serie disponibile dal 2020</div>
+                <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>Serie disponibile dal 2020</div>
               )}
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.76rem", color: "var(--color-text-soft)", borderTop: "1px dashed var(--color-divider)", paddingTop: "var(--space-2)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.875rem", color: "var(--color-text-soft)", borderTop: "1px dashed var(--color-divider)", paddingTop: "var(--space-2)" }}>
                 <span>
                   <strong style={{ color: "var(--color-text)" }}>{exactNumber(r.casi)}</strong> casi
                 </span>
@@ -180,9 +178,9 @@ export function MacroAreaWidget() {
         })}
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Le macro-aree ISTAT e il calcolo del tasso">
         Macro-aree secondo la ripartizione geografica ISTAT. <strong>Tasso di incidenza</strong> = (Infortuni / Occupati residenti) &times; 1.000, con denominatore ISTAT/Eurostat (<code>lfst_r_lfe2emp</code>). Il delta confronta l&apos;anno selezionato con il precedente: aumento in rosso, calo in verde. La disaggregazione per modalità (lavoro/itinere) usa lo stesso denominatore occupazionale totale, come per i settori ATECO.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

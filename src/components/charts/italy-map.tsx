@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import italy from "@svg-maps/italy";
 import { regioneName } from "@/lib/labels";
 import { MAP_ID_REGIONE } from "@/lib/regioni-map";
-import { MAP_SCALE } from "@/lib/palette";
+import { MAP_EMPTY, MAP_SCALE } from "@/lib/palette";
 import { compactNumber } from "@/lib/format";
 
 interface ItalyMapProps {
@@ -25,9 +25,9 @@ export function ItalyMap({ regions, onSelect, selected, title }: ItalyMapProps) 
   }, [regions]);
 
   const colorFor = (code?: string): string => {
-    if (!code) return "#e0e0e0";
+    if (!code) return MAP_EMPTY;
     const v = code ? regions[code] : undefined;
-    if (v === undefined) return "#e0e0e0";
+    if (v === undefined) return MAP_EMPTY;
     const idx = Math.round((v / max) * (MAP_SCALE.length - 1));
     return MAP_SCALE[idx];
   };
@@ -37,7 +37,7 @@ export function ItalyMap({ regions, onSelect, selected, title }: ItalyMapProps) 
 
   return (
     <div>
-      {title && <h3 style={{ fontSize: "1rem", margin: "0 0 var(--space-2)" }}>{title}</h3>}
+      {title && <h3 style={{ fontSize: "1.0625rem", margin: "0 0 var(--space-2)" }}>{title}</h3>}
       <svg
         viewBox={italy.viewBox}
         role="img"
@@ -67,7 +67,7 @@ export function ItalyMap({ regions, onSelect, selected, title }: ItalyMapProps) 
           );
         })}
       </svg>
-      <div style={{ fontSize: "0.82rem", color: "var(--color-text-soft)", textAlign: "center", marginTop: "var(--space-2)" }}>
+      <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", textAlign: "center", marginTop: "var(--space-2)" }}>
         {hoverCode ? (
           <>
             <strong>{regioneName(hoverCode)}</strong>

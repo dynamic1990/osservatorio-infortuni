@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
 import {
   ResponsiveContainer,
@@ -19,8 +20,9 @@ import {
   type AnnoSettimana,
 } from "@/lib/inail-settimana";
 import { exactNumber, percent } from "@/lib/format";
-import { ACCENT, LINK } from "@/lib/palette";
+import { ACCENT, GRID, LINK } from "@/lib/palette";
 import { FiltroModalita, type ModalitaState } from "./filtro-modalita";
+import { SelettoreAnno } from "./selettore-anno";
 
 type Tipo = "casi" | "mortali";
 type Scala = "assoluto" | "media";
@@ -54,15 +56,7 @@ export function SettimanaWidget() {
     [anni, selezionati]
   );
 
-  const toggleAnno = (anno: number) => {
-    setSelezionati((prev) =>
-      prev.includes(anno)
-        ? prev.length > 1
-          ? prev.filter((a) => a !== anno)
-          : prev
-        : [...prev, anno].sort((a, b) => a - b)
-    );
-  };
+;
 
   // Riga per giorno, una colonna per anno selezionato.
   const data = useMemo(() => {
@@ -121,10 +115,10 @@ export function SettimanaWidget() {
         }}
       >
         <div>
-          <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+          <div className="chart-title">
             Denunce per giorno della settimana
           </div>
-          <div style={{ fontSize: "0.8rem", color: "var(--color-text-soft)" }}>
+          <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
             Open data INAIL, livello record, 20 regioni · {dati.periodo.da}–{dati.periodo.a}
           </div>
         </div>
@@ -159,30 +153,21 @@ export function SettimanaWidget() {
         </div>
       </div>
 
-      {/* Selettore anni multiplo */}
-      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-1)", flexWrap: "wrap" }}>
-        <span style={{ fontSize: "0.78rem", color: "var(--color-text-soft)", marginRight: 4 }}>
-          Anni:
-        </span>
-        {anni.map((a) => {
-          const attivo = selezionati.includes(a.anno);
-          return (
-            <button
-              key={a.anno}
-              type="button"
-              onClick={() => toggleAnno(a.anno)}
-              className={`btn-pill ${attivo ? "active" : ""}`}
-              aria-pressed={attivo}
-              style={
-                attivo
-                  ? { background: coloreAnno(anni.indexOf(a), anni.length), borderColor: coloreAnno(anni.indexOf(a), anni.length) }
-                  : { borderColor: coloreAnno(anni.indexOf(a), anni.length), color: coloreAnno(anni.indexOf(a), anni.length) }
-              }
-            >
-              {a.anno}
-            </button>
-          );
-        })}
+      {/* Selettore anni multiplo. Il colore resta legenda della serie, qui
+          come pallino accanto all'anno: senza, nel grafico ci sarebbero sei
+          linee e nessun modo di sapere quale anno sia quale. */}
+      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
+        <SelettoreAnno
+          multiplo
+          anni={anni.map((a) => String(a.anno))}
+          valori={selezionati.map(String)}
+          onChangeMulti={(nuovi) => setSelezionati(nuovi.map(Number))}
+          colore={(a) => {
+            const i = anni.findIndex((x) => String(x.anno) === a);
+            return coloreAnno(i, anni.length);
+          }}
+          label="Anni"
+        />
       </div>
 
       {/* Riga di sintesi: anno di riferimento vs anno precedente */}
@@ -199,7 +184,7 @@ export function SettimanaWidget() {
           }}
         >
           <div>
-            <div style={{ fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+            <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
               {TIPO_LABEL[tipo]} · {rif.anno}
             </div>
             <div className="metric-value" style={{ fontSize: "1.9rem", color: ACCENT }}>
@@ -207,10 +192,10 @@ export function SettimanaWidget() {
             </div>
           </div>
           <div>
-            <div style={{ fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+            <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
               Δ vs {rif.anno - 1}
             </div>
-            <div style={{ fontSize: "1.15rem", fontWeight: 700 }}>
+            <div style={{ fontSize: "1.15rem", fontWeight: 600 }}>
               {delta === null ? (
                 <span style={{ color: "var(--color-text-soft)" }}>serie non disponibile</span>
               ) : (
@@ -218,7 +203,7 @@ export function SettimanaWidget() {
                   {delta > 0 ? "+" : ""}
                   {exactNumber(delta)}
                   {deltaPerc !== null ? (
-                    <span style={{ fontWeight: 550, fontSize: "0.9rem" }}>
+                    <span style={{ fontWeight: 500, fontSize: "0.9375rem" }}>
                       {" "}
                       ({delta > 0 ? "+" : ""}
                       {percent(deltaPerc, 1)})
@@ -229,13 +214,13 @@ export function SettimanaWidget() {
             </div>
           </div>
           <div style={{ flex: 1, minWidth: 220 }}>
-            <div style={{ fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+            <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
               Quota sabato + domenica
             </div>
-            <div style={{ fontSize: "1.15rem", fontWeight: 700, color: LINK }}>
+            <div style={{ fontSize: "1.15rem", fontWeight: 600, color: LINK }}>
               {percent(weekendShare(rif), 1)}
               {prec ? (
-                <span style={{ fontWeight: 550, fontSize: "0.88rem", color: "var(--color-text-soft)" }}>
+                <span style={{ fontWeight: 500, fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>
                   {" "}
                   (era {percent(weekendShare(prec), 1)} nel {prec.anno})
                 </span>
@@ -249,10 +234,10 @@ export function SettimanaWidget() {
       <div style={{ width: "100%", height: 340 }}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 8, right: 8, bottom: 16, left: 8 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
-            <XAxis dataKey="giorno" tick={{ fontSize: 11 }} />
+            <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
+            <XAxis dataKey="giorno" tick={{ fontSize: 12 }} />
             <YAxis
-              tick={{ fontSize: 11 }}
+              tick={{ fontSize: 12 }}
               width={54}
               tickFormatter={(v) => fmtAsse(Number(v))}
             />
@@ -300,7 +285,7 @@ export function SettimanaWidget() {
                                   anni.findIndex((a) => a.anno === annoSerie),
                                   anni.length
                                 ),
-                                borderRadius: 2,
+                                borderRadius: "var(--radius-sm)",
                                 flexShrink: 0,
                               }}
                             />
@@ -316,7 +301,7 @@ export function SettimanaWidget() {
                               <span
                                 style={{
                                   color: "var(--color-text-muted)",
-                                  fontWeight: 550,
+                                  fontWeight: 500,
                                 }}
                               >
                                 {" "}
@@ -334,7 +319,7 @@ export function SettimanaWidget() {
             <Legend
               verticalAlign="bottom"
               align="center"
-              wrapperStyle={{ paddingTop: 12, fontSize: "0.8rem" }}
+              wrapperStyle={{ paddingTop: 12, fontSize: "0.875rem" }}
             />
             {anniSel.map((a) => {
               const idx = anni.findIndex((x) => x.anno === a.anno);
@@ -354,11 +339,11 @@ export function SettimanaWidget() {
 
       {/* Equivalente tabellare (RULES.md Regola 6) */}
       <div style={{ overflowX: "auto" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.82rem" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.875rem" }}>
           <caption
             style={{
               textAlign: "left",
-              fontSize: "0.78rem",
+              fontSize: "0.875rem",
               color: "var(--color-text-soft)",
               marginBottom: "var(--space-2)",
             }}
@@ -390,7 +375,7 @@ export function SettimanaWidget() {
               const voce = serieRif.find((g) => g.giorno === giorno);
               return (
                 <tr key={giorno} style={{ borderBottom: "1px solid var(--color-divider)" }}>
-                  <th scope="row" style={{ textAlign: "left", fontWeight: 700 }}>
+                  <th scope="row" style={{ textAlign: "left", fontWeight: 600 }}>
                     {giorno}
                   </th>
                   {anniSel.map((a) => {
@@ -404,9 +389,9 @@ export function SettimanaWidget() {
                         {quota !== null ? (
                           <div
                             style={{
-                              fontSize: "0.72rem",
+                              fontSize: "0.8125rem",
                               color: "var(--color-text-soft)",
-                              fontWeight: 550,
+                              fontWeight: 500,
                             }}
                           >
                             {percent(quota, 1)}
@@ -431,7 +416,7 @@ export function SettimanaWidget() {
         </table>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Fonte e limite del dato settimanale">
         Fonte: open data INAIL, dataset semestrali per regione con dettaglio record
         (<em>DataAccadimento</em>), 20 regioni, {exactNumber(dati.recordUsati)} denunce elaborate.
         Il giorno della settimana è derivato dalla data di accadimento: nessun record scartato per
@@ -444,7 +429,7 @@ export function SettimanaWidget() {
         confronta giorni confrontabili; l&apos;indice in tabella rapporta ogni giorno alla media
         Lun–Ven (1,00 = giorno feriale medio). Non è un tasso di incidenza su occupati: il
         denominatore occupati per singolo giorno non è disponibile nella fonte.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

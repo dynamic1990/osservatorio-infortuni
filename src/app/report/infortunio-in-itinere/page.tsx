@@ -84,14 +84,14 @@ const TOP_REGIONI = [
 
 export default function ReportItinerePage() {
   return (
-    <main className="container" style={{ paddingTop: "var(--space-5)", paddingBottom: "var(--space-10)" }}>
-      <article style={{ maxWidth: "76ch", margin: "0 auto", display: "grid", gap: "var(--space-6)" }}>
-        <header style={{ borderBottom: "1px solid var(--color-divider)", paddingBottom: "var(--space-5)" }}>
+    <main className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
+      <article style={{ display: "grid", gap: "var(--space-6)" }}>
+        <header className="report-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)" }}>
-            <div style={{ maxWidth: "62ch" }}>
+            <div>
               <p className="eyebrow" style={{ margin: 0 }}>REPORT · INFORTUNI IN ITINERE</p>
-              <h1 style={{ fontSize: "clamp(2rem, 7vw, 3.5rem)", lineHeight: 1.06, margin: "var(--space-2) 0 var(--space-3)" }}>Infortunio in itinere: cos&apos;è, quando è riconosciuto, quanti casi in Italia</h1>
-              <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.86rem" }}>
+              <h1>Infortunio in itinere: cos&apos;è e quanti casi ci sono in Italia</h1>
+              <p className="report-meta">
                 <strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-12-10">10 dicembre 2026</time>. Fonte: INAIL, dati consolidati 2021-2025 e dati congiunturali provvisori gennaio-ottobre 2026.
               </p>
             </div>
@@ -117,19 +117,19 @@ export default function ReportItinerePage() {
           </div>
         </header>
 
-        <section aria-labelledby="risposta-diretta" style={{ borderLeft: "4px solid var(--color-accent)", padding: "var(--space-4)", background: "var(--color-accent-soft)" }}>
-          <h2 id="risposta-diretta" style={{ margin: "0 0 var(--space-2)", fontSize: "1.2rem" }}>Cos&apos;è l&apos;infortunio in itinere e quanti casi ci sono?</h2>
+        <section className="answer-box" aria-labelledby="risposta-diretta">
+          <h2 id="risposta-diretta">Cos&apos;è l&apos;infortunio in itinere e quanti casi ci sono?</h2>
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>
             L&apos;<strong>infortunio in itinere</strong> è l&apos;infortunio che accade nel percorso tra casa e luogo di lavoro, o negli spostamenti connessi al lavoro nei limiti previsti dalla legge. È tutelato dall&apos;INAIL come infortunio sul lavoro. Nel <strong>2025</strong> le denunce in itinere sono state <strong>106.581</strong>, il 17,7% del totale: in costante crescita da anni.
           </p>
-          <p style={{ margin: "var(--space-4) 0 0", fontSize: "1.05rem", lineHeight: 1.6 }}>
+          <p style={{ margin: "var(--space-4) 0 0" }}>
             Nei <strong>primi dieci mesi del 2026</strong> le denunce in itinere sono <strong>88.439</strong>, <strong>+5,53%</strong> sullo stesso periodo del 2025, con <strong>272 casi mortali</strong> (+13,8%). È la componente che cresce più delle denunce complessive (+4,33%), e molto di più sugli esiti mortali: l&apos;itinere pesa il 17% delle denunce ma il 29% dei morti.
           </p>
         </section>
 
-        <section aria-labelledby="in-breve" className="card" style={{ background: "var(--color-surface)" }}>
-          <h2 id="in-breve" style={{ margin: "0 0 var(--space-3)" }}>In breve</h2>
-          <ul style={{ margin: 0, paddingLeft: "1.25rem", display: "grid", gap: "var(--space-2)", lineHeight: 1.5 }}>
+        <section className="brief" aria-labelledby="in-breve">
+          <h2 id="in-breve">In breve</h2>
+          <ul>
             <li>106.581 denunce in itinere nel 2025 (+2,5% sul 2024)</li>
             <li>17,7% di tutte le denunce di infortunio sono in itinere</li>
             <li>35.686 denunce in più in 4 anni: da 84.895 (2021) a 106.581 (2025), +25,5%</li>
@@ -156,31 +156,31 @@ export default function ReportItinerePage() {
             Le denunce in itinere crescono ogni anno dal 2021: da 84.895 a 106.581 nel 2025, <strong>+25,5% in quattro anni</strong>. La crescita è più marcata nel biennio 2021-2022 (+12,5%), poi prosegue a ritmo più contenuto ma senza inversioni. Nel frattempo la quota sul totale delle denunce è salita dal 15,0% al 17,7%: l&apos;itinere pesa sempre di più sul complesso degli infortuni.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Denunce in itinere per anno, dati INAIL consolidati. Quota = peso sul totale delle denunce di quell&apos;anno.</caption>
+            <table className="report-table">
+              <caption>Denunce in itinere per anno, dati INAIL consolidati. Quota = peso sul totale delle denunce di quell&apos;anno.</caption>
               <thead>
-                <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Anno</th>
-                  <th style={{ padding: "var(--space-2)" }}>Denunce itinere</th>
-                  <th style={{ padding: "var(--space-2)" }}>Δ vs anno prec.</th>
-                  <th style={{ padding: "var(--space-2)" }}>Morti in itinere</th>
-                  <th style={{ padding: "var(--space-2)" }}>Quota</th>
+                <tr>
+                  <th>Anno</th>
+                  <th>Denunce itinere</th>
+                  <th>Δ vs anno prec.</th>
+                  <th>Morti in itinere</th>
+                  <th>Quota</th>
                 </tr>
               </thead>
               <tbody>
                 {SERIE_ITINERE.map((r) => (
-                  <tr key={r.anno} style={{ borderBottom: "1px solid var(--color-divider)" }}>
-                    <td style={{ padding: "var(--space-2)", fontWeight: 700 }}>{r.anno}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.denunce.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.delta ?? "—"}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.morti}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.quota}</td>
+                  <tr key={r.anno}>
+                    <td>{r.anno}</td>
+                    <td>{r.denunce.toLocaleString("it-IT")}</td>
+                    <td>{r.delta ?? "—"}</td>
+                    <td>{r.morti}</td>
+                    <td>{r.quota}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ color: "var(--color-text-muted)", fontSize: "0.86rem", margin: 0 }}>
+          <p style={{ color: "var(--color-text-muted)", fontSize: "0.9375rem", margin: 0 }}>
             Fonte: INAIL, serie storica consolidata. Il dato congiunturale gennaio-ottobre 2026 (88.439 denunce in itinere, +5,53%, e 272 esiti mortali, +13,8%) è aggiornato nel <Link href="/report/infortuni-1-semestre-2026">report sugli infortuni 2026</Link>.
           </p>
         </Section>
@@ -190,23 +190,23 @@ export default function ReportItinerePage() {
             La Lombardia è la regione con il maggior numero di denunce in itinere: 21.402 nel 2025, circa un quinto del totale nazionale. Seguono Emilia-Romagna, Veneto e Lazio, tutte sopra le 11.000. La classifica riflette in parte la dimensione occupazionale dei territori; per confronti corretti tra regioni di diversa dimensione serve il tasso di incidenza (denunce per occupati), disponibile nella sezione <Link href="/">infortuni</Link>.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Top 10 regioni per denunce in itinere nel 2025, dati INAIL consolidati. Le prime cinque regioni coprono il 62% del totale nazionale.</caption>
+            <table className="report-table">
+              <caption>Top 10 regioni per denunce in itinere nel 2025, dati INAIL consolidati. Le prime cinque regioni coprono il 62% del totale nazionale.</caption>
               <thead>
-                <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>#</th>
-                  <th style={{ padding: "var(--space-2)" }}>Regione</th>
-                  <th style={{ padding: "var(--space-2)" }}>Denunce itinere</th>
-                  <th style={{ padding: "var(--space-2)" }}>Morti in itinere</th>
+                <tr>
+                  <th>#</th>
+                  <th>Regione</th>
+                  <th>Denunce itinere</th>
+                  <th>Morti in itinere</th>
                 </tr>
               </thead>
               <tbody>
                 {TOP_REGIONI.map((r, i) => (
-                  <tr key={r.regione} style={{ borderBottom: "1px solid var(--color-divider)" }}>
-                    <td style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>{i + 1}</td>
-                    <td style={{ padding: "var(--space-2)", fontWeight: 700 }}>{r.regione}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.denunce.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.morti}</td>
+                  <tr key={r.regione}>
+                    <td>{i + 1}</td>
+                    <td>{r.regione}</td>
+                    <td>{r.denunce.toLocaleString("it-IT")}</td>
+                    <td>{r.morti}</td>
                   </tr>
                 ))}
               </tbody>

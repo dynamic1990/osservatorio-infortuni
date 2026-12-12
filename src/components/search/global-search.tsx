@@ -2,19 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowDown,
-  ArrowUp,
-  BarChart3,
-  BookOpen,
-  CornerDownLeft,
-  Home,
-  Landmark,
-  Newspaper,
-  Search,
-  X,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { IconArrowDown, IconArrowUp, IconChartBar, IconBook, IconCornerDownLeft, IconHome, IconBuildingBank, IconNews, IconSearch, IconX } from "@tabler/icons-react";
+import type { Icon } from "@tabler/icons-react";
 import {
   SEARCH_INDEX,
   fold,
@@ -58,12 +47,12 @@ const ETICHETTE_TIPO: Record<SearchEntryType, string> = {
   fonte: "Fonte",
 };
 
-const ICONE_TIPO: Record<SearchEntryType, LucideIcon> = {
-  pagina: Home,
-  report: Newspaper,
-  grafico: BarChart3,
-  bando: Landmark,
-  fonte: BookOpen,
+const ICONE_TIPO: Record<SearchEntryType, Icon> = {
+  pagina: IconHome,
+  report: IconNews,
+  grafico: IconChartBar,
+  bando: IconBuildingBank,
+  fonte: IconBook,
 };
 
 interface Riga {
@@ -173,9 +162,10 @@ export function GlobalSearch() {
     setSelected(0);
   }, []);
 
-  const apriRicerca = useCallback(() => {
+  const apriRicerca = useCallback((iniziale?: string) => {
     setAperta(true);
     setSelected(0);
+    if (iniziale) setQuery(iniziale);
   }, []);
 
   // Apertura: Ctrl+K / Cmd+K ovunque + evento dal bottone della nav
@@ -194,10 +184,10 @@ export function GlobalSearch() {
       }
       const target = e.target as HTMLElement | null;
       if (target && target.tagName === "INPUT" && target !== inputRef.current) return;
-      if (e.key === "ArrowDown") {
+      if (e.key === "IconArrowDown") {
         e.preventDefault();
         setSelected((s) => Math.min(s + 1, Math.max(righe.length - 1, 0)));
-      } else if (e.key === "ArrowUp") {
+      } else if (e.key === "IconArrowUp") {
         e.preventDefault();
         setSelected((s) => Math.max(s - 1, 0));
       } else if (e.key === "Enter") {
@@ -205,7 +195,13 @@ export function GlobalSearch() {
         activeRef.current?.click();
       }
     };
-    const onApri = () => apriRicerca();
+    // La hero puo' aprire la ricerca gia' compilata: il testo viaggia nel
+    // detail dell'evento, cosi' chi scrive nella barra in pagina non deve
+    // riscriverlo nella palette.
+    const onApri = (e: Event) => {
+      const testo = (e as CustomEvent<{ query?: string }>).detail?.query;
+      apriRicerca(testo);
+    };
     window.addEventListener("keydown", onKey);
     window.addEventListener(APRI_RICERCA, onApri);
     return () => {
@@ -267,7 +263,7 @@ export function GlobalSearch() {
             padding: "10px var(--space-4)",
           }}
         >
-          <Search aria-hidden="true" size={18} style={{ color: "var(--color-text-muted)", flexShrink: 0 }} />
+          <IconSearch strokeWidth={1.6} aria-hidden="true" size={18} style={{ color: "var(--color-text-muted)", flexShrink: 0 }} />
           <input
             ref={inputRef}
             type="search"
@@ -299,7 +295,7 @@ export function GlobalSearch() {
                 padding: 4,
               }}
             >
-              <X aria-hidden="true" size={16} />
+              <IconX strokeWidth={1.6} aria-hidden="true" size={16} />
             </button>
           )}
         </div>
@@ -311,7 +307,7 @@ export function GlobalSearch() {
               <p style={{ margin: "0 0 4px", fontWeight: 600, color: "var(--color-text)" }}>
                 Nessun risultato trovato
               </p>
-              <p style={{ margin: 0, fontSize: "0.85rem" }}>
+              <p style={{ margin: 0, fontSize: "0.9375rem" }}>
                 Prova con un&apos;altra parola chiave: ad esempio &quot;vigilanza&quot;, &quot;malattie&quot;,
                 &quot;bandi&quot;, &quot;caduta dall&apos;alto&quot;.
               </p>
@@ -333,7 +329,7 @@ export function GlobalSearch() {
 
                 if (riga.news) {
                   const n = riga.news;
-                  const Icona = Newspaper;
+                  const Icona = IconNews;
                   const luogo = [n.regione, n.provincia].filter(Boolean).join(" · ");
                   return (
                     <a
@@ -363,10 +359,10 @@ export function GlobalSearch() {
                         }}
                       />
                       <span style={{ minWidth: 0, display: "grid", gap: 2 }}>
-                        <span style={{ fontWeight: 650, lineHeight: 1.35 }}>
+                        <span style={{ fontWeight: 600, lineHeight: 1.35 }}>
                           <Evidenzia testo={n.titolo} query={query} />
                         </span>
-                        <span style={{ fontSize: "0.78rem", opacity: 0.72 }}>
+                        <span style={{ fontSize: "0.875rem", opacity: 0.72 }}>
                           Cronaca · {categoriaLabel(n.categoria)}{luogo ? ` · ${luogo}` : ""} ·{" "}
                           {n.fonte} · {dataBreve(n.data)}
                         </span>
@@ -403,10 +399,10 @@ export function GlobalSearch() {
                       }}
                     />
                     <span style={{ minWidth: 0, display: "grid", gap: 2 }}>
-                      <span style={{ fontWeight: 650, lineHeight: 1.35 }}>
+                      <span style={{ fontWeight: 600, lineHeight: 1.35 }}>
                         <Evidenzia testo={entry.title} query={query} />
                       </span>
-                      <span style={{ fontSize: "0.78rem", opacity: 0.72 }}>
+                      <span style={{ fontSize: "0.875rem", opacity: 0.72 }}>
                         {ETICHETTE_TIPO[entry.type]} · <Evidenzia testo={metaRiga(entry)} query={query} />
                       </span>
                     </span>
@@ -426,15 +422,15 @@ export function GlobalSearch() {
             alignItems: "center",
             borderTop: "1px solid var(--color-divider)",
             padding: "8px var(--space-4)",
-            fontSize: "0.74rem",
+            fontSize: "0.8125rem",
             color: "var(--color-text-muted)",
           }}
         >
           <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-            <ArrowUp aria-hidden="true" size={12} /> <ArrowDown aria-hidden="true" size={12} /> naviga
+            <IconArrowUp strokeWidth={1.6} aria-hidden="true" size={12} /> <IconArrowDown strokeWidth={1.6} aria-hidden="true" size={12} /> naviga
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-            <CornerDownLeft aria-hidden="true" size={12} /> apri
+            <IconCornerDownLeft strokeWidth={1.6} aria-hidden="true" size={12} /> apri
           </span>
           <span>Esc chiudi</span>
           <span style={{ marginLeft: "auto" }}>Ctrl+K in ogni pagina</span>

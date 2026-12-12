@@ -84,14 +84,14 @@ const DECESSI = [
 
 export default function ReportMalattieProfessionaliPage() {
   return (
-    <main className="container" style={{ paddingTop: "var(--space-5)", paddingBottom: "var(--space-10)" }}>
-      <article style={{ maxWidth: "76ch", margin: "0 auto", display: "grid", gap: "var(--space-6)" }}>
-        <header style={{ borderBottom: "1px solid var(--color-divider)", paddingBottom: "var(--space-5)" }}>
+    <main className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
+      <article style={{ display: "grid", gap: "var(--space-6)" }}>
+        <header className="report-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)" }}>
-            <div style={{ maxWidth: "62ch" }}>
+            <div>
               <p className="eyebrow" style={{ margin: 0 }}>REPORT · MALATTIE PROFESSIONALI</p>
-              <h1 style={{ fontSize: "clamp(2rem, 7vw, 3.5rem)", lineHeight: 1.06, margin: "var(--space-2) 0 var(--space-3)" }}>Malattie professionali più denunciate in Italia</h1>
-              <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.86rem" }}>
+              <h1>Malattie professionali più denunciate in Italia</h1>
+              <p className="report-meta">
                 <strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-12-10">10 dicembre 2026</time>. Fonte: INAIL, dati consolidati 2021-2025 e dati congiunturali provvisori gennaio-ottobre 2026.
               </p>
             </div>
@@ -117,19 +117,19 @@ export default function ReportMalattieProfessionaliPage() {
           </div>
         </header>
 
-        <section aria-labelledby="risposta-diretta" style={{ borderLeft: "4px solid var(--color-accent)", padding: "var(--space-4)", background: "var(--color-accent-soft)" }}>
-          <h2 id="risposta-diretta" style={{ margin: "0 0 var(--space-2)", fontSize: "1.2rem" }}>Quali sono le malattie professionali più denunciate in Italia?</h2>
+        <section className="answer-box" aria-labelledby="risposta-diretta">
+          <h2 id="risposta-diretta">Quali sono le malattie professionali più denunciate in Italia?</h2>
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>
             Nel <strong>2025</strong> le denunce di malattia professionale in Italia sono state <strong>98.312</strong>: il numero più alto degli ultimi 26 anni, <strong>+11,3%</strong> sul 2024. Le patologie più denunciate sono quelle da <strong>sovraccarico biomeccanico</strong>: ernie e discopatie del rachide (23,6%), patologie della spalla (19,9%) e tunnel carpale (9,9%).
           </p>
-          <p style={{ margin: "var(--space-4) 0 0", fontSize: "1.05rem", lineHeight: 1.6 }}>
+          <p style={{ margin: "var(--space-4) 0 0" }}>
             Nei <strong>primi dieci mesi del 2026</strong> le denunce sono <strong>94.394</strong>, <strong>+15,8%</strong> sullo stesso periodo del 2025 (81.494). La crescita resta sopra il 15% anche allargando la finestra: nel primo semestre l&apos;aumento era +16,7%.
           </p>
         </section>
 
-        <section aria-labelledby="in-breve" className="card" style={{ background: "var(--color-surface)" }}>
-          <h2 id="in-breve" style={{ margin: "0 0 var(--space-3)" }}>In breve</h2>
-          <ul style={{ margin: 0, paddingLeft: "1.25rem", display: "grid", gap: "var(--space-2)", lineHeight: 1.5 }}>
+        <section className="brief" aria-labelledby="in-breve">
+          <h2 id="in-breve">In breve</h2>
+          <ul>
             <li>98.312 denunce di malattia professionale nel 2025, record da 26 anni (+11,3%)</li>
             <li>Gennaio-ottobre 2026: 94.394 denunce, +15,8% sullo stesso periodo del 2025</li>
             <li>Ernie e discopatie del rachide in testa: 23,6% delle denunce</li>
@@ -144,27 +144,27 @@ export default function ReportMalattieProfessionaliPage() {
             Le denunce di malattia professionale crescono ogni anno dal 2021: da 55.198 a 98.312 nel 2025, <strong>+78% in quattro anni</strong>. Il balzo più forte è nel biennio 2023-2024 (+19,7% e +21,7%), mentre nel 2025 la crescita rallenta ma resta a doppia cifra (+11,3%). Il dato 2025 è il più alto dal 1999: mai così tante denunce negli ultimi 26 anni.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Denunce di malattia professionale per anno, dati INAIL. Il dato 2025 (98.312) è il record degli ultimi 26 anni.</caption>
+            <table className="report-table">
+              <caption>Denunce di malattia professionale per anno, dati INAIL. Il dato 2025 (98.312) è il record degli ultimi 26 anni.</caption>
               <thead>
-                <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Anno</th>
-                  <th style={{ padding: "var(--space-2)" }}>Denunce</th>
-                  <th style={{ padding: "var(--space-2)" }}>Δ vs anno prec.</th>
+                <tr>
+                  <th>Anno</th>
+                  <th>Denunce</th>
+                  <th>Δ vs anno prec.</th>
                 </tr>
               </thead>
               <tbody>
                 {SERIE_DENUNCE.map((r) => (
-                  <tr key={r.anno} style={{ borderBottom: "1px solid var(--color-divider)" }}>
-                    <td style={{ padding: "var(--space-2)", fontWeight: 700 }}>{r.anno}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.denunce.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.delta ?? "—"}</td>
+                  <tr key={r.anno}>
+                    <td>{r.anno}</td>
+                    <td>{r.denunce.toLocaleString("it-IT")}</td>
+                    <td>{r.delta ?? "—"}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ color: "var(--color-text-muted)", fontSize: "0.86rem", margin: 0 }}>
+          <p style={{ color: "var(--color-text-muted)", fontSize: "0.9375rem", margin: 0 }}>
             Fonte: INAIL, denunce ricostruite da esiti di istruttoria (riconosciute + rigettate + in istruttoria). Il quadro completo dei dati è nella sezione <Link href="/malattie-professionali">malattie professionali</Link>.
           </p>
         </Section>
@@ -174,23 +174,23 @@ export default function ReportMalattieProfessionaliPage() {
             Le prime tre patologie sono tutte da <strong>sovraccarico biomeccanico</strong> e insieme coprono il <strong>53,4%</strong> delle denunce: ernie e discopatie del rachide, patologie della spalla e sindromi canalicolari come il tunnel carpale. Sono le malattie legate a movimenti ripetuti, sollevamento di carichi e posture, tipiche di manifattura, logistica, edilizia e agricoltura.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Patologie più denunciate nel periodo osservato (gennaio-ottobre 2025 e 2026), raggruppamento clinico ICD-10. Quota = casi sul totale di 175.888.</caption>
+            <table className="report-table">
+              <caption>Patologie più denunciate nel periodo osservato (gennaio-ottobre 2025 e 2026), raggruppamento clinico ICD-10. Quota = casi sul totale di 175.888.</caption>
               <thead>
-                <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Patologia</th>
-                  <th style={{ padding: "var(--space-2)" }}>Casi</th>
-                  <th style={{ padding: "var(--space-2)" }}>Quota</th>
-                  <th style={{ padding: "var(--space-2)" }}>% maschi</th>
+                <tr>
+                  <th>Patologia</th>
+                  <th>Casi</th>
+                  <th>Quota</th>
+                  <th>% maschi</th>
                 </tr>
               </thead>
               <tbody>
                 {PATOLOGIE.map((p) => (
-                  <tr key={p.nome} style={{ borderBottom: "1px solid var(--color-divider)" }}>
+                  <tr key={p.nome}>
                     <td style={{ padding: "var(--space-2)", fontWeight: 600 }}>{p.nome}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{p.casi.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{p.quota}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{p.maschi}</td>
+                    <td>{p.casi.toLocaleString("it-IT")}</td>
+                    <td>{p.quota}</td>
+                    <td>{p.maschi}</td>
                   </tr>
                 ))}
               </tbody>
@@ -215,21 +215,21 @@ export default function ReportMalattieProfessionaliPage() {
             Le malattie professionali uccidono più degli infortuni, ma in silenzio: nel quinquennio 2021-2025 i decessi per malattia professionale riconosciuta sono stati <strong>4.853</strong>, con un trend in calo (da 1.134 nel 2021 a 722 nel 2025). Tra questi, <strong>silicosi e asbestosi</strong> restano una presenza costante: 860 decessi nel quinquennio, ultimo retaggio dell&apos;esposizione all&apos;amianto, con latenze che possono superare i 30 anni.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Decessi per malattia professionale riconosciuta, 2021-2025. Silicosi/asbestosi incluse nel totale.</caption>
+            <table className="report-table">
+              <caption>Decessi per malattia professionale riconosciuta, 2021-2025. Silicosi/asbestosi incluse nel totale.</caption>
               <thead>
-                <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Anno</th>
-                  <th style={{ padding: "var(--space-2)" }}>Decessi</th>
-                  <th style={{ padding: "var(--space-2)" }}>di cui silicosi/asbestosi</th>
+                <tr>
+                  <th>Anno</th>
+                  <th>Decessi</th>
+                  <th>di cui silicosi/asbestosi</th>
                 </tr>
               </thead>
               <tbody>
                 {DECESSI.map((r) => (
-                  <tr key={r.anno} style={{ borderBottom: "1px solid var(--color-divider)" }}>
-                    <td style={{ padding: "var(--space-2)", fontWeight: 700 }}>{r.anno}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.casi.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.silicosiAsbestosi}</td>
+                  <tr key={r.anno}>
+                    <td>{r.anno}</td>
+                    <td>{r.casi.toLocaleString("it-IT")}</td>
+                    <td>{r.silicosiAsbestosi}</td>
                   </tr>
                 ))}
               </tbody>

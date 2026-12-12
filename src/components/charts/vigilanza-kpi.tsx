@@ -52,22 +52,12 @@ export function VigilanzaKpi() {
   ];
 
   return (
-    <div className="grid-kpi">
+    <div className="page-kpi">
       {kpi.map((k) => (
-        <div
-          key={k.label}
-          style={{
-            background: "var(--color-surface)",
-            borderRadius: "var(--radius-md)",
-            padding: "var(--space-4)",
-            borderLeft: k.accent ? "3px solid var(--color-accent)" : "3px solid var(--color-divider)",
-          }}
-        >
-          <div className="metric-label">{k.label}</div>
-          <div className="metric-value" style={{ color: k.accent ? "var(--color-accent)" : "var(--color-text)" }}>
-            {k.value}
-          </div>
-          {k.split ?? <div className="metric-sub">{k.sub}</div>}
+        <div className={`page-kpi-cell${k.accent ? " is-accent" : ""}`} key={k.label}>
+          <span className="page-kpi-label">{k.label}</span>
+          <strong className="page-kpi-value">{k.value}</strong>
+          {k.split ?? (k.sub ? <span className="page-kpi-note">{k.sub}</span> : null)}
         </div>
       ))}
     </div>

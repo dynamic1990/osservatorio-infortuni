@@ -14,7 +14,8 @@ import {
 } from "recharts";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { regioneName } from "@/lib/labels";
-import { RISK_SCALE, ACCENT, LINK } from "@/lib/palette";
+import { ACCENT, GRID, LINK, RISK_SCALE } from "@/lib/palette";
+import { SelettoreAnno } from "./selettore-anno";
 
 // Sezione dedicata ai limiti del dato: tre cose che il sito dichiara invece di
 // nascondere, perché cambiano il modo in cui vanno letti tutti gli altri numeri.
@@ -132,21 +133,13 @@ export function LimitiDatoSection() {
           paddingBottom: "var(--space-3)",
         }}
       >
-        <span style={{ fontSize: "0.82rem", color: "var(--color-text-soft)", fontWeight: 600 }}>Anno:</span>
-        {multidim.anniDisponibili.map((a) => (
-          <button
-            key={a}
-            onClick={() => setAnno(a)}
-            className={`btn-pill ${anno === a ? "active" : ""}`}
-          >
-            {a}
-          </button>
-        ))}
+        <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", fontWeight: 600 }}>Anno:</span>
+        <SelettoreAnno anni={multidim.anniDisponibili} valore={anno} onChange={setAnno} label="Anno" />
       </div>
 
       {/* 1. Dispersione incidenza / letalità */}
       <section aria-label="Dispersione tra incidenza e letalità">
-        <h3 style={{ fontSize: "1.05rem", fontWeight: 700, margin: "0 0 var(--space-1)" }}>
+        <h3 style={{ fontSize: "1.0625rem", fontWeight: 600, margin: "0 0 var(--space-1)" }}>
           Dove si denuncia di più non si muore di più
         </h3>
         <p className="card-desc" style={{ marginBottom: "var(--space-3)" }}>
@@ -161,12 +154,12 @@ export function LimitiDatoSection() {
         <div style={{ width: "100%", height: 340 }}>
           <ResponsiveContainer width="100%" height="100%">
             <ScatterChart margin={{ top: 12, right: 20, bottom: 26, left: 8 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" />
+              <CartesianGrid strokeDasharray="3 3" stroke={GRID} />
               <XAxis
                 type="number"
                 dataKey="incidenza"
                 name="Incidenza"
-                tick={{ fontSize: 11 }}
+                tick={{ fontSize: 12 }}
                 domain={[0, "dataMax + 4"]}
                 label={{ value: "Denunce ogni 1.000 occupati", position: "bottom", fontSize: 11, offset: 10 }}
               />
@@ -174,7 +167,7 @@ export function LimitiDatoSection() {
                 type="number"
                 dataKey="letalita"
                 name="Letalità"
-                tick={{ fontSize: 11 }}
+                tick={{ fontSize: 12 }}
                 domain={[0, "dataMax + 0.08"]}
                 tickFormatter={(v: number) => v.toFixed(2)}
                 label={{
@@ -228,7 +221,7 @@ export function LimitiDatoSection() {
 
       {/* 2. Quota di casi senza settore */}
       <section aria-label="Quota di casi senza settore attribuito">
-        <h3 style={{ fontSize: "1.05rem", fontWeight: 700, margin: "0 0 var(--space-1)" }}>
+        <h3 style={{ fontSize: "1.0625rem", fontWeight: 600, margin: "0 0 var(--space-1)" }}>
           Un terzo delle denunce non ha un settore attribuito
         </h3>
         <p className="card-desc" style={{ marginBottom: "var(--space-3)" }}>
@@ -247,10 +240,10 @@ export function LimitiDatoSection() {
               key={r.regione}
               style={{ display: "grid", gridTemplateColumns: "130px 1fr 92px", alignItems: "center", gap: 8 }}
             >
-              <span style={{ fontSize: "0.8rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              <span style={{ fontSize: "0.875rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {r.nome}
               </span>
-              <div style={{ background: "var(--color-surface)", height: 14, borderRadius: 2, overflow: "hidden" }}>
+              <div style={{ background: "var(--color-surface)", height: 14, borderRadius: "var(--radius-sm)", overflow: "hidden" }}>
                 <div
                   style={{
                     width: `${Math.min(100, (r.quota / Math.max(1, righeSettoreND[0]?.quota ?? 1)) * 100)}%`,
@@ -259,7 +252,7 @@ export function LimitiDatoSection() {
                   }}
                 />
               </div>
-              <span style={{ fontSize: "0.78rem", textAlign: "right", color: "var(--color-text-soft)" }}>
+              <span style={{ fontSize: "0.875rem", textAlign: "right", color: "var(--color-text-soft)" }}>
                 {num(r.quota)}% · {r.casi.toLocaleString("it-IT")}
               </span>
             </div>
@@ -274,7 +267,7 @@ export function LimitiDatoSection() {
 
       {/* 3. Tasso di rigetto */}
       <section aria-label="Tasso di rigetto delle denunce">
-        <h3 style={{ fontSize: "1.05rem", fontWeight: 700, margin: "0 0 var(--space-1)" }}>
+        <h3 style={{ fontSize: "1.0625rem", fontWeight: 600, margin: "0 0 var(--space-1)" }}>
           Una denuncia su sette non arriva a un riconoscimento
         </h3>
         <p className="card-desc" style={{ marginBottom: "var(--space-3)" }}>
@@ -304,10 +297,10 @@ export function LimitiDatoSection() {
               key={r.regione}
               style={{ display: "grid", gridTemplateColumns: "130px 1fr 92px", alignItems: "center", gap: 8 }}
             >
-              <span style={{ fontSize: "0.8rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              <span style={{ fontSize: "0.875rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {r.nome}
               </span>
-              <div style={{ background: "var(--color-surface)", height: 14, borderRadius: 2, overflow: "hidden" }}>
+              <div style={{ background: "var(--color-surface)", height: 14, borderRadius: "var(--radius-sm)", overflow: "hidden" }}>
                 <div
                   style={{
                     width: `${Math.min(100, (r.tasso / Math.max(1, righeRigetto[0]?.tasso ?? 1)) * 100)}%`,
@@ -316,7 +309,7 @@ export function LimitiDatoSection() {
                   }}
                 />
               </div>
-              <span style={{ fontSize: "0.78rem", textAlign: "right", color: "var(--color-text-soft)" }}>
+              <span style={{ fontSize: "0.875rem", textAlign: "right", color: "var(--color-text-soft)" }}>
                 {num(r.tasso)}% · {r.totale.toLocaleString("it-IT")}
               </span>
             </div>

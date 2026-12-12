@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
 import {
   ResponsiveContainer,
@@ -14,6 +15,8 @@ import {
 } from "recharts";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { FiltroModalita, type ModalitaState } from "@/components/charts/filtro-modalita";
+import { ACCENT, AXIS, GRID } from "@/lib/palette";
+import { SelettoreAnno } from "./selettore-anno";
 
 const MESI = ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"];
 
@@ -57,19 +60,11 @@ export function StagionalitaWidget() {
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       {/* Intestazione e selettore anno */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
-        <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+        <div className="chart-title">
           Andamento mensile infortuni ({annoSel})
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-1)", flexWrap: "wrap" }}>
-          {anni.map((a) => (
-            <button
-              key={a}
-              onClick={() => setAnnoSel(a)}
-              className={`btn-pill ${annoSel === a ? "active" : ""}`}
-            >
-              {a}
-            </button>
-          ))}
+          <SelettoreAnno anni={anni} valore={annoSel} onChange={setAnnoSel} label="Anno" />
           <FiltroModalita value={modalita} onChange={setModalita} size="sm" />
         </div>
       </div>
@@ -78,25 +73,25 @@ export function StagionalitaWidget() {
       <div style={{ width: "100%", height: 314 }}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 8, right: 8, bottom: 16, left: 8 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
-            <XAxis dataKey="mese" tick={{ fontSize: 11 }} />
-            <YAxis tick={{ fontSize: 11 }} width={54} tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : v)} />
+            <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
+            <XAxis dataKey="mese" tick={{ fontSize: 12 }} />
+            <YAxis tick={{ fontSize: 12 }} width={54} tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : v)} />
             <Tooltip formatter={(val) => [Number(val ?? 0).toLocaleString("it-IT"), "Casi"]} />
-            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
-            <ReferenceLine y={media} stroke="#757575" strokeDasharray="4 4" label={{ value: "Media anno", position: "insideTopRight", fontSize: 11 }} />
-            <Line type="monotone" dataKey="casi" name="Casi denunciati" stroke="#f36458" strokeWidth={2.5} dot={{ r: 3, fill: "#f36458" }} isAnimationActive={false} />
+            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
+            <ReferenceLine y={media} stroke={AXIS} strokeDasharray="4 4" label={{ value: "Media anno", position: "insideTopRight", fontSize: 11 }} />
+            <Line type="monotone" dataKey="casi" name="Casi denunciati" stroke={ACCENT} strokeWidth={2.5} dot={{ r: 3, fill: ACCENT }} isAnimationActive={false} />
           </LineChart>
         </ResponsiveContainer>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Come leggere la distribuzione mensile">
         Distribuzione per mese di accadimento nell&apos;anno selezionato, dato consolidato INAIL 2020-2025
         (tutte le regioni). Totale anno: <strong>{totAnno.toLocaleString("it-IT")}</strong> casi, picco mensile{" "}
         <strong>{max.toLocaleString("it-IT")}</strong> ({meseMax}), minimo <strong>{min.toLocaleString("it-IT")}</strong>.
         La stagionalità produttiva (edilizia, agricoltura) spiega gli andamenti: utile per pianificare le
         campagne di prevenzione. Per gli anni 2014-2019 la disaggregazione mensile non è esposta dalle API
         INAIL; resta disponibile la serie annuale consolidata nella sezione dedicata.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

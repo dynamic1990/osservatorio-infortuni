@@ -1,5 +1,6 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
 import {
   ResponsiveContainer,
@@ -14,7 +15,7 @@ import {
 } from "recharts";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { GRAVITA_LABEL, DURATA_LABEL, labelOf } from "@/lib/approfondimenti";
-import { PALETTE } from "@/lib/palette";
+import { GRID, PALETTE } from "@/lib/palette";
 import { FiltroModalita, type ModalitaState } from "./filtro-modalita";
 import { ChartTooltip } from "./chart-tooltip";
 
@@ -88,9 +89,9 @@ export function GravitaDurataWidget() {
       <div style={{ width: "100%", height: 360 }}>
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={conTotale} margin={{ top: 8, right: 16, bottom: 16, left: 8 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
             <XAxis dataKey="anno" tick={{ fontSize: 12 }} />
-            <YAxis tick={{ fontSize: 11 }} width={64} tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : v)} />
+            <YAxis tick={{ fontSize: 12 }} width={64} tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : v)} />
             <Tooltip
               content={({ active, payload, label }) => (
                 <ChartTooltip
@@ -102,7 +103,7 @@ export function GravitaDurataWidget() {
                 />
               )}
             />
-            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.8rem" }} />
+            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
             {ordine.map((k, i) => (
               <Bar
                 key={k}
@@ -113,16 +114,16 @@ export function GravitaDurataWidget() {
                 isAnimationActive={false}
               />
             ))}
-            <Line type="monotone" dataKey="totale" name="Totale" stroke="#057dbc" dot={false} isAnimationActive={false} />
+            <Line type="monotone" dataKey="totale" name="Totale" stroke={PALETTE[1]} dot={false} isAnimationActive={false} />
           </ComposedChart>
         </ResponsiveContainer>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Come si leggono durata e gravità">
         {dim === "gravita"
           ? "Grado di menomazione accertato a fine pratica (fonte: campo GradoMenomazione, cadenza semestrale). Le soglie seguono la normativa INAIL: franchigia 0-5%, indennizzo in capitale 6-15%, rendita oltre il 15%. La quota 'nessuna menomazione' comprende i casi senza danno biologico permanente."
           : "Giorni di inabilità indennizzati (fonte: campo GiorniIndennizzati, cadenza semestrale). Classi di durata costruite per la lettura del rischio: oltre 90 giorni indica infortuni con impatto produttivo e sanitario prolungato."}
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

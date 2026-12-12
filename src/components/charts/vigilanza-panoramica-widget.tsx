@@ -55,7 +55,7 @@ export function VigilanzaPanoramicaWidget() {
             <div className="metric-value" style={{ color: "var(--color-text)", fontSize: "1.35rem" }}>
               {r.valore}
             </div>
-            <div className="metric-sub" style={{ fontSize: "0.82rem", lineHeight: 1.5 }}>
+            <div className="metric-sub" style={{ fontSize: "0.875rem", lineHeight: 1.5 }}>
               {r.dettaglio}
             </div>
           </div>
@@ -71,7 +71,7 @@ export function VigilanzaPanoramicaWidget() {
           border: "1px solid var(--color-divider)",
         }}
       >
-        <div style={{ fontSize: "0.85rem", fontWeight: 750, textTransform: "uppercase", letterSpacing: "0.04em", color: "var(--color-text-soft)", marginBottom: "var(--space-2)" }}>
+        <div style={{ fontSize: "0.9375rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em", color: "var(--color-text-soft)", marginBottom: "var(--space-2)" }}>
           Patente a crediti nei cantieri (art. 27 D.Lgs. 81/2008)
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "var(--space-3)" }}>
@@ -88,7 +88,7 @@ export function VigilanzaPanoramicaWidget() {
             </div>
           ))}
         </div>
-        <p style={{ fontSize: "0.8rem", color: "var(--color-text-muted)", margin: "var(--space-3) 0 0", lineHeight: 1.55 }}>
+        <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", margin: "var(--space-3) 0 0", lineHeight: 1.55 }}>
           La patente a crediti, introdotta dalla riforma del 2024, è obbligatoria dal 1° gennaio 2025 per imprese e
           lavoratori autonomi operanti nei cantieri temporanei o mobili. Ogni infortunio grave o violazione in materia
           di sicurezza comporta una decurtazione dei crediti, con sospensione o revoca al di sotto della soglia minima.

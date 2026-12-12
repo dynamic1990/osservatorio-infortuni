@@ -8,6 +8,12 @@ export interface ConfrontoSemestre {
   anno2026: number;
   delta: number;
   deltaPerc: number | null;
+  /** Primo mese incluso nel confronto (1 = gennaio). */
+  periodoDa?: number;
+  /** Ultimo mese incluso nel confronto (10 = ottobre). */
+  periodoA?: number;
+  /** Etichetta leggibile del periodo, es. "Gennaio - Ottobre". */
+  etichetta?: string;
 }
 
 export interface SerieMensileItem {

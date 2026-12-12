@@ -1,36 +1,81 @@
 /* Design tokens e regole responsive per Osservatorio Infortuni
-   Design system: WIRED (registro pubblico) - docs/DESIGN.md + docs/design-system/wired-DESIGN.md
-   Accento rosso semantico #f36458 (delibera di progetto 04/09/2026). */
+   Design system: v3.0 (dicembre 2026) — modello Databricks.
+   I NOMI dei token restano invariati: cambiano i valori, cosi' i componenti
+   ereditano il linguaggio senza essere riscritti.
+   Direzione: rapporto pubblico, non landing di prodotto. Fasce che alternano
+   bianco, carta calda e pietra, sezioni navy profondo, geometria squadrata,
+   un solo rosso per l'azione, mono per ogni cifra. */
 :root {
+  /* Superfici. Il ritmo delle fasce e' il meccanismo con cui questo sistema
+     separa le sezioni: senza bordi e senza ombre. */
   --color-bg: #ffffff;
-  --color-surface: #f5f5f5;
-  --color-surface-2: #f0f0f0;
+  --color-surface: #f9f7f4;      /* carta calda: fascia di prova, righe FAQ */
+  --color-surface-2: #eeede9;    /* pietra: pannello piattaforma, griglie */
+  --color-surface-warm: #f9f7f4;
   --color-raised: #ffffff;
-  --color-text: #1a1a1a;
-  --color-text-soft: #757575;
-  --color-text-muted: #9e9e9e;
-  --color-accent: #f36458;
-  --color-accent-strong: #a8453a;
-  --color-accent-soft: #fef2f0;
-  --color-link: #057dbc;
-  --color-blue: var(--color-link);
-  --color-chart-secondary: #3d5a80;
-  --color-success: #1e7a4e;
-  --color-success-soft: #eef6f1;
-  --color-warning: #9a6700;
-  --color-warning-soft: #faf6ec;
-  --color-slate: #3d5a80;
-  --color-teal: #0e7c8a;
-  --color-violet: #7a4d8f;
-  --color-terracotta: #a85c3a;
-  --color-gray: #6e6e6e;
-  --color-divider: #e0e0e0;
-  --color-border: #e0e0e0;
 
-  --font-sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
-  --font-display: Georgia, "Times New Roman", Times, serif;
-  --font-serif: var(--font-display);
-  --font-numeric: "SF Mono", "Consolas", "Liberation Mono", Menlo, Courier, monospace;
+  /* Inchiostro: navy-verdastro, mai nero puro */
+  --color-text: #1b3139;
+  --color-text-soft: #5a6f77;
+  --color-text-muted: #5a6f77;
+  --color-primary: #1b3139;
+  --color-deep: #0b2026;
+  /* Fasce scure: quattro gradini, dal fondo pagina al pannello. */
+  --color-navy-deep: #0b2026;
+  --color-navy-card: #162a31;
+  --color-navy-panel: #143d4a;
+  --color-navy-teal: #1b5162;
+  --color-ink-pale: #c4ccd6;
+  --color-ink-subtle: #90a5b1;
+
+  /* Accento: un solo rosso per l'azione principale. Non e' decorazione:
+     #eb1600 su bianco sta a 4,9:1, quindi regge anche il testo. */
+  --color-accent: #eb1600;
+  --color-accent-strong: #bd2b26;
+  --color-accent-soft: #fdeeea;
+  --color-accent-line: #f3c9c2;
+
+  /* Secondari e di stato */
+  --color-link: #016bc1;
+  --color-blue: #1b5162;
+  --color-secondary: #1b5162;
+  --color-secondary-light: #edf2f8;
+  --color-chart-secondary: #ff9e94;
+  --color-success: #00875c;
+  --color-success-soft: #e4f2ec;
+  --color-warning: #8a5c14;
+  --color-warning-soft: #fdf3e4;
+  --color-info: #016bc1;
+  --color-slate: #5a6f77;
+  --color-teal: #1b5162;
+  --color-violet: #5b4b8a;
+  --color-terracotta: #bd2b26;
+  --color-gray: #90a5b1;
+  --color-divider: #dce0e2;
+  --color-border: #dce0e2;
+
+  /* Tipografia. Una famiglia per tutto, un mono per i dati.
+     DM Sans: gerarchia per dimensione, non per peso (titoli 400-500).
+     DM Mono: eyebrow, etichette, cifre, numeri di pagina. */
+  /* Interfaccia e testo rapido: bottoni, filtri, didascalie, navigazione. */
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Testata e prosa: un serif da lettura. Il contrasto con il sans e' il
+     segnale che dice "questo e' un documento, non un cruscotto". */
+  --font-display: var(--font-source-serif), "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-source-serif), "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* Ogni cifra: riconoscibile come dato prima della lettura. */
+  --font-numeric: var(--font-dm-mono), "DM Mono", ui-monospace, "SF Mono", monospace;
+
+  /* Scala: minimo leggibile 12px. Il mono si usa a 12-16px. */
+  --text-xs: 0.75rem;    /* 12px - etichette mono, note fonte, badge */
+  --text-sm: 0.8125rem;  /* 13px - didascalie, testi secondari */
+  --text-base: 0.9375rem;/* 15px - corpo nelle card */
+  --text-md: 1rem;       /* 16px - paragrafi di lettura */
+  --text-lg: 1.125rem;   /* 18px - sottotitoli */
+  --text-xl: 1.375rem;   /* 22px - titoli di sezione */
+  --text-2xl: 1.75rem;   /* 28px - titoli di pagina */
+  --text-3xl: 2.25rem;   /* 36px - titoli hero */
+  --text-4xl: 3.25rem;   /* 52px - hero desktop */
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -40,15 +85,23 @@
   --space-6:  1.5rem;
   --space-8:  2rem;
   --space-10:  2.5rem;
+  --space-12:  3rem;
 
-  --radius-sm:  2px;
-  --radius-md:  4px;
-  --radius-lg:  4px;
-  --radius-full:  9999px;
+  /* Raggi: squadrati. Il sistema ammette 0px su bottoni, input, card e
+     pannelli; 8px solo su due card; il pill resta per le tab. */
+  --radius-sm: 2px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-full: 9999px;
 
-  /* WIRED: nessuna ombra decorativa, la gerarchia vive su hairline e inchiostro */
-  --shadow-sm: none;
-  --shadow-md: none;
+  /* Profondita': ombre tinte di navy, non nere. Le fasce fanno il resto. */
+  --shadow-sm: 0 1px 3px rgba(27, 49, 57, 0.06), 0 4px 15px rgba(27, 49, 57, 0.05);
+  --shadow-md: 0 4px 15px rgba(27, 49, 57, 0.10);
+  --shadow-lg: 0 9px 13px rgba(27, 49, 57, 0.04), 0 24px 48px rgba(27, 49, 57, 0.10);
+
+  /* Griglia: contenitore 1312px in viewport 1440, 64px di margine */
+  --container-max: 1312px;
 }
 
 /* Regole globali di usabilità e responsive */
@@ -60,7 +113,11 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
@@ -68,15 +125,49 @@ body {
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-family: var(--font-display);
-  letter-spacing: -0.015em;
+  /* Un serif da testo non regge il tracking negativo del sans: a -0.04em le
+     grazie si toccano. Il serif si tiene a -0.01em e si distingue per la
+     forma, non per il peso. */
+  letter-spacing: -0.01em;
+  /* Nel sistema la gerarchia la fa la dimensione, non il peso: i titoli
+     stanno a 500. Il 700 e' riservato a etichette e micro-enfasi, e usarlo
+     qui renderebbe ogni titolo una grida. */
+  letter-spacing: 0;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Ogni cifra in mono. Registra il numero come dato prima della lettura e
+   tiene le colonne allineate nei confronti. */
+.num,
+.kpi-card strong,
+.kpi-value,
+.stat-mono {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Numeri sempre tabulari: le colonne di dati non devono ballare */
+strong,
+b {
+  font-weight: 600;
 }
 
 .container {
-  max-width: 1160px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 var(--space-4);
+  width: 100%;
+}
+
+/* Contenuto editoriale: larghezza leggibile dentro un container piu' ampio */
+.container-narrow {
+  max-width: 900px;
+  margin: 0 auto;
 }
 
 @media (min-width: 768px) {
@@ -87,10 +178,11 @@ h3 {
 
 .card {
   background: var(--color-raised);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-divider);
   border-radius: 0;
-  padding: var(--space-4);
+  padding: var(--space-5);
   min-width: 0;
+  box-shadow: none;
 }
 
 @media (min-width: 768px) {
@@ -105,86 +197,115 @@ h3 {
 
 .card-title {
   font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 600;
+  font-size: 1.45rem;
+  font-weight: 700;
   margin: 0 0 var(--space-1);
-  color: var(--color-text);
-  letter-spacing: -0.01em;
+  color: var(--color-primary);
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+}
+
+@media (min-width: 768px) {
+  .card-title {
+    font-size: 1.75rem;
+  }
 }
 
 .card-desc {
-  font-size: 0.88rem;
+  font-size: 1rem;
   color: var(--color-text-soft);
   margin: 0;
-  line-height: 1.55;
+  line-height: 1.65;
+}
+
+/* Soprattitolo: usato in /progetto, /report e nell'explorer. Prima non aveva stile. */
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  margin: 0 0 var(--space-1);
 }
 
 /* Metriche e KPI */
 .metric-label {
-  font-size: 0.76rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--color-text-soft);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
 }
 
 .metric-value {
-  font-size: 1.6rem;
-  font-weight: 750;
-  line-height: 1.15;
-  color: var(--color-text);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-primary);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
 }
 
 @media (min-width: 768px) {
   .metric-value {
-    font-size: 1.85rem;
+    font-size: 2.25rem;
   }
 }
 
 .metric-sub {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--color-text-muted);
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .source-note {
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
-  line-height: 1.45;
+  line-height: 1.5;
   border-top: 1px solid var(--color-divider);
   padding-top: var(--space-2);
   margin-top: var(--space-3);
 }
 
-/* Pulsanti e Selettori, stile WIRED: bordo inchiostro, angoli squadrati.
-   Stato attivo = riempimento colore del canale che controlla (RULES.md Regola 4).
-   Un unico stile attivo per tutti i pill (nessun colore parallelo: toggle uniformi). */
+/* Pulsanti e selettori: pill arrotondati, bordo tenue, attivo in navy pieno.
+   Stato attivo = riempimento del colore che controlla (RULES.md Regola 4). */
 .btn-pill {
-  border: 1px solid var(--color-text);
-  border-radius: var(--radius-md);
-  padding: 6px 14px;
-  font-size: 0.82rem;
-  font-weight: 600;
+  /* Inattiva: pietra piena, senza bordo. Cosi' i filtri leggono come un
+     gruppo di scelte e non come una fila di card. */
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
   cursor: pointer;
-  background: var(--color-raised);
+  background: var(--color-surface-2);
   color: var(--color-text);
-  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-  min-height: 34px;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  min-height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
 }
 
 .btn-pill:hover {
   background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-primary);
 }
 
+/* Attivo: tinta tenue + bordo accento, non riempimento nero.
+   Un filtro selezionato deve leggersi come scelta, non come allarme. */
 .btn-pill.active {
-  background: var(--color-text);
-  color: var(--color-raised);
+  background: var(--color-raised);
+  color: var(--color-text);
   border-color: var(--color-text);
-  font-weight: 650;
+  font-weight: 700;
+}
+
+.btn-pill.active:hover {
+  background: var(--color-raised);
+  color: var(--color-text);
+  border-color: var(--color-text);
 }
 
 /* Tooltip grafici personalizzato e isolato */
@@ -192,12 +313,13 @@ h3 {
   background: var(--color-raised);
   color: var(--color-text);
   border: 1px solid var(--color-border);
-  padding: 8px 12px;
+  padding: 10px 14px;
   border-radius: var(--radius-sm);
   font-size: 0.82rem;
-  line-height: 1.4;
+  line-height: 1.45;
   pointer-events: none;
   z-index: 100;
+  box-shadow: none;
 }
 
 .custom-chart-tooltip .tooltip-title {
@@ -225,7 +347,7 @@ h3 {
 
 @media (max-width: 560px) {
   .custom-chart-tooltip {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     padding: 6px 10px;
   }
 }
@@ -327,7 +449,7 @@ h3 {
 
 .pat-main .pat-nome {
   display: block;
-  font-weight: 650;
+  font-weight: 600;
   font-size: 0.82rem;
   line-height: 1.35;
   word-break: break-word;
@@ -419,7 +541,7 @@ h3 {
 }
 
 .calc-step-desc {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--color-text-soft);
   margin: 0;
 }
@@ -446,7 +568,7 @@ h3 {
 }
 
 .calc-lavoratore-name {
-  font-weight: 750;
+  font-weight: 700;
   font-size: 0.88rem;
   color: var(--color-text);
 }
@@ -455,7 +577,7 @@ h3 {
   background: transparent;
   border: 1px solid var(--color-divider);
   padding: 4px 10px;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   cursor: pointer;
   color: var(--color-text-soft);
   transition: color 0.12s ease, border-color 0.12s ease;
@@ -474,7 +596,7 @@ h3 {
   border: 1px solid var(--color-accent);
   padding: 8px 14px;
   font-size: 0.85rem;
-  font-weight: 650;
+  font-weight: 600;
   cursor: pointer;
   color: var(--color-text);
   transition: background 0.12s ease, color 0.12s ease;
@@ -531,7 +653,7 @@ h3 {
 }
 
 .calc-result-label {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   opacity: 0.75;
@@ -540,7 +662,7 @@ h3 {
 .calc-result-value {
   display: block;
   font-size: 1.45rem;
-  font-weight: 750;
+  font-weight: 700;
   margin-top: 5px;
   color: var(--color-text);
   font-variant-numeric: tabular-nums;
@@ -553,7 +675,7 @@ h3 {
 }
 
 .calc-kpi-label {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--color-text-soft);
@@ -566,4 +688,2439 @@ h3 {
   margin-top: 3px;
   color: var(--color-text);
   font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Layout del prototipo (novembre 2026)
+   Shell centrata, sezioni a pannello, header navy arrotondato.
+   Il logo resta quello del progetto: nessun marchio ridisegnato.
+   ============================================================ */
+
+.shell {
+  width: min(calc(100% - 48px), var(--container-max));
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .shell {
+    width: min(calc(100% - 24px), var(--container-max));
+  }
+}
+
+/* Header: barra bianca piena, hairline in basso, nessun raggio.
+   Nel mockup la testata e' parte della pagina, non una capsula navy. */
+.site-header {
+  min-height: 72px;
+  background: var(--color-raised);
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-text);
+  padding: 0 4px;
+}
+
+/* Voci di navigazione: scure, con sottolineatura accento sull'attiva */
+.nav-link {
+  position: relative;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+  text-decoration: none;
+  padding: 20px 12px;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-text);
+}
+
+.nav-link.is-active {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.nav-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+/* Hero: fondo carta, titolo grande, fotografia ritagliata a destra.
+   Il testo resta sul lato freddo, la foto su quello caldo: nessun velo
+   scuro sul titolo, nessuna foto sotto le parole. */
+.hero {
+  margin-top: 20px;
+  min-height: 380px;
+  background: transparent;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  padding: 44px 4% 44px 5%;
+  isolation: isolate;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  width: 56%;
+  max-width: 660px;
+}
+
+.hero-title {
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* Firma dell'autore: sotto il lede, prima della ricerca. Piccola, in sans,
+   con il nome in semibold. Non e' una vanity line: e' l'attribuzione. */
+.hero-byline {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  margin: -6px 0 16px;
+  max-width: 520px;
+}
+
+.hero-byline strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--color-accent);
+}
+
+.hero-copy p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 520px;
+  color: var(--color-text-soft);
+  margin: 0 0 22px;
+}
+
+/* Soprattitolo: barretta accento + maiuscoletto scuro */
+.hero-copy .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Fotografia: ritaglio a destra con bordo curvo, come nel mockup */
+.hero-visual {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  top: 0;
+  width: 48%;
+  height: 100%;
+  overflow: hidden;
+  /* La foto resta un rettangolo: sfuma solo il bordo sinistro verso il
+     fondo carta. Un raggio pieno la trasformava in un ovale, che non e'
+     il mockup e ruba spazio al titolo. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 14%, rgba(0,0,0,0.8) 28%, #000 42%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 14%, rgba(0,0,0,0.8) 28%, #000 42%);
+}
+
+.hero-img {
+  object-fit: cover;
+  object-position: center right;
+}
+
+/* Hero senza fotografia: al suo posto il dato piu' duro della pagina.
+   Fondo caldo pieno, nessuna maschera: il numero deve leggersi come una
+   citazione, non come un'immagine sbiadita. */
+.hero-umber {
+  -webkit-mask-image: none;
+  mask-image: none;
+  /* Fascia navy: il numero d'apertura sta su fondo profondo, come i pannelli
+     scuri di Databricks. E' l'unico blocco scuro della home, e per questo
+     funziona: da' al lettore un punto dove fermare l'occhio. */
+  background: var(--color-navy-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 6%;
+}
+
+.hero-umber-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 380px;
+  /* Un filo di accento a sinistra: ancora il blocco alla griglia invece di
+     lasciarlo galleggiare nel vuoto della fascia. */
+  border-left: 2px solid var(--color-accent);
+  padding-left: 26px;
+}
+
+.hero-umber-cifra {
+  /* Il numero d'apertura: mono, a peso 400. In questo sistema il rosso
+     segnala il dato, non decora: e' l'unico punto della pagina in cui il
+     colore porta un'informazione numerica. */
+  /* Non in mono, e non per gusto: in un carattere monospaziato la virgola e'
+     centrata in una cella larga quanto una cifra, e a 96px il decimale si
+     apre come un buco ("3 , 3"). Il sans con cifre tabellari tiene le colonne
+     allineate senza quel vuoto. Il mono resta dove lavora davvero: etichette,
+     KPI e tabelle. */
+  font-family: var(--font-display);
+  font-size: clamp(60px, 7.5vw, 96px);
+  line-height: 0.96;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-umber-testo {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 0;
+}
+
+.hero-umber-testo em {
+  display: block;
+  font-style: normal;
+  font-weight: 400;
+  /* Su navy, --color-text-soft sta a 3,18:1: sotto la soglia AA per un testo
+     da 15px. --color-ink-subtle arriva a 6,57:1 e resta una didascalia, non
+     un titolo: cambia il contrasto, non la gerarchia. */
+  color: var(--color-ink-subtle);
+  font-size: 0.9375rem;
+}
+
+.hero-umber-nota {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-navy-panel);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-ink-pale);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Nessun velo scuro: la foto sfuma nel fondo carta tramite la maschera */
+.hero-fade {
+  display: none;
+}
+
+/* Barra di ricerca della hero */
+.hero-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-raised);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: 6px 6px 6px 16px;
+  max-width: 560px;
+  margin-bottom: 14px;
+  box-shadow: none;
+}
+
+.hero-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 0.86rem;
+  color: var(--color-text);
+  padding: 8px 0;
+}
+
+.hero-search input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.hero-search button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-accent);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.hero-search button:hover {
+  background: var(--color-accent-strong);
+}
+
+/* Ricerche rapide sotto la barra */
+.hero-quick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  margin-bottom: 20px;
+}
+
+.hero-quick a {
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: 4px 10px;
+  color: var(--color-text-soft);
+  text-decoration: none;
+  font-weight: 600;
+  background: var(--color-raised);
+}
+
+.hero-quick a:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Pulsanti del prototipo: pill pieni */
+.button {
+  padding: 11px 20px;
+  border-radius: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.button-primary {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.button-primary:hover {
+  background: var(--color-accent-strong);
+  color: #ffffff;
+}
+
+.button-outline {
+  border-color: var(--color-border);
+  color: var(--color-text);
+  background: var(--color-raised);
+}
+
+.button-outline:hover {
+  background: var(--color-surface);
+  border-color: var(--color-text-soft);
+  color: var(--color-text);
+}
+
+/* Variante sobria su fondo chiaro: bordo, nessun riempimento */
+.button-ghost {
+  background: var(--color-raised);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.button-ghost:hover {
+  background: var(--color-surface);
+  border-color: var(--color-text-soft);
+}
+
+/* Pannello numeri */
+.numbers-panel {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin-top: 30px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  font-size: 1.4375rem;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.section-heading small {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.section-heading > a {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.section-heading > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Pannelli generici */
+.panel {
+  background: var(--color-raised);
+  border: 1px solid var(--color-divider);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 20px 22px;
+  min-width: 0;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.panel-heading h2 {
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-primary);
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive hero */
+@media (max-width: 900px) {
+  .hero {
+    min-height: 330px;
+  }
+  .hero-copy {
+    width: 65%;
+  }
+}
+
+/* Mobile: hero progettata in verticale, non ridotta dal desktop.
+   Ordine: eyebrow, titolo, testo, CTA, immagine in basso. */
+@media (max-width: 640px) {
+  .hero {
+    margin-top: 8px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 26px 20px 0;
+    border-radius: var(--radius-sm);
+    gap: 0;
+  }
+
+  .hero-copy {
+    width: 100%;
+    max-width: 100%;
+    order: 1;
+  }
+
+  .hero-copy .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    max-width: 100%;
+  }
+
+  .hero-title {
+    font-size: clamp(24px, 6.9vw, 31px);
+    line-height: 1.14;
+    letter-spacing: -0.015em;
+    margin-bottom: 9px;
+  }
+
+  .hero-copy p {
+    font-size: 12.5px;
+    line-height: 1.5;
+    max-width: 100%;
+    margin-bottom: 14px;
+  }
+
+  /* CTA: due pulsanti impilati, il terzo diventa link testuale.
+     Nessun affiancamento forzato sotto i 640px. */
+  .hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .hero-actions .button-primary {
+    flex: 1 1 auto;
+  }
+
+  .hero-actions .button {
+    width: auto;
+    justify-content: center;
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+
+  .hero-actions .btn-info-header {
+    width: auto;
+    align-self: flex-start;
+    background: transparent;
+    border: 0;
+    padding: 2px 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--color-text-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    min-height: 0;
+  }
+
+  .hero-actions .btn-info-header:hover {
+    background: transparent;
+    color: var(--color-accent);
+  }
+
+  /* Immagine in basso, ritaglio dedicato che tiene i due lavoratori */
+  .hero-visual {
+    position: relative;
+    order: 2;
+    width: calc(100% + 40px);
+    height: 230px;
+    margin: 0 -20px;
+    clip-path: none;
+    border-radius: 0 0 16px 16px;
+  }
+
+  /* Fuoco sui due lavoratori: 70% orizzontale, centro verticale */
+  .hero-img {
+    object-position: 70% center;
+  }
+
+  /* Sfumatura verticale breve: solo il bordo superiore, i volti restano leggibili */
+  .hero-fade {
+    background: linear-gradient(
+      180deg,
+      var(--color-deep) 0%,
+      rgba(7, 28, 48, 0.45) 4%,
+      rgba(7, 28, 48, 0.08) 12%,
+      rgba(7, 28, 48, 0) 22%
+    );
+  }
+
+  .numbers-panel {
+    padding: 17px 13px;
+    margin-top: 10px;
+    border-radius: var(--radius-sm);
+  }
+  .panel {
+    padding: 15px 12px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* Schermi molto stretti: 360px e inferiori */
+@media (max-width: 380px) {
+  .hero {
+    padding: 22px 16px 0;
+  }
+  .hero-title {
+    font-size: 25px;
+  }
+  .hero-copy p {
+    font-size: 12.5px;
+  }
+  .hero-visual {
+    width: calc(100% + 32px);
+    margin: 0 -16px;
+    height: 210px;
+  }
+}
+
+/* Navigazione orizzontale: visibile solo da desktop, sotto resta l'hamburger */
+.nav-desktop {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .nav-desktop {
+    display: flex;
+  }
+}
+
+@media (max-width: 1079px) {
+  .site-header {
+    justify-content: space-between;
+  }
+}
+
+/* Il pulsante Metodologia dentro l'hero segue lo stile outline del prototipo,
+   invece del bianco pieno che userebbe su fondo chiaro. */
+.hero-actions .btn-info-header {
+  background: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text-soft);
+  border-radius: 0;
+  padding: 12px 19px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-height: 0;
+}
+
+.hero-actions .btn-info-header:hover {
+  background: var(--color-surface);
+  border-color: var(--color-text-soft);
+  color: var(--color-text);
+}
+
+/* KPI: quattro colonne separate da hairline, numero grande, sparkline.
+   Nel mockup non sono card: e' una fascia di dati, non quattro scatole. */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--color-divider);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.kpi-card {
+  min-height: 0;
+  padding: 18px 20px 16px;
+  border: 0;
+  border-left: 1px solid var(--color-divider);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.kpi-card:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.kpi-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-soft);
+  line-height: 1;
+}
+
+.kpi-card strong {
+  /* Cifre in mono: e' la firma del sistema e serve davvero. Un numero in mono
+     occupa la stessa larghezza per ogni cifra, quindi le colonne di KPI si
+     allineano e il confronto verticale diventa immediato. Il peso resta 400:
+     in mono il 700 ispessisce i tratti fino a chiudere gli occhi delle cifre. */
+  font-family: var(--font-numeric);
+  font-size: clamp(1.6rem, 2vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.kpi-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-top: 5px;
+  color: var(--color-text-soft);
+  line-height: 1.35;
+}
+
+.trend {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0;
+  margin-top: 9px;
+  border-radius: 0;
+  background: transparent;
+}
+
+.trend.bad {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.trend.good {
+  background: transparent;
+  color: var(--color-success);
+}
+
+.trend.flat {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.kpi-fonte {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .kpi-card:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--color-divider);
+    padding-top: 18px;
+  }
+  .kpi-card:nth-child(4) {
+    border-top: 1px solid var(--color-divider);
+    padding-top: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .kpi-card {
+    border-left: 0;
+    padding: 14px 0;
+    border-top: 1px solid var(--color-divider);
+  }
+  .kpi-card:first-child {
+    border-top: 0;
+  }
+  .kpi-card strong {
+    font-size: 1.75rem;
+  }
+}
+
+/* Card dei temi in home: icona su tinta tenue, titolo, una riga di testo.
+   Otto riquadri su due righe, come nel mockup "Esplora per tematiche". */
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 14px 0 26px;
+}
+
+@media (max-width: 1000px) {
+  .shortcut-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .shortcut-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.shortcut {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  min-height: 0;
+  background: var(--color-raised);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.shortcut:hover {
+  border-color: var(--color-accent-line);
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+.shortcut-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  margin: 0;
+}
+
+.shortcut-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-right: 14px;
+}
+
+/* Nelle card di ingresso il numero e' il contenuto: la nota che lo segue
+   resta su una riga sola, piu' chiara, per non competere con la cifra. */
+.shortcut-text p {
+  color: var(--color-text-soft);
+}
+
+.shortcut-nota {
+  color: var(--color-text-muted);
+}
+
+.shortcut b {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+.shortcut p {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* La freccia compare solo al passaggio: il riquadro resta pulito */
+.shortcut .arrow {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-text-muted);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.shortcut:hover .arrow {
+  opacity: 1;
+  color: var(--color-accent);
+}
+
+/* Intestazione di sezione con sottotitolo, come "Esplora per tematiche" */
+.home-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+.home-section-head h2 {
+  font-size: 1.4375rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.home-section-head p {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.home-section-head a {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* Ranking regionale del pannello mappa */
+.region-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 15px;
+  min-height: 210px;
+  flex-wrap: nowrap;
+  /* Niente max-height né overflow: la didascalia sotto la mappa veniva
+     tagliata a metà dal ritaglio del contenitore. */
+  overflow: visible;
+}
+
+/* La mappa non deve dettare l'altezza del pannello */
+.region-content svg {
+  max-height: 205px;
+  width: auto;
+  max-width: 100%;
+}
+
+.region-ranking {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.8125rem;
+  min-width: 150px;
+}
+
+.region-ranking > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--color-divider);
+  padding-bottom: 4px;
+}
+
+.region-ranking b {
+  font-weight: 700;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.region-ranking a {
+  color: var(--color-accent-strong);
+  font-weight: 700;
+  margin-top: 6px;
+  text-align: right;
+  text-decoration: none;
+}
+
+/* Riga intestazione dei pannelli con selettore segmentato */
+.segmented {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: 2px;
+  display: flex;
+  gap: 2px;
+}
+
+.segmented button {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  padding: 5px 11px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.segmented button:hover {
+  color: var(--color-text);
+}
+
+.segmented button.active {
+  background: var(--color-raised);
+  color: var(--color-accent);
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+}
+
+
+/* Legenda e note del grafico */
+.chart-legend {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.chart-legend i {
+  display: inline-block;
+  width: 14px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.chart-note {
+  font-size: 9.5px;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin: 6px 0 0;
+  line-height: 1.4;
+}
+
+/* ============================================================
+   Pagine tematiche (/temi)
+   Il tema è una pagina, non un blocco della home: testata chiara con
+   numeri di apertura, poi i pannelli con i grafici.
+   ============================================================ */
+
+.theme-hero {
+  /* La testata di un tema non e' una card: e' l'apertura del documento.
+     Sta sul bianco, senza cornice, e si chiude con la stessa hairline delle
+     altre sezioni. Cosi' la pagina legge come un rapporto, non come una
+     bacheca di riquadri. */
+  margin-top: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-divider);
+  border-radius: 0;
+  color: var(--color-text);
+  padding: 34px 0 26px;
+}
+
+.theme-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+
+.theme-back:hover {
+  color: var(--color-accent);
+}
+
+.theme-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 8px;
+}
+
+.theme-title {
+  /* Stessa scala di .page-hero h1: e' lo stesso ruolo, quindi lo stesso
+     titolo. Se un giorno cambia, cambia in entrambi i posti. */
+  font-size: clamp(26px, 3.1vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: var(--color-text);
+  max-width: 26ch;
+}
+
+.theme-title em {
+  font-style: normal;
+  color: var(--color-accent);
+}
+
+.theme-desc {
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--color-text-soft);
+  max-width: 76ch;
+  margin: 0;
+}
+
+.theme-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 20px;
+  border-top: 1px solid var(--color-divider);
+}
+
+.theme-kpi {
+  padding: 14px 16px 0;
+  border-left: 1px solid var(--color-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.theme-kpi:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.theme-kpi-label {
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.theme-kpi strong {
+  font-family: var(--font-numeric);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.theme-kpi-note {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.theme-kpi-note.is-up {
+  color: var(--color-accent);
+}
+
+.theme-kpi-note.is-down {
+  color: var(--color-success);
+}
+
+@media (max-width: 900px) {
+  .theme-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .theme-kpi:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--color-divider);
+    padding-top: 14px;
+    margin-top: 14px;
+  }
+  .theme-kpi:nth-child(4) {
+    border-top: 1px solid var(--color-divider);
+    padding-top: 14px;
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .theme-hero {
+    padding: 20px 16px;
+  }
+  .theme-kpi-row {
+    grid-template-columns: 1fr;
+  }
+  .theme-kpi {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--color-divider);
+    padding-top: 12px;
+    margin-top: 12px;
+  }
+  .theme-kpi:first-child {
+    border-top: 0;
+    margin-top: 0;
+  }
+}
+
+/* Pannelli dei temi: card che contengono uno o più widget */
+.tema-panel {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--color-divider);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 30px 0 8px;
+  margin-top: 22px;
+  min-width: 0;
+}
+
+.tema-panel-head {
+  margin-bottom: 16px;
+}
+
+.tema-panel-head h2 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  color: var(--color-text);
+  margin: 0 0 5px;
+}
+
+.tema-panel-head p {
+  font-size: 0.84rem;
+  line-height: 1.62;
+  color: var(--color-text-soft);
+  margin: 0;
+  max-width: 84ch;
+}
+
+@media (max-width: 640px) {
+  .tema-panel {
+    padding: 16px 13px;
+  }
+  .tema-panel-head h2 {
+    font-size: 1rem;
+  }
+  .tema-panel-head p {
+    font-size: 0.875rem;
+  }
+}
+
+/* Indice dei temi: card cliccabili con numeri calcolati */
+.temi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+@media (max-width: 860px) {
+  .temi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tema-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--color-raised);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  padding: 22px 24px 18px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tema-card:hover {
+  border-color: var(--color-accent-line);
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+.tema-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.tema-title {
+  font-size: 1.3125rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.28;
+  color: var(--color-text);
+  line-height: 1.25;
+  padding-right: 30px;
+}
+
+.tema-desc {
+  font-size: 0.83rem;
+  line-height: 1.58;
+  color: var(--color-text-soft);
+  margin-bottom: 6px;
+}
+
+.tema-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-divider);
+}
+
+.tema-numbers > span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.tema-numbers strong {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.tema-numbers small {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+
+.tema-arrow {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+/* Rimando a una pagina correlata */
+.tema-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  text-decoration: none;
+  color: inherit;
+  margin-top: 4px;
+}
+
+.tema-cta:hover {
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+}
+
+.tema-cta strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.tema-cta small {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+  margin-top: 2px;
+}
+
+/* Header mobile: la marca non deve mai sbordare dalla barra. */
+@media (max-width: 430px) {
+  .site-header {
+    padding: 0 4px !important;
+    gap: 8px !important;
+  }
+  .site-header a[href="/"] {
+    font-size: 1rem !important;
+    gap: 8px !important;
+  }
+  .site-header img {
+    height: 28px !important;
+  }
+}
+
+/* Riga fonte dei KPI: un URL o un elenco lungo non deve sfondare la card */
+.kpi-fonte {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.kpi-card strong {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+/* Ricerca dentro le testate tematiche: più compatta di quella in home */
+.theme-search {
+  max-width: 380px;
+  margin-top: 16px;
+  margin-bottom: 0;
+  box-shadow: none;
+}
+
+/* Filtri: pastiglie su una riga, con etichetta maiuscola quando serve.
+   Nel mockup i filtri sono controlli compatti dentro un pannello, non
+   pulsanti sparsi: stessa geometria ovunque (RULES.md Regola 5). */
+.filtro-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filtro-pills button {
+  min-height: 32px;
+  padding: 6px 12px !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+}
+
+.filtro-pills-lg button {
+  min-height: 36px;
+  padding: 8px 14px !important;
+  font-size: 0.875rem !important;
+}
+
+.filtro-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-right: 2px;
+}
+
+/* Ricerca su mobile: il placeholder del mockup non entra in 390px.
+   Si riduce il corpo e il padding invece di troncare la frase a metà. */
+@media (max-width: 520px) {
+  .hero-search {
+    padding: 4px 4px 4px 12px;
+    gap: 8px;
+  }
+  .hero-search input {
+    font-size: 0.875rem;
+    padding: 7px 0;
+  }
+  .hero-search button {
+    width: 30px;
+    height: 30px;
+  }
+  .theme-search {
+    max-width: 100%;
+  }
+}
+
+/* Selettore anno: menu compatto al posto della fila di pastiglie.
+   Con sei anni la fila occupava mezza riga e cresceva a ogni vintage. */
+.anno-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.anno-select-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.anno-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 96px;
+  justify-content: space-between;
+  padding: 7px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-raised);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.anno-select-trigger:hover {
+  border-color: var(--color-text-muted);
+}
+
+.anno-select-trigger[aria-expanded="true"] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.anno-select-trigger svg {
+  color: var(--color-text-muted);
+  transition: transform 0.15s ease;
+}
+
+.anno-select-trigger svg.is-open {
+  transform: rotate(180deg);
+}
+
+.anno-select-menu {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 116px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--color-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+    box-shadow: 0 8px 24px rgba(27, 49, 57, 0.14);
+  max-height: 232px;
+  overflow-y: auto;
+}
+
+/* Quando sotto il bottone non c'e' spazio il menu si apre verso l'alto:
+   vicino al fondo pagina, un menu che sborda sotto e' irraggiungibile. */
+.anno-select-menu.is-up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.anno-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.anno-select-option.is-highlighted {
+  background: var(--color-surface);
+}
+
+.anno-select-option.is-selected {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-weight: 700;
+}
+
+.anno-select-option.is-selected svg {
+  color: var(--color-accent);
+}
+
+/* Pallino colore nell'opzione: sostituisce la legenda che le pastiglie
+   facevano da sole, dove il colore del bottone era il colore della serie. */
+.anno-select-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: 2px;
+}
+
+/* Uscita del menu multiplo. Dentro la lista, come ultima riga: fuori si
+   sovrapporrebbe alle voci. */
+.anno-select-done-row {
+  position: sticky;
+  bottom: 0;
+  margin-top: 4px;
+  padding-top: 4px;
+  background: var(--color-raised);
+  border-top: 1px solid var(--color-divider);
+}
+
+.anno-select-done {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-accent-strong);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.anno-select-done:hover {
+  background: var(--color-accent-soft);
+}
+
+.anno-select-option {
+  gap: 8px;
+}
+
+.anno-select-option > span:not(.anno-select-swatch) {
+  flex: 1;
+}
+
+/* Nota del grafico: chiusa di default, si apre con un bottone.
+   Il trigger deve sembrare un legame, non un pulsante d'azione: testo
+   piccolo, colore tenue, nessun bordo pieno. */
+.nota-grafico {
+  border-top: 1px solid var(--color-divider);
+  margin-top: 14px;
+  padding-top: 10px;
+}
+
+.nota-grafico-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  /* Voce di <details>: il triangolo nativo lo disegna il browser, qui si usa
+     una freccia sola per lato. */
+  list-style: none;
+}
+
+.nota-grafico-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.nota-grafico-toggle::marker {
+  content: "";
+}
+
+/* Freccia: ruota sullo stato nativo di <details>. */
+.nota-grafico-freccia {
+  transition: transform 0.15s ease;
+}
+
+.nota-grafico[open] .nota-grafico-freccia {
+  transform: rotate(180deg);
+}
+
+
+.nota-grafico-toggle:hover {
+  color: var(--color-accent);
+}
+
+.nota-grafico-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.nota-grafico-testo {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--color-text-soft);
+  max-width: 78ch;
+}
+
+.nota-grafico-testo p {
+  margin: 0 0 8px;
+}
+
+.nota-grafico-testo p:last-child {
+  margin-bottom: 0;
+}
+
+/* Su touch le righe devono stare sopra i 44px, altrimenti si sbaglia voce.
+   Il menu resta compatto: cresce solo dove si tocca davvero. */
+@media (max-width: 640px) {
+  .anno-select-trigger {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 1rem;
+  }
+
+  .anno-select-option {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 1rem;
+  }
+
+  .anno-select-menu {
+    min-width: 136px;
+    max-height: 280px;
+    padding: 6px;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Testata di pagina (v3.1)
+   Le pagine interne nascevano con un header a riquadro, badge rosso pieno e
+   titolo a 700: il linguaggio di un template, non quello della home. Qui la
+   testata diventa l'apertura di un documento: niente cornice, niente badge
+   riempito, hairline in chiusura. Stessa geometria di .theme-hero, cosi' un
+   tema e una pagina interna non sembrano due prodotti diversi.
+   ------------------------------------------------------------------------ */
+.page-hero {
+  padding: 30px 0 24px;
+  border-bottom: 1px solid var(--color-divider);
+  display: grid;
+  gap: 10px;
+}
+
+.page-hero .eyebrow {
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0;
+}
+
+.page-hero h1 {
+  font-size: clamp(26px, 3.1vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  margin: 0;
+  color: var(--color-text);
+  max-width: 24ch;
+}
+
+.page-hero .lede {
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--color-text-soft);
+  margin: 0;
+  max-width: 74ch;
+}
+
+.page-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 2px;
+  font-family: var(--font-numeric);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.page-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+/* Il bottone metodologia dentro una testata e' un link, non un bottone:
+   in questa pagina non c'e' nulla da "attivare", c'e' da leggere. */
+.page-hero-actions .btn-info-header {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-divider);
+  border-radius: 0;
+  color: var(--color-text-soft);
+  padding: 4px 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.page-hero-actions .btn-info-header:hover {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+/* Fascia KPI: hairline, nessuna scatola. Una pagina di dati non ha bisogno
+   di quattro riquadri grigi per dire quattro numeri. */
+.page-kpi {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--color-divider);
+  margin-top: 20px;
+}
+
+.page-kpi-cell {
+  padding: 14px 18px 0;
+  border-left: 1px solid var(--color-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+/* Ogni cella che apre una riga non ha il bordo che la separa dal vuoto, e
+   ogni riga oltre la prima si separa con una hairline. Serve perche' la
+   fascia non ha sempre quattro voci: /progetto ne ha sei. */
+.page-kpi-cell:nth-child(4n + 1) {
+  border-left: 0;
+  padding-left: 0;
+}
+
+@media (min-width: 901px) {
+  .page-kpi-cell:nth-child(n + 5) {
+    border-top: 1px solid var(--color-divider);
+    padding-top: 14px;
+    margin-top: 2px;
+  }
+}
+
+.page-kpi-label {
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.page-kpi-value {
+  font-family: var(--font-numeric);
+  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-kpi-note {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.page-kpi-cell.is-accent .page-kpi-value {
+  color: var(--color-accent);
+}
+
+/* Sezione di documento: sostituisce la card bordata nelle pagine interne.
+   Stesso ritmo di .tema-panel, cosi' home, temi e pagine interne leggono
+   come capitoli dello stesso rapporto. */
+.doc-section {
+  border-top: 1px solid var(--color-divider);
+  padding-top: 24px;
+  min-width: 0;
+}
+
+.doc-section > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.doc-section-head {
+  margin-bottom: 14px;
+}
+
+.doc-section-head h2 {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  color: var(--color-text);
+  margin: 0 0 5px;
+}
+
+.doc-section-head p {
+  font-size: 0.875rem;
+  line-height: 1.62;
+  color: var(--color-text-soft);
+  margin: 0;
+  max-width: 84ch;
+}
+
+/* Prosa lunga (report, progetto): misura di lettura, non larghezza piena */
+.prose {
+  max-width: 72ch;
+}
+
+.prose p {
+  margin: 0 0 14px;
+  line-height: 1.68;
+}
+
+.prose h2 {
+  font-size: 1.1875rem;
+  margin: 26px 0 8px;
+  font-weight: 600;
+}
+
+/* Variante a tre colonne: /progetto ha sei contatori, e con quattro
+   colonne ne restano due soli nella seconda riga, lasciando mezzo rigo
+   vuoto. Tre per due li legge come un blocco unico. */
+.page-kpi--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.page-kpi--3 .page-kpi-cell:nth-child(4n + 1) {
+  border-left: 1px solid var(--color-divider);
+  padding-left: 18px;
+}
+
+.page-kpi--3 .page-kpi-cell:nth-child(3n + 1) {
+  border-left: 0;
+  padding-left: 0;
+}
+
+@media (min-width: 901px) {
+  .page-kpi--3 .page-kpi-cell:nth-child(n + 4) {
+    border-top: 1px solid var(--color-divider);
+    padding-top: 14px;
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 900px) {
+  .page-kpi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .page-kpi-cell:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  /* A due colonne la riga cambia ogni due celle: il bordo superiore va
+     sulle righe dispari, non dalla terza in poi. Con sei voci la regola
+     "n+3" disegnava una riga in mezzo al nulla. */
+  .page-kpi-cell:nth-child(n + 3):nth-child(odd) {
+    border-top: 1px solid var(--color-divider);
+    padding-top: 14px;
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page-hero {
+    padding: 18px 0 18px;
+  }
+  .page-kpi {
+    grid-template-columns: 1fr;
+  }
+  .page-kpi-cell {
+    border-left: 0;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--color-divider);
+  }
+  .page-kpi-cell:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Report (v3.1)
+   I sei report avevano testata a 3,5rem, articolo in 76ch e una card
+   "In breve" su fondo grigio: un formato da rivista dentro un sistema che
+   parla per hairline. Qui il report diventa un capitolo lungo: stessa scala
+   tipografica delle altre pagine, sintesi iniziale a barra laterale, tabelle
+   con righe sottili invece del bordo da 2px.
+   ------------------------------------------------------------------------ */
+.report-hero {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--color-divider);
+  display: grid;
+  gap: 10px;
+}
+
+.report-hero h1 {
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  margin: 0;
+}
+
+.report-hero .report-meta {
+  margin: 0;
+  font-family: var(--font-numeric);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* Risposta diretta: la domanda del titolo, in evidenza senza strillo */
+.answer-box {
+  border-left: 2px solid var(--color-accent);
+  padding: 4px 0 4px 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.answer-box h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.answer-box p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--color-text);
+}
+
+/* Sintesi iniziale: lista compatta con hairline, non una card grigia */
+.brief {
+  border-top: 1px solid var(--color-divider);
+  border-bottom: 1px solid var(--color-divider);
+  padding: 16px 0;
+  display: grid;
+  gap: 8px;
+}
+
+.brief h2 {
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.brief ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.brief li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.brief li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 1px;
+  background: var(--color-accent);
+}
+
+/* Tabelle dei report: righe sottili, cifre allineate, intestazione leggibile */
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.report-table caption {
+  text-align: left;
+  color: var(--color-text-soft);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.report-table th {
+  text-align: left;
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--color-text);
+  white-space: nowrap;
+}
+
+.report-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--color-divider);
+  /* Cifre tabellari in tutta la tabella: senza, "104,02" e "106,581" non
+     cadono sulla stessa colonna e il confronto verticale si perde. Il mono
+     non serve qui: bastano le cifre a larghezza fissa. */
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Le colonne restano a sinistra, ognuna sotto la sua intestazione: con
+   cinque colonne su 1312px l'allineamento a destra staccava il valore
+   dall'etichetta e la tabella si leggeva a salti. Le cifre tabellari
+   bastano a tenere le colonne ferme. Una tabella di report non e' un
+   rendiconto contabile: si legge per riga. */
+/* Larghezza contenuta: su tutta la pagina cinque colonne di valori brevi
+   si sparpagliavano e l'occhio doveva saltare da un capo all'altro per
+   leggere una riga. 860px tengono intestazione e valore vicini. */
+.report-table {
+  max-width: 860px;
+}
+
+.report-table td:first-child,
+.report-table th:first-child {
+  padding-left: 0;
+}
+
+.report-table tbody tr:last-child td {
+  border-bottom: 1px solid var(--color-text);
+}
+
+/* Filtri di pagina: stessa geometria di .btn-pill (pietra, raggio 2, nessun
+   bordo visibile a riposo). Prima ogni filtro aveva raggio 6 e bordo grigio,
+   quindi la stessa funzione si presentava in due modi diversi nella stessa
+   pagina. Un filtro e' un filtro ovunque stia. */
+.filter-select {
+  appearance: none;
+  background-color: var(--color-surface-2);
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-text-soft) 50%),
+    linear-gradient(135deg, var(--color-text-soft) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 8px 30px 8px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-text);
+  min-height: 38px;
+  cursor: pointer;
+}
+
+.filter-select:hover {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.filter-input {
+  background: var(--color-surface-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-text);
+  min-height: 38px;
+}
+
+.filter-input:hover,
+.filter-input:focus {
+  background: var(--color-raised);
+  border-color: var(--color-text);
+  outline: none;
+}
+
+.filter-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* ------------------------------------------------------------------------
+   Stampa (v3.2)
+   I sei report sono documenti: chi li legge li stampa o li salva in PDF.
+   A schermo servono nav, ricerca, bottoni e collegamenti alla ricerca
+   globale; su carta sono solo rumore. Il resto non viene ridotto a scala di
+   grigi da un browser: si toglie il colore dove non porta informazione e si
+   tiene dove la porta (l'esito mortale).
+   ------------------------------------------------------------------------ */
+@media print {
+  .site-header,
+  .hero-search,
+  .hero-quick,
+  .hero-actions,
+  .btn-info-header,
+  .back-to-top,
+  .filter-select,
+  .filter-input,
+  [role="dialog"],
+  nav[aria-label="Sezioni del sito"],
+  footer nav {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+
+  .shell,
+  .container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Titoli: il serif regge la stampa meglio del sans, e su carta il testo
+     nero pieno non ha bisogno del navy. */
+  h1, h2, h3, h4 {
+    color: #000 !important;
+    break-after: avoid;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: none;
+  }
+
+  /* Un link non deve perdere l'indirizzo: chi legge su carta non puo'
+     cliccare. Si stampa solo per i link esterni, quelli interni non servono. */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #444;
+    word-break: break-all;
+  }
+
+  /* Sezioni: niente hairline decorative ripetute a ogni pagina. */
+  .doc-section,
+  .tema-panel,
+  .page-hero,
+  .report-hero {
+    break-inside: avoid;
+    border-top: 0 !important;
+    padding-top: 12pt !important;
+  }
+
+  .page-hero,
+  .report-hero {
+    border-bottom: 1px solid #000 !important;
+  }
+
+  /* Tabelle: su carta le righe alternate e i bordi grigi spariscono, ma la
+     testata no: e' quella che dice cosa si sta leggendo. */
+  .report-table th {
+    border-bottom: 1pt solid #000 !important;
+    color: #000 !important;
+  }
+
+  .report-table td {
+    border-bottom: 0.5pt solid #999 !important;
+  }
+
+  /* Grafici: il contenitore non deve spezzarsi a meta' tra due pagine. */
+  .recharts-responsive-container,
+  .card,
+  .panel {
+    break-inside: avoid;
+  }
+
+  /* Il fondo scuro della hero costa tonnellate di inchiostro e non dice
+     nulla: su carta diventa un riquadro bordato. */
+  .hero-umber {
+    background: #fff !important;
+    border: 1pt solid #000;
+    color: #000 !important;
+  }
+
+  .hero-umber-cifra {
+    color: #000 !important;
+  }
+
+  .hero-umber-testo,
+  .hero-umber-testo em,
+  .hero-umber-nota {
+    color: #000 !important;
+  }
+}
+
+/* Note sotto un grafico che spiegano una rottura della serie. Non sono una
+   legenda: la legenda dice cosa e' una linea, questa dice perche' un anno
+   non e' come gli altri. */
+.chart-notes {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--color-divider);
+  display: grid;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-text-soft);
+}
+
+.chart-notes li {
+  display: grid;
+  grid-template-columns: 8px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.chart-notes strong {
+  color: var(--color-text);
+  font-family: var(--font-numeric);
+  font-weight: 500;
+}
+
+.chart-note-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  display: block;
+}
+
+/* ------------------------------------------------------------------------
+   Scheda autore (v3.3)
+   Su un sito di dati la firma non e' un dettaglio biografico: e' la ragione
+   per cui un numero vale piu' di un altro. Sta in cima a /progetto, prima
+   dei contatori, perche' si presenta la persona prima del lavoro.
+   ------------------------------------------------------------------------ */
+.author-card {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 28px;
+  align-items: start;
+  padding: 4px 0 24px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.author-photo {
+  width: 132px;
+  height: 132px;
+  /* Cornice tonda: il ritratto e' un volto, non un riquadro di documento.
+     Il cerchio stacca la persona dal blocco di testo senza bordi aggiunti.
+     Eccezione dichiarata alla geometria squadrata, come i punti di stato:
+     la forma tonda qui non decora, identifica una persona. */
+  border-radius: 50%;
+  background: var(--color-surface-2);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.author-body h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+  letter-spacing: -0.015em;
+}
+
+.author-body p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-text-soft);
+  margin: 0;
+  max-width: 68ch;
+}
+
+.author-body .eyebrow {
+  margin-bottom: 6px;
+}
+
+.author-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 14px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+}
+
+.author-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-divider);
+  padding-bottom: 2px;
+}
+
+.author-links a:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+  .author-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .author-photo {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+/* Stato di un bando: quadratino + parola. Il colore da solo non basta (chi
+   non lo distingue non leggerebbe nulla), la parola da sola perde il
+   segnale immediato. Insieme fanno entrambe le cose. */
+.bando-stato {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bando-stato-dot {
+  width: 6px;
+  height: 6px;
+  display: block;
+  border-radius: 50%;
+}
+
+/* Titolo interno di un grafico. Prima era scritto a mano in sedici file con
+   fontSize 1rem e peso 700: il peso 700 nel sistema e' riservato alle
+   micro-etichette, e un titolo a 700 in mezzo a un grafico diventa una grida.
+   Il serif a 600 lo distingue dal corpo senza alzare la voce. */
+.chart-title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--color-text);
 }

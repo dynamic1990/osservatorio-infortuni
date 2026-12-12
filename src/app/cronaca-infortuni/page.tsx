@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CronacaInfortuniClient } from "@/components/charts/cronaca-infortuni-client";
+import { PageHero } from "@/components/ui/page-hero";
 
 export const revalidate = 86_400;
 
@@ -12,75 +13,50 @@ export const metadata: Metadata = {
 
 export default function CronacaInfortuniPage() {
   return (
-    <div className="container" style={{ display: "grid", gap: "var(--space-6)", paddingTop: "var(--space-2)" }}>
-      {/* 1. Header Istituzionale */}
-      <header
-        style={{
-          background: "var(--color-raised)",
-          border: "1px solid var(--color-divider)",
-          padding: "var(--space-6)",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
-            flexWrap: "wrap",
-            gap: "var(--space-3)",
-            marginBottom: "var(--space-2)",
-          }}
-        >
-          <div>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "var(--space-2)",
-                marginBottom: "var(--space-1)",
-              }}
-            >
-              <span
-                style={{
-                  background: "var(--color-accent)",
-                  color: "var(--color-raised)",
-                  fontSize: "0.72rem",
-                  fontWeight: 750,
-                  padding: "2px 8px",
-                  borderRadius: "4px",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.05em",
-                }}
-              >
-                Rassegna stampa automatica
-              </span>
-              <span style={{ fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
-                Google News RSS · aggiornamento giornaliero
-              </span>
-            </div>
-            <h1 style={{ fontSize: "1.85rem", fontWeight: 800, margin: "0 0 var(--space-1)", letterSpacing: "-0.02em" }}>
-              Cronaca di infortuni
-            </h1>
-            <p style={{ color: "var(--color-text-soft)", margin: 0, fontSize: "0.95rem", lineHeight: 1.6 }}>
-              Gli infortuni gravi e mortali sul lavoro raccontati dalla cronaca italiana, giorno per giorno.
-              Una rassegna automatica interroga le testate nazionali e locali, filtra i fatti pertinenti e li
-              ordina in una timeline. Ogni voce è classificata in base al contenuto: {"mortale"} quando
-              racconta un infortunio con esito fatale, {"grave"} quando l&apos;evento non è mortale ma ha
-              provocato conseguenze serie (amputazioni, prognosi riservata), {"analisi"} per gli
-              approfondimenti che commentano i numeri e il fenomeno: bilanci di periodo, dati INAIL, appelli,
-              cerimonie e processi, anche quando citano &ldquo;morti sul lavoro&rdquo;. Il tag riflette la natura
-              dell&apos;articolo e non cambia con il passare del tempo. I numeri di questa pagina sono un
-              indicatore congiunturale della rassegna stampa: <strong>non sostituiscono</strong> i dati
-              ufficiali INAIL, disponibili nella sezione statistiche.
-            </p>
-            <div style={{ marginTop: "var(--space-2)", fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
-              Finestra di osservazione: archivio fino a 365 giorni, con la copertura reale dichiarata in pagina · ogni voce rimanda all&apos;articolo originale
-            </div>
-          </div>
-        </div>
-      </header>
+    <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+      <PageHero
+        eyebrow="Rassegna stampa · Google News RSS"
+        titolo="Cronaca di infortuni"
+        lede={
+          <>
+            Gli infortuni gravi e mortali raccontati dai giornali italiani, giorno per giorno.
+            Una rassegna automatica legge le testate nazionali e locali, scarta gli articoli che
+            non riguardano il lavoro e mette in ordine i fatti rimasti.
+          </>
+        }
+        meta={
+          <>
+            <span>Aggiornamento giornaliero</span>
+            <span>Archivio fino a 365 giorni</span>
+            <span>Ogni voce rimanda all&apos;articolo originale</span>
+          </>
+        }
+      />
 
-      {/* 2. Contenuto interattivo */}
+      {/* Come si legge la cronaca: la classificazione cambia il significato di
+          una voce, quindi va detta prima della timeline, non in una nota a
+          fondo pagina. */}
+      <section className="doc-section" aria-label="Come si legge la cronaca">
+        <div className="doc-section-head">
+          <h2>Come si legge la cronaca</h2>
+        </div>
+        <div className="prose">
+          <p>
+            Ogni voce è classificata in base al contenuto: <strong>mortale</strong> quando racconta
+            un infortunio con esito fatale, <strong>grave</strong> quando l&apos;evento non è mortale
+            ma ha provocato conseguenze serie (amputazioni, prognosi riservata), <strong>analisi</strong>{" "}
+            per gli approfondimenti che commentano i numeri e il fenomeno: bilanci di periodo, dati
+            INAIL, appelli, cerimonie e processi, anche quando citano &laquo;morti sul lavoro&raquo;.
+            Il tag riflette la natura dell&apos;articolo e non cambia con il passare del tempo.
+          </p>
+          <p>
+            I numeri di questa pagina sono un indicatore congiunturale della rassegna stampa:{" "}
+            <strong>non sostituiscono</strong> i dati ufficiali INAIL, disponibili nella sezione
+            statistiche.
+          </p>
+        </div>
+      </section>
+
       <CronacaInfortuniClient />
     </div>
   );

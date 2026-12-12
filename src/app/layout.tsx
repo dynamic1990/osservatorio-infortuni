@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { DM_Sans, DM_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import "./design-system.css";
 import { SiteNav } from "@/components/ui/site-nav";
@@ -9,6 +10,42 @@ import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 const SITO_URL = "https://www.osservatorioinfortuni.it";
+
+// Tre famiglie, tre ruoli. Prima erano due, ed erano la stessa cosa: DM Sans
+// faceva i titoli e il corpo, quindi un titolo era solo un paragrafo piu'
+// grande. Un osservatorio che deve reggere un tono da inchiesta ha bisogno
+// di una voce per la testata e di una per il testo.
+//
+// Source Serif 4 porta titoli e prosa lunga: e' un serif da lettura, non da
+// rivista di moda, disegnato per il contrasto basso che serve sullo schermo.
+// DM Sans resta per interfaccia, bottoni, filtri, didascalie: le cose che si
+// toccano o si leggono in fretta. DM Mono segna ogni cifra, cosi' un numero
+// si riconosce come numero prima di essere letto e le colonne restano ferme.
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-source-serif",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-dm-sans",
+});
+
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-dm-mono",
+});
+
+// Ambienti di anteprima (restyling) non devono essere indicizzati:
+// evita contenuto duplicato e fughe di lavoro in corso.
+const ANTEPRIMA_NON_INDICIZZABILE = process.env.RESTYLING_NOINDEX === "1";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITO_URL),
@@ -76,17 +113,19 @@ export const metadata: Metadata = {
       },
     ],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-snippet": -1,
-      "max-image-preview": "large",
-      "max-video-preview": -1,
-    },
-  },
+  robots: ANTEPRIMA_NON_INDICIZZABILE
+    ? { index: false, follow: false, nocache: true }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-snippet": -1,
+          "max-image-preview": "large",
+          "max-video-preview": -1,
+        },
+      },
 };
 
 export const viewport: Viewport = {
@@ -101,7 +140,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it">
+    <html lang="it" className={`${dmSans.variable} ${dmMono.variable} ${sourceSerif.variable}`}>
       <body>
         <script
           type="application/ld+json"

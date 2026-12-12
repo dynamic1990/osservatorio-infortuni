@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { IconChevronDown, IconChevronUp } from "@tabler/icons-react";
 
 interface CausaQuota {
   causa: string;
@@ -111,16 +111,16 @@ export function CausePerSettore() {
               }}
             >
               <span style={{ display: "grid", gap: 2, minWidth: 0 }}>
-                <strong style={{ fontSize: "0.92rem", lineHeight: 1.3 }}>{s.settore}</strong>
-                <span style={{ fontSize: "0.78rem", color: "var(--color-text-soft)" }}>
+                <strong style={{ fontSize: "1rem", lineHeight: 1.3 }}>{s.settore}</strong>
+                <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
                   {s.casi.toLocaleString("it-IT")} casi · {s.casiConCausa.toLocaleString("it-IT")} con causa classificata
                 </span>
               </span>
               <span style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexShrink: 0 }}>
                 <span
                   style={{
-                    fontSize: "0.78rem",
-                    fontWeight: 700,
+                    fontSize: "0.875rem",
+                    fontWeight: 600,
                     color: "var(--color-accent)",
                     border: "1px solid var(--color-divider)",
                     borderRadius: "999px",
@@ -129,7 +129,7 @@ export function CausePerSettore() {
                 >
                   {s.cause.length} cause
                 </span>
-                {aperto ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                {aperto ? <IconChevronUp strokeWidth={1.6} size={16} /> : <IconChevronDown strokeWidth={1.6} size={16} />}
               </span>
             </button>
 
@@ -144,7 +144,7 @@ export function CausePerSettore() {
               >
                 {s.cause.map((c, i) => (
                   <div key={c.causa} style={{ display: "grid", gap: 4 }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", gap: "var(--space-2)", fontSize: "0.82rem" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", gap: "var(--space-2)", fontSize: "0.875rem" }}>
                       <span style={{ color: "var(--color-text)" }}>
                         <strong style={{ marginRight: 6 }}>{i + 1}.</strong>
                         {c.causa}

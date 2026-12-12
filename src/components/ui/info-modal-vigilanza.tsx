@@ -40,7 +40,7 @@ export function InfoModalVigilanza() {
             <div className="modal-header">
               <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
                 <span className="modal-badge">Documentazione Tecnica</span>
-                <h2 style={{ margin: 0, fontSize: "1.25rem", fontWeight: 750 }}>
+                <h2 style={{ margin: 0, fontSize: "1.25rem", fontWeight: 700 }}>
                   Vigilanza sul lavoro: Metodologie, Formule e Fonti Ufficiali
                 </h2>
               </div>
@@ -137,7 +137,7 @@ export function InfoModalVigilanza() {
             </div>
 
             <div className="modal-footer">
-              <span style={{ fontSize: "0.8rem", color: "var(--color-text-soft)" }}>
+              <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
                 Piattaforma di pubblico interesse basata esclusivamente su fonti istituzionali verificabili.
               </span>
               <button onClick={() => setIsOpen(false)} className="btn-pill active">

@@ -1,6 +1,8 @@
 "use client";
 
+import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
+import { SelettoreAnno } from "./selettore-anno";
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from "recharts";
 import { getVigilanzaData, type TipologieViolazioni } from "@/lib/vigilanza";
 import { exactNumber } from "@/lib/format";
@@ -55,20 +57,14 @@ export function VigilanzaTipologieWidget() {
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
-        <div style={{ fontSize: "0.95rem", fontWeight: 700 }}>
+        <div className="chart-title">
           Composizione delle violazioni registrate nell&apos;anno {anno}
         </div>
-        <div style={{ display: "flex", gap: "var(--space-1)", flexWrap: "wrap" }}>
-          {anni.map((a) => (
-            <button
-              key={a}
-              onClick={() => setAnno(a)}
-              className={`btn-pill ${anno === a ? "active" : ""}`}
-            >
-              {a}
-            </button>
-          ))}
-        </div>
+        <SelettoreAnno
+          anni={anni.map(String)}
+          valore={String(anno)}
+          onChange={(a) => setAnno(Number(a))}
+        />
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "var(--space-4)", alignItems: "center" }}>
@@ -124,10 +120,10 @@ export function VigilanzaTipologieWidget() {
               textAlign: "center",
             }}
           >
-            <div style={{ fontSize: "0.72rem", color: "var(--color-text-muted)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+            <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>
               Totale {anno}
             </div>
-            <div style={{ fontSize: "1.5rem", fontWeight: 800, color: "var(--color-text)" }}>
+            <div style={{ fontSize: "1.5rem", fontWeight: 600, color: "var(--color-text)" }}>
               {exactNumber(totale)}
             </div>
           </div>
@@ -142,7 +138,7 @@ export function VigilanzaTipologieWidget() {
                 display: "flex",
                 alignItems: "center",
                 gap: "var(--space-2)",
-                fontSize: "0.84rem",
+                fontSize: "0.9375rem",
                 padding: "6px 10px",
                 borderRadius: "var(--radius-md)",
                 background: "var(--color-surface)",
@@ -158,8 +154,8 @@ export function VigilanzaTipologieWidget() {
                   flexShrink: 0,
                 }}
               />
-              <span style={{ flex: 1, fontWeight: 550, lineHeight: 1.35 }}>{f.nome}</span>
-              <span style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{exactNumber(f.valore)}</span>
+              <span style={{ flex: 1, fontWeight: 500, lineHeight: 1.35 }}>{f.nome}</span>
+              <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{exactNumber(f.valore)}</span>
               <span style={{ width: 64, textAlign: "right", color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>
                 {perc(f.valore).toLocaleString("it-IT", { maximumFractionDigits: 1 })}%
               </span>
@@ -168,7 +164,7 @@ export function VigilanzaTipologieWidget() {
         </div>
       </div>
 
-      <p className="source-note">
+      <NotaGrafico titolo="Fonte e definizione dei fenomeni indagati">
         Fonte: INL, tabella <em>“Principali fenomeni indagati”</em> dei Rapporti annuali sull&apos;attività di vigilanza.
         Le voci <strong>lavoratori in nero</strong>, <strong>caporalato</strong> e <strong>fenomeni interpositori</strong>
         contano i lavoratori cui si riferiscono gli atti ispettivi, le altre contano le violazioni accertate per
@@ -176,7 +172,7 @@ export function VigilanzaTipologieWidget() {
         crescita dal 2023 riflette anche il potenziamento dell&apos;azione ispettiva. Nel 2021 la colonna “orario di
         lavoro” non era rilevata separatamente (valore non disponibile). Le tipologie oltre la sesta in ordine di
         grandezza sono aggregate nella voce <em>Altre tipologie</em>.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

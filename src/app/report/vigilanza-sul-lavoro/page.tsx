@@ -82,21 +82,21 @@ const SOSPENSIONI = [
 
 export default function ReportVigilanzaPage() {
   return (
-    <main className="container" style={{ paddingTop: "var(--space-5)", paddingBottom: "var(--space-10)" }}>
-      <article style={{ maxWidth: "76ch", margin: "0 auto", display: "grid", gap: "var(--space-6)" }}>
-        <header style={{ borderBottom: "1px solid var(--color-divider)", paddingBottom: "var(--space-5)" }}>
+    <main className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
+      <article style={{ display: "grid", gap: "var(--space-6)" }}>
+        <header className="report-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)" }}>
-            <div style={{ maxWidth: "62ch" }}>
+            <div>
               <p className="eyebrow" style={{ margin: 0 }}>REPORT · VIGILANZA SUL LAVORO</p>
-              <h1 style={{ fontSize: "clamp(2rem, 7vw, 3.5rem)", lineHeight: 1.06, margin: "var(--space-2) 0 var(--space-3)" }}>Vigilanza sul lavoro in Italia: ispezioni, lavoro nero e violazioni</h1>
-              <p style={{ color: "var(--color-text-muted)", margin: 0, fontSize: "0.86rem" }}>
-                <strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-10-17">17 ottobre 2026</time>. Fonte: INL — Rapporti annuali sull&apos;attività di vigilanza.
+              <h1>Vigilanza sul lavoro in Italia: ispezioni, lavoro nero e violazioni</h1>
+              <p className="report-meta">
+                <strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong> <time dateTime="2026-10-17">17 ottobre 2026</time>. Fonte: INL, Rapporti annuali sull&apos;attività di vigilanza.
               </p>
             </div>
             <InfoModalButton>
               <section className="modal-section">
                 <h3 className="modal-section-title">1. Fonti dei dati</h3>
-                <p className="modal-text">INL — Rapporti annuali sull&apos;attività di vigilanza in materia di lavoro e previdenziale (Ispettorato nazionale del lavoro, con INPS e INAIL) e Monitoraggi periodici dei provvedimenti di sospensione. Periodo 2021-2025.</p>
+                <p className="modal-text">INL, Rapporti annuali sull&apos;attività di vigilanza in materia di lavoro e previdenziale (Ispettorato nazionale del lavoro, con INPS e INAIL) e Monitoraggi periodici dei provvedimenti di sospensione. Periodo 2021-2025.</p>
               </section>
               <section className="modal-section">
                 <h3 className="modal-section-title">2. Metodo e perimetro</h3>
@@ -116,19 +116,19 @@ export default function ReportVigilanzaPage() {
           </div>
         </header>
 
-        <section aria-labelledby="risposta-diretta" style={{ borderLeft: "4px solid var(--color-accent)", padding: "var(--space-4)", background: "var(--color-accent-soft)" }}>
-          <h2 id="risposta-diretta" style={{ margin: "0 0 var(--space-2)", fontSize: "1.2rem" }}>Quanto controlla lo Stato il lavoro in Italia?</h2>
+        <section className="answer-box" aria-labelledby="risposta-diretta">
+          <h2 id="risposta-diretta">Quanto controlla lo Stato il lavoro in Italia?</h2>
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>
             Nel <strong>2025</strong> l&apos;Ispettorato nazionale del lavoro, con INPS e INAIL, ha definito <strong>112.768 ispezioni</strong>: il valore più alto del quinquennio, con <strong>83.488 aziende irregolari</strong> (il <strong>74%</strong> di quelle ispezionate). Sono stati trovati <strong>22.503 lavoratori in nero</strong> e recuperati <strong>1,29 miliardi di euro</strong>.
           </p>
-          <p style={{ margin: "var(--space-4) 0 0", fontSize: "1.05rem", lineHeight: 1.6 }}>
+          <p style={{ margin: "var(--space-4) 0 0" }}>
             Il dato più netto: dopo lo <strong>scatto del 2024</strong> (controlli +42%), le violazioni in materia di <strong>sicurezza sul lavoro</strong> sono passate da 17.643 a <strong>89.851</strong> in cinque anni, <strong>+409%</strong>.
           </p>
         </section>
 
-        <section aria-labelledby="in-breve" className="card" style={{ background: "var(--color-surface)" }}>
-          <h2 id="in-breve" style={{ margin: "0 0 var(--space-3)" }}>In breve</h2>
-          <ul style={{ margin: 0, paddingLeft: "1.25rem", display: "grid", gap: "var(--space-2)", lineHeight: 1.5 }}>
+        <section className="brief" aria-labelledby="in-breve">
+          <h2 id="in-breve">In breve</h2>
+          <ul>
             <li>112.768 ispezioni definite nel 2025, record del quinquennio</li>
             <li>74% di aziende irregolari: circa tre su quattro</li>
             <li>22.503 lavoratori in nero trovati nel 2025</li>
@@ -143,31 +143,31 @@ export default function ReportVigilanzaPage() {
             L&apos;attività ispettiva del 2021-2023 era rimasta su livelli stabili intorno alle 100-117 mila controlli l&apos;anno, con un minimo nel 2022 (100.192). Nel <strong>2024</strong> il salto è netto: <strong>158.069 controlli avviati, +42%</strong> sull&apos;anno precedente, e 108.267 ispezioni definite. Il 2025 consolida il nuovo livello: 157.381 controlli e <strong>112.768 ispezioni definite</strong>, il massimo del quinquennio.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Attività di vigilanza 2021-2025, dati INL. Il tasso di irregolarità è la quota di ispezioni con esito irregolare.</caption>
+            <table className="report-table">
+              <caption>Attività di vigilanza 2021-2025, dati INL. Il tasso di irregolarità è la quota di ispezioni con esito irregolare.</caption>
               <thead>
-                <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Anno</th>
-                  <th style={{ padding: "var(--space-2)" }}>Controlli avviati</th>
-                  <th style={{ padding: "var(--space-2)" }}>Ispezioni definite</th>
-                  <th style={{ padding: "var(--space-2)" }}>Irregolari</th>
-                  <th style={{ padding: "var(--space-2)" }}>Tasso irregolarità</th>
+                <tr>
+                  <th>Anno</th>
+                  <th>Controlli avviati</th>
+                  <th>Ispezioni definite</th>
+                  <th>Irregolari</th>
+                  <th>Tasso irregolarità</th>
                 </tr>
               </thead>
               <tbody>
                 {SERIE.map((r) => (
-                  <tr key={r.anno} style={{ borderBottom: "1px solid var(--color-divider)" }}>
-                    <td style={{ padding: "var(--space-2)", fontWeight: 700 }}>{r.anno}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.controlli.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.definite.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.irregolari.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.tasso}</td>
+                  <tr key={r.anno}>
+                    <td>{r.anno}</td>
+                    <td>{r.controlli.toLocaleString("it-IT")}</td>
+                    <td>{r.definite.toLocaleString("it-IT")}</td>
+                    <td>{r.irregolari.toLocaleString("it-IT")}</td>
+                    <td>{r.tasso}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ color: "var(--color-text-muted)", fontSize: "0.86rem", margin: 0 }}>
+          <p style={{ color: "var(--color-text-muted)", fontSize: "0.9375rem", margin: 0 }}>
             Fonte: INL, Rapporti annuali sull&apos;attività di vigilanza. Il quadro completo è nella sezione <Link href="/vigilanza">vigilanza</Link>.
           </p>
         </Section>
@@ -183,27 +183,27 @@ export default function ReportVigilanzaPage() {
             I lavoratori in nero trovati nel 2025 sono <strong>22.503</strong>, in calo del 3,8% sul 2024 ma ancora sopra il livello 2021. Il dato più significativo è la composizione del sommerso: il <strong>caporalato</strong> scende al minimo del quinquennio (<strong>895 casi</strong>, contro i 3.208 del 2023), mentre le <strong>interposizioni illecite</strong> crescono (14.570, massimo della serie). Il fenomeno cambia forma: meno reclutamento organizzato in agricoltura, più appalti e subappalti costruiti per aggirare le regole.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Sommerso, violazioni sicurezza e recuperi 2021-2025, dati INL.</caption>
+            <table className="report-table">
+              <caption>Sommerso, violazioni sicurezza e recuperi 2021-2025, dati INL.</caption>
               <thead>
-                <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Anno</th>
-                  <th style={{ padding: "var(--space-2)" }}>Lavoratori in nero</th>
-                  <th style={{ padding: "var(--space-2)" }}>Caporalato</th>
-                  <th style={{ padding: "var(--space-2)" }}>Interposizioni</th>
-                  <th style={{ padding: "var(--space-2)" }}>Violazioni sicurezza</th>
-                  <th style={{ padding: "var(--space-2)" }}>Recuperi</th>
+                <tr>
+                  <th>Anno</th>
+                  <th>Lavoratori in nero</th>
+                  <th>Caporalato</th>
+                  <th>Interposizioni</th>
+                  <th>Violazioni sicurezza</th>
+                  <th>Recuperi</th>
                 </tr>
               </thead>
               <tbody>
                 {SOMMERSO.map((r) => (
-                  <tr key={r.anno} style={{ borderBottom: "1px solid var(--color-divider)" }}>
-                    <td style={{ padding: "var(--space-2)", fontWeight: 700 }}>{r.anno}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.nero.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.caporalato.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.interposizioni.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.violSicurezza.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.recupero}</td>
+                  <tr key={r.anno}>
+                    <td>{r.anno}</td>
+                    <td>{r.nero.toLocaleString("it-IT")}</td>
+                    <td>{r.caporalato.toLocaleString("it-IT")}</td>
+                    <td>{r.interposizioni.toLocaleString("it-IT")}</td>
+                    <td>{r.violSicurezza.toLocaleString("it-IT")}</td>
+                    <td>{r.recupero}</td>
                   </tr>
                 ))}
               </tbody>
@@ -228,21 +228,21 @@ export default function ReportVigilanzaPage() {
             Le <strong>sospensioni</strong> (art. 14 D.Lgs. 81/2008) sono il provvedimento più duro: fermano l&apos;attività per gravi violazioni di sicurezza o lavoro nero sopra soglia. Nel 2025 sono state <strong>13.263</strong>, in calo dal picco 2024 (15.002) ma a un livello altissimo; di queste, 4.949 per gravi violazioni SSL. La maggior parte viene revocata dopo la regolarizzazione: la sospensione funziona come deterrente e come meccanismo di messa a norma.
           </p>
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
-              <caption style={{ textAlign: "left", color: "var(--color-text-soft)", fontSize: "0.82rem", marginBottom: "var(--space-2)" }}>Sospensioni dell&apos;attività imprenditoriale 2021-2025, art. 14 D.Lgs. 81/2008. Il dettaglio per gravi violazioni SSL è disponibile dal 2022.</caption>
+            <table className="report-table">
+              <caption>Sospensioni dell&apos;attività imprenditoriale 2021-2025, art. 14 D.Lgs. 81/2008. Il dettaglio per gravi violazioni SSL è disponibile dal 2022.</caption>
               <thead>
-                <tr style={{ borderBottom: "2px solid var(--color-divider)", textAlign: "left" }}>
-                  <th style={{ padding: "var(--space-2)", color: "var(--color-text-soft)" }}>Anno</th>
-                  <th style={{ padding: "var(--space-2)" }}>Sospensioni totali</th>
-                  <th style={{ padding: "var(--space-2)" }}>di cui per sicurezza</th>
+                <tr>
+                  <th>Anno</th>
+                  <th>Sospensioni totali</th>
+                  <th>di cui per sicurezza</th>
                 </tr>
               </thead>
               <tbody>
                 {SOSPENSIONI.map((r) => (
-                  <tr key={r.anno} style={{ borderBottom: "1px solid var(--color-divider)" }}>
-                    <td style={{ padding: "var(--space-2)", fontWeight: 700 }}>{r.anno}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.tot.toLocaleString("it-IT")}</td>
-                    <td style={{ padding: "var(--space-2)" }}>{r.sicurezza.toLocaleString("it-IT")}</td>
+                  <tr key={r.anno}>
+                    <td>{r.anno}</td>
+                    <td>{r.tot.toLocaleString("it-IT")}</td>
+                    <td>{r.sicurezza.toLocaleString("it-IT")}</td>
                   </tr>
                 ))}
               </tbody>
@@ -272,7 +272,7 @@ export default function ReportVigilanzaPage() {
           ))}
         </section>
 
-        <p className="source-note">Fonte: INL — Rapporti annuali sull&apos;attività di vigilanza e Monitoraggi periodici dei provvedimenti di sospensione, 2021-2025. Ultimo aggiornamento: 17 ottobre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto; la pagina Fonti contiene la metodologia completa.</p>
+        <p className="source-note">Fonte: INL, Rapporti annuali sull&apos;attività di vigilanza e Monitoraggi periodici dei provvedimenti di sospensione, 2021-2025. Ultimo aggiornamento: 17 ottobre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto; la pagina Fonti contiene la metodologia completa.</p>
       </article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     </main>

@@ -23,7 +23,7 @@ export function ClientChartOnly({ height, children }: Props) {
           background: "var(--color-surface)",
           borderRadius: "var(--radius-md)",
           color: "var(--color-text-soft)",
-          fontSize: "0.82rem",
+          fontSize: "0.875rem",
         }}
       >
         Caricamento grafico...
