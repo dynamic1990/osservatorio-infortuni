@@ -112,6 +112,13 @@ export function AtecoSettoriWidget() {
   // ---- Vista divisioni (2 cifre): tutte le 86, con ricerca e trend ----
   const serieTot = multidim.atecoDivisioneSerie || {};
 
+  // Sezioni ATECO in cui i contagi Covid-19 hanno alterato la serie 2020-2022.
+  // Non e' solo la sanita': misurando la caduta 2022-2023 dalle sorgenti grezze,
+  // Q perde il 61%, H (trasporto e magazzinaggio) il 32%, O (amministrazione
+  // pubblica) il 29%. Il totale economia perde il 16%. Sono le tre sezioni in
+  // cui i contagi denunciati come infortunio pesavano di piu'.
+  const anniCovid = ["Q", "H", "O"];
+
   // Divisioni filtrate per testo (codice, nome, sezione) e per modalità selezionata
   const divisioniData = useMemo(() => {
     const lista = (annoData.atecoDivisioni || [])
@@ -567,6 +574,28 @@ export function AtecoSettoriWidget() {
                           <div style={{ fontSize: "0.875rem", fontWeight: 600, marginBottom: "var(--space-1)" }}>
                             Andamento {chiave} ({multidim.anniDisponibili?.[0]} – {multidim.anniDisponibili?.[multidim.anniDisponibili.length - 1]})
                           </div>
+                          {/* 2020-2022 contengono i contagi Covid denunciati come
+                              infortunio: senza dirlo, il crollo del 2023 si legge
+                              come un crollo degli infortuni veri. Vale soprattutto
+                              per sanita' (Q) e assistenza sociale. */}
+                          {anniCovid.includes(chiave.split(" ")[0]) && (
+                            <div
+                              style={{
+                                fontSize: "0.8125rem",
+                                color: "var(--color-text-soft)",
+                                borderLeft: "2px solid var(--color-accent)",
+                                paddingLeft: "var(--space-2)",
+                                marginBottom: "var(--space-2)",
+                                lineHeight: 1.5,
+                              }}
+                            >
+                              Il calo dal 2022 al 2023 è in gran parte l&apos;uscita dei contagi Covid-19
+                              dal perimetro delle denunce: nel 2022 INAIL ne ha registrati 315.055 in
+                              tutta l&apos;economia, il 63,3% nel settore sanità e assistenza sociale.
+                              Gli anni 2020-2022 non sono confrontabili con il 2023-2025 su questa
+                              serie.
+                            </div>
+                          )}
                           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "var(--space-2)" }}>
                             {multidim.anniDisponibili?.map((a) => (
                               <div key={a} style={{ fontSize: "0.875rem" }}>
