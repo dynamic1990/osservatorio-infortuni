@@ -8,7 +8,8 @@ import { PALETTE } from "@/lib/palette";
 import { FiltroModalita, ModalitaState } from "./filtro-modalita";
 import { SelettoreAnno } from "./selettore-anno";
 
-// Macro-aree ISTAT (ripartizioni geografiche ufficiali).
+// Macro-aree: aggregazioni interne, non le cinque ripartizioni ISTAT.
+// Sud e Isole sono unite per avere denominatore e numerosita' stabili.
 // Codici regione come da dataset multidimensionale INAIL.
 const MACRO_AREAS: Record<string, string[]> = {
   "Nord-Ovest": ["01", "02", "03", "07"],
@@ -183,8 +184,8 @@ export function MacroAreaWidget() {
         })}
       </div>
 
-      <NotaGrafico titolo="Le macro-aree ISTAT e il calcolo del tasso">
-        Macro-aree secondo la ripartizione geografica ISTAT. <strong>Tasso di incidenza</strong> = (Infortuni / Occupati residenti) &times; 1.000, con denominatore ISTAT/Eurostat (<code>lfst_r_lfe2emp</code>). Il delta confronta l&apos;anno selezionato con il precedente: aumento in rosso, calo in verde. La disaggregazione per modalità (lavoro/itinere) usa lo stesso denominatore occupazionale totale, come per i settori ATECO.
+      <NotaGrafico titolo="Le macro-aree e il calcolo del tasso">
+        Quattro aggregazioni geografiche, con Sud e Isole riunite: non coincidono con le cinque ripartizioni ISTAT. <strong>Tasso di incidenza</strong> = (Infortuni / Occupati residenti) &times; 1.000, con denominatore ISTAT/Eurostat (<code>lfst_r_lfe2emp</code>). Il delta confronta l&apos;anno selezionato con il precedente: aumento in rosso, calo in verde. La disaggregazione per modalità (lavoro/itinere) usa lo stesso denominatore occupazionale totale, come per i settori ATECO.
       </NotaGrafico>
     </div>
   );

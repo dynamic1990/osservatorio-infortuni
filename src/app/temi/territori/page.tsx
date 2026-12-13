@@ -91,10 +91,12 @@ export default function TerritoriTema() {
 
       <section className="tema-panel" id="macro-aree">
         <div className="tema-panel-head">
-          <h2>Macro-aree: le quattro ripartizioni ISTAT</h2>
+          <h2>Macro-aree: quattro aggregazioni, Sud e Isole insieme</h2>
           <p>
-            Nord-Ovest, Nord-Est, Centro, Sud e Isole. Il livello intermedio tra il dato nazionale e
-            le venti regioni: utile per capire se una differenza è di area o di singola regione.
+            Nord-Ovest, Nord-Est, Centro, Sud e Isole. Sono quattro aggregazioni usate in questa
+            analisi, non le cinque ripartizioni geografiche ISTAT: qui Sud e Isole sono riuniti in un
+            unico gruppo. Il livello intermedio tra il dato nazionale e le venti regioni serve a
+            capire se una differenza è di area o di singola regione.
           </p>
         </div>
         <MacroAreaWidget />
