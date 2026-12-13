@@ -53,7 +53,7 @@ const TIPOGRAFIA: TypeRow[] = [
   { ruolo: "Lede", famiglia: "sans", size: "15px", weight: 400, uso: "sottotitolo della testata" },
   { ruolo: "Corpo", famiglia: "sans", size: "15px", weight: 400, uso: "paragrafi, note" },
   { ruolo: "Didascalia", famiglia: "sans", size: "12-13px", weight: 400, uso: "fonte, periodo, note sotto i grafici" },
-  { ruolo: "Etichetta mono", famiglia: "mono", size: "11px", weight: 500, uso: "eyebrow, colonne di tabella, unita' di misura" },
+  { ruolo: "Etichetta mono", famiglia: "mono", size: "12px", weight: 500, uso: "eyebrow, colonne di tabella, unita' di misura" },
   { ruolo: "Cifra", famiglia: "sans", size: "16-36px", weight: 600, uso: "KPI, valori: cifre tabellari, non mono" },
   { ruolo: "Cifra grande", famiglia: "sans", size: "60-96px", weight: 500, uso: "solo la cifra d'apertura della home" },
 ];
@@ -71,10 +71,10 @@ function SwatchGrid({ items }: { items: Swatch[] }) {
             }}
           />
           <span style={{ fontSize: "0.8125rem", fontWeight: 600 }}>{s.nome}</span>
-          <code style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", color: "var(--color-text-muted)" }}>
+          <code style={{ fontFamily: "var(--font-numeric)", fontSize: "var(--text-xs)", color: "var(--color-text-muted)" }}>
             {s.hex}
           </code>
-          <code style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", color: "var(--color-text-muted)" }}>
+          <code style={{ fontFamily: "var(--font-numeric)", fontSize: "var(--text-xs)", color: "var(--color-text-muted)" }}>
             {s.token}
           </code>
           {s.nota ? <span style={{ fontSize: "0.75rem", color: "var(--color-text-soft)" }}>{s.nota}</span> : null}
@@ -147,7 +147,7 @@ export default function DesignSystemPage() {
               }}
             >
               <div>
-                <div style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", color: "var(--color-text-muted)", textTransform: "uppercase", letterSpacing: "0.08em" }}>
+                <div style={{ fontFamily: "var(--font-numeric)", fontSize: "var(--text-xs)", color: "var(--color-text-muted)", textTransform: "uppercase", letterSpacing: "0.08em" }}>
                   {t.famiglia}
                 </div>
                 <div style={{ fontSize: "0.8125rem", fontWeight: 600 }}>{t.ruolo}</div>
@@ -164,7 +164,7 @@ export default function DesignSystemPage() {
                 >
                   Infortuni sul lavoro in Italia
                 </div>
-                <div style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", color: "var(--color-text-muted)" }}>
+                <div style={{ fontFamily: "var(--font-numeric)", fontSize: "var(--text-xs)", color: "var(--color-text-muted)" }}>
                   {t.size} · peso {t.weight} · {t.uso}
                 </div>
               </div>
@@ -176,7 +176,7 @@ export default function DesignSystemPage() {
       <Block titolo="Componenti">
         <div style={{ display: "grid", gap: "var(--space-4)" }}>
           <div>
-            <div style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-muted)", marginBottom: 8 }}>
+            <div style={{ fontFamily: "var(--font-numeric)", fontSize: "var(--text-xs)", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-muted)", marginBottom: 8 }}>
               Fascia KPI
             </div>
             <div className="page-kpi">
@@ -199,7 +199,7 @@ export default function DesignSystemPage() {
           </div>
 
           <div>
-            <div style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-muted)", marginBottom: 8 }}>
+            <div style={{ fontFamily: "var(--font-numeric)", fontSize: "var(--text-xs)", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-muted)", marginBottom: 8 }}>
               Filtri e bottoni
             </div>
             <div style={{ display: "flex", gap: "var(--space-2)", flexWrap: "wrap", alignItems: "center" }}>
@@ -212,7 +212,7 @@ export default function DesignSystemPage() {
           </div>
 
           <div>
-            <div style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-muted)", marginBottom: 8 }}>
+            <div style={{ fontFamily: "var(--font-numeric)", fontSize: "var(--text-xs)", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-muted)", marginBottom: 8 }}>
               Tabella
             </div>
             <table className="report-table">

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import italy from "@svg-maps/italy";
 import { regioneName } from "@/lib/labels";
 import { MAP_ID_REGIONE } from "@/lib/regioni-map";
-import { MAP_EMPTY, MAP_SCALE } from "@/lib/palette";
+import { MAP_EMPTY, MAP_EMPTY_PATTERN_STROKE, MAP_SCALE } from "@/lib/palette";
 
 interface ItalyMapProps {
   // codice regione ("01".."20") -> valore
@@ -64,9 +64,17 @@ export function ItalyMap({
     return { min: minF, max: maxF === minF ? minF + 1 : maxF };
   }, [regions, scaleMin, scaleMax]);
 
-  const colorFor = (code?: string): string => {
-    if (!code) return MAP_EMPTY;
+  // Le regioni senza dato non prendono un colore: prendono un tratteggio.
+  // Un valore assente non deve somigliare al valore piu' basso della scala,
+  // soprattutto per chi distingue male i rossi.
+  const nullo = (code?: string): boolean => {
+    if (!code) return true;
     const v = regions[code];
+    return v === undefined || !Number.isFinite(v);
+  };
+
+  const colorFor = (code?: string): string => {
+    const v = code ? regions[code] : undefined;
     if (v === undefined || !Number.isFinite(v)) return MAP_EMPTY;
     const range = scala.max - scala.min;
     const ratio = range > 0 ? (v - scala.min) / range : 1;
@@ -98,6 +106,18 @@ export function ItalyMap({
         className="italy-map-svg"
         style={{ width: "100%", maxWidth: 460, height: "auto", display: "block", margin: "0 auto" }}
       >
+        <defs>
+          <pattern
+            id="mappa-nessun-dato"
+            width="6"
+            height="6"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(45)"
+          >
+            <rect width="6" height="6" fill={MAP_EMPTY} />
+            <line x1="0" y1="0" x2="0" y2="6" stroke={MAP_EMPTY_PATTERN_STROKE} strokeWidth="1.4" />
+          </pattern>
+        </defs>
         {italy.locations.map((loc: { id: string; name: string; path: string }, i: number) => {
           const code = MAP_ID_REGIONE[loc.id];
           const isActive = selected === code;
@@ -131,7 +151,7 @@ export function ItalyMap({
               onBlur={() => setHover(null)}
               onMouseEnter={() => setHover(loc.id)}
               onMouseLeave={() => setHover(null)}
-              fill={colorFor(code)}
+              fill={nullo(code) ? "url(#mappa-nessun-dato)" : colorFor(code)}
               // Tre stati, tre segni diversi: hover = bordo sottile, selezione =
               // bordo pieno, focus = anello esterno. Prima erano lo stesso tratto
               // e `outline: none` toglieva anche quello del browser.

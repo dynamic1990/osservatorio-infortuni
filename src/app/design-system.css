@@ -917,7 +917,7 @@ b {
 
 .menu-gruppo-titolo {
   font-family: var(--font-numeric);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1098,9 +1098,10 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  /* 11px con tracking largo: e' un soprattitolo, non un dato. A 10px su
-     un telefono diventava illeggibile (misurato: 9px nel media query). */
-  font-size: 11px;
+  /* 12px con tracking largo: e' un soprattitolo, non un dato, ma sotto i
+     12px su un telefono diventa illeggibile. Il media query sotto non
+     scende piu' e non serve. */
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -1463,7 +1464,9 @@ main {
   }
 
   .hero-copy .eyebrow {
-    font-size: 10px;
+    /* Non scende: il minimo leggibile del sistema e' 12px, e un
+       soprattitolo non e' un'etichetta di asse. */
+    font-size: var(--text-xs);
     letter-spacing: 0.06em;
     line-height: 1.5;
     margin-bottom: 12px;
@@ -1688,7 +1691,7 @@ main {
   .nav-more-btn {
     padding: 0 8px 0 7px;
     gap: 4px;
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
   }
 }
 
@@ -2101,7 +2104,7 @@ main {
 .voci-numero {
   flex-shrink: 0;
   font-family: var(--font-numeric);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   color: var(--color-text-muted);
   width: 1.1em;
   text-align: right;
@@ -2352,7 +2355,7 @@ main {
 
 .region-ranking-titolo {
   font-family: var(--font-numeric);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2493,7 +2496,7 @@ main {
   display: flex;
   gap: 16px;
   justify-content: center;
-  font-size: 10px;
+  font-size: var(--text-xs);
   color: var(--color-text-muted);
   margin-top: 6px;
   flex-wrap: wrap;
@@ -2507,7 +2510,7 @@ main {
 }
 
 .chart-note {
-  font-size: 9.5px;
+  font-size: var(--text-xs);
   color: var(--color-text-muted);
   text-align: center;
   margin: 6px 0 0;
@@ -2550,7 +2553,7 @@ main {
 }
 
 .theme-eyebrow {
-  font-size: 10px;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -2607,7 +2610,7 @@ main {
 
 .theme-kpi-label {
   font-family: var(--font-numeric);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -2790,7 +2793,7 @@ main {
 
 .risposta-breve h2 {
   font-family: var(--font-numeric);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -3375,7 +3378,7 @@ main {
 
 .page-hero .eyebrow {
   font-family: var(--font-numeric);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -3475,7 +3478,7 @@ main {
 
 .page-kpi-label {
   font-family: var(--font-numeric);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -3834,7 +3837,7 @@ code {
 
 .report-gruppo-conteggio {
   font-family: var(--font-numeric);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-text-muted);
@@ -3865,7 +3868,7 @@ code {
 
 .report-card-data {
   font-family: var(--font-numeric);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.04em;
   color: var(--color-text-muted);
   white-space: nowrap;
@@ -4059,7 +4062,7 @@ code {
   flex-shrink: 0;
   border: 1px solid var(--color-divider);
   font-family: var(--font-numeric);
-  font-size: 11px;
+  font-size: var(--text-xs);
   line-height: 1;
   color: var(--color-text-soft);
 }
@@ -4170,7 +4173,7 @@ details[open] > summary::before {
 
 .brief h2 {
   font-family: var(--font-numeric);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -4222,7 +4225,7 @@ details[open] > summary::before {
 .report-table th {
   text-align: left;
   font-family: var(--font-numeric);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -4550,7 +4553,7 @@ details[open] > summary::before {
   align-items: center;
   gap: 6px;
   font-family: var(--font-numeric);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;

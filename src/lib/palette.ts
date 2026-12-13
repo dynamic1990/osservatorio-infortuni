@@ -24,8 +24,9 @@ export const GRID = "#dce0e2";
 // Testo di assi e tick.
 export const AXIS = "#5a6f77";
 
-// Superficie "vuota" della mappa (regioni senza dato).
-export const MAP_EMPTY = "#eeede9";
+// Superficie "vuota" della mappa (regioni senza dato). Quasi carta, cosi'
+// il tratteggio si vede e il colore non compete col gradino piu' basso.
+export const MAP_EMPTY = "#fbfaf8";
 
 // Serie categoriale. Il primo colore e' il rosso d'azione; il secondo il
 // teal profondo del sistema, poi il verde di stato e i toni desaturati.
@@ -50,9 +51,23 @@ export const MODAL_COLORS = {
   itinere: "#1b5162",
 };
 
-// Scala di rischio unica per mappe e box di incidenza: dal bianco caldo
-// (basso) al rosso scuro (alto), passando per i toni corallo del sistema.
-export const RISK_SCALE = ["#f9f7f4", "#f7d5cf", "#f4b3a8", "#ec8574", "#e2452c", "#a8210f"];
+// Scala di rischio unica per mappe e box di incidenza: dal rosa caldo (basso)
+// al rosso scuro (alto), passando per i coralli del sistema.
+//
+// Il primo gradino era #f9f7f4, cioe' quasi il bianco: rispetto a "nessun
+// dato" (#eeede9) stava a 1,10:1 e rispetto al fondo della pagina a 1,07:1.
+// Una regione a incidenza minima e una senza dato erano lo stesso colore, e
+// la legenda prometteva un gradino che sulla mappa non si vedeva. Ora il
+// primo gradino e' un rosa dichiarato (1,46:1 sul bianco, 1,40:1 sul nuovo
+// fondo di "nessun dato"), e ogni salto tra due gradini supera 1,25:1.
+// "Nessun dato" non e' piu' affidato al solo colore: e' un tratteggio
+// disegnato dall'SVG, perche' un valore assente non deve somigliare a un
+// valore basso nemmeno a chi non distingue bene i rossi.
+export const RISK_SCALE = ["#f0cfc4", "#e7b3a1", "#dc9078", "#cd6a4c", "#b84a2c", "#a8210f"];
+
+// Fondo e tratto delle regioni senza dato. Il tratteggio (pattern SVG) e'
+// la differenza principale: il colore e' quasi carta, il tratto no.
+export const MAP_EMPTY_PATTERN_STROKE = "#b9b2ac";
 
 // Alias retrocompatibile.
 export const MAP_SCALE = RISK_SCALE;

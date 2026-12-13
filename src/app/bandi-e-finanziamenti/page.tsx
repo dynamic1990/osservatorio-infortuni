@@ -52,13 +52,13 @@ function BandoCard({ bando }: { bando: BandoPrevenzione }) {
         <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "var(--space-1) var(--space-3)", margin: 0, fontSize: "0.9375rem" }}>
           {bando.dotazione && (
             <>
-              <dt style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-muted)" }}>Dotazione</dt>
+              <dt style={{ fontFamily: "var(--font-numeric)", fontSize: "var(--text-xs)", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-muted)" }}>Dotazione</dt>
               <dd style={{ margin: 0 }}>{bando.dotazione}</dd>
             </>
           )}
           {bando.contributo && (
             <>
-              <dt style={{ fontFamily: "var(--font-numeric)", fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-muted)" }}>Contributo</dt>
+              <dt style={{ fontFamily: "var(--font-numeric)", fontSize: "var(--text-xs)", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--color-text-muted)" }}>Contributo</dt>
               <dd style={{ margin: 0 }}>{bando.contributo}</dd>
             </>
           )}

@@ -94,7 +94,7 @@ export default function FontiPage() {
               <span
                 style={{
                   fontFamily: "var(--font-numeric)",
-                  fontSize: "0.6875rem",
+                  fontSize: "var(--text-xs)",
                   letterSpacing: "0.09em",
                   textTransform: "uppercase",
                   color: attiva ? "var(--color-success)" : "var(--color-warning)",
@@ -126,7 +126,7 @@ export default function FontiPage() {
                   <dt
                     style={{
                       fontFamily: "var(--font-numeric)",
-                      fontSize: "0.6875rem",
+                      fontSize: "var(--text-xs)",
                       letterSpacing: "0.09em",
                       textTransform: "uppercase",
                       color: "var(--color-text-muted)",

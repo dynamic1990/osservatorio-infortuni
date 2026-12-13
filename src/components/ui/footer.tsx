@@ -79,7 +79,7 @@ export function Footer() {
               <div
                 style={{
                   fontFamily: "var(--font-numeric)",
-                  fontSize: "0.6875rem",
+                  fontSize: "var(--text-xs)",
                   fontWeight: 500,
                   letterSpacing: "0.09em",
                   textTransform: "uppercase",
@@ -120,7 +120,7 @@ export function Footer() {
             <div
               style={{
                 fontFamily: "var(--font-numeric)",
-                fontSize: "0.6875rem",
+                fontSize: "var(--text-xs)",
                 fontWeight: 500,
                 letterSpacing: "0.09em",
                 textTransform: "uppercase",
@@ -194,7 +194,7 @@ export function Footer() {
           <div
             style={{
               fontFamily: "var(--font-numeric)",
-              fontSize: "0.6875rem",
+              fontSize: "var(--text-xs)",
               fontWeight: 500,
               letterSpacing: "0.09em",
               textTransform: "uppercase",
