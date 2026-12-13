@@ -1648,18 +1648,22 @@ main {
      Non serve nasconderlo: basta rimpicciolirlo e togliere il "di
      infortuni" dal secondo rigo, che e' la parte che non ci sta. */
   .brand {
-    font-size: 0.9375rem;
-    gap: 6px;
+    font-size: 0.8125rem;
+    gap: 5px;
+  }
+  .brand img {
+    height: 24px !important;
   }
   .brand span {
     display: block;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 130px;
+    max-width: 138px;
   }
   .nav-more-btn {
-    padding: 0 9px 0 8px;
+    padding: 0 8px 0 7px;
+    gap: 4px;
     font-size: 0.6875rem;
   }
 }
