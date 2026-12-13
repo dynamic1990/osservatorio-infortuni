@@ -92,7 +92,10 @@ export function GlobalSearch() {
   const [aperta, setAperta] = useState(false);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(0);
-  const [, setNewsCaricate] = useState(false);
+  // Le news vivono in stato, non solo nella cache di modulo: la cache cambia
+  // fuori dal ciclo di React e non invalida le memo. Con lo stato, quando
+  // l'import differito finisce i risultati si aggiornano nello stesso render.
+  const [newsLista, setNewsLista] = useState<NewsLite[]>([]);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const activeRef = useRef<HTMLAnchorElement | null>(null);
@@ -115,8 +118,7 @@ export function GlobalSearch() {
     if (attiva) {
       caricaNews().then((lista) => {
         if (annullato) return;
-        newsCache = lista;
-        setNewsCaricate(true);
+        setNewsLista(lista);
       });
     }
     return () => {
@@ -126,7 +128,7 @@ export function GlobalSearch() {
 
   const newsMatch = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const lista = newsCache ?? [];
+    const lista = newsLista;
     if (!lista.length || q.length < 2) return [];
     const termini = q.split(/\s+/);
     return lista
@@ -138,7 +140,7 @@ export function GlobalSearch() {
       })
       .sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getTime())
       .slice(0, 5);
-  }, [query]);
+  }, [query, newsLista]);
 
   const righe = useMemo<Riga[]>(() => {
     if (!query.trim()) return puntiPartenza.map((entry) => ({ entry }));
@@ -184,10 +186,10 @@ export function GlobalSearch() {
       }
       const target = e.target as HTMLElement | null;
       if (target && target.tagName === "INPUT" && target !== inputRef.current) return;
-      if (e.key === "IconArrowDown") {
+      if (e.key === "ArrowDown") {
         e.preventDefault();
         setSelected((s) => Math.min(s + 1, Math.max(righe.length - 1, 0)));
-      } else if (e.key === "IconArrowUp") {
+      } else if (e.key === "ArrowUp") {
         e.preventDefault();
         setSelected((s) => Math.max(s - 1, 0));
       } else if (e.key === "Enter") {
