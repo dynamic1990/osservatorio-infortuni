@@ -106,11 +106,15 @@ export function SerieAnagrafica({ modalita, anni }: Props) {
                   />
                 )}
               />
-              <Bar dataKey="Uomini" stackId="g" fill="#1b5162" isAnimationActive={false} />
-              <Bar dataKey="Donne" stackId="g" fill="#9ab5be" isAnimationActive={false} />
+              <Bar dataKey="Uomini" stackId="g" fill="#1b5162" maxBarSize={54} isAnimationActive={false} />
+              <Bar dataKey="Donne" stackId="g" fill="#9ab5be" maxBarSize={54} isAnimationActive={false} />
             </BarChart>
           </ResponsiveContainer>
         </div>
+        <ul className="legenda-grafici">
+          <li><span className="legenda-swatch" style={{ background: "#1b5162" }} aria-hidden />Uomini</li>
+          <li><span className="legenda-swatch" style={{ background: "#9ab5be" }} aria-hidden />Donne</li>
+        </ul>
       </div>
 
       <div>
@@ -142,6 +146,7 @@ export function SerieAnagrafica({ modalita, anni }: Props) {
                   dataKey={f}
                   stackId="e"
                   fill={RAMPA_ETA[i]}
+                  maxBarSize={56}
                   isAnimationActive={false}
                 />
               ))}
@@ -155,7 +160,7 @@ export function SerieAnagrafica({ modalita, anni }: Props) {
           di tutto quello spazio ma nemmeno di stare in mezza colonna. */}
       <div className="grafico-largo">
         <div className="demo-blocco-titolo">Luogo di nascita, per anno</div>
-        <div style={{ width: "100%", height: 260 }}>
+        <div className="grafico-misura" style={{ width: "100%", height: 260 }}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={nascita} margin={{ top: 8, right: 8, bottom: 4, left: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
@@ -176,11 +181,15 @@ export function SerieAnagrafica({ modalita, anni }: Props) {
                   />
                 )}
               />
-              <Bar dataKey="Nati in Italia" stackId="n" fill="#1b5162" isAnimationActive={false} />
-              <Bar dataKey="Nati all'estero" stackId="n" fill="#bccfd6" isAnimationActive={false} />
+              <Bar dataKey="Nati in Italia" stackId="n" fill="#1b5162" maxBarSize={54} isAnimationActive={false} />
+              <Bar dataKey="Nati all'estero" stackId="n" fill="#bccfd6" maxBarSize={54} isAnimationActive={false} />
             </BarChart>
           </ResponsiveContainer>
         </div>
+        <ul className="legenda-grafici">
+          <li><span className="legenda-swatch" style={{ background: "#1b5162" }} aria-hidden />Nati in Italia</li>
+          <li><span className="legenda-swatch" style={{ background: "#bccfd6" }} aria-hidden />Nati all&apos;estero</li>
+        </ul>
         <p className="chart-sub" style={{ marginTop: 10, marginBottom: 0 }}>
           La quota di lavoratori nati all&apos;estero passa dal 17,4% del 2020 al 21,4% del 2025.
           È composizione della forza lavoro, non un rischio più alto: per dirlo servirebbe il

@@ -3582,6 +3582,16 @@ main {
   grid-column: 1 / -1;
 }
 
+/* Un grafico con pochi punti letti su tutta la larghezza del guscio produce
+   barre larghe 130px: si legge il numero, non la forma. La misura di un
+   grafico dipende da quanti punti ha, non dalla larghezza della pagina.
+   Questa classe chiude il riquadro a 760px, che con sei anni dà barre da
+   circa 70px: abbastanza per il confronto, non un muro. */
+.grafico-misura {
+  max-width: 760px;
+  min-width: 0;
+}
+
 /* Legenda unica per i due riquadri. Recharts ne disegnerebbe una per
    grafico, identica: due legende per le stesse serie sono rumore. */
 .legenda-grafici {

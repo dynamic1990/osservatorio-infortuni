@@ -52,7 +52,7 @@ export function MezzoItinereWidget() {
       <div className="demo-blocco-titolo">
         Dentro l&apos;itinere: quanta parte coinvolge un veicolo
       </div>
-      <div style={{ width: "100%", height: 280 }}>
+      <div className="grafico-misura" style={{ width: "100%", height: 280 }}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={data}
@@ -118,17 +118,23 @@ export function MezzoItinereWidget() {
               dataKey="Con veicolo"
               stackId="m"
               fill="#1b5162"
+              maxBarSize={54}
               isAnimationActive={false}
             />
             <Bar
               dataKey="Senza veicolo"
               stackId="m"
               fill="#bccfd6"
+              maxBarSize={54}
               isAnimationActive={false}
             />
           </BarChart>
         </ResponsiveContainer>
       </div>
+      <ul className="legenda-grafici">
+        <li><span className="legenda-swatch" style={{ background: "#1b5162" }} aria-hidden />Con veicolo</li>
+        <li><span className="legenda-swatch" style={{ background: "#bccfd6" }} aria-hidden />Senza veicolo</li>
+      </ul>
       <p className="chart-sub" style={{ marginTop: 10, marginBottom: 0 }}>
         Il 68,2% degli infortuni in itinere del 2025 ha coinvolto un veicolo, contro il
         70,6% del 2020. La discesa è lenta ma costante. In occasione di lavoro il veicolo
