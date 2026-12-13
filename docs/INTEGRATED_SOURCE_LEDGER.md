@@ -67,7 +67,7 @@ Lo scostamento per area resta entro un punto percentuale dal valore atteso, il
 che indica che la mappatura ricompone gli stessi territori. Non è una stima dei
 casi: serve solo a verificare che i contenitori non mescolino aree diverse.
 
-## Note di verifica (aggiornate al 2026-11-11)
+## Note di verifica (aggiornate al 2026-12-10)
 
 - API infortuni mensile testata: parametri `Regione`, `AnnoAccadimento`, `MeseAccadimento` (2 cifre) obbligatori. Senza zero iniziale: "Dati non trovati".
 - Regioni accettate dall'API (16/20): Piemonte, Lombardia, Veneto, Liguria, Toscana, Umbria, Marche, Lazio, Abruzzo, Molise, Campania, Puglia, Basilicata, Calabria, Sicilia, Sardegna.
@@ -76,8 +76,8 @@ casi: serve solo a verificare che i contenitori non mescolino aree diverse.
   perché i CSV regionali del portale usano i nomi composti senza trattino (EmiliaRomagna, TrentinoAltoAdige, FriuliVeneziaGiulia,
   ValledAosta) e coprono 20/20 regioni. L'ETL legge solo i CSV; l'API non è più usata per la congiuntura.
 - Licenza esatta dei dataset INAIL: Italian Open Data License v2.0 (dichiarata nei metadati degli artifact).
-- Finestra mensile: la cadenza pubblica gennaio-settembre per l'anno in corso e per il precedente; ottobre-dicembre dell'anno
-  precedente non sono presenti e la serie congiunturale si ferma a settembre per entrambi gli anni. Verificato 2026-11-11.
+- Finestra mensile: la cadenza pubblica gennaio-ottobre per l'anno in corso e per il precedente; novembre-dicembre dell'anno
+  precedente non sono presenti e la serie congiunturale si ferma a ottobre per entrambi gli anni. Verificato 2026-12-10.
 
 ## Da verificare
 
