@@ -737,6 +737,21 @@ b {
 .shell {
   width: min(calc(100% - 48px), var(--container-max));
   margin-inline: auto;
+  /* Una griglia a colonna singola si dimensiona sul figlio piu' largo. Se un
+     figlio non puo' restringersi (un eyebrow in nowrap, una tabella, un
+     grafico), la colonna cresce oltre il 100% e trascina con se' anche il
+     testo normale: su /analisi-delle-cause l'eyebrow in nowrap portava la
+     pagina a 463px su un telefono da 390. minmax(0, 1fr) dice alla colonna
+     "non superare il contenitore", e i figli che sforano si gestiscono con
+     il loro overflow. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.shell > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (max-width: 640px) {
@@ -3345,7 +3360,9 @@ main {
   padding: 30px 0 24px;
   border-bottom: 1px solid var(--color-divider);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
+  min-width: 0;
 }
 
 .page-hero .eyebrow {
@@ -3617,13 +3634,22 @@ main {
 .theme-kpi-value,
 .report-table td,
 .report-table th,
-.eyebrow,
 .tag,
 .badge,
 time,
 .num,
 code {
   text-wrap: nowrap;
+}
+
+/* L'occhiello NON sta piu' in questa lista. "Analisi delle cause · Archivio
+   Infor.MO · In..." e' un'etichetta lunga, non un codice: con nowrap non
+   poteva andare a capo e su mobile sfondava la pagina di 70px, trascinando
+   tutto il resto. Gli orecchielli lunghi ora vanno a capo; quelli corti non
+   ne hanno bisogno. */
+.eyebrow {
+  overflow-wrap: break-word;
+  hyphens: none;
 }
 
 /* I titoli grandi invece con `balance`, che divide il testo in righi di
