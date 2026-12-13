@@ -3,6 +3,7 @@ import { metaPagina } from "@/lib/seo";
 import { briciole } from "@/lib/structured-data";
 import { CronacaInfortuniClient } from "@/components/charts/cronaca-infortuni-client";
 import { PageHero } from "@/components/ui/page-hero";
+import { InfoTip, Approfondimento } from "@/components/ui/info-tip";
 
 export const revalidate = 86_400;
 
@@ -41,28 +42,68 @@ export default function CronacaInfortuniPage() {
         }
       />
 
-      {/* Come si legge la cronaca: la classificazione cambia il significato di
-          una voce, quindi va detta prima della timeline, non in una nota a
-          fondo pagina. */}
+      {/* Come si legge la cronaca.
+          Prima erano due paragrafi pieni che spingevano la timeline sotto la
+          piega: chi arriva qui vuole leggere i fatti, non la tassonomia. Ma
+          il tag cambia il significato di una voce, quindi la legenda resta
+          visibile e compatta; quello che serve una volta sola va nel
+          richiudibile. Il limite "non sono dati INAIL" resta in chiaro: e'
+          un'avvertenza, non un approfondimento. */}
       <section className="doc-section" aria-label="Come si legge la cronaca">
         <div className="doc-section-head">
           <h2>Come si legge la cronaca</h2>
         </div>
-        <div className="prose">
+        <p className="cronaca-legenda-intro">
+          Ogni voce porta un tag. Il tag riflette la natura dell&apos;articolo, non la gravità
+          accertata.
+        </p>
+        <ul className="cronaca-legenda">
+          <li>
+            <span className="cronaca-tag cronaca-tag-mortale">mortale</span>
+            <span>l&apos;articolo racconta un infortunio con esito fatale</span>
+          </li>
+          <li>
+            <span className="cronaca-tag cronaca-tag-grave">grave</span>
+            <span>
+              l&apos;evento non è mortale ma ha conseguenze serie
+              <InfoTip termine="conseguenze serie">
+                Amputazioni, prognosi riservata, ricovero in rianimazione. La distinzione la fa
+                l&apos;articolo, non una scheda clinica: se la testata scrive «grave» o descrive
+                un&apos;amputazione, la voce finisce qui.
+              </InfoTip>
+            </span>
+          </li>
+          <li>
+            <span className="cronaca-tag cronaca-tag-analisi">analisi</span>
+            <span>
+              un approfondimento che commenta i numeri, non un nuovo infortunio
+              <InfoTip termine="approfondimento">
+                Bilanci di periodo, dati INAIL, appelli delle associazioni, cerimonie e processi.
+                Anche quando citano «morti sul lavoro» non aggiungono una vittima al conteggio:
+                per questo stanno in una categoria a parte.
+              </InfoTip>
+            </span>
+          </li>
+        </ul>
+        <p className="cronaca-limite">
+          I numeri di questa pagina sono un indicatore congiunturale della rassegna stampa:{" "}
+          <strong>non sostituiscono</strong> i dati ufficiali INAIL, che stanno nella sezione
+          statistiche.
+        </p>
+        <Approfondimento titolo="Perché il tag non cambia nel tempo">
           <p>
-            Ogni voce è classificata in base al contenuto: <strong>mortale</strong> quando racconta
-            un infortunio con esito fatale, <strong>grave</strong> quando l&apos;evento non è mortale
-            ma ha provocato conseguenze serie (amputazioni, prognosi riservata), <strong>analisi</strong>{" "}
-            per gli approfondimenti che commentano i numeri e il fenomeno: bilanci di periodo, dati
-            INAIL, appelli, cerimonie e processi, anche quando citano &laquo;morti sul lavoro&raquo;.
-            Il tag riflette la natura dell&apos;articolo e non cambia con il passare del tempo.
+            Il tag descrive l&apos;articolo nel momento in cui è stato pubblicato. Se un ferito
+            grave muore giorni dopo, la voce resta classificata come grave: riclassificarla
+            significherebbe riscrivere la cronaca a posteriori, e il conteggio non coinciderebbe
+            più con quello che i giornali hanno raccontato quel giorno. Per i casi mortali
+            accertati il riferimento è la serie INAIL, non questa pagina.
           </p>
           <p>
-            I numeri di questa pagina sono un indicatore congiunturale della rassegna stampa:{" "}
-            <strong>non sostituiscono</strong> i dati ufficiali INAIL, disponibili nella sezione
-            statistiche.
+            Le testate che raccontano lo stesso infortunio vengono raggruppate in un unico evento:
+            quando apri una voce vedi quante fonti l&apos;hanno ripresa, ma nel conteggio l&apos;evento
+            pesa una volta sola.
           </p>
-        </div>
+        </Approfondimento>
       </section>
 
       <CronacaInfortuniClient />

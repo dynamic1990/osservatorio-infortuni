@@ -2602,6 +2602,216 @@ main {
   margin: 0;
 }
 
+/* Legenda dei tag della cronaca.
+   Sostituisce due paragrafi pieni: la stessa informazione, in tre righe che
+   si leggono in diagonale. Il tag a sinistra e' lo stesso che compare nelle
+   voci: riconoscerlo qui vuol dire non doverlo cercare dopo. */
+.cronaca-legenda-intro {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
+  max-width: 70ch;
+}
+
+.cronaca-legenda {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: var(--text-base);
+  color: var(--color-text);
+  max-width: 78ch;
+}
+
+.cronaca-legenda li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.cronaca-tag {
+  display: inline-block;
+  justify-self: start;
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid;
+  line-height: 1.5;
+}
+
+.cronaca-tag-mortale {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  color: var(--color-accent-strong);
+}
+
+.cronaca-tag-grave {
+  background: var(--color-warning-soft);
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.cronaca-tag-analisi {
+  background: var(--color-surface-2);
+  border-color: var(--color-divider);
+  color: var(--color-text-muted);
+}
+
+.cronaca-limite {
+  margin: var(--space-3) 0 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--color-accent);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-text-soft);
+  max-width: 78ch;
+}
+
+@media (max-width: 560px) {
+  .cronaca-legenda li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+/* Nota a comparsa agganciata a un termine (?).
+   Il bottone e' un controllo vero (Tab + Invio), non un title: al tocco il
+   title non esiste, e gli screen reader lo leggono quando capita. La nota
+   sta in flusso sotto il termine, non in posizione assoluta: su un telefono
+   un popup che esce dallo schermo e' peggio del testo che sostituisce. */
+.info-tip {
+  position: relative;
+  display: inline;
+}
+
+.info-tip-bottone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-left: 3px;
+  vertical-align: 1px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface-2);
+  color: var(--color-text-soft);
+  font-family: var(--font-numeric);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  /* Il bersaglio visibile resta 16px, quello toccabile no: un cerchietto da
+     16px e' impossibile da centrare col pollice. */
+  position: relative;
+}
+
+.info-tip-bottone::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+
+.info-tip-bottone:hover,
+.info-tip-bottone[aria-expanded="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.info-tip-bottone:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.info-tip-nota {
+  display: block;
+  margin: 6px 0 8px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--color-accent);
+  background: var(--color-surface);
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  max-width: 70ch;
+}
+
+.info-tip-nota[hidden] {
+  display: none;
+}
+
+/* Blocco richiudibile per la metodologia. <details> nativo: il contenuto
+   resta nell'HTML servito, quindi la trasparenza non si perde, ma non occupa
+   tre schermate prima del primo numero. */
+.approfondimento {
+  border-top: 1px solid var(--color-divider);
+  padding-top: 10px;
+  margin-top: var(--space-4);
+}
+
+.approfondimento > summary {
+  cursor: pointer;
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.approfondimento > summary::-webkit-details-marker {
+  display: none;
+}
+
+.approfondimento > summary:hover {
+  color: var(--color-accent);
+}
+
+.approfondimento > summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.approfondimento-freccia {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.approfondimento[open] > summary .approfondimento-freccia {
+  transform: rotate(90deg);
+}
+
+.approfondimento-corpo {
+  padding: var(--space-2) 0 var(--space-3);
+  max-width: 92ch;
+  font-size: var(--text-base);
+  line-height: 1.62;
+  color: var(--color-text-soft);
+}
+
+.approfondimento-corpo p {
+  margin: 0 0 10px;
+}
+
+.approfondimento-corpo p:last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .approfondimento-freccia {
+    transition: none;
+  }
+}
+
 /* Blocco "Scarica i dati": i tre CSV dichiarati nei Dataset. Discreto,
    sotto il contenuto: chi vuole i numeri li trova, chi legge non inciampa. */
 .scarica-dati {

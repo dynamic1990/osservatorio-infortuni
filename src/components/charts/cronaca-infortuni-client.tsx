@@ -375,23 +375,17 @@ export function CronacaInfortuniClient() {
         )}
       </section>
 
-      {/* 4. Distinzione cronaca vs dati ufficiali */}
-      <section className="doc-section" aria-label="Cronaca e dati ufficiali" id="cronaca-dati-ufficiali">
-        <div className="doc-section-head">
-          <h2>Cronaca e dati ufficiali: due piani diversi</h2>
-        </div>
-        <div className="prose">
-        <p>
-          Questa pagina raccoglie la <strong>rassegna stampa automatica</strong> degli infortuni gravi e mortali
-          sul lavoro: gli articoli dello stesso infortunio vengono <strong>raggruppati in un unico evento</strong>
-          (quando più testate raccontano lo stesso fatto, si contano una volta sola).
-          I numeri qui sopra <strong>non sono dati INAIL</strong>: sono un indicatore congiunturale della
-          cronaca, soggetto alla copertura delle testate. Per le statistiche ufficiali certificate dell&apos;istituto,
-          con serie storiche e incidenze, vai alla pagina{" "}
-          <a href="/casi-mortali">Casi mortali e statistiche INAIL</a>.
-        </p>
-        </div>
-      </section>
+      {/* 4. Distinzione cronaca vs dati ufficiali.
+             Questa sezione ripeteva quasi parola per parola l'avvertenza gia'
+             presente sopra la timeline. Due versioni dello stesso limite, in
+             due punti della pagina, non rendono il limite piu' chiaro: lo
+             fanno sembrare un'incertezza. Resta una riga con il rimando, che
+             e' l'unica cosa che qui non c'e' altrove. */}
+      <p className="cronaca-limite" id="cronaca-dati-ufficiali">
+        Le voci sono raggruppate per evento: pi&ugrave; testate sullo stesso infortunio contano una
+        volta sola. Per le statistiche certificate, con serie storiche e incidenze, vai a{" "}
+        <a href="/casi-mortali">Casi mortali e statistiche INAIL</a>.
+      </p>
 
       {/* Popup fonti: tutte le testate sullo stesso evento */}
       {popupFonti && (
