@@ -283,12 +283,20 @@ b {
   cursor: pointer;
   background: var(--color-surface-2);
   color: var(--color-text);
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  /* docs/DESIGN.md dichiara 44px come area cliccabile minima su touch. Qui sta
+     a 38px perche' su desktop la riga di pill sarebbe troppo alta: la
+     differenza si recupera dove si tocca davvero (media query sotto). */
   min-height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
+}
+
+@media (max-width: 900px) {
+  .btn-pill {
+    min-height: 44px;
+  }
 }
 
 .btn-pill:hover {
@@ -1607,7 +1615,7 @@ main {
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  min-height: 38px;
+  min-height: 44px;
   font-size: 0.85rem;
   font-weight: 500;
   white-space: nowrap;
@@ -4285,7 +4293,9 @@ details[open] > summary::before {
   font-family: var(--font-sans);
   font-size: 0.85rem;
   color: var(--color-text);
-  min-height: 38px;
+  /* 44px anche su desktop: un filtro e' un bersaglio, non una decorazione,
+     e il touch arriva anche sui portatili. */
+  min-height: 44px;
   cursor: pointer;
 }
 
@@ -4302,7 +4312,7 @@ details[open] > summary::before {
   font-family: var(--font-sans);
   font-size: 0.85rem;
   color: var(--color-text);
-  min-height: 38px;
+  min-height: 44px;
 }
 
 .filter-input:hover,
