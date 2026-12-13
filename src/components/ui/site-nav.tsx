@@ -124,52 +124,22 @@ export function SiteNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
     };
   }, [aperto]);
 
-  // Footer: link semplici, niente pannello
+  // Footer: link semplici, niente pannello. Lo stato attivo lo gestisce
+  // `.nav-footer-link` nel foglio: prima era replicato inline in sei
+  // proprietà per undici voci, cioe' sessantasei dichiarazioni che
+  // duplicavano una regola gia' esistente e potevano divergere da essa.
   if (variant === "bottom") {
     return (
-      <nav
-        aria-label="Sezioni del sito"
-        style={{
-          background: "var(--color-raised)",
-          borderTop: "1px solid var(--color-divider)",
-          marginTop: "var(--space-8)",
-        }}
-      >
-        <div
-          className="shell"
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            flexWrap: "wrap",
-            gap: "var(--space-1)",
-            paddingTop: "var(--space-3)",
-            paddingBottom: "var(--space-3)",
-          }}
-        >
+      <nav className="nav-footer" aria-label="Sezioni del sito">
+        <div className="shell nav-footer-inner">
           {VOCI.map((v) => (
             <Link
               key={v.href}
               href={v.href}
-              className="btn-pill"
+              className={`nav-footer-link${attiva(v.href) ? " is-active" : ""}`}
               aria-current={attiva(v.href) ? "page" : undefined}
-              style={{
-                textDecoration: "none",
-                whiteSpace: "nowrap",
-                ...(attiva(v.href)
-                  ? {
-                      background: "var(--color-text)",
-                      color: "var(--color-raised)",
-                      borderColor: "var(--color-text)",
-                      fontWeight: 600,
-                    }
-                  : {
-                      background: "var(--color-raised)",
-                      color: "var(--color-text)",
-                      borderColor: "var(--color-text)",
-                    }),
-              }}
             >
-              <v.icon aria-hidden="true" size={17} strokeWidth={1.8} style={{ width: 20 }} />
+              <v.icon aria-hidden="true" size={17} strokeWidth={1.8} />
               {v.label}
             </Link>
           ))}

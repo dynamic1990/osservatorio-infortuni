@@ -152,7 +152,9 @@ a:hover {
 
 .formula-math {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  background: rgba(0, 0,, 0, 0.05);
+  /* La doppia virgola rendeva il valore invalido: il browser scartava la
+     dichiarazione e il riquadro della formula restava senza fondo. */
+  background: rgba(0, 0, 0, 0.05);
   padding: 4px 8px;
   border-radius: var(--radius-sm);
   font-size: 0.88rem;

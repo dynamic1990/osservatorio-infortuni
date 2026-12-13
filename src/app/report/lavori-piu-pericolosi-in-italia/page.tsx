@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InfoModalButton } from "@/components/ui/info-modal";
+import { BarreOrizzontali } from "@/components/report/barre-orizzontali";
 
 export const metadata: Metadata = {
   title: "Lavori più pericolosi in Italia: settori e cause delle morti sul lavoro",
@@ -210,27 +211,35 @@ export default function ReportLavoriPericolosiPage() {
           <p style={{ margin: 0, lineHeight: 1.7 }}>
             Sul totale 2010-2024 costruzioni e agricoltura sono quasi appaiate: 1.084 contro 1.043 casi, insieme quasi il 61% delle voci con settore registrato. Molto più staccati trasporti (282) e metallurgia (221). L&apos;andamento nel tempo, però, racconta un cambio di passo: l&apos;agricoltura è in testa fino al 2018, poi cala; dal 2021 le costruzioni la superano e non la lasciano più indietro.
           </p>
-          <div style={{ overflowX: "auto" }}>
-            <table className="report-table">
-              <caption>Settori per casi mortali analizzati, periodo 2010-2024. Quote calcolate sulle 3.489 voci con settore registrato (93% dei casi); per 277 casi il settore non è attribuito.</caption>
-              <thead>
-                <tr>
-                  <th>Settore</th>
-                  <th>Casi</th>
-                  <th>Quota</th>
-                </tr>
-              </thead>
-              <tbody>
-                {SETTORI.map((r) => (
-                  <tr key={r.nome}>
-                    <td>{r.nome}</td>
-                    <td>{r.casi.toLocaleString("it-IT")}</td>
-                    <td>{r.quota}</td>
+          {/* Prima era solo una tabella: per capire che costruzioni e
+              agricoltura stanno al 30% e trasporti all'8% bisognava leggere
+              tre colonne e fare la divisione a mente. La barra lo dice, la
+              tabella sotto tiene la cifra esatta per chi la cita. */}
+          <BarreOrizzontali voci={SETTORI.map((r) => ({ nome: r.nome, valore: r.casi, quota: r.quota }))} unita="casi analizzati" />
+          <details className="dati-estesi">
+            <summary>I valori esatti, settore per settore</summary>
+            <div style={{ overflowX: "auto" }}>
+              <table className="report-table">
+                <caption>Settori per casi mortali analizzati, periodo 2010-2024. Quote calcolate sulle 3.489 voci con settore registrato (93% dei casi); per 277 casi il settore non è attribuito.</caption>
+                <thead>
+                  <tr>
+                    <th>Settore</th>
+                    <th>Casi</th>
+                    <th>Quota</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {SETTORI.map((r) => (
+                    <tr key={r.nome}>
+                      <td>{r.nome}</td>
+                      <td>{r.casi.toLocaleString("it-IT")}</td>
+                      <td>{r.quota}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
           <div style={{ overflowX: "auto" }}>
             <table className="report-table">
               <caption>Costruzioni vs agricoltura, casi per anno: l&apos;agricoltura guida fino al 2018, le costruzioni dal 2021.</caption>
@@ -258,27 +267,31 @@ export default function ReportLavoriPericolosiPage() {
           <p style={{ margin: 0, lineHeight: 1.7 }}>
             La <strong>caduta dall&apos;alto di persona</strong> è la dinamica più frequente: 1.217 casi, quasi un terzo delle 3.844 voci registrate. Insieme al <strong>ribaltamento di veicoli o mezzi</strong> (680) e alla <strong>caduta dall&apos;alto di gravi</strong> (548) copre il 63,7% del totale. Sono eventi concentrati nei luoghi di lavoro con lavori in quota o movimentazione di mezzi: cantieri, agricoltura, trasporti.
           </p>
-          <div style={{ overflowX: "auto" }}>
-            <table className="report-table">
-              <caption>Dinamiche più frequenti nei casi mortali analizzati, 2010-2024. Quote sulle 3.844 voci con dinamica registrata.</caption>
-              <thead>
-                <tr>
-                  <th>Dinamica</th>
-                  <th>Casi</th>
-                  <th>Quota</th>
-                </tr>
-              </thead>
-              <tbody>
-                {DINAMICHE.map((r) => (
-                  <tr key={r.nome}>
-                    <td>{r.nome}</td>
-                    <td>{r.casi.toLocaleString("it-IT")}</td>
-                    <td>{r.quota}</td>
+          <BarreOrizzontali voci={DINAMICHE.map((r) => ({ nome: r.nome, valore: r.casi, quota: r.quota }))} unita="casi analizzati" />
+          <details className="dati-estesi">
+            <summary>I valori esatti, dinamica per dinamica</summary>
+            <div style={{ overflowX: "auto" }}>
+              <table className="report-table">
+                <caption>Dinamiche più frequenti nei casi mortali analizzati, 2010-2024. Quote sulle 3.844 voci con dinamica registrata.</caption>
+                <thead>
+                  <tr>
+                    <th>Dinamica</th>
+                    <th>Casi</th>
+                    <th>Quota</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {DINAMICHE.map((r) => (
+                    <tr key={r.nome}>
+                      <td>{r.nome}</td>
+                      <td>{r.casi.toLocaleString("it-IT")}</td>
+                      <td>{r.quota}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
           <p style={{ margin: 0, lineHeight: 1.7 }}>
             Il confronto con l&apos;anno precedente aiuta a leggere la direzione: nel 2024 la caduta di persona è calata (97 casi nel 2023, 74 nel 2024) mentre crescono il contatto con organi lavoratori in movimento (8 → 17) e il contatto elettrico diretto (1 → 10). Sono variazioni su numeri piccoli, da seguire nel tempo, non ancora trend consolidati.
           </p>

@@ -146,7 +146,7 @@ export default function HomePage() {
           <HeroSearch />
 
           <div className="hero-quick">
-            <span>Oppure esplora:</span>
+            <span>Vai subito a:</span>
             <a href="/report/lavori-piu-pericolosi-in-italia">Morti sul lavoro</a>
             <a href="/temi/comparti">Costruzioni</a>
             <a href="/temi/territori">Lombardia</a>
@@ -240,7 +240,7 @@ export default function HomePage() {
         <div className="home-section-head" style={{ marginTop: 0 }}>
           <div>
             <h2 id="domande-frequenti">Le domande che si fanno tutti</h2>
-            <p>Risposta breve, dati verificabili, il report per andare a fondo.</p>
+            <p>Le risposte a cui tutti pensano, con i numeri e la fonte.</p>
           </div>
           <a href="/report">Tutti i report &rarr;</a>
         </div>

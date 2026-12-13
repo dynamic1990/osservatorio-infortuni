@@ -35,24 +35,50 @@ export function ItalyMap({ regions, onSelect, selected, title }: ItalyMapProps) 
   const hoverCode = hover ? MAP_ID_REGIONE[hover] : undefined;
   const hoverValue = hoverCode ? regions[hoverCode] : undefined;
 
+  // Ogni regione è un pulsante, non un rettangolo colorato: con Tab si
+  // attraversano le venti regioni, con Invio si seleziona. Prima l'unica via
+  // era il mouse, quindi la mappa era invisibile a chi non lo usa.
+  const attiva = (code: string | undefined) => {
+    if (!code) return;
+    onSelect(selected === code ? null : code);
+  };
+
   return (
     <div>
       {title && <h3 style={{ fontSize: "1.0625rem", margin: "0 0 var(--space-2)" }}>{title}</h3>}
       <svg
         viewBox={italy.viewBox}
-        role="img"
-        aria-label="Mappa interattiva delle regioni italiane"
+        role="group"
+        aria-label="Mappa delle regioni italiane: infortuni ogni 1.000 occupati. Usa Tab per spostarti tra le regioni e Invio per selezionarne una."
         style={{ width: "100%", maxWidth: 460, height: "auto", display: "block", margin: "0 auto" }}
       >
         {italy.locations.map((loc: { id: string; name: string; path: string }, i: number) => {
           const code = MAP_ID_REGIONE[loc.id];
           const isActive = selected === code;
           const isHover = hover === loc.id;
+          const nome = code ? regioneName(code) : loc.name;
+          const valore = code ? regions[code] : undefined;
           return (
             <path
               key={loc.id + i}
               d={loc.path}
-              onClick={() => code && onSelect(isActive ? null : code)}
+              role={code ? "button" : undefined}
+              tabIndex={code ? 0 : undefined}
+              aria-label={
+                code
+                  ? `${nome}: ${valore !== undefined ? `${valore.toFixed(2).replace(".", ",")} infortuni ogni 1.000 occupati` : "nessun dato disponibile"}`
+                  : undefined
+              }
+              aria-pressed={code ? isActive : undefined}
+              onClick={() => attiva(code)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  attiva(code);
+                }
+              }}
+              onFocus={() => setHover(loc.id)}
+              onBlur={() => setHover(null)}
               onMouseEnter={() => setHover(loc.id)}
               onMouseLeave={() => setHover(null)}
               fill={colorFor(code)}
@@ -62,12 +88,13 @@ export function ItalyMap({ regions, onSelect, selected, title }: ItalyMapProps) 
                 cursor: code ? "pointer" : "default",
                 transition: "fill 0.15s, stroke 0.15s",
                 opacity: isHover || isActive ? 1 : 0.92,
+                outline: "none",
               }}
             />
           );
         })}
       </svg>
-      <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", textAlign: "center", marginTop: "var(--space-2)" }}>
+      <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", textAlign: "center", marginTop: "var(--space-2)" }} aria-live="polite">
         {hoverCode ? (
           <>
             <strong>{regioneName(hoverCode)}</strong>
@@ -76,7 +103,7 @@ export function ItalyMap({ regions, onSelect, selected, title }: ItalyMapProps) 
           </>
         ) : selected ? (
           <>
-            <strong>{regioneName(selected)}</strong> selezionata (clicca per deselezionare)
+            <strong>{regioneName(selected)}</strong> selezionata (clicca o premi Invio per deselezionare)
           </>
         ) : (
           "Passa il mouse su una regione o clicca per selezionarla"

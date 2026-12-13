@@ -462,11 +462,32 @@ export function RegioniIncidenzaSection() {
               const code = MAP_ID_REGIONE[loc.id];
               const isSelected = selectedReg === code;
               const isHovered = hoverMapId === loc.id;
+              const nomeReg = code ? regioneName(code) : loc.name;
+              const valoreReg = code && regMap[code] ? valoreMetrica(regMap[code]) : null;
+              // Le regioni sono pulsanti: con Tab si attraversano, con Invio
+              // si seleziona. Senza questo, l'unico modo di leggere una
+              // regione era il mouse.
               return (
                 <path
                   key={loc.id + i}
                   d={loc.path}
+                  role={code ? "button" : undefined}
+                  tabIndex={code ? 0 : undefined}
+                  aria-label={
+                    code
+                      ? `${nomeReg}${valoreReg !== null ? `: ${valoreReg.toFixed(2).replace(".", ",")} ${unitaMetrica(metrica)}` : ": nessun dato"}`
+                      : undefined
+                  }
+                  aria-pressed={code ? isSelected : undefined}
                   onClick={() => code && setSelectedReg(isSelected ? null : code)}
+                  onKeyDown={(e) => {
+                    if ((e.key === "Enter" || e.key === " ") && code) {
+                      e.preventDefault();
+                      setSelectedReg(isSelected ? null : code);
+                    }
+                  }}
+                  onFocus={() => setHoverMapId(loc.id)}
+                  onBlur={() => setHoverMapId(null)}
                   onMouseEnter={() => setHoverMapId(loc.id)}
                   onMouseLeave={() => setHoverMapId(null)}
                   fill={colorForRegion(code)}
@@ -476,6 +497,7 @@ export function RegioniIncidenzaSection() {
                     cursor: code ? "pointer" : "default",
                     transition: "fill 0.2s ease, stroke 0.15s ease",
                     opacity: isHovered || isSelected ? 1 : 0.92,
+                    outline: "none",
                   }}
                 />
               );

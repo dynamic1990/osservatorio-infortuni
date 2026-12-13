@@ -133,10 +133,8 @@ h3,
 h4 {
   font-family: var(--font-display);
   /* Un serif da testo non regge il tracking negativo del sans: a -0.04em le
-     grazie si toccano. Il serif si tiene a -0.01em e si distingue per la
-     forma, non per il peso. */
-  letter-spacing: -0.01em;
-  /* Nel sistema la gerarchia la fa la dimensione, non il peso: i titoli
+     grazie si toccano. Il serif resta a 0 e si distingue per la forma.
+     Nel sistema la gerarchia la fa la dimensione, non il peso: i titoli
      stanno a 500. Il 700 e' riservato a etichette e micro-enfasi, e usarlo
      qui renderebbe ogni titolo una grida. */
   letter-spacing: 0;
@@ -202,7 +200,9 @@ b {
 .card-title {
   font-family: var(--font-display);
   font-size: 1.45rem;
-  font-weight: 700;
+  /* 500 come ogni altro titolo: la gerarchia la fa la dimensione. A 700 una
+     card di una sezione pesava quanto l'h1 della pagina. */
+  font-weight: 500;
   margin: 0 0 var(--space-1);
   color: var(--color-primary);
   letter-spacing: -0.005em;
@@ -1557,6 +1557,53 @@ main {
   }
 }
 
+/* Navigazione del footer: pill con icona, stato attivo in inchiostro pieno.
+   Prima ogni voce portava sei proprietà inline che rifacevano queste
+   regole, e bastava cambiarne una nel foglio perché footer e header
+   mostrassero due stati attivi diversi. */
+.nav-footer {
+  background: var(--color-raised);
+  border-top: 1px solid var(--color-divider);
+  margin-top: var(--space-8);
+}
+
+.nav-footer-inner {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.nav-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  min-height: 38px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--color-text);
+  background: var(--color-raised);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-footer-link:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.nav-footer-link.is-active {
+  background: var(--color-text);
+  color: var(--color-raised);
+  font-weight: 600;
+}
+
 /* Navigazione orizzontale: visibile solo da desktop, sotto resta il menu */
 .nav-desktop {
   display: none;
@@ -1749,19 +1796,31 @@ main {
 }
 
 @media (max-width: 560px) {
+  /* Due colonne, non una. A una colonna i quattro KPI diventavano quattro
+     strisce larghe quanto il telefono: due schermate di scroll prima di
+     arrivare al primo grafico. A due colonne il confronto tra i numeri
+     resta possibile, che e' l'unica ragione per cui stanno insieme. */
   .kpi-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .kpi-card {
-    border-left: 0;
-    padding: 14px 0;
+    padding: 14px 0 14px 12px;
     border-top: 1px solid var(--color-divider);
   }
-  .kpi-card:first-child {
+  .kpi-card:first-child,
+  .kpi-card:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .kpi-card:nth-child(-n + 2) {
     border-top: 0;
+    padding-top: 0;
   }
   .kpi-card strong {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
+  }
+  .kpi-label {
+    font-size: 0.8125rem;
   }
 }
 
@@ -3722,6 +3781,160 @@ code {
   .report-card-cta {
     margin-left: 0;
   }
+}
+
+/* Barre orizzontali dei report.
+   Il nome sta sopra la barra e la cifra a destra, sulla stessa riga: su
+   mobile una riga con nome e barra affiancati lascia al nome 120px, che per
+   "Fabbricazione di macchine ed apparecchi meccanici" non basta. Cosi' il
+   nome prende tutta la larghezza e la barra resta un confronto visivo.
+   La barra non e' un grafico: e' una sottolineatura che dice il rapporto.
+   Per questo e' alta 6px e non ha assi. */
+.barre-report {
+  display: grid;
+  gap: 14px;
+  margin: 4px 0 0;
+}
+
+.barra-report {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.barra-report-testa {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.barra-report-nome {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--color-text);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.barra-report-cifra {
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.barra-report-quota {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.barra-report-binario {
+  height: 6px;
+  background: var(--color-surface-2);
+  overflow: hidden;
+}
+
+.barra-report-binario span {
+  display: block;
+  height: 100%;
+  opacity: 0.42;
+}
+
+.barra-report-nota {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.barra-report-unita {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* Dettaglio tabellare sotto un grafico: chiuso per default, cosi' la pagina
+   si legge come un report e non come un foglio di calcolo. Chi vuole la
+   cifra esatta apre. La riga di apertura deve sembrare cliccabile: chevron
+   + bordo + hover, altrimenti resta invisibile (era il difetto delle FAQ). */
+.dati-estesi {
+  border-top: 1px solid var(--color-divider);
+  margin-top: 6px;
+}
+
+.dati-estesi > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-soft);
+  cursor: pointer;
+  list-style: none;
+}
+
+.dati-estesi > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dati-estesi > summary::before {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-divider);
+  font-family: var(--font-numeric);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--color-text-soft);
+}
+
+.dati-estesi[open] > summary::before {
+  content: "\2212";
+}
+
+.dati-estesi > summary:hover {
+  color: var(--color-text);
+}
+
+.dati-estesi > summary:hover::before {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.dati-estesi .report-table {
+  margin-top: 4px;
+}
+
+/* FAQ dei report: stesso problema delle tabelle chiuse, stesso rimedio. */
+details > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details > summary::before {
+  content: "+";
+  flex-shrink: 0;
+  font-family: var(--font-numeric);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+}
+
+details[open] > summary::before {
+  content: "\2212";
 }
 
 /* ------------------------------------------------------------------------

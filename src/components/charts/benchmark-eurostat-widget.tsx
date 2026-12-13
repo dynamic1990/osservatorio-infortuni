@@ -14,7 +14,7 @@ import {
 } from "recharts";
 import benchmarkRaw from "@/data/generated/eurostat-benchmark.json";
 import { longDate } from "@/lib/format";
-import { GRID } from "@/lib/palette";
+import { ACCENT, GRID, INK, PALETTE } from "@/lib/palette";
 
 interface BenchmarkPayload {
   schemaVersion: number;
@@ -61,13 +61,20 @@ export function BenchmarkEurostatWidget() {
     );
   }, [dati]);
 
+  // Tre ruoli, non cinque colori: l'Italia in accento, la media UE in
+  // inchiostro, gli altri paesi in una tinta neutra. Prima Germania era blu,
+  // Francia verde e Spagna ambra: tre colori semantici usati come categorie,
+  // che lasciavano leggere "Francia = verde = va bene", che non significa
+  // nulla. Chi vuole il dettaglio per paese ha il grafico completo sotto.
+  // Valori esadecimali reali, non var(): gli attributi SVG (stroke) non
+  // risolvono le variabili CSS, quindi "stroke: var(--color-accent)" viene
+  // scartato e la linea cade sul colore di default del grafico. Il token
+  // resta l'origine del valore, va solo materializzato qui.
   const colori: Record<string, string> = {
-    IT: "var(--color-accent)",
-    EU27_2020: "var(--color-text)",
-    DE: "var(--color-link)",
-    FR: "var(--color-success)",
-    ES: "var(--color-warning)",
+    IT: ACCENT,
+    EU27_2020: INK,
   };
+  const COLORE_ALTRI = PALETTE[5];
 
   const nomi: Record<string, string> = {
     IT: "Italia",
@@ -140,7 +147,7 @@ export function BenchmarkEurostatWidget() {
                 type="monotone"
                 dataKey={codice}
                 name={nomi[codice] || codice}
-                stroke={colori[codice]}
+                stroke={colori[codice] ?? COLORE_ALTRI}
                 strokeWidth={codice === "IT" ? 3.5 : 2}
                 dot={false}
                 connectNulls
