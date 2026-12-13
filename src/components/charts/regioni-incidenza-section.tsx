@@ -19,7 +19,7 @@ import { regioneName } from "@/lib/labels";
 import { getTemporale } from "@/lib/temporale";
 import { MAP_ID_REGIONE } from "@/lib/regioni-map";
 import { compactNumber, exactNumber, tasso, decimale } from "@/lib/format";
-import { ACCENT, GRID, MAP_EMPTY, PALETTE, RISK_SCALE, AXIS } from "@/lib/palette";
+import { ACCENT, GRID, MAP_EMPTY, MAP_EMPTY_PATTERN_STROKE, PALETTE, RISK_SCALE, AXIS } from "@/lib/palette";
 import { FiltroModalita, type ModalitaState } from "@/components/charts/filtro-modalita";
 import { FiltroPerimetroDenuncia, type PerimetroDenunciaState } from "@/components/charts/filtro-perimetro-denuncia";
 import { SelettoreAnno } from "./selettore-anno";
@@ -455,9 +455,15 @@ export function RegioniIncidenzaSection() {
           <svg
             viewBox={italy.viewBox}
             role="img"
-            aria-label="Mappa regionale del rischio infortunistico"
+            aria-label={`Mappa regionale: ${METRICA_TITOLO[metrica] ?? "valori"} ${unitaMetrica(metrica)}. Ogni regione è raggiungibile con Tab e selezionabile con Invio.`}
             style={{ width: "100%", maxWidth: 440, height: "auto", maxHeight: 460 }}
           >
+            <defs>
+              <pattern id="mappa-nessun-dato-sezione" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="6" height="6" fill={MAP_EMPTY} />
+                <line x1="0" y1="0" x2="0" y2="6" stroke={MAP_EMPTY_PATTERN_STROKE} strokeWidth="1.4" />
+              </pattern>
+            </defs>
             {italy.locations.map((loc: { id: string; name: string; path: string }, i: number) => {
               const code = MAP_ID_REGIONE[loc.id];
               const isSelected = selectedReg === code;
@@ -490,14 +496,14 @@ export function RegioniIncidenzaSection() {
                   onBlur={() => setHoverMapId(null)}
                   onMouseEnter={() => setHoverMapId(loc.id)}
                   onMouseLeave={() => setHoverMapId(null)}
-                  fill={colorForRegion(code)}
+                  fill={valoreReg === null ? "url(#mappa-nessun-dato-sezione)" : colorForRegion(code)}
                   stroke={isSelected || isHovered ? "#1a1a1a" : "#ffffff"}
                   strokeWidth={isSelected ? 2.5 : isHovered ? 1.8 : 0.7}
+                  className={code ? "italy-map-region" : undefined}
                   style={{
                     cursor: code ? "pointer" : "default",
                     transition: "fill 0.2s ease, stroke 0.15s ease",
                     opacity: isHovered || isSelected ? 1 : 0.92,
-                    outline: "none",
                   }}
                 />
               );
