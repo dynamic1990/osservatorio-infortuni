@@ -470,7 +470,7 @@ export function RegioniIncidenzaSection() {
           <svg
             viewBox={italy.viewBox}
             role="img"
-            aria-label={`Mappa regionale: ${METRICA_TITOLO[metrica] ?? "valori"}, ${unitaParlata(metrica)}. Ogni regione è raggiungibile con Tab e selezionabile con Invio.`}
+            aria-label={`Mappa regionale, ${unitaParlata(metrica)}. Ogni regione è raggiungibile con Tab e selezionabile con Invio.`}
             style={{ width: "100%", maxWidth: 440, height: "auto", maxHeight: 460 }}
           >
             <defs>
