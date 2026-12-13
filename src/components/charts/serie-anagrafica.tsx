@@ -191,9 +191,8 @@ export function SerieAnagrafica({ modalita, anni }: Props) {
           <li><span className="legenda-swatch" style={{ background: "#bccfd6" }} aria-hidden />Nati all&apos;estero</li>
         </ul>
         <p className="chart-sub" style={{ marginTop: 10, marginBottom: 0 }}>
-          La quota di lavoratori nati all&apos;estero passa dal 17,4% del 2020 al 21,4% del 2025.
-          È composizione della forza lavoro, non un rischio più alto: per dirlo servirebbe il
-          denominatore degli occupati per luogo di nascita, che questa fonte non ha.
+          Nati all&apos;estero: 17,4% nel 2020, 21,4% nel 2025. È composizione della forza
+          lavoro, non un rischio più alto.
         </p>
       </div>
     </div>
