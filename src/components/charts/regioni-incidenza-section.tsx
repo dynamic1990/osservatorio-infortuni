@@ -73,6 +73,21 @@ function unitaMetrica(m: Metrica): string {
   return "";
 }
 
+/**
+ * Unita' scritta a parole, per chi ascolta invece di guardare.
+ * "‰" non si legge ad alta voce, e uno screen reader lo salta o lo storpia:
+ * nell'aria-label va "ogni 1.000 occupati". A video resta il simbolo, che
+ * occupa meno spazio e lo conosce chi legge questi dati.
+ */
+function unitaParlata(m: Metrica): string {
+  if (m === "incidenza") return "infortuni ogni 1.000 occupati";
+  if (m === "mortaliInc") return "casi mortali ogni 1.000 occupati";
+  if (m === "letalita") return "per cento delle denunce";
+  if (m === "durataMedia") return "giorni di inabilità per caso";
+  if (m === "giornatePerse") return "giornate perse ogni 1.000 occupati";
+  return "casi";
+}
+
 function decimaliMetrica(m: Metrica): number {
   if (m === "letalita" || m === "mortaliInc") return 3;
   if (m === "durataMedia" || m === "giornatePerse") return 1;
@@ -455,7 +470,7 @@ export function RegioniIncidenzaSection() {
           <svg
             viewBox={italy.viewBox}
             role="img"
-            aria-label={`Mappa regionale: ${METRICA_TITOLO[metrica] ?? "valori"} ${unitaMetrica(metrica)}. Ogni regione è raggiungibile con Tab e selezionabile con Invio.`}
+            aria-label={`Mappa regionale: ${METRICA_TITOLO[metrica] ?? "valori"}, ${unitaParlata(metrica)}. Ogni regione è raggiungibile con Tab e selezionabile con Invio.`}
             style={{ width: "100%", maxWidth: 440, height: "auto", maxHeight: 460 }}
           >
             <defs>
@@ -481,7 +496,7 @@ export function RegioniIncidenzaSection() {
                   tabIndex={code ? 0 : undefined}
                   aria-label={
                     code
-                      ? `${nomeReg}${valoreReg !== null ? `: ${valoreReg.toFixed(2).replace(".", ",")} ${unitaMetrica(metrica)}` : ": nessun dato"}`
+                      ? `${nomeReg}${valoreReg !== null ? `: ${valoreReg.toFixed(2).replace(".", ",")} ${unitaParlata(metrica)}` : ": nessun dato"}`
                       : undefined
                   }
                   aria-pressed={code ? isSelected : undefined}
