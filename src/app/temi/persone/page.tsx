@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ThemeHero } from "@/components/temi/theme-hero";
-import { DemografiaAnnualeWidget } from "@/components/charts/demografia-annuale-widget";
-import { DimensioniWidget } from "@/components/charts/dimensioni-widget";
+import { ProfiloInfortunati } from "@/components/charts/profilo-infortunati";
 import { persone, ANNO_PRECEDENTE } from "@/lib/temi";
 import { decimale, mille } from "@/components/home/format-home";
 import { faqPersone } from "@/lib/structured-data";
@@ -56,31 +55,7 @@ export default function PersoneTema() {
         ]}
       />
 
-      <section className="tema-panel" id="distribuzione-demografica">
-        <div className="tema-panel-head">
-          <h2>Genere e fasce d&apos;età</h2>
-          <p>
-            La composizione anagrafica degli infortunati, anno per anno. Si può separare lavoro e
-            itinere: la fascia 0-14, per esempio, esiste solo per gli incidenti in itinere, dove
-            rientrano i figli a bordo del mezzo.
-          </p>
-        </div>
-        <DemografiaAnnualeWidget />
-      </section>
-
-      <section className="tema-panel">
-        <div className="tema-panel-head">
-          <h2>Chi paga, come finisce la pratica, quanto viene indennizzato</h2>
-          <p>
-            La gestione assicurativa dice se il caso è industria e servizi, agricoltura o conto
-            Stato. L&apos;esito amministrativo dice se la denuncia è stata riconosciuta, respinta o è
-            ancora in istruttoria, e il tipo di indennizzo distingue franchigia, capitale e rendita.
-            Sono le tre lenti che spiegano perché un numero di denunce non coincide con un numero di
-            risarcimenti.
-          </p>
-        </div>
-        <DimensioniWidget />
-      </section>
+      <ProfiloInfortunati />
     </div>
   );
 }

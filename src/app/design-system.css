@@ -1952,7 +1952,7 @@ main {
   font-size: 0.8125rem;
   line-height: 1.55;
   color: var(--color-text-soft);
-  max-width: min(84ch, 900px);
+  max-width: min(112ch, 1120px);
 }
 
 /* Legenda dei grafici Recharts.
@@ -2536,7 +2536,7 @@ main {
   font-size: 0.9375rem;
   line-height: 1.62;
   color: var(--color-text-soft);
-  max-width: min(84ch, 900px);
+  max-width: min(112ch, 1120px);
   margin: 0;
 }
 
@@ -2798,7 +2798,7 @@ main {
   line-height: 1.62;
   color: var(--color-text-soft);
   margin: 0;
-  max-width: 84ch;
+  max-width: min(110ch, 1100px);
 }
 
 @media (max-width: 640px) {
@@ -3353,7 +3353,7 @@ main {
   line-height: 1.62;
   color: var(--color-text-soft);
   margin: 0;
-  max-width: min(82ch, 880px);
+  max-width: min(112ch, 1120px);
 }
 
 .page-hero-meta {
@@ -3506,8 +3506,17 @@ main {
    mentre il titolo della sezione restava a 40px, e i due bordi non
    combaciavano piu'. Il margine in eccesso sta a destra, dove non compete
    con niente. */
+/* Misura: quasi piena larghezza, non una colonna.
+   Ho provato tre volte a tenere una misura "da libro" (72ch, poi 86ch, poi
+   880px) e ogni volta il risultato a schermo era lo stesso: una colonna
+   larga due terzi della pagina con il resto vuoto. Il motivo e' che queste
+   pagine non sono articoli: hanno titoli, filtri e grafici larghi quanto il
+   guscio, e un testo che si ferma prima sembra non appartenere a loro.
+   Il limite resta, ma alto: 1160px tiene la riga sotto le 115 battute, che
+   su un desktop e' ancora leggibile. Sotto i 1200px di viewport il limite
+   non si applica e il testo usa tutto lo spazio disponibile. */
 .prose {
-  max-width: min(86ch, 880px);
+  max-width: min(115ch, 1160px);
 }
 
 /* Due grafici affiancati al posto di uno a tutta larghezza.
