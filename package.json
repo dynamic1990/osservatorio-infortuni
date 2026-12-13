@@ -21,7 +21,8 @@
     "etl:infortuni": "python3 scripts/etl/inail_infortuni_snapshot.py",
     "test:snapshots": "python3 scripts/ci/validate-generated-artifacts.py",
     "test:settimana": "python3 scripts/ci/validate-settimana.py",
-    "audit:sources": "python3 scripts/audit/controlla_fonti.py"
+    "audit:sources": "python3 scripts/audit/controlla_fonti.py",
+    "etl:csv": "python3 scripts/etl/esporta_serie_csv.py"
   },
   "dependencies": {
     "@next/third-parties": "^16.4.2",

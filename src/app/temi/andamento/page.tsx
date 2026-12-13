@@ -3,6 +3,7 @@ import { metaPagina } from "@/lib/seo";
 import { briciole, datasetInfortuni, faqAndamento } from "@/lib/structured-data";
 import { dataGenerazione } from "@/lib/dati-freschezza";
 import { ThemeHero } from "@/components/temi/theme-hero";
+import { ScaricaDati } from "@/components/ui/scarica-dati";
 import { HomeTrendPanel } from "@/components/home/home-trend-panel";
 import { SerieDecennaleWidget } from "@/components/charts/serie-decennale-widget";
 import { TrendDoppiaScalaWidget } from "@/components/charts/trend-doppia-scala-widget";
@@ -152,6 +153,8 @@ export default function AndamentoTema() {
         </div>
         <MezzoItinereWidget />
       </section>
+    
+      <ScaricaDati />
     </div>
   );
 }

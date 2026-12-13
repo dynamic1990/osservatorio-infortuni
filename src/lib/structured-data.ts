@@ -42,6 +42,39 @@ const AUTORE = {
 
 const AUTORE_REF = { "@id": `${SITO}/progetto#autore` };
 
+/**
+ * File scaricabili dichiarati nei Dataset.
+ *
+ * Sono gli stessi tre per i tre dataset perche' ognuno contiene la serie
+ * completa (nazionale, regioni, comparti): chi arriva da una pagina trova
+ * anche le altre due. I nomi e i percorsi devono corrispondere ai file
+ * davvero presenti in public/data, altrimenti un contentUrl rotto e' peggio
+ * di nessun link.
+ */
+const DOWNLOAD_CSV = [
+  {
+    "@type": "DataDownload",
+    name: "Serie nazionale, un valore per anno (CSV)",
+    contentUrl: `${SITO}/data/serie-nazionale.csv`,
+    encodingFormat: "text/csv",
+    inLanguage: "it-IT",
+  },
+  {
+    "@type": "DataDownload",
+    name: "Serie per regione, un valore per anno (CSV)",
+    contentUrl: `${SITO}/data/serie-regioni.csv`,
+    encodingFormat: "text/csv",
+    inLanguage: "it-IT",
+  },
+  {
+    "@type": "DataDownload",
+    name: "Serie per comparto ATECO, un valore per anno (CSV)",
+    contentUrl: `${SITO}/data/serie-comparti.csv`,
+    encodingFormat: "text/csv",
+    inLanguage: "it-IT",
+  },
+];
+
 // Estremi reali della serie: si ricavano dai dati, non si scrivono nel nome
 // del Dataset. "2014-2025" resta vero finche' l'ETL non aggiunge un anno.
 const serieAnni = (serieDecennale as unknown as { serie: { anno: number }[] }).serie;
@@ -106,13 +139,11 @@ export function datasetInfortuni() {
       { "@type": "PropertyValue", name: "Casi mortali", unitText: "casi" },
       { "@type": "PropertyValue", name: "Incidenza", unitText: "casi per 1.000 occupati" },
     ],
-    // Il Dataset descrive la serie annuale INAIL. Il catalogo Infor.MO e' un
-    // artefatto diverso: dichiararlo qui come distribuzione significava
-    // promettere i dati sbagliati a chi scarica. La serie sta in
-    // src/data/generated/inail-serie-decennale.json, che non e' pubblico: la
-    // pagina /fonti lo dichiara come fonte, non come file scaricabile.
-    // Quando l'ETL produrra' i CSV, questa lista si riempie davvero.
-    distribution: [],
+    // I tre CSV sono generati da scripts/etl/esporta_serie_csv.py dagli stessi
+    // artefatti che alimentano le pagine. Una riga per anno, unita' dichiarata,
+    // fonte per riga (Regola 1). Prima qui c'era il catalogo Infor.MO, che e'
+    // un artefatto diverso da questa serie: prometteva i dati sbagliati.
+    distribution: DOWNLOAD_CSV,
   };
 }
 
@@ -134,6 +165,7 @@ export function datasetTerritori() {
     creator: AUTORE,
     author: AUTORE_REF,
     publisher: { "@type": "Organization", name: "Osservatorio Infortuni", url: SITO },
+    distribution: DOWNLOAD_CSV,
   };
 }
 
@@ -161,6 +193,7 @@ export function datasetComparti() {
     creator: AUTORE,
     author: AUTORE_REF,
     publisher: { "@type": "Organization", name: "Osservatorio Infortuni", url: SITO },
+    distribution: DOWNLOAD_CSV,
   };
 }
 

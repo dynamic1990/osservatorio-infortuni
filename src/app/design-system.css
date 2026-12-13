@@ -2602,6 +2602,58 @@ main {
   margin: 0;
 }
 
+/* Blocco "Scarica i dati": i tre CSV dichiarati nei Dataset. Discreto,
+   sotto il contenuto: chi vuole i numeri li trova, chi legge non inciampa. */
+.scarica-dati {
+  border-top: 1px solid var(--color-divider);
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.scarica-dati-titolo {
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.scarica-dati ul {
+  list-style: none;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.scarica-dati li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.scarica-dati a {
+  color: var(--color-link);
+  text-decoration-color: var(--color-divider);
+  text-underline-offset: 3px;
+}
+
+.scarica-dati a:hover {
+  text-decoration-color: currentColor;
+}
+
+.scarica-dati-nota {
+  color: var(--color-text-soft);
+  font-size: var(--text-xs);
+  margin: 0;
+  line-height: 1.5;
+}
+
 /* Riga "dati aggiornati al ...": dichiara la freschezza dove si legge il
    dato, con la stessa data della sitemap e del dateModified nel JSON-LD. */
 .theme-aggiornato {
