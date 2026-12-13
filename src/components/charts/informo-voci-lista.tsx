@@ -108,11 +108,6 @@ export function InformoVociLista({
     return attivi.reduce((acc, a) => acc + (mappa.get(a) ?? 0), 0);
   }, [aggregato, casiAnno, attivi]);
 
-  const coloreDelta = (d: number | null | undefined) => {
-    if (d === null || d === undefined) return "var(--color-text-muted)";
-    return d > 0 ? "var(--color-accent)" : d < 0 ? "var(--color-success)" : "var(--color-text-muted)";
-  };
-
   const etichettaPeriodo = aggregato
     ? `${attivi[0]}-${attivi[attivi.length - 1]} · ${attivi.length} anni · ${totalePeriodoVisibile?.toLocaleString("it-IT") ?? "—"} ${unita}`
     : null;
@@ -184,66 +179,61 @@ export function InformoVociLista({
         {dati.map((v, i) => {
           const larghezza = Math.max(2, (v.count / max) * 100);
           return (
-            <div key={v.nome} style={{ display: "grid", gap: 4, minWidth: 0, maxWidth: "100%" }}>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "baseline",
-                  gap: "var(--space-2)",
-                  fontSize: "0.875rem",
-                  flexWrap: "wrap",
-                }}
-              >
-                <span
-                  style={{
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    fontWeight: 500,
-                    minWidth: 0,
-                    flex: "1 1 60%",
-                    wordBreak: "break-word",
-                  }}
-                  title={v.nome}
-                >
-                  <span style={{ color: "var(--color-text-muted)", marginRight: 6 }}>{i + 1}.</span>
-                  {v.nome}
-                </span>
-                <span
-                  style={{
-                    display: "flex",
-                    gap: "var(--space-3)",
-                    alignItems: "baseline",
-                    flexShrink: 1,
-                    flexWrap: "wrap",
-                    maxWidth: "100%",
-                  }}
-                >
-                  <span style={{ fontWeight: 600 }}>{v.count.toLocaleString("it-IT")}</span>
-                  {aggregato ? (
-                    <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
-                      {(v.quota ?? 0).toFixed(1).replace(".", ",")}%
-                    </span>
-                  ) : (
-                    <span style={{ fontSize: "0.875rem", fontWeight: 600, color: coloreDelta(v.delta) }}>
-                      {v.nuovo === true
-                        ? "nuovo"
-                        : v.delta === null || v.delta === undefined
-                          ? "—"
-                          : `${v.delta > 0 ? "+" : ""}${v.delta} (${v.delta > 0 ? "+" : ""}${(v.deltaPerc ?? 0).toFixed(1).replace(".", ",")}%)`}
-                    </span>
-                  )}
-                </span>
+            /* Riga in due colonne: a sinistra l'etichetta e la barra, a destra
+               il conteggio e il delta. Prima il delta era in linea col nome e
+               andava a capo a metà parola, e le barre erano tutte dello stesso
+               colore, quindi la loro lunghezza era l'unica informazione: a
+               quel punto il grafico non aggiungeva nulla alla lista.
+               Ora la barra è grigia e il colore resta al delta, che è la cosa
+               che cambia davvero da un anno all'altro. */
+            <div key={v.nome} className="voci-riga">
+              <div className="voci-principale">
+                <div className="voci-etichetta" title={v.nome}>
+                  <span className="voci-numero" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span className="voci-nome">{v.nome}</span>
+                </div>
+                <div className="voci-barra" aria-hidden="true">
+                  <div style={{ width: `${larghezza}%`, background: colore }} />
+                </div>
               </div>
-              <div
-                style={{
-                  height: 8,
-                  background: "var(--color-surface)",
-                  borderRadius: "var(--radius-sm)",
-                  overflow: "hidden",
-                }}
-              >
-                <div style={{ width: `${larghezza}%`, height: "100%", background: colore }} />
+              <div className="voci-valori">
+                <span className="voci-count">{v.count.toLocaleString("it-IT")}</span>
+                {aggregato ? (
+                  <span className="voci-delta neutro">
+                    {(v.quota ?? 0).toFixed(1).replace(".", ",")}%
+                  </span>
+                ) : (
+                  <span
+                    className={`voci-delta ${
+                      v.nuovo === true
+                        ? "neutro"
+                        : v.delta === null || v.delta === undefined
+                          ? "neutro"
+                          : v.delta > 0
+                            ? "su"
+                            : v.delta < 0
+                              ? "giu"
+                              : "neutro"
+                    }`}
+                    /* Il delta assoluto sotto quello percentuale: da solo
+                       "+9 (+900,0%)" su una base di 1 non dice niente. Chi
+                       vuole il dettaglio lo trova qui, chi legge di fretta
+                       legge la percentuale. */
+                    title={
+                      v.delta === null || v.delta === undefined
+                        ? undefined
+                        : `${v.delta > 0 ? "+" : ""}${v.delta} casi rispetto all'anno precedente`
+                    }
+                  >
+                    {v.nuovo === true
+                      ? "nuovo"
+                      : v.delta === null || v.delta === undefined
+                        ? "\u2014"
+                        : `${v.delta > 0 ? "+" : ""}${(v.deltaPerc ?? 0).toFixed(0)}%`}
+                  </span>
+                )}
               </div>
             </div>
           );

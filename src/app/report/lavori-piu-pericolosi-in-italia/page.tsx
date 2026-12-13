@@ -142,7 +142,7 @@ const PROFILO_2024 = {
 
 export default function ReportLavoriPericolosiPage() {
   return (
-    <main className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
+    <div className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
       <article style={{ display: "grid", gap: "var(--space-6)" }}>
         <header className="report-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)" }}>
@@ -357,6 +357,6 @@ export default function ReportLavoriPericolosiPage() {
         <p className="source-note">Fonte: INAIL, archivio Infor.MO (InformoWeb), casi mortali analizzati 2010-2024; serie INAIL delle denunce con esito mortale. Ultimo aggiornamento: 19 ottobre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto; la pagina <Link href="/fonti">Fonti e metodo</Link> contiene la metodologia completa.</p>
       </article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-    </main>
+    </div>
   );
 }

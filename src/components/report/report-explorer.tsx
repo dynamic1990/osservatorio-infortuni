@@ -58,12 +58,17 @@ export default function ReportExplorer({ reports, latestDate }: ReportExplorerPr
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return reports.filter((r) => {
-      if (area !== "tutti" && r.area !== area) return false;
-      if (!q) return true;
-      const haystack = `${r.title} ${r.description} ${r.tags.join(" ")} ${r.name}`.toLowerCase();
-      return haystack.includes(q);
-    });
+    // Dal piu' recente al piu' vecchio. Prima l'ordine era quello scritto
+    // nell'array, quindi un report del 10 dicembre poteva stare sopra uno
+    // del 23 settembre e sotto uno del 19 ottobre: nessuna sequenza.
+    return reports
+      .filter((r) => {
+        if (area !== "tutti" && r.area !== area) return false;
+        if (!q) return true;
+        const haystack = `${r.title} ${r.description} ${r.tags.join(" ")} ${r.name}`.toLowerCase();
+        return haystack.includes(q);
+      })
+      .sort((a, b) => (a.isoDate < b.isoDate ? 1 : -1));
   }, [reports, area, query]);
 
   const countFor = (a: AreaId | "tutti") =>
@@ -212,7 +217,6 @@ export default function ReportExplorer({ reports, latestDate }: ReportExplorerPr
       ) : (
         visibleAree.map((a) => {
           const meta = AREE[a];
-          const Icon = meta.icon;
           const areaItems = filtered.filter((r) => r.area === a);
           const isActiveFilter = area === a;
           return (
@@ -220,86 +224,44 @@ export default function ReportExplorer({ reports, latestDate }: ReportExplorerPr
               key={a}
               id={`area-${a}`}
               aria-labelledby={`area-title-${a}`}
-              style={{
-                display: "grid",
-                gap: "var(--space-4)",
-                borderLeft: isActiveFilter ? "3px solid var(--color-accent)" : "1px solid var(--color-divider)",
-                paddingLeft: isActiveFilter ? "var(--space-4)" : "calc(var(--space-4) - 1px)",
-                paddingTop: "var(--space-1)",
-              }}
+              className={`report-gruppo${isActiveFilter ? " is-active" : ""}`}
             >
-              <div style={{ display: "flex", alignItems: "flex-start", gap: "var(--space-3)" }}>
-                <span
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: 40,
-                    height: 40,
-                    border: "1px solid var(--color-border)",
-                    background: "var(--color-surface)",
-                    flexShrink: 0,
-                  }}
-                >
-                  <Icon aria-hidden="true" size={20} strokeWidth={1.8} />
-                </span>
-                <div style={{ minWidth: 0 }}>
-                  <h2 id={`area-title-${a}`} style={{ margin: 0, fontSize: "1.35rem" }}>
-                    {meta.label}
-                  </h2>
-                  <p style={{ margin: "2px 0 0", color: "var(--color-text-soft)", fontSize: "0.9375rem", lineHeight: 1.5 }}>
-                    {meta.description}
-                  </p>
+              <div className="report-gruppo-head">
+                <div className="report-gruppo-titolo">
+                  <h2 id={`area-title-${a}`}>{meta.label}</h2>
+                  <p>{meta.description}</p>
                 </div>
-                <span
-                  className="btn-pill"
-                  style={{ cursor: "default", fontSize: "0.8125rem", minHeight: 26, marginLeft: "auto", flexShrink: 0 }}
-                >
-                  {areaItems.length} report
+                <span className="report-gruppo-conteggio">
+                  {areaItems.length} {areaItems.length === 1 ? "report" : "report"}
                 </span>
               </div>
 
-              <div style={{ display: "grid", gap: "var(--space-4)" }}>
+              <div>
                 {areaItems.map((report) => (
-                  <article key={report.href} className="card" style={{ display: "grid", gap: "var(--space-3)" }}>
-                    <div
-                      style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        justifyContent: "space-between",
-                        gap: "var(--space-2)",
-                        alignItems: "center",
-                      }}
-                    >
+                  <article key={report.href} className="report-card">
+                    <div className="report-card-top">
                       <span className="eyebrow" style={{ margin: 0 }}>{report.name}</span>
-                      <time dateTime={report.isoDate} style={{ color: "var(--color-text-muted)", fontSize: "0.875rem" }}>
-                        Pubblicato il {report.date}
+                      <time dateTime={report.isoDate} className="report-card-data">
+                        {report.date}
                       </time>
                     </div>
-                    <h3
-                      style={{
-                        margin: 0,
-                        fontSize: "clamp(1.35rem, 3.6vw, 1.85rem)",
-                        maxWidth: "28ch",
-                        fontWeight: 600,
-                      }}
-                    >
-                      <Link href={report.href} style={{ color: "var(--color-text)", textDecoration: "none" }}>
-                        {report.title}
-                      </Link>
+
+                    <h3 className="report-card-title">
+                      <Link href={report.href}>{report.title}</Link>
                     </h3>
-                    <p style={{ margin: 0, color: "var(--color-text-soft)", lineHeight: 1.6 }}>{report.description}</p>
-                    <div
-                      style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)", alignItems: "center" }}
-                      aria-label="Argomenti del report"
-                    >
-                      {report.tags.map((tag) => (
-                        <span key={tag} className="btn-pill" style={{ cursor: "default", fontSize: "0.875rem", minHeight: 30 }}>
-                          {tag}
-                        </span>
-                      ))}
-                      <Link href={report.href} className="btn-pill" style={{ marginLeft: "auto", textDecoration: "none" }}>
-                        Leggi il report <IconArrowRight strokeWidth={1.6} aria-hidden="true" size={16} />
+
+                    <p className="report-card-desc">{report.description}</p>
+
+                    <div className="report-card-foot">
+                      <div className="report-card-tags" aria-label="Argomenti del report">
+                        {report.tags.map((tag) => (
+                          <span key={tag} className="tag">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <Link href={report.href} className="report-card-cta">
+                        Leggi il report <IconArrowRight strokeWidth={1.6} aria-hidden="true" size={15} />
                       </Link>
                     </div>
                   </article>

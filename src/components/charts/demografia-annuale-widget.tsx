@@ -15,6 +15,14 @@ import {
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { compactNumber, exactNumber, decimale } from "@/lib/format";
 import { GRID, PALETTE } from "@/lib/palette";
+
+// Tinta unica delle barre per fascia d'eta': e' una serie sola, non cinque.
+const BARRA_ETA = "#9fb3bb";
+// La fascia con piu' casi e' in tinta piena, non in rosso: il rosso in questo
+// sito significa "peggioramento" e "guarda qui". Una fascia d'eta' piu'
+// numerosa non e' nessuna delle due cose, e' solo la conseguenza della
+// struttura della forza lavoro.
+const BARRA_ETA_MAX = "#3d5a66";
 import { FiltroModalita, type ModalitaState } from "./filtro-modalita";
 import { SelettoreAnno } from "./selettore-anno";
 
@@ -74,7 +82,13 @@ export function DemografiaAnnualeWidget() {
     // Nota: gli esiti mortali per fascia non sono splittati per modalità
     const totalEta = order.reduce((a, f) => a + casiFascia(f), 0);
 
-    return order.map((f, i) => {
+    // Una sola misura, una sola tinta. Prima ogni fascia aveva un colore
+    // diverso preso a rotazione dalla palette: sette colori per una serie
+    // sola, che non codificavano niente (la fascia e' gia' scritta sull'asse)
+    // e facevano sembrare il grafico un campionario. L'unica eccezione e' la
+    // fascia con piu' casi, in accento, che e' quella di cui si parla.
+    const maxCasi = Math.max(...order.map(casiFascia), 1);
+    return order.map((f) => {
       const casi = casiFascia(f);
       const mort = annoData.fasceEtaMortali?.[f] || 0;
       return {
@@ -82,7 +96,7 @@ export function DemografiaAnnualeWidget() {
         casi,
         mortali: mort,
         quota: totalEta > 0 ? (casi / totalEta) * 100 : 0,
-        fill: PALETTE[i % PALETTE.length],
+        fill: casi === maxCasi ? BARRA_ETA_MAX : BARRA_ETA,
       };
     });
   }, [modalita, annoData]);
@@ -113,17 +127,8 @@ export function DemografiaAnnualeWidget() {
       {/* Griglia a 2 colonne per Genere e Fasce d'età */}
       <div className="grid-split">
         {/* Blocco Genere */}
-        <div
-          style={{
-            background: "var(--color-surface)",
-            padding: "var(--space-4)",
-            borderRadius: "var(--radius-md)",
-            border: "1px solid var(--color-divider)",
-          }}
-        >
-          <div style={{ fontSize: "0.9375rem", fontWeight: 600, marginBottom: "var(--space-2)" }}>
-            Genere dell&apos;infortunato ({anno})
-          </div>
+        <div>
+          <div className="demo-blocco-titolo">Genere dell&apos;infortunato ({anno})</div>
 
           <div style={{ width: "100%", height: 220 }}>
             <ResponsiveContainer width="100%" height="100%">
@@ -166,31 +171,23 @@ export function DemografiaAnnualeWidget() {
           {/* Dettaglio quote */}
           <div style={{ display: "flex", gap: "var(--space-3)", marginTop: "var(--space-2)", fontSize: "0.875rem" }}>
             {genereData.map((g) => (
-              <div key={g.key} style={{ flex: 1, padding: "6px 10px", background: "var(--color-raised)", borderRadius: 4, borderLeft: `3px solid ${g.fill}` }}>
-                <div style={{ fontWeight: 600 }}>{g.name}</div>
-                <div style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--color-text)" }}>
-                  {exactNumber(g.casi)} <span style={{ fontSize: "0.875rem", fontWeight: 500 }}>({decimale(g.quota, 1)}%)</span>
+              <div key={g.key} className="demo-quota">
+                <div className="demo-quota-nome">
+                  <span className="demo-quota-punto" style={{ background: g.fill }} aria-hidden="true" />
+                  {g.name}
                 </div>
-                <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginTop: 2 }}>
-                  {g.mortali} decessi
+                <div className="demo-quota-valore">
+                  {exactNumber(g.casi)} <span>({decimale(g.quota, 1)}%)</span>
                 </div>
+                <div className="demo-quota-nota">{g.mortali} decessi</div>
               </div>
             ))}
           </div>
         </div>
 
         {/* Blocco Fasce d'Età */}
-        <div
-          style={{
-            background: "var(--color-surface)",
-            padding: "var(--space-4)",
-            borderRadius: "var(--radius-md)",
-            border: "1px solid var(--color-divider)",
-          }}
-        >
-          <div style={{ fontSize: "0.9375rem", fontWeight: 600, marginBottom: "var(--space-2)" }}>
-            Fasce d&apos;età all&apos;accadimento ({anno})
-          </div>
+        <div>
+          <div className="demo-blocco-titolo">Fasce d&apos;età all&apos;accadimento ({anno})</div>
 
           <div style={{ width: "100%", height: 220 }}>
             <ResponsiveContainer width="100%" height="100%">
@@ -220,14 +217,20 @@ export function DemografiaAnnualeWidget() {
                     );
                   }}
                 />
-                <Bar dataKey="casi" name="Infortuni" fill="#0e7c8a" isAnimationActive={false} radius={[4, 4, 0, 0]} />
+                <Bar dataKey="casi" name="Infortuni" isAnimationActive={false} radius={[0, 0, 0, 0]} maxBarSize={56}>
+                  {etaData.map((d) => (
+                    <Cell key={`cell-eta-${d.fascia}`} fill={d.fill} />
+                  ))}
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
 
-          <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", marginTop: "var(--space-2)" }}>
-            La concentrazione maggiore si registra nelle fasce centrali (35-44, 45-54 e 55-64 anni), coerentemente con la composizione anagrafica della forza lavoro italiana.
-          </div>
+          <p className="chart-sub" style={{ marginTop: 10, marginBottom: 0 }}>
+            Le fasce centrali (35-44, 45-54, 55-64) concentrano più casi: è la composizione
+            anagrafica della forza lavoro, non un rischio più alto per quell&apos;età. Per dirlo
+            servirebbe il denominatore degli occupati per classe d&apos;età, che questa fonte non ha.
+          </p>
         </div>
       </div>
 

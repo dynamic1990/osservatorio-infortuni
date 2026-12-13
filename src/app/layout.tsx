@@ -142,6 +142,12 @@ export default function RootLayout({
   return (
     <html lang="it" className={`${dmSans.variable} ${dmMono.variable} ${sourceSerif.variable}`}>
       <body>
+        {/* Salto al contenuto: la barra ha undici voci e su desktop si
+            attraversa solo da tastiera. Chi naviga con Tab deve poter
+            arrivare ai dati senza passare per il menu ogni volta. */}
+        <a href="#contenuto" className="skip-link">
+          Vai al contenuto
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -158,7 +164,10 @@ export default function RootLayout({
           }}
         />
         <SiteNav />
-        {children}
+        {/* Un solo landmark main per pagina. Prima lo avevano solo i report:
+            le altre pagine aprivano il contenuto dentro un <div>, quindi i
+            lettori di schermo non trovavano un punto di ingresso. */}
+        <main id="contenuto">{children}</main>
         <Footer />
         <BackToTop />
         <GlobalSearch />

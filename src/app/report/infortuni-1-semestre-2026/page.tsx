@@ -35,7 +35,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function ReportArticlePage() {
   return (
-    <main className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
+    <div className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
       <article style={{ display: "grid", gap: "var(--space-6)" }}>
         <header className="report-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)" }}>
@@ -121,6 +121,6 @@ export default function ReportArticlePage() {
         <p className="source-note">Fonte: INAIL Open Data, cadenza mensile, CSV regionali (19 archivi regionali + Valle d&apos;Aosta), vintage 31/10/2026, tutte le 20 regioni. Ultimo aggiornamento: 10 dicembre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto.</p>
       </article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-    </main>
+    </div>
   );
 }

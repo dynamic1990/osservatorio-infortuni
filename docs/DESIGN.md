@@ -85,8 +85,8 @@ valore: si distinguono per corpo e contesto, non per colore.
 
 | Token | Valore | Contrasto |
 |---|---|---|
-| `--color-accent` | `#eb1600` | 4,52:1 su bianco |
-| `--color-accent-strong` | `#bd2b26` | uso su fondi tenui |
+| `--color-accent` | `#d61600` | 5,28:1 su bianco, 4,94:1 su carta |
+| `--color-accent-strong` | `#a81400` | uso su fondi tenui, hover |
 | `--color-accent-soft` | `#fdeeea` | fondo di evidenza |
 | `--color-link` | `#016bc1` | 5,42:1 su bianco |
 | `--color-success` | `#00875c` | 4,55:1 su bianco |
@@ -195,6 +195,71 @@ su carta spariscono nav, ricerca, bottoni e filtri; i link esterni stampano
 l'indirizzo; la fascia navy diventa un riquadro bordato per non bruciare
 inchiostro. Verificato sul report in itinere: 4 pagine leggibili.
 
+## Audit UX dicembre 2026: cosa è cambiato e perché
+
+Questo giro non è un restyling. Le modifiche nascono da problemi misurati sul
+sito in produzione, non da un gusto diverso.
+
+### Navigazione
+Il menu era un bottone con tre linee e nessun testo: Report, Bandi, Fonti e
+Progetto esistevano solo per chi indovinava che cosa contenesse. Ora si chiama
+"Altro" e si apre in un pannello che dichiara le tre famiglie (Esplora,
+Strumenti, Trasparenza). Il pannello ha Esc, focus trap, blocco dello scroll e
+chiusura automatica al cambio pagina.
+
+### Scala tipografica dei numeri
+I KPI erano in DM Mono a 33px. A quella dimensione il mono apre un buco attorno
+al separatore delle migliaia e "600.640" si legge come tre numeri. Ora sono in
+sans con cifre tabellari, che tengono le colonne allineate senza il vuoto. Il
+mono resta su etichette, assi e note, dove lavora.
+
+### Colore
+`#eb1600` stava a 4,23:1 sul fondo carta: le etichette in accento a 10-13px non
+passavano AA. Il token è sceso a `#d61600` (5,28 su bianco, 4,94 su carta, 4,51
+su pietra). La tinta è la stessa, verificata con il calcolo, non a occhio.
+Le legende Recharts coloravano il testo col colore della serie: la serie grigia
+finiva a 1,54:1. Ora il testo è in inchiostro e il colore resta nel campione.
+
+### Grafici
+- Le scale degli assi erano calcolate su min e max esatti (732k, 647k, 531k):
+  nessuno interpola tra numeri non tondi. Ora il dominio si arrotonda a un passo
+  leggibile.
+- La mappa regionale non aveva scala: "più scuro" non significava niente. Ora
+  sotto la mappa ci sono gli estremi reali dell'anno e i gradini di colore.
+- Le liste di cause e settori avevano barre tutte in rosso pieno: sei barre
+  accese tolgono al rosso il significato. La barra ora è una tinta al 38%, il
+  delta porta il colore e il segno.
+- Il grafico gravità usava `PALETTE.slice(0,4)`: rosso sulla classe più
+  numerosa e innocua, verde sulla coda grave. Ora è una scala ordinale dal
+  chiaro allo scuro, la stessa delle mappe.
+- Età: sette colori per una serie sola. Ora una tinta, con la fascia più
+  numerosa in inchiostro pieno (non in rosso: non è un peggioramento).
+- La linea "Totale" sopra lo stack di gravità era la somma esatta delle barre.
+  Rimossa: ripeteva la stessa informazione e suggeriva un secondo fenomeno.
+
+### Pagine lunghe
+`/analisi-delle-cause` è lunga sette schermate e non aveva indice. Ora ha una
+barra sticky con scroll-spy. Due sezioni si chiamavano entrambe "Dove avvengono
+i casi": ora dicono cosa mostrano.
+
+### Risposta diretta e dati strutturati (GEO/AEO)
+Ogni pagina tema apre con un blocco "In breve" che contiene la risposta
+completa, con i numeri e il confronto. In più:
+- `Dataset` JSON-LD su home, andamento, territori, comparti.
+- `FAQPage` JSON-LD su andamento, territori, comparti, persone, Europa.
+- `/llms.txt` con i numeri citabili, le pagine e i limiti dichiarati.
+Le cifre dei dati strutturati vengono dagli stessi moduli delle pagine: un
+JSON-LD che dice 1.198 quando la pagina dice 1.240 sarebbe peggio di nessuno.
+
+### Accessibilità
+- Un solo `<main>` per pagina (prima solo i report), skip-link, `aria-current`
+  sull'indice.
+- Sottotitoli dei grafici che spiegano come leggere due scale nello stesso
+  riquadro.
+- `prefers-reduced-motion` rispettato.
+- Contrasti verificati con misurazione automatica su home, andamento, cause e
+  report: zero violazioni.
+
 ## Debito dichiarato
 
 Cose che il sistema non ha ancora e che non vanno spacciate per fatte:
@@ -206,10 +271,8 @@ Cose che il sistema non ha ancora e che non vanno spacciate per fatte:
 2. **Dark mode.** Non esiste. Non è una dimenticanza: il sito è pensato per la
    carta, e un tema scuro richiederebbe di ricalcolare tutti i contrasti, non
    solo invertire i colori.
-3. **`prefers-reduced-motion`.** Non gestito. Le animazioni sono poche (i
-   grafici sono statici), ma i menu a comparsa hanno transizioni.
-4. **Numerazione delle sezioni** (`/0.1`, `/0.2`): valutata, non adottata.
-5. **Identità visiva propria.** Il sistema è coerente ma ancora derivato. Il
+3. **Numerazione delle sezioni** (`/0.1`, `/0.2`): valutata, non adottata.
+4. **Identità visiva propria.** Il sistema è coerente ma ancora derivato. Il
    passo successivo è scegliere una griglia editoriale di riferimento (per
    esempio una testata di data journalism) e costruire da lì, invece di
    applicare un sistema nato per un'altra azienda.

@@ -4,6 +4,7 @@ import { ThemeHero } from "@/components/temi/theme-hero";
 import { AtecoSettoriWidget } from "@/components/charts/ateco-settori-widget";
 import { settoriTema } from "@/lib/temi";
 import { decimale, mille } from "@/components/home/format-home";
+import { datasetComparti, faqComparti } from "@/lib/structured-data";
 
 export const revalidate = 86_400;
 
@@ -17,6 +18,10 @@ export const metadata: Metadata = {
 export default function CompartiTema() {
   return (
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([datasetComparti(), faqComparti()]) }}
+      />
       <ThemeHero
         eyebrow="Economia"
         titolo={
@@ -45,6 +50,18 @@ export default function CompartiTema() {
           },
         ]}
       />
+
+      <section className="risposta-breve" aria-labelledby="risposta-comparti">
+        <h2 id="risposta-comparti">In breve</h2>
+        <p>
+          Nel {settoriTema.anno} il comparto con l&apos;incidenza più alta è{" "}
+          <strong>{settoriTema.indiceMax.nome}</strong>, {decimale(settoriTema.indiceMax.indiceIncidenza)}{" "}
+          infortuni ogni 1.000 occupati del settore. Per casi mortali guida{" "}
+          <strong>{settoriTema.mortaliMax.nome}</strong>, {mille(settoriTema.mortaliMax.mortali)} casi. Il{" "}
+          {decimale(settoriTema.quotaSenzaSettore)}% delle denunce non ha un settore attribuito, quindi
+          la classifica copre il resto del fenomeno, non il totale.
+        </p>
+      </section>
 
       <section className="tema-panel" id="comparti-ateco">
         <div className="tema-panel-head">

@@ -6,7 +6,6 @@ import {
   ResponsiveContainer,
   ComposedChart,
   Bar,
-  Line,
   XAxis,
   YAxis,
   Tooltip,
@@ -15,11 +14,17 @@ import {
 } from "recharts";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { GRAVITA_LABEL, DURATA_LABEL, labelOf } from "@/lib/approfondimenti";
-import { GRID, PALETTE } from "@/lib/palette";
+import { GRID } from "@/lib/palette";
 import { FiltroModalita, type ModalitaState } from "./filtro-modalita";
 import { ChartTooltip } from "./chart-tooltip";
 
 type Dim = "gravita" | "durata";
+
+// Dal quasi-bianco al rosso: quattro gradini per la menomazione, cinque per
+// la durata. Sono le stesse tinte della scala di rischio delle mappe, cosi'
+// "piu' scuro = piu' grave" vale in tutto il sito.
+const GRAVITA_SCALA = ["#d9d3cc", "#c79a8e", "#b4614e", "#8f1b0f"];
+const DURATA_SCALA = ["#d9d3cc", "#c9b49a", "#c08b62", "#b4614e", "#8f1b0f"];
 
 const DIM_LABEL: Record<Dim, string> = {
   gravita: "Gravità del danno (grado di menomazione)",
@@ -64,10 +69,18 @@ export function GravitaDurataWidget() {
     [data, ordine]
   );
 
+  // Scala ordinale, non categoriale. Gravita' e durata sono classi ordinate:
+  // il colore deve crescere con la conseguenza, altrimenti "nessuna
+  // menomazione" prende il rosso dell'allarme e la rendita prende il verde.
+  // Prima la gravita' usava PALETTE.slice(0,4): rosso sulla classe piu'
+  // numerosa e innocua, verde sulla coda grave.
+  //
+  // Da chiaro a scuro: la classe piu' lieve e' quasi carta, l'ultima e' il
+  // rosso del sistema. Il rosso resta dove significa qualcosa.
   const palette =
     dim === "gravita"
-      ? PALETTE.slice(0, 4)
-      : ["var(--color-success)", "var(--color-warning)", "var(--color-terracotta)", "var(--color-accent)", "var(--color-accent-strong)"];
+      ? [GRAVITA_SCALA[0], GRAVITA_SCALA[1], GRAVITA_SCALA[2], GRAVITA_SCALA[3]]
+      : [DURATA_SCALA[0], DURATA_SCALA[1], DURATA_SCALA[2], DURATA_SCALA[3], DURATA_SCALA[4]];
 
   return (
     <div>
@@ -114,7 +127,10 @@ export function GravitaDurataWidget() {
                 isAnimationActive={false}
               />
             ))}
-            <Line type="monotone" dataKey="totale" name="Totale" stroke={PALETTE[1]} dot={false} isAnimationActive={false} />
+            {/* Niente linea "Totale": era la somma esatta dell'altezza delle
+                barre, cioe' la stessa informazione letta due volte. Una
+                linea che ricalca il bordo superiore dello stack non aggiunge
+                niente e suggerisce un secondo fenomeno che non esiste. */}
           </ComposedChart>
         </ResponsiveContainer>
       </div>

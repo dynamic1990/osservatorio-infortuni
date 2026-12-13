@@ -19,6 +19,12 @@ import serieDecennale from "@/data/generated/inail-serie-decennale.json";
 import { longDate } from "@/lib/format";
 import { ACCENT, GRID, PALETTE } from "@/lib/palette";
 
+// Barre neutre: la tinta resta chiara, ma il colore che Recharts usa per la
+// legenda viene letto a 1,54:1 su bianco. La legenda ha il testo in
+// inchiostro (regola CSS .recharts-legend-item-text), e le barre portano
+// questo grigio.
+const BARRA_NEUTRA = "#c7d2d6";
+
 interface SerieDecennalePayload {
   schemaVersion: number;
   datasetId: string;
@@ -141,18 +147,18 @@ export function SerieDecennaleWidget() {
             />
             {modalita === "totale" ? (
               <>
-                <Bar yAxisId="left" dataKey="casi" name="Denunce (asse sin.)" fill="#c7d2d6" radius={[0, 0, 0, 0]} isAnimationActive={false} maxBarSize={44}>
+                <Bar yAxisId="left" dataKey="casi" name="Denunce (asse sin.)" fill={BARRA_NEUTRA} radius={[0, 0, 0, 0]} isAnimationActive={false} maxBarSize={44}>
                   {chartData.map((d) => (
-                    <Cell key={d.anno} fill={d.anno === 2022 ? ACCENT : "#c7d2d6"} />
+                    <Cell key={d.anno} fill={d.anno === 2022 ? ACCENT : BARRA_NEUTRA} />
                   ))}
                 </Bar>
                 <Line yAxisId="right" type="monotone" dataKey="incidenza" name="Incidenza ‰ (asse des.)" stroke={PALETTE[1]} strokeWidth={2} dot={{ r: 3, fill: PALETTE[1] }} isAnimationActive={false} />
               </>
             ) : (
               <>
-                <Bar yAxisId="left" dataKey="mortali" name="Casi mortali (asse sin.)" fill="#c7d2d6" radius={[0, 0, 0, 0]} isAnimationActive={false} maxBarSize={44}>
+                <Bar yAxisId="left" dataKey="mortali" name="Casi mortali (asse sin.)" fill={BARRA_NEUTRA} radius={[0, 0, 0, 0]} isAnimationActive={false} maxBarSize={44}>
                   {chartData.map((d) => (
-                    <Cell key={d.anno} fill={d.anno === 2020 ? ACCENT : "#c7d2d6"} />
+                    <Cell key={d.anno} fill={d.anno === 2020 ? ACCENT : BARRA_NEUTRA} />
                   ))}
                 </Bar>
                 <Line yAxisId="right" type="monotone" dataKey="indiceMortali" name="Incidenza mortalità ‰ (asse des.)" stroke={PALETTE[1]} strokeWidth={2} dot={{ r: 3, fill: PALETTE[1] }} isAnimationActive={false} />
@@ -177,7 +183,7 @@ export function SerieDecennaleWidget() {
           </span>
         </li>
         <li>
-          <span className="chart-note-dot" style={{ background: "#c7d2d6" }} aria-hidden="true" />
+          <span className="chart-note-dot" style={{ background: BARRA_NEUTRA }} aria-hidden="true" />
           <span>
             <strong>2020</strong>: l&apos;anno del lockdown. Meno denunce per il lavoro
             sospeso, ma 1.742 casi mortali, il massimo della serie, per i decessi Covid

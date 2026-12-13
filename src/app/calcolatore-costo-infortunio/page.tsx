@@ -23,7 +23,7 @@ const KPI_COLLETTIVITA_INAIL_2023 = [
 ];
 
 export default function CalcolatorePage() {
-  return <main className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)", display: "grid", gap: "var(--space-6)" }}>
+  return <div className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)", display: "grid", gap: "var(--space-6)" }}>
     <PageHero
       eyebrow="Strumento per HSE e direzione"
       titolo="Quanto costa un infortunio all'azienda?"
@@ -124,5 +124,5 @@ export default function CalcolatorePage() {
     </section>
 
     <p className="source-note">Fonte metodologica: INAIL, <em>Il costo dei danni da lavoro per l&apos;azienda Italia</em> (2026, dati 2023). Precompilazione: dataset INAIL 2024. Per valutazioni contabili o giuridiche, verificare il caso con i professionisti competenti.</p>
-  </main>;
+  </div>;
 }

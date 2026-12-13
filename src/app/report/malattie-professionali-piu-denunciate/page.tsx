@@ -84,7 +84,7 @@ const DECESSI = [
 
 export default function ReportMalattieProfessionaliPage() {
   return (
-    <main className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
+    <div className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
       <article style={{ display: "grid", gap: "var(--space-6)" }}>
         <header className="report-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)" }}>
@@ -268,6 +268,6 @@ export default function ReportMalattieProfessionaliPage() {
         <p className="source-note">Fonte: INAIL, dati consolidati 2021-2025 e dati congiunturali provvisori gennaio-ottobre 2026. Ultimo aggiornamento: 10 dicembre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto; la pagina Fonti contiene la metodologia completa.</p>
       </article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-    </main>
+    </div>
   );
 }

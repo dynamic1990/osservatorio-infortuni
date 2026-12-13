@@ -5,6 +5,7 @@ import { MacroAreaWidget } from "@/components/charts/macro-area-widget";
 import { LimitiDatoSection } from "@/components/charts/limiti-dato-section";
 import { territorio, ANNO_PRECEDENTE } from "@/lib/temi";
 import { decimale, mille } from "@/components/home/format-home";
+import { datasetTerritori, faqTerritori } from "@/lib/structured-data";
 
 export const revalidate = 86_400;
 
@@ -20,6 +21,10 @@ const segno = (n: number) => (n > 0 ? "+" : n < 0 ? "\u2212" : "");
 export default function TerritoriTema() {
   return (
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([datasetTerritori(), faqTerritori()]) }}
+      />
       <ThemeHero
         eyebrow="Geografia"
         titolo={
@@ -57,6 +62,18 @@ export default function TerritoriTema() {
           },
         ]}
       />
+
+      <section className="risposta-breve" aria-labelledby="risposta-territori">
+        <h2 id="risposta-territori">In breve</h2>
+        <p>
+          Nel {territorio.anno} l&apos;incidenza nazionale è {decimale(territorio.indiceNazionale, 2)}{" "}
+          infortuni ogni 1.000 occupati. Il valore più alto è in{" "}
+          <strong>{territorio.nomeMax}</strong> ({decimale(territorio.regioneMax?.indice ?? 0, 2)}), il più
+          basso in <strong>{territorio.nomeMin}</strong> ({decimale(territorio.regioneMin?.indice ?? 0, 2)}).
+          In valore assoluto guidano le regioni con più occupati: la graduatoria cambia quando si
+          passa dal conteggio al tasso.
+        </p>
+      </section>
 
       <section className="tema-panel" id="mappa-regioni">
         <div className="tema-panel-head">

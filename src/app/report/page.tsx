@@ -67,7 +67,7 @@ const REPORT: ReportItem[] = [
   },
   {
     href: "/report/infortuni-1-semestre-2026",
-    name: "Report overview infortuni",
+    name: "Report infortuni 2026",
     title: "Infortuni sul lavoro 2026: più denunce e più casi mortali",
     date: "10 dicembre 2026",
     isoDate: "2026-12-10",
@@ -78,22 +78,29 @@ const REPORT: ReportItem[] = [
   },
 ];
 
+// La data "aggiornati al" si ricava dall'elenco: era scritta a mano e
+// ferma al 17 ottobre mentre il report piu' recente e' del 10 dicembre.
+// Un sito che dichiara una data vecchia accanto a una card nuova perde
+// credibilita' proprio sull'unica cosa che vende, la verificabilita'.
+const ULTIMO_REPORT = [...REPORT].sort((a, b) => (a.isoDate < b.isoDate ? 1 : -1))[0];
+const DATA_AGGIORNAMENTO = ULTIMO_REPORT.date;
+
 export default function ReportIndexPage() {
   return (
-    <main className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
+    <div className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
       <PageHero
         eyebrow="Report · dati e contesto"
         titolo="Report"
         lede="Un report per ogni domanda che arriva più spesso. Cinque minuti di lettura, i dati aggiornati e il link alla fonte accanto a ogni numero."
-        meta={<span>Sei report · ogni numero con la sua fonte</span>}
+        meta={<span>{REPORT.length} report · ogni numero con la sua fonte</span>}
       />
 
       <section aria-labelledby="report-esplora">
         <div className="doc-section-head">
           <h2 id="report-esplora">Esplora i report</h2>
         </div>
-        <ReportExplorer reports={REPORT} latestDate="17 ottobre 2026" />
+        <ReportExplorer reports={REPORT} latestDate={DATA_AGGIORNAMENTO} />
       </section>
-    </main>
+    </div>
   );
 }

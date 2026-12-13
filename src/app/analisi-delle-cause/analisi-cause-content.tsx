@@ -8,6 +8,7 @@ import { FiltroSettoreAteco, type AtecoDataset } from "@/components/charts/filtr
 import { InformoPerimetro } from "@/components/charts/informo-perimetro";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { PageHero } from "@/components/ui/page-hero";
+import { PageIndex } from "@/components/ui/page-index";
 import {
   getInformoAnalisi,
   getInformoGraviAnalisi,
@@ -332,6 +333,7 @@ export function AnalisiCauseContent() {
       <section
         className="doc-section"
         aria-label="Filtri della pagina"
+        id="filtri"
         style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "var(--space-4)" }}
       >
         <div style={{ display: "grid", gap: 4 }}>
@@ -343,6 +345,21 @@ export function AnalisiCauseContent() {
           <InformoPerimetro value={perimetroQuery} onChange={setPerimetroQuery} />
         </div>
       </section>
+
+      {/* La pagina e' lunga sette schermate: l'indice dichiara cosa c'e'
+          dentro prima che il lettore lo scopra scorrendo. */}
+      <PageIndex
+        etichetta="In questa pagina"
+        voci={[
+          { id: "tipologie-incidente", label: "Modalità di accadimento" },
+          { id: "settori-casi", label: "Settori e dimensione aziendale" },
+          { id: "territorio-casi", label: "Territorio" },
+          { id: "profilo-vittime", label: "Profilo dei lavoratori" },
+          { id: "fattori-causali", label: "Fattori causali" },
+          { id: "problemi-sicurezza", label: "Problemi di sicurezza" },
+          { id: "cerca-dinamica", label: "Cerca nella dinamica" },
+        ]}
+      />
 
       {/* 3. Approfondimenti: cause, settori, territorio */}
       <Sezione occhiello="Le cause" titolo={`Perché si verificano: modalità di accadimento (${labelPerimetro.toLowerCase()})`} id="tipologie-incidente">
@@ -357,7 +374,7 @@ export function AnalisiCauseContent() {
         />
       </Sezione>
 
-      <Sezione occhiello="I settori" titolo="Dove avvengono i casi" id="settori-casi">
+      <Sezione occhiello="I settori" titolo="In quali attività economiche" id="settori-casi">
         <InformoVociLista
           titolo="Settore di attività"
           sottotitolo={SOTTO_TITOLI.settori[perimetro]}
@@ -390,7 +407,7 @@ export function AnalisiCauseContent() {
         </div>
       </Sezione>
 
-      <Sezione occhiello="Il territorio" titolo="Dove avvengono i casi" id="territorio-casi">
+      <Sezione occhiello="Il territorio" titolo="In quali macro-aree" id="territorio-casi">
         <InformoVociLista
           titolo="Macro-aree"
           sottotitolo={SOTTO_TITOLI.territori[perimetro]}

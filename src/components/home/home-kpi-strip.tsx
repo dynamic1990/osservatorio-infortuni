@@ -144,7 +144,14 @@ export function HomeKpiStrip() {
             </div>
             <strong>{k.valore}</strong>
             <span className="kpi-label">{k.etichetta}</span>
+            {/* La freccia accompagna il numero: la direzione si legge senza
+                decodificare il colore. Prima c'era solo la tinta, e il rosso
+                su "+1,2%" e il verde su "-3,3%" richiedevano di sapere che
+                su questo sito il rosso e' il peggioramento. */}
             <span className={`trend ${k.trend.direzione === "su" ? "bad" : k.trend.direzione === "giu" ? "good" : "flat"}`}>
+              <span aria-hidden="true">
+                {k.trend.direzione === "su" ? "\u2197" : k.trend.direzione === "giu" ? "\u2198" : "\u2192"}
+              </span>
               {k.trend.valore}
             </span>
             <span className="kpi-fonte">

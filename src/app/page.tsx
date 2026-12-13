@@ -6,6 +6,7 @@ import { HomeRegionPanel } from "@/components/home/home-region-panel";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import { HeroSearch } from "@/components/home/hero-search";
 import { porte } from "@/lib/temi";
+import { datasetInfortuni } from "@/lib/structured-data";
 import serieDecennale from "@/data/generated/inail-serie-decennale.json";
 import {
   IconTemaAndamento,
@@ -37,18 +38,90 @@ function milleStr(n: number): string {
   // significherebbe "1089" su un server configurato in inglese.
   return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }
+
 export const metadata: Metadata = {
   title: "Osservatorio Infortuni sul Lavoro | Dati e Indicatori Statistici INAIL",
   description:
     "Dati INAIL sugli infortuni sul lavoro in Italia: denunce, casi mortali e tassi di incidenza calcolati sugli occupati, confrontati a parità di periodo e per regione, settore ATECO e comparto produttivo, con il benchmark Eurostat.",
 };
 
+// Le otto porte, raggruppate per la domanda che pongono al lettore. In home
+// comparivano come otto riquadri identici: nessuna gerarchia, quindi nessun
+// percorso. In due blocchi da quattro ognuno ha un tema e una ragione per
+// stare dove sta: prima "quanto e dove", poi "chi e come".
+const PORTE = [
+  {
+    href: "/temi/andamento",
+    titolo: "Infortuni e trend",
+    icona: IconTemaAndamento,
+    dato: porte.andamento.dato,
+    nota: porte.andamento.nota,
+  },
+  {
+    href: "/temi/andamento#serie-storica",
+    titolo: "Morti sul lavoro",
+    icona: IconTemaMortali,
+    dato: porte.mortali.dato,
+    nota: porte.mortali.nota,
+  },
+  {
+    href: "/temi/comparti",
+    titolo: "Settori produttivi",
+    icona: IconTemaSettori,
+    dato: porte.settori.dato,
+    nota: porte.settori.nota,
+  },
+  {
+    href: "/temi/territori",
+    titolo: "Territori",
+    icona: IconTemaTerritori,
+    dato: porte.territori.dato,
+    nota: porte.territori.nota,
+  },
+  {
+    href: "/temi/persone",
+    titolo: "Lavoratori",
+    icona: IconTemaLavoratori,
+    dato: porte.persone.dato,
+    nota: porte.persone.nota,
+  },
+  {
+    href: "/temi/gravita#giorno-settimana",
+    titolo: "Quando accadono",
+    icona: IconTemaQuando,
+    dato: porte.quando.dato,
+    nota: porte.quando.nota,
+  },
+  {
+    href: "/temi/gravita",
+    titolo: "Gravità e conseguenze",
+    icona: IconTemaGravita,
+    dato: porte.gravita.dato,
+    nota: porte.gravita.nota,
+  },
+  {
+    href: "/temi/europa",
+    titolo: "Confronto europeo",
+    icona: IconTemaEuropa,
+    dato: porte.europa.dato,
+    nota: porte.europa.nota,
+  },
+];
+
 export default function HomePage() {
   return (
-    <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
-      {/* Hero: fondo carta, titolo grande, fotografia a destra.
-          La ricerca scrive nel campo e apre la palette globale gia' compilata:
-          un solo motore di ricerca, due punti d'ingresso. */}
+    <div className="shell home">
+      {/* Dataset in testa alla home: e' la pagina che i motori di risposta
+          usano come punto d'ingresso. Il JSON-LD dichiara cosa contiene
+          l'osservatorio e con quale licenza, senza aggiungere una riga
+          visibile. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetInfortuni()) }}
+      />
+      {/* Hero: il titolo dice di cosa si tratta, il pannello scuro dice
+          quanto costa. Non c'e' una fotografia di repertorio: su un sito di
+          dati l'immagine che vale e' la cifra. */}
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <div className="eyebrow">
@@ -90,6 +163,7 @@ export default function HomePage() {
             <InfoModalButton />
           </div>
         </div>
+
         {/* Al posto della fotografia di repertorio: il numero che la pagina
             non dice altrove. Tre virgola tre morti al giorno e' il dato che
             resta in testa, e non ha bisogno di due persone sorridenti che
@@ -99,7 +173,9 @@ export default function HomePage() {
             <span className="hero-umber-cifra">{decimaleGiorno}</span>
             <span className="hero-umber-testo">
               morti sul lavoro al giorno
-              <em>nel {annoUltimo}, in Italia</em>
+              <em>
+                nel {annoUltimo}, in Italia
+              </em>
             </span>
             <span className="hero-umber-nota">
               {milleStr(ultimo.mortali)} in dodici mesi. Il minimo della serie
@@ -120,9 +196,7 @@ export default function HomePage() {
         <article className="panel" id="mappa-regioni">
           <div className="panel-heading">
             <h2>Infortuni per regione</h2>
-            <span style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", fontWeight: 600 }}>
-              per 1.000 occupati
-            </span>
+            <span className="panel-heading-unit">per 1.000 occupati</span>
           </div>
           <HomeRegionPanel />
         </article>
@@ -140,71 +214,64 @@ export default function HomePage() {
       </div>
 
       <nav className="shortcut-grid" aria-label="Temi di esplorazione">
-        <a className="shortcut" href="/temi/andamento">
-          <span className="shortcut-icon"><IconTemaAndamento  /></span>
-          <span className="shortcut-text">
-            <b>Infortuni e trend</b>
-            <p>{porte.andamento.dato} <span className="shortcut-nota">{porte.andamento.nota}</span></p>
-          </span>
-          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
-        </a>
-        <a className="shortcut" href="/temi/andamento#serie-storica">
-          <span className="shortcut-icon"><IconTemaMortali  /></span>
-          <span className="shortcut-text">
-            <b>Morti sul lavoro</b>
-            <p>{porte.mortali.dato} <span className="shortcut-nota">{porte.mortali.nota}</span></p>
-          </span>
-          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
-        </a>
-        <a className="shortcut" href="/temi/comparti">
-          <span className="shortcut-icon"><IconTemaSettori  /></span>
-          <span className="shortcut-text">
-            <b>Settori produttivi</b>
-            <p>{porte.settori.dato} <span className="shortcut-nota">{porte.settori.nota}</span></p>
-          </span>
-          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
-        </a>
-        <a className="shortcut" href="/temi/territori">
-          <span className="shortcut-icon"><IconTemaTerritori  /></span>
-          <span className="shortcut-text">
-            <b>Territori</b>
-            <p>{porte.territori.dato} <span className="shortcut-nota">{porte.territori.nota}</span></p>
-          </span>
-          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
-        </a>
-        <a className="shortcut" href="/temi/persone">
-          <span className="shortcut-icon"><IconTemaLavoratori  /></span>
-          <span className="shortcut-text">
-            <b>Lavoratori</b>
-            <p>{porte.persone.dato} <span className="shortcut-nota">{porte.persone.nota}</span></p>
-          </span>
-          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
-        </a>
-        <a className="shortcut" href="/temi/gravita#giorno-settimana">
-          <span className="shortcut-icon"><IconTemaQuando  /></span>
-          <span className="shortcut-text">
-            <b>Quando accadono</b>
-            <p>{porte.quando.dato} <span className="shortcut-nota">{porte.quando.nota}</span></p>
-          </span>
-          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
-        </a>
-        <a className="shortcut" href="/temi/gravita">
-          <span className="shortcut-icon"><IconTemaGravita  /></span>
-          <span className="shortcut-text">
-            <b>Gravità e conseguenze</b>
-            <p>{porte.gravita.dato} <span className="shortcut-nota">{porte.gravita.nota}</span></p>
-          </span>
-          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
-        </a>
-        <a className="shortcut" href="/temi/europa">
-          <span className="shortcut-icon"><IconTemaEuropa  /></span>
-          <span className="shortcut-text">
-            <b>Confronto europeo</b>
-            <p>{porte.europa.dato} <span className="shortcut-nota">{porte.europa.nota}</span></p>
-          </span>
-          <span className="arrow" aria-hidden="true"><IconArrowUpRight size={14} strokeWidth={2.2} /></span>
-        </a>
+        {PORTE.map((p) => (
+          <a className="shortcut" key={p.titolo} href={p.href}>
+            <span className="shortcut-icon">
+              <p.icona />
+            </span>
+            <span className="shortcut-text">
+              <b>{p.titolo}</b>
+              <p>
+                {p.dato} <span className="shortcut-nota">{p.nota}</span>
+              </p>
+            </span>
+            <span className="arrow" aria-hidden="true">
+              <IconArrowUpRight size={14} strokeWidth={2.2} />
+            </span>
+          </a>
+        ))}
       </nav>
+
+      {/* 5. Risposta diretta: le tre domande che arrivano piu' spesso, con la
+             risposta in una riga e il rimando al report. Non e' una sezione
+             di marketing: e' quello che un motore di risposta o un lettore
+             cerca in home, e prima non c'era. */}
+      <section className="home-domande" aria-labelledby="domande-frequenti">
+        <div className="home-section-head" style={{ marginTop: 0 }}>
+          <div>
+            <h2 id="domande-frequenti">Le domande che si fanno tutti</h2>
+            <p>Risposta breve, dati verificabili, il report per andare a fondo.</p>
+          </div>
+          <a href="/report">Tutti i report &rarr;</a>
+        </div>
+
+        <div className="domande-grid">
+          <a className="domanda" href="/report/lavori-piu-pericolosi-in-italia">
+            <span className="domanda-q">Quanti sono e dove accadono i morti sul lavoro?</span>
+            <span className="domanda-a">
+              {milleStr(ultimo.mortali)} casi nel {annoUltimo}, in calo sul 2024.
+              Nei casi analizzati da Infor.MO costruzioni e agricoltura sono i
+              comparti con più vittime e la caduta dall&apos;alto la prima causa.
+            </span>
+          </a>
+          <a className="domanda" href="/report/infortunio-in-itinere">
+            <span className="domanda-q">L&apos;infortunio in itinere è riconosciuto?</span>
+            <span className="domanda-a">
+              Sì, se avviene nel tragitto tra casa e lavoro con i requisiti
+              dell&apos;art. 12 del D.Lgs. 38/2000. Sono oltre 100.000
+              denunce l&apos;anno, un quinto del totale.
+            </span>
+          </a>
+          <a className="domanda" href="/report/malattie-professionali-piu-denunciate">
+            <span className="domanda-q">Le malattie professionali stanno crescendo?</span>
+            <span className="domanda-a">
+              98.312 denunce nel 2025, il valore più alto da 26 anni.
+              Crescono le patologie del rachide e della spalla, calano
+              le ipoacusie.
+            </span>
+          </a>
+        </div>
+      </section>
     </div>
   );
 }

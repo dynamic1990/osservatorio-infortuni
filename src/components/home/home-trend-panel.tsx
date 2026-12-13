@@ -10,11 +10,16 @@ import {
   YAxis,
   Tooltip,
   CartesianGrid,
+  ReferenceLine,
 } from "recharts";
 import { getIndiceIncidenza } from "@/lib/indice-incidenza";
 import { getInailView } from "@/lib/inail-infortuni";
 import { mille, decimale } from "./format-home";
-import { ACCENT } from "@/lib/palette";
+import { ACCENT, AXIS, GRID } from "@/lib/palette";
+
+// Il secondo asse ha una tinta propria, dichiarata qui e non ripetuta nei
+// quattro punti del grafico che la usano.
+const INCIDENZA = "#2f6f9e";
 
 // Andamento infortuni con periodo selezionabile.
 // Serie annuale: 2021-2025 consolidata, dalla stessa fonte dell'indice.
@@ -28,6 +33,22 @@ function etichettaMese(key: string): string {
   const [anno, mese] = key.split("-");
   const idx = Number(mese) - 1;
   return `${MESI[idx] ?? mese} ${anno.slice(2)}`;
+}
+
+// Scala "tonda": i tick a 732k, 647k e 531k di prima erano il risultato di
+// un dominio calcolato sul min e max esatti. Il lettore non riesce a
+// interpolare tra valori non tondi, e il grafico sembra disegnato da una
+// macchina. Qui il dominio si arrotonda a un passo leggibile (25k, 50k,
+// 100k) e i tick cadono su numeri interi.
+function scalaTonda(min: number, max: number): { dominio: [number, number]; tick: number } {
+  const span = Math.max(max - min, 1);
+  const grezzo = span / 4;
+  const potenza = Math.pow(10, Math.floor(Math.log10(grezzo)));
+  const normalizzato = grezzo / potenza;
+  const passo = (normalizzato <= 1 ? 1 : normalizzato <= 2 ? 2 : normalizzato <= 5 ? 5 : 10) * potenza;
+  const basso = Math.floor(min / passo) * passo;
+  const alto = Math.ceil(max / passo) * passo;
+  return { dominio: [basso, alto], tick: passo };
 }
 
 export function HomeTrendPanel() {
@@ -59,16 +80,18 @@ export function HomeTrendPanel() {
   const data = isAnnuale ? datiAnnuale : datiMensile;
 
   const casi = data.map((d) => d.casi);
-  const minCasi = Math.min(...casi);
-  const maxCasi = Math.max(...casi);
+  const scalaCasi = scalaTonda(Math.min(...casi), Math.max(...casi));
 
-  const valoriInc = datiAnnuale.map((d) => d.incidenza);
-  const minInc = Math.min(...valoriInc);
-  const maxInc = Math.max(...valoriInc);
+  const valoriInc = datiAnnuale.map((d) => d.incidenza).filter((v): v is number => v !== null);
+  const scalaInc = scalaTonda(Math.min(...valoriInc), Math.max(...valoriInc));
+
+  // L'ultimo punto è quello che il lettore cerca: la cifra accanto al punto
+  // evita di dover passare il mouse per sapere dove siamo arrivati.
+  const ultimo = data[data.length - 1];
 
   return (
     <>
-      <div className="panel-heading" style={{ marginBottom: 4 }}>
+      <div className="panel-heading" style={{ marginBottom: 2 }}>
         <h2>{isAnnuale ? "L'andamento degli infortuni" : "Denunce mese per mese"}</h2>
         <div className="segmented" role="group" aria-label="Periodo del grafico">
           <button
@@ -90,24 +113,41 @@ export function HomeTrendPanel() {
         </div>
       </div>
 
-      <div className="chart-wrap" style={{ paddingRight: 8 }}>
-        <div style={{ width: "100%", height: 168 }}>
+      <p className="chart-sub">
+        {isAnnuale
+          ? "Denunce e tasso ogni 1.000 occupati, anni consolidati. Le due scale sono diverse: la linea non si legge sull'asse delle barre."
+          : "Denunce per mese, ultimi dodici mesi disponibili. Sono dati provvisori, non confrontabili con la serie annuale."}
+      </p>
+
+      <div className="chart-wrap" style={{ paddingRight: 6 }}>
+        <div style={{ width: "100%", height: 180 }}>
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={data} margin={{ top: 12, right: 8, bottom: 4, left: 0 }}>
+            <ComposedChart data={data} margin={{ top: 16, right: 34, bottom: 4, left: 0 }}>
               <defs>
                 <linearGradient id="areaCasi" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={ACCENT} stopOpacity={0.22} />
-                  <stop offset="100%" stopColor={ACCENT} stopOpacity={0.02} />
+                  <stop offset="0%" stopColor={ACCENT} stopOpacity={0.18} />
+                  <stop offset="100%" stopColor={ACCENT} stopOpacity={0.01} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e6edf3" vertical={false} />
-              <XAxis dataKey="asse" tick={{ fontSize: 11, fill: "#5d7186" }} axisLine={false} tickLine={false} />
+              <CartesianGrid strokeDasharray="2 4" stroke={GRID} vertical={false} />
+              <XAxis
+                dataKey="asse"
+                tick={{ fontSize: 11, fill: AXIS }}
+                axisLine={{ stroke: GRID }}
+                tickLine={false}
+                interval="preserveStartEnd"
+                minTickGap={18}
+              />
               <YAxis
                 yAxisId="casi"
-                domain={[Math.floor(minCasi * 0.94), Math.ceil(maxCasi * 1.04)]}
-                tick={{ fontSize: 11, fill: "#5d7186" }}
+                domain={scalaCasi.dominio}
+                ticks={Array.from(
+                  { length: Math.round((scalaCasi.dominio[1] - scalaCasi.dominio[0]) / scalaCasi.tick) + 1 },
+                  (_, i) => scalaCasi.dominio[0] + i * scalaCasi.tick,
+                )}
+                tick={{ fontSize: 11, fill: AXIS }}
                 tickFormatter={(v) => `${decimale(Number(v) / 1000, 0)}k`}
-                width={38}
+                width={40}
                 axisLine={false}
                 tickLine={false}
               />
@@ -115,15 +155,29 @@ export function HomeTrendPanel() {
                 <YAxis
                   yAxisId="inc"
                   orientation="right"
-                  domain={[Math.floor(minInc * 0.85), Math.ceil(maxInc * 1.1)]}
-                  tick={{ fontSize: 11, fill: "#3a6b90" }}
+                  domain={scalaInc.dominio}
+                  ticks={Array.from(
+                    { length: Math.round((scalaInc.dominio[1] - scalaInc.dominio[0]) / scalaInc.tick) + 1 },
+                    (_, i) => scalaInc.dominio[0] + i * scalaInc.tick,
+                  )}
+                  tick={{ fontSize: 11, fill: INCIDENZA }}
                   tickFormatter={(v) => decimale(Number(v), 0)}
-                  width={30}
+                  width={28}
                   axisLine={false}
                   tickLine={false}
                 />
               )}
+              {isAnnuale && ultimo.incidenza !== null && (
+                <ReferenceLine
+                  yAxisId="inc"
+                  y={ultimo.incidenza}
+                  stroke={INCIDENZA}
+                  strokeDasharray="2 3"
+                  strokeOpacity={0.35}
+                />
+              )}
               <Tooltip
+                cursor={{ stroke: "#c9c4bc", strokeWidth: 1 }}
                 formatter={(val: unknown, name: unknown) => {
                   if (String(name).includes("Incidenza")) {
                     return [`${decimale(Number(val), 2)} per 1.000 occupati`, "Incidenza"];
@@ -133,10 +187,10 @@ export function HomeTrendPanel() {
                 labelFormatter={(l) => (isAnnuale ? `Anno ${l}` : String(l))}
                 contentStyle={{
                   background: "#fff",
-                  border: "1px solid #e6edf3",
-                  borderRadius: 8,
-                  fontSize: 11,
-                  boxShadow: "0 5px 18px rgba(16,42,67,0.08)",
+                  border: `1px solid ${GRID}`,
+                  borderRadius: 2,
+                  fontSize: 12,
+                  boxShadow: "0 4px 16px rgba(27,49,57,0.10)",
                 }}
               />
               <Area
@@ -145,10 +199,10 @@ export function HomeTrendPanel() {
                 dataKey="casi"
                 name="Denunce"
                 stroke={ACCENT}
-                strokeWidth={3}
+                strokeWidth={2.2}
                 fill="url(#areaCasi)"
                 isAnimationActive={false}
-                dot={{ r: 2.5, fill: ACCENT, strokeWidth: 0 }}
+                dot={false}
                 activeDot={{ r: 4.5 }}
               />
               {isAnnuale && (
@@ -157,8 +211,8 @@ export function HomeTrendPanel() {
                   type="monotone"
                   dataKey="incidenza"
                   name="Incidenza"
-                  stroke="#3a6b90"
-                  strokeWidth={1.8}
+                  stroke={INCIDENZA}
+                  strokeWidth={1.6}
                   strokeDasharray="5 4"
                   dot={false}
                   isAnimationActive={false}
@@ -175,7 +229,7 @@ export function HomeTrendPanel() {
           </span>
           {isAnnuale && (
             <span>
-              <i style={{ background: "#3a6b90", height: 2 }} /> Incidenza per 1.000 occupati (asse destro)
+              <i style={{ background: INCIDENZA, height: 2 }} /> Incidenza ogni 1.000 occupati (asse destro)
             </span>
           )}
         </div>

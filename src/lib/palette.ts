@@ -7,7 +7,10 @@
 
 // Rosso d'azione. E' anche il colore della serie primaria: in un osservatorio
 // il rosso e' il rischio, non una preferenza estetica.
-export const ACCENT = "#eb1600";
+// Il valore coincide con --color-accent: #d61600 regge 5,28:1 su bianco e
+// 4,94:1 sul fondo carta, quindi passa AA anche sulle etichette piccole.
+// La tinta precedente (#eb1600) stava a 4,23:1 su carta e falliva.
+export const ACCENT = "#d61600";
 
 export const INK = "#1b3139";
 
@@ -39,7 +42,6 @@ export const PALETTE = [
   "#2f6f9e", // blu di servizio
   "#7d6a5d", // terra
 ];
-
 // Coppie dedicate lavoro/itinere: il canale principale usa il rosso d'azione,
 // il secondario il navy-teal. Filtro e serie condividono la stessa mappa
 // colore -> canale (RULES.md Regola 4).

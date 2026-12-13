@@ -42,7 +42,7 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 
 export default function ReportRelazioneAnnualePage() {
   return (
-    <main className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
+    <div className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)" }}>
       <article style={{ display: "grid", gap: "var(--space-6)" }}>
         <header className="report-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "var(--space-3)" }}>
@@ -144,6 +144,6 @@ export default function ReportRelazioneAnnualePage() {
         <p className="source-note">Fonte: Relazione annuale INAIL 2025, presentata alla Camera dei deputati il 22 settembre 2026; dati Eurostat 2023 per i confronti internazionali. Ultimo aggiornamento: 23 settembre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto.</p>
       </article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-    </main>
+    </div>
   );
 }

@@ -4,6 +4,7 @@ import { DemografiaAnnualeWidget } from "@/components/charts/demografia-annuale-
 import { DimensioniWidget } from "@/components/charts/dimensioni-widget";
 import { persone, ANNO_PRECEDENTE } from "@/lib/temi";
 import { decimale, mille } from "@/components/home/format-home";
+import { faqPersone } from "@/lib/structured-data";
 
 export const revalidate = 86_400;
 
@@ -19,6 +20,10 @@ const segno = (n: number) => (n > 0 ? "+" : n < 0 ? "\u2212" : "");
 export default function PersoneTema() {
   return (
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPersone()) }}
+      />
       <ThemeHero
         eyebrow="Chi"
         titolo={

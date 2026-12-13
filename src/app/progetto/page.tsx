@@ -77,7 +77,7 @@ const sections = [
 
 export default function ProgettoPage() {
   return (
-    <main className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)", display: "grid", gap: "var(--space-6)" }}>
+    <div className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)", display: "grid", gap: "var(--space-6)" }}>
       <PageHero
         eyebrow="Metodo · dati · trasparenza"
         titolo="Il progetto"
@@ -184,6 +184,6 @@ export default function ProgettoPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   );
 }

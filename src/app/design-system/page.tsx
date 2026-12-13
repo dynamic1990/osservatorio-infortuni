@@ -36,8 +36,8 @@ const INCHIOSTRO: Swatch[] = [
 ];
 
 const ACCENTI: Swatch[] = [
-  { nome: "Rosso dato", token: "--color-accent", hex: "#eb1600", nota: "azione e dato. 4,52:1 su bianco" },
-  { nome: "Rosso scuro", token: "--color-accent-strong", hex: "#bd2b26" },
+  { nome: "Rosso dato", token: "--color-accent", hex: "#d61600", nota: "azione e dato. 5,28:1 su bianco, 4,94:1 su carta" },
+  { nome: "Rosso scuro", token: "--color-accent-strong", hex: "#a81400" },
   { nome: "Rosso tenue", token: "--color-accent-soft", hex: "#fdeeea" },
   { nome: "Link", token: "--color-link", hex: "#016bc1", nota: "5,42:1 su bianco" },
   { nome: "Successo", token: "--color-success", hex: "#00875c", nota: "4,55:1 su bianco" },
@@ -54,7 +54,7 @@ const TIPOGRAFIA: TypeRow[] = [
   { ruolo: "Corpo", famiglia: "sans", size: "15px", weight: 400, uso: "paragrafi, note" },
   { ruolo: "Didascalia", famiglia: "sans", size: "12-13px", weight: 400, uso: "fonte, periodo, note sotto i grafici" },
   { ruolo: "Etichetta mono", famiglia: "mono", size: "11px", weight: 500, uso: "eyebrow, colonne di tabella, unita' di misura" },
-  { ruolo: "Cifra", famiglia: "mono", size: "16-36px", weight: 400, uso: "KPI, valori, numeri di pagina" },
+  { ruolo: "Cifra", famiglia: "sans", size: "16-36px", weight: 600, uso: "KPI, valori: cifre tabellari, non mono" },
   { ruolo: "Cifra grande", famiglia: "sans", size: "60-96px", weight: 500, uso: "solo la cifra d'apertura della home" },
 ];
 

@@ -28,10 +28,14 @@
   --color-ink-pale: #c4ccd6;
   --color-ink-subtle: #90a5b1;
 
-  /* Accento: un solo rosso per l'azione principale. Non e' decorazione:
-     #eb1600 su bianco sta a 4,9:1, quindi regge anche il testo. */
-  --color-accent: #eb1600;
-  --color-accent-strong: #bd2b26;
+  /* Accento: un solo rosso per l'azione principale. Non e' decorazione.
+     Il valore e' stato abbassato da #eb1600 a #d61600 dopo aver misurato i
+     contrasti reali: #eb1600 su fondo carta (#f9f7f4) stava a 4,23:1,
+     quindi le etichette in accento a 10-13px non passavano AA. A #d61600
+     il rapporto e' 5,28:1 su bianco, 4,94:1 su carta e 4,51:1 su pietra:
+     passa su tutte le superfici del sistema, e la tinta resta la stessa. */
+  --color-accent: #d61600;
+  --color-accent-strong: #a81400;
   --color-accent-soft: #fdeeea;
   --color-accent-line: #f3c9c2;
 
@@ -743,12 +747,234 @@ b {
 
 /* Header: barra bianca piena, hairline in basso, nessun raggio.
    Nel mockup la testata e' parte della pagina, non una capsula navy. */
+.site-header-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding-top: 8px;
+  padding-bottom: 2px;
+  /* Il fondo deve essere opaco: sotto passano i grafici, e una barra
+     trasparente con i numeri che scorrono sotto e' illeggibile. */
+  background: var(--color-bg);
+}
+
 .site-header {
   min-height: 72px;
   background: var(--color-raised);
   border-bottom: 1px solid var(--color-divider);
   color: var(--color-text);
-  padding: 0 4px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--color-text);
+  flex-shrink: 0;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.nav-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-raised);
+  cursor: pointer;
+  padding: 0;
+  color: var(--color-text-soft);
+}
+
+.nav-icon-btn:hover {
+  color: var(--color-text);
+  border-color: var(--color-text-soft);
+}
+
+/* "Altro" ha una parola accanto all'icona. Un menu che si chiama con tre
+   linee e nessun testo e' un indovinello, non una funzione. */
+.nav-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-raised);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-more-btn:hover {
+  border-color: var(--color-text-soft);
+}
+
+.nav-more-btn.is-active {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 32, 38, 0.42);
+  z-index: 90;
+}
+
+.menu-pannello {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(360px, 88vw);
+  background: var(--color-raised);
+  z-index: 100;
+  border-left: 1px solid var(--color-divider);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.menu-testata {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.menu-titolo {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.menu-sottotitolo {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  margin-top: 2px;
+}
+
+.menu-corpo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--space-3) var(--space-3) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.menu-gruppo-titolo {
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding: 10px 12px 4px;
+}
+
+.menu-voce {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  min-height: 42px;
+}
+
+.menu-voce svg {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.menu-voce:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.menu-voce.is-active {
+  background: var(--color-surface-2);
+  font-weight: 600;
+}
+
+.menu-voce.is-active svg {
+  color: var(--color-accent);
+}
+
+.menu-github {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: auto 12px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-divider);
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.menu-github:hover {
+  border-color: var(--color-text);
+}
+
+/* Salto al contenuto: invisibile finche' non riceve il focus. Non e' un
+   ornamento di accessibilita', e' l'unico modo perche' chi usa Tab non
+   debba attraversare undici voci di menu a ogni pagina. */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 200;
+  background: var(--color-text);
+  color: var(--color-raised);
+  padding: 10px 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.12s ease;
+}
+
+.skip-link:focus {
+  top: 8px;
+  color: var(--color-raised);
+}
+
+main {
+  display: block;
 }
 
 /* Voci di navigazione: scure, con sottolineatura accento sull'attiva */
@@ -849,7 +1075,9 @@ b {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
+  /* 11px con tracking largo: e' un soprattitolo, non un dato. A 10px su
+     un telefono diventava illeggibile (misurato: 9px nel media query). */
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -1158,6 +1386,16 @@ b {
   color: var(--color-primary);
 }
 
+.panel-heading-unit {
+  /* Unita' di misura accanto al titolo di un grafico: 12px, non 11. Sotto i
+     12px il testo in maiuscoletto perde le forme e diventa una macchia. */
+  font-family: var(--font-numeric);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
 .insights-grid {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -1202,7 +1440,7 @@ b {
   }
 
   .hero-copy .eyebrow {
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 0.06em;
     line-height: 1.5;
     margin-bottom: 12px;
@@ -1319,7 +1557,7 @@ b {
   }
 }
 
-/* Navigazione orizzontale: visibile solo da desktop, sotto resta l'hamburger */
+/* Navigazione orizzontale: visibile solo da desktop, sotto resta il menu */
 .nav-desktop {
   display: none;
 }
@@ -1330,9 +1568,37 @@ b {
   }
 }
 
-@media (max-width: 1079px) {
+@media (max-width: 1080px) {
+  /* Sotto i 1080px le sei voci non ci stanno: la barra non si comprime fino
+     a spezzare le parole, passa al menu. Il bottone pero' tiene la parola
+     "Altro": toglierla anche qui riporterebbe l'indovinello delle tre linee
+     proprio sul dispositivo dove il menu e' l'unica navigazione. */
+}
+
+@media (max-width: 560px) {
   .site-header {
-    justify-content: space-between;
+    padding: 0 4px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 1rem;
+    gap: 7px;
+  }
+  .brand img {
+    height: 28px !important;
+  }
+  .nav-more-btn {
+    padding: 0 11px 0 9px;
+    gap: 5px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand span {
+    /* Sotto i 380px il nome per esteso non ci sta accanto a due comandi:
+       resta il marchio, che e' comunque il link alla home. */
+    display: none;
   }
 }
 
@@ -1401,17 +1667,18 @@ b {
 }
 
 .kpi-card strong {
-  /* Cifre in mono: e' la firma del sistema e serve davvero. Un numero in mono
-     occupa la stessa larghezza per ogni cifra, quindi le colonne di KPI si
-     allineano e il confronto verticale diventa immediato. Il peso resta 400:
-     in mono il 700 ispessisce i tratti fino a chiudere gli occhi delle cifre. */
-  font-family: var(--font-numeric);
+  /* Cifre tabellari, non mono. A corpo 33px il mono apre un buco attorno al
+     separatore delle migliaia: "600.640" si legge come tre numeri. Il sans
+     con cifre a larghezza fissa tiene le colonne allineate lo stesso, senza
+     quel vuoto. Il mono resta dove lavora: etichette, assi, note. */
+  font-family: var(--font-sans);
   font-size: clamp(1.6rem, 2vw, 2.05rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--color-text);
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
   overflow-wrap: anywhere;
   max-width: 100%;
 }
@@ -1427,12 +1694,19 @@ b {
 .trend {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   font-size: 0.8125rem;
   font-weight: 700;
   padding: 0;
   margin-top: 9px;
   border-radius: 0;
   background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.trend span[aria-hidden] {
+  font-size: 0.9375rem;
+  line-height: 1;
 }
 
 .trend.bad {
@@ -1600,6 +1874,204 @@ b {
   color: var(--color-accent);
 }
 
+/* Sottotitolo di un grafico: dice cosa si sta guardando e come si legge
+   l'asse. La legenda dice che una linea e' la linea; questa dice cosa
+   significano due scale nello stesso riquadro. */
+.chart-sub {
+  margin: 0 0 10px;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-text-soft);
+  max-width: 78ch;
+}
+
+/* Legenda dei grafici Recharts.
+   Recharts colora il TESTO della legenda con il colore della serie. Con una
+   serie grigia (#c7d2d6, le barre neutre della serie storica) il nome della
+   serie finisce a 1,54:1 su bianco: illeggibile, e misurato. Il quadratino
+   deve portare il colore, la parola no: il testo resta in inchiostro, e il
+   colore si legge nel campione accanto. */
+.recharts-legend-item-text {
+  color: var(--color-text-soft) !important;
+}
+
+.recharts-legend-item {
+  margin-right: 18px;
+}
+
+/* Blocchi del grafico demografico. Prima erano due card annidate dentro una
+   card: bordo su bordo, fondo grigio su fondo bianco, e il grafico sembrava
+   un riquadro dentro un altro riquadro. Qui niente cornice: titolo, grafico,
+   numeri, hairline a separare i due blocchi. */
+.demo-blocco-titolo {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.demo-quota {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0 0;
+  border-top: 2px solid var(--color-divider);
+}
+
+.demo-quota-nome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+.demo-quota-punto {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+}
+
+.demo-quota-valore {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.demo-quota-valore span {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-soft);
+}
+
+.demo-quota-nota {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+/* Riga di una lista di voci (cause, settori, territori).
+   Due colonne: il nome con la barra a sinistra, il valore a destra. La
+   barra porta il colore della sezione (accento o link) e la sua lunghezza
+   dice il peso relativo; a destra il delta e' l'unica cosa che cambia da un
+   anno all'altro, e ha un segno oltre al colore. */
+.voci-riga {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.voci-riga:last-child {
+  border-bottom: 0;
+}
+
+.voci-principale {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.voci-etichetta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.voci-numero {
+  flex-shrink: 0;
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  width: 1.1em;
+  text-align: right;
+}
+
+.voci-nome {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--color-text);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.voci-barra {
+  height: 5px;
+  margin-left: calc(1.1em + 8px);
+  background: var(--color-surface-2);
+  overflow: hidden;
+}
+
+.voci-barra > div {
+  height: 100%;
+  /* Il colore di sezione resta (Regola 4), ma a bassa intensità: sei barre
+     in rosso pieno diventano un muro e tolgono al rosso il significato di
+     "guarda qui". La lunghezza della barra dice il peso, il colore dice a
+     quale sezione appartiene. */
+  opacity: 0.38;
+}
+
+.voci-valori {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  justify-content: flex-end;
+  min-width: 84px;
+}
+
+.voci-count {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.voci-delta {
+  font-family: var(--font-numeric);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  min-width: 3.5em;
+  text-align: right;
+}
+
+.voci-delta.su {
+  color: var(--color-accent);
+}
+
+.voci-delta.giu {
+  color: var(--color-success);
+}
+
+.voci-delta.neutro {
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 520px) {
+  .voci-riga {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .voci-nome {
+    font-size: 0.8125rem;
+  }
+  .voci-valori {
+    min-width: 64px;
+    gap: 6px;
+  }
+  .voci-barra {
+    margin-left: 0;
+  }
+}
+
 /* Intestazione di sezione con sottotitolo, come "Esplora per tematiche" */
 .home-section-head {
   display: flex;
@@ -1607,7 +2079,9 @@ b {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-top: 26px;
+  margin-top: 40px;
+  padding-top: 26px;
+  border-top: 1px solid var(--color-divider);
 }
 
 .home-section-head h2 {
@@ -1632,17 +2106,88 @@ b {
   text-decoration: none;
 }
 
+/* Risposta diretta in home: tre domande con la risposta gia' scritta.
+   Non sono card di navigazione mascherate: il testo e' il contenuto, e il
+   link serve ad approfondire. E' anche il blocco che un motore di risposta
+   cita per intero, quindi ogni riga deve reggersi da sola, senza il resto
+   della pagina. */
+.home-domande {
+  margin-bottom: var(--space-4);
+}
+
+.domande-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--color-divider);
+  margin-top: 18px;
+}
+
+.domanda {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 20px 22px 22px;
+  border-left: 1px solid var(--color-divider);
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.15s ease;
+}
+
+.domanda:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.domanda:hover {
+  background: var(--color-surface);
+}
+
+.domanda-q {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.domanda-a {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-soft);
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  .domande-grid {
+    grid-template-columns: 1fr;
+  }
+  .domanda {
+    border-left: 0;
+    padding: 16px 0 18px;
+    border-top: 1px solid var(--color-divider);
+  }
+  .domanda:first-child {
+    border-top: 0;
+    padding-top: 4px;
+  }
+}
+
 /* Ranking regionale del pannello mappa */
 .region-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: 15px;
-  min-height: 210px;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  margin-top: 12px;
   /* Niente max-height né overflow: la didascalia sotto la mappa veniva
      tagliata a metà dal ritaglio del contenitore. */
   overflow: visible;
+}
+
+.region-map {
+  min-width: 0;
 }
 
 /* La mappa non deve dettare l'altezza del pannello */
@@ -1652,35 +2197,148 @@ b {
   max-width: 100%;
 }
 
-.region-ranking {
-  flex: 1;
+/* Scala cromatica esplicita sotto la mappa: senza, "piu' scuro" non
+   significa niente. Fascia grigia sottile, due estremi numerici. */
+.mappa-scala {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 0.8125rem;
-  min-width: 150px;
-}
-
-.region-ranking > div {
-  display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: 8px;
-  border-bottom: 1px solid var(--color-divider);
-  padding-bottom: 4px;
+  margin-top: 8px;
+  font-family: var(--font-numeric);
+  /* 12px, non 11: e' testo che si legge, non un'etichetta di asse. */
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1;
 }
 
-.region-ranking b {
-  font-weight: 700;
-  color: var(--color-primary);
+.mappa-scala-barra {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 6px;
+  overflow: hidden;
+}
+
+.mappa-scala-barra i {
+  flex: 1;
+}
+
+.mappa-scala-estremo {
+  flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
 
-.region-ranking a {
+.region-ranking {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  font-size: 0.8125rem;
+  min-width: 0;
+  border-top: 1px solid var(--color-divider);
+}
+
+.region-ranking-titolo {
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding: 8px 0 6px;
+}
+
+/* Ogni riga e' cliccabile: porta la mappa su quella regione. Prima la
+   classifica era testo inerte e la mappa l'unico modo per selezionare. */
+.region-riga {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-divider);
+  background: transparent;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.region-riga:hover {
+  color: var(--color-accent);
+}
+
+.region-riga b {
+  font-family: var(--font-numeric);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.region-dettaglio {
+  padding: 10px 0 12px;
+  border-bottom: 1px solid var(--color-divider);
+  display: grid;
+  gap: 2px;
+}
+
+.region-dettaglio-nome {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.region-dettaglio-valore {
+  font-family: var(--font-numeric);
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.region-dettaglio-valore span {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.region-dettaglio-nota {
+  font-size: 0.8125rem;
+  color: var(--color-text-soft);
+}
+
+.region-torna {
+  align-self: flex-start;
+  margin-top: 10px;
+  border: 0;
+  border-bottom: 1px solid var(--color-divider);
+  background: transparent;
+  color: var(--color-text-soft);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.region-torna:hover {
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.region-ranking > a {
   color: var(--color-accent-strong);
   font-weight: 700;
-  margin-top: 6px;
-  text-align: right;
+  margin-top: 12px;
   text-decoration: none;
+}
+
+@media (max-width: 560px) {
+  .region-content {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Riga intestazione dei pannelli con selettore segmentato */
@@ -1845,13 +2503,16 @@ b {
 }
 
 .theme-kpi strong {
-  font-family: var(--font-numeric);
+  /* Stessa ragione dei KPI della home: a questa dimensione il mono apre un
+     buco attorno al separatore delle migliaia. */
+  font-family: var(--font-sans);
   font-size: 1.35rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--color-text);
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
   overflow-wrap: anywhere;
 }
 
@@ -1908,6 +2569,136 @@ b {
 }
 
 /* Pannelli dei temi: card che contengono uno o più widget */
+/* Indice di pagina: una barra orizzontale che resta sotto la testata mentre
+   si scorre. Prima ho provato la colonna laterale, ma su questa pagina il
+   contenuto e' fatto di grafici larghi: togliere 220px alla colonna dei
+   grafici per metterci un indice significava stringere i dati per far
+   stare la loro tavola. La barra orizzontale costa 40px di altezza e non
+   tocca la larghezza.
+   Sticky, non fixed: cosi' sparisce quando si arriva in fondo e non copre
+   il footer. */
+.page-index {
+  position: sticky;
+  top: 84px;
+  z-index: 20;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-divider);
+  padding: 0 0 8px;
+  margin-top: -8px;
+  /* Senza min-width:0 la fila di voci, che e' nowrap, allarga il genitore
+     grid fino a 923px e porta tutta la pagina in overflow orizzontale. Un
+     contenitore che scorre deve poter essere piu' stretto del suo
+     contenuto: e' esattamente il suo scopo. */
+  min-width: 0;
+  max-width: 100%;
+}
+
+.page-index-titolo {
+  display: none;
+}
+
+.page-index ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 2px;
+  overflow-x: auto;
+  min-width: 0;
+  max-width: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.page-index ol::-webkit-scrollbar {
+  display: none;
+}
+
+.page-index a {
+  display: block;
+  white-space: nowrap;
+  padding: 8px 11px;
+  border-bottom: 2px solid transparent;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-text-soft);
+  text-decoration: none;
+}
+
+.page-index a:hover {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.page-index a.is-active {
+  color: var(--color-text);
+  font-weight: 600;
+  border-bottom-color: var(--color-accent);
+}
+
+@media (max-width: 560px) {
+  .page-index {
+    top: 74px;
+  }
+  .page-index a {
+    padding: 8px 9px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Ancore: la testata sticky (76px) piu' l'indice di pagina (circa 45px)
+   coprirebbero il titolo della sezione. 150px lascia entrambi sopra il
+   titolo e un filo d'aria. Misurato: con 120px il titolo finiva 9px sotto
+   il bordo dell'indice. */
+:target,
+[id] {
+  scroll-margin-top: 150px;
+}
+
+@media (max-width: 560px) {
+  :target,
+  [id] {
+    scroll-margin-top: 128px;
+  }
+}
+
+/* Risposta diretta in apertura di una pagina tema: due righe che contengono
+   la risposta completa. E' il blocco che un motore di risposta puo' citare
+   senza interpretare un grafico, e per un lettore e' il riassunto che cerca
+   prima di scorrere. Non e' una sintesi promozionale: ogni numero ha il suo
+   confronto. */
+.risposta-breve {
+  max-width: 76ch;
+  margin: 26px 0 0;
+  padding: 0 0 0 20px;
+  border-left: 2px solid var(--color-accent);
+}
+
+.risposta-breve h2 {
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin: 0 0 8px;
+}
+
+.risposta-breve p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  text-wrap: pretty;
+}
+
+.risposta-breve strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 .tema-panel {
   background: transparent;
   border: 0;
@@ -2578,13 +3369,14 @@ b {
 }
 
 .page-kpi-value {
-  font-family: var(--font-numeric);
+  font-family: var(--font-sans);
   font-size: clamp(1.35rem, 1.9vw, 1.65rem);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.15;
   color: var(--color-text);
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .page-kpi-note {
@@ -2769,6 +3561,166 @@ code {
   .page-kpi-cell:first-child {
     border-top: 0;
     padding-top: 0;
+  }
+}
+
+/* Gruppo di report per area tematica. La barra laterale rossa compare solo
+   sul gruppo filtrato: e' un'ancora, non una decorazione. L'icona in un
+   riquadro da 40px, che c'era prima, aggiungeva un secondo segno grafico
+   accanto a un titolo gia' leggibile. */
+.report-gruppo {
+  display: grid;
+  gap: 0;
+  padding-left: 0;
+  border-left: 1px solid transparent;
+  transition: border-color 0.15s ease, padding 0.15s ease;
+}
+
+.report-gruppo.is-active {
+  border-left: 2px solid var(--color-accent);
+  padding-left: var(--space-4);
+}
+
+.report-gruppo-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 18px 0 4px;
+}
+
+.report-gruppo-titolo h2 {
+  margin: 0;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.report-gruppo-titolo p {
+  margin: 3px 0 0;
+  color: var(--color-text-soft);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  max-width: 70ch;
+}
+
+.report-gruppo-conteggio {
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* Card di un report nell'indice.
+   Prima: un `.card` bordato con titolo a max-width 28ch. Su un titolo lungo
+   come "Malattie professionali più denunciate in Italia (dati 2025-2026)" il
+   limite produceva "2025-" a capo e "2026)" da solo: tre righe dove ne
+   bastavano due, e un trattino in fondo alla riga che sembrava un refuso.
+   Ora il titolo ha la larghezza della card, e la card ha un hairline invece
+   del bordo, per stare nello stesso linguaggio delle sezioni. */
+.report-card {
+  display: grid;
+  gap: 8px;
+  padding: 20px 0 22px;
+  border-top: 1px solid var(--color-divider);
+}
+
+.report-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.report-card-data {
+  font-family: var(--font-numeric);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.report-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  max-width: 42ch;
+  text-wrap: balance;
+}
+
+.report-card-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.report-card-title a:hover {
+  color: var(--color-accent);
+}
+
+.report-card-desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--color-text-soft);
+  max-width: 78ch;
+  text-wrap: pretty;
+}
+
+.report-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 4px;
+}
+
+.report-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Tag: etichetta, non bottone. Prima erano `.btn-pill`, cioe' la forma dei
+   filtri: un lettore poteva cliccarli e non succedeva niente. Un'etichetta
+   deve sembrare un'etichetta. */
+.tag {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-text-soft);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.report-card-cta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.report-card-cta:hover {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .report-card-cta {
+    margin-left: 0;
   }
 }
 
@@ -3242,4 +4194,26 @@ code {
   letter-spacing: -0.01em;
   line-height: 1.3;
   color: var(--color-text);
+}
+
+/* ------------------------------------------------------------------------
+   Movimento ridotto (dicembre 2026)
+   Chi ha impostato "riduci il movimento" nel sistema operativo non vuole
+   traslazioni e dissolvenze: le transizioni si azzerano, non si accorciano.
+   Restano gli stati finali, che sono quello che conta (il menu e' aperto o
+   chiuso, non "quasi aperto").
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .shortcut:hover,
+  .tema-card:hover {
+    transform: none;
+  }
 }

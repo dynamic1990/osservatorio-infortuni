@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { ThemeHero } from "@/components/temi/theme-hero";
 import { HomeTrendPanel } from "@/components/home/home-trend-panel";
-import { HomeKpiStrip } from "@/components/home/home-kpi-strip";
 import { SerieDecennaleWidget } from "@/components/charts/serie-decennale-widget";
 import { TrendDoppiaScalaWidget } from "@/components/charts/trend-doppia-scala-widget";
 import { HeroCongiunturaleKpi } from "@/components/charts/hero-congiunturale-kpi";
 import { andamento, territorio, ANNO_CORRENTE, ANNO_PRECEDENTE } from "@/lib/temi";
 import { mille, decimale } from "@/components/home/format-home";
+import { datasetInfortuni, faqAndamento } from "@/lib/structured-data";
 
 export const revalidate = 86_400;
 
@@ -20,9 +20,19 @@ export const metadata: Metadata = {
 const segno = (n: number) => (n > 0 ? "+" : n < 0 ? "\u2212" : "");
 const pct = (n: number) => `${segno(n)}${Math.abs(n).toFixed(1).replace(".", ",")}%`;
 
+// La pagina risponde a tre domande in ordine: dove siamo adesso (congiunturale
+// a pari periodo), da dove veniamo (serie lunga), e che cosa cambia quando si
+// separa il lavoro dall'itinere. Ogni sezione ha un grafico diverso: prima ne
+// aveva quattro, tre dei quali ridisegnavano la stessa serie in tre modi e
+// costringevano a ricominciare la lettura da capo ogni volta.
 export default function AndamentoTema() {
   return (
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([datasetInfortuni(), faqAndamento()]) }}
+      />
+
       <ThemeHero
         eyebrow="Tempo"
         titolo={
@@ -47,9 +57,9 @@ export default function AndamentoTema() {
             direzione: andamento.mortaliDelta.direzione,
           },
           {
-            etichetta: "Infortuni ogni 10.000 occupati",
-            valore: decimale(territorio.indiceNazionale * 10, 1),
-            nota: `stessa scala del quadro nazionale (${territorio.anno})`,
+            etichetta: "Infortuni ogni 1.000 occupati",
+            valore: decimale(territorio.indiceNazionale, 2),
+            nota: `stessa unità di misura del resto del sito (${territorio.anno})`,
           },
           {
             etichetta: "Minimo dei mortali nella serie",
@@ -59,7 +69,22 @@ export default function AndamentoTema() {
         ]}
       />
 
-      <section className="tema-panel">
+      {/* Risposta diretta: la domanda del titolo, in due righe, prima dei
+          grafici. Non ripete il lede: dice il numero e il confronto. E' il
+          blocco che un motore di risposta cita senza aprire il resto. */}
+      <section className="risposta-breve" aria-labelledby="risposta-breve">
+        <h2 id="risposta-breve">In breve</h2>
+        <p>
+          Nel {ANNO_CORRENTE} l&apos;INAIL ha registrato <strong>{mille(andamento.casi)} denunce</strong> di
+          infortunio sul lavoro, {pct(andamento.casiDelta.percentuale)} sul {ANNO_PRECEDENTE}, e{" "}
+          <strong>{mille(andamento.mortali)} casi mortali</strong>,{" "}
+          {pct(andamento.mortaliDelta.percentuale)}. Il tasso di incidenza è{" "}
+          {decimale(territorio.indiceNazionale, 2)} ogni 1.000 occupati: il numero che permette di
+          dire se il fenomeno è cambiato davvero, al netto di quanti lavorano.
+        </p>
+      </section>
+
+      <section className="tema-panel" id="punto-di-partenza">
         <div className="tema-panel-head">
           <h2>Il punto di partenza: {ANNO_CORRENTE} contro {ANNO_PRECEDENTE}</h2>
           <p>
@@ -70,13 +95,9 @@ export default function AndamentoTema() {
         <HeroCongiunturaleKpi />
       </section>
 
-      <section className="tema-panel">
-        <HomeTrendPanel />
-      </section>
-
       <section className="tema-panel" id="serie-storica">
         <div className="tema-panel-head">
-          <h2>Serie storica (2014-2025)</h2>
+          <h2>Serie storica, 2014-2025</h2>
           <p>
             Dodici anni di denunce e casi mortali accanto agli occupati ISTAT/Eurostat. Ogni barra è
             un anno: il picco COVID del 2020 e il consolidamento successivo si leggono lungo l&apos;asse,
@@ -86,26 +107,27 @@ export default function AndamentoTema() {
         <SerieDecennaleWidget />
       </section>
 
+      <section className="tema-panel" id="mese-per-mese">
+        <div className="tema-panel-head">
+          <h2>Mese per mese</h2>
+          <p>
+            La stessa serie letta a passo mensile, per vedere dove cadono i mesi pieni e quelli
+            vuoti. I mesi recenti sono provvisori: non si sommano agli anni consolidati.
+          </p>
+        </div>
+        <HomeTrendPanel />
+      </section>
+
       <section className="tema-panel" id="evoluzione-incidenza">
         <div className="tema-panel-head">
-          <h2>Volumi assoluti e tasso di incidenza</h2>
+          <h2>Occasione di lavoro e in itinere, 2020-2025</h2>
           <p>
-            Doppia scala: le barre sono le denunce, la linea è il tasso ogni 1.000 occupati. Quando
-            le due curve divergono, la spiegazione sta nella platea occupazionale, non nel rischio.
+            Dal 2020 i microdati INAIL permettono di separare i due fenomeni. Le barre sono le
+            denunce delle modalità scelte, la linea il tasso ogni 1.000 occupati: quando divergono,
+            la spiegazione sta nella platea occupazionale, non nel rischio.
           </p>
         </div>
         <TrendDoppiaScalaWidget />
-      </section>
-
-      <section className="tema-panel">
-        <div className="tema-panel-head">
-          <h2>I numeri principali</h2>
-          <p>
-            Sintesi dell&apos;ultimo anno consolidato: denunce, mortali, incidenza e quota di vittime
-            con meno di sei mesi di anzianità di lavoro.
-          </p>
-        </div>
-        <HomeKpiStrip />
       </section>
     </div>
   );

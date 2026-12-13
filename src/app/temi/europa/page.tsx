@@ -3,6 +3,7 @@ import { ThemeHero } from "@/components/temi/theme-hero";
 import { BenchmarkEurostatWidget } from "@/components/charts/benchmark-eurostat-widget";
 import { benchmarkTema } from "@/lib/temi";
 import { decimale } from "@/components/home/format-home";
+import { faqEuropa } from "@/lib/structured-data";
 
 export const revalidate = 86_400;
 
@@ -16,6 +17,10 @@ export const metadata: Metadata = {
 export default function EuropaTema() {
   return (
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqEuropa()) }}
+      />
       <ThemeHero
         eyebrow="Confronto"
         titolo={
