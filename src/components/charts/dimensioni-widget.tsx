@@ -10,7 +10,6 @@ import {
   YAxis,
   Tooltip,
   CartesianGrid,
-  Legend,
 } from "recharts";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import {
@@ -72,6 +71,22 @@ export function DimensioniWidget() {
     return { ...r, totale: tot };
   });
 
+  // Due riquadri affiancati invece di uno solo a tutta larghezza.
+  // Su 1200px con sei anni le barre erano larghe 150px l'una: leggibili come
+  // numero, illeggibili come forma (il lettore non confronta due rettangoli
+  // cosi' larghi, guarda la tabella sotto). Spezzando la serie in due
+  // periodi ogni barra dimezza e i due riquadri si confrontano a colpo
+  // d'occhio. Il taglio e' a meta' serie, non a un anno scelto a caso: la
+  // riga verticale resta sull'anno centrale.
+  const meta = Math.ceil(conTotale.length / 2);
+
+  // Stesso dominio Y sui due riquadri. Con assi indipendenti la barra del
+  // 2023 sembrerebbe piu' alta di quella del 2021 anche se vale meno: e' lo
+  // stesso errore di due scale nello stesso riquadro, solo spostato di lato.
+  const massimoY = Math.max(...conTotale.map((r) => r.totale));
+  const passoY = massimoY > 400000 ? 200000 : 100000;
+  const dominioY: [number, number] = [0, Math.ceil(massimoY / passoY) * passoY];
+
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)", marginBottom: "var(--space-3)" }}>
@@ -89,12 +104,20 @@ export function DimensioniWidget() {
         <FiltroModalita value={modalita} onChange={setModalita} size="sm" />
       </div>
 
-      <div style={{ width: "100%", height: 340 }}>
+      <div className="due-grafici">
+      {[conTotale.slice(0, meta), conTotale.slice(meta)].map((serie, idx) => (
+      <div key={idx} style={{ width: "100%", height: 300 }}>
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={conTotale} margin={{ top: 8, right: 16, bottom: 16, left: 8 }}>
+          <ComposedChart data={serie} margin={{ top: 8, right: 12, bottom: 8, left: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
             <XAxis dataKey="anno" tick={{ fontSize: 12 }} />
-            <YAxis tick={{ fontSize: 12 }} width={64} tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : v)} />
+            <YAxis
+              tick={{ fontSize: 11 }}
+              width={46}
+              domain={dominioY}
+              ticks={Array.from({ length: dominioY[1] / passoY + 1 }, (_, i) => i * passoY)}
+              tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : v)}
+            />
             <Tooltip
               content={({ active, payload, label }) => (
                 <ChartTooltip
@@ -106,7 +129,6 @@ export function DimensioniWidget() {
                 />
               )}
             />
-            <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
             {ordine.map((k, i) => (
               <Bar
                 key={k}
@@ -121,6 +143,17 @@ export function DimensioniWidget() {
           </ComposedChart>
         </ResponsiveContainer>
       </div>
+      ))}
+      </div>
+
+      <ul className="legenda-grafici" aria-hidden="false">
+        {ordine.map((k, i) => (
+          <li key={k}>
+            <span className="legenda-swatch" style={{ background: PALETTE[i % PALETTE.length] }} aria-hidden />
+            {labelOf(label, k)}
+          </li>
+        ))}
+      </ul>
 
       <p className="source-note">
         {dim === "gestione" && "Gestione assicurativa INAIL: Industria e servizi (dipendenti privati), Conto Stato (dipendenti pubblici), Agricoltura."}

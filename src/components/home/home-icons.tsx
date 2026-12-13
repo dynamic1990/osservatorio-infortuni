@@ -1,4 +1,4 @@
-import { IconClipboardList, IconHeartbeat, IconGauge, IconUserPlus, IconChartLine, IconChartBar, IconDatabase, IconNews, IconHeartX, IconMapPin, IconUsers, IconWorld, IconScale, IconCrane, IconBandage, IconCalendarStats } from "@tabler/icons-react";
+import { IconClipboardList, IconHeartbeat, IconGauge, IconUserPlus, IconChartLine, IconChartBar, IconDatabase, IconNews, IconHeartX, IconMapPin, IconUsers, IconWorld, IconScale, IconCrane, IconBandage, IconCalendarStats, IconRoute } from "@tabler/icons-react";
 
 // Unica famiglia di icone: Tabler (tratto 1.6), geometria costante.
 // Scelta del 14 settembre, applicata qui: Lucide resta disponibile come
@@ -22,6 +22,10 @@ export const IconIncidenza = ({ size = 22 }: { size?: number }) => (
 
 export const IconAnzianita = ({ size = 22 }: { size?: number }) => (
   <IconUserPlus size={size} strokeWidth={STROKE} aria-hidden />
+);
+
+export const IconItinere = ({ size = 22 }: { size?: number }) => (
+  <IconRoute size={size} strokeWidth={STROKE} aria-hidden />
 );
 
 export const IconAnalisi = ({ size = 22 }: { size?: number }) => (

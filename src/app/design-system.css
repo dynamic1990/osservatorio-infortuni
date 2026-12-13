@@ -1941,7 +1941,7 @@ main {
   font-size: 0.8125rem;
   line-height: 1.55;
   color: var(--color-text-soft);
-  max-width: 78ch;
+  max-width: min(84ch, 900px);
 }
 
 /* Legenda dei grafici Recharts.
@@ -2525,7 +2525,7 @@ main {
   font-size: 0.9375rem;
   line-height: 1.62;
   color: var(--color-text-soft);
-  max-width: 76ch;
+  max-width: min(84ch, 900px);
   margin: 0;
 }
 
@@ -3342,7 +3342,7 @@ main {
   line-height: 1.62;
   color: var(--color-text-soft);
   margin: 0;
-  max-width: 74ch;
+  max-width: min(82ch, 880px);
 }
 
 .page-hero-meta {
@@ -3483,31 +3483,85 @@ main {
   max-width: 84ch;
 }
 
-/* Prosa lunga (report, progetto): misura di lettura, non larghezza piena */
+/* Prosa lunga (report, progetto): misura di lettura.
+   72ch su un guscio da 1312px lasciava 570px di bianco a destra e spezzava
+   il testo a meta' pagina: si leggeva come una colonna stretta incollata al
+   bordo, non come la pagina. 88ch e' il compromesso: riga ancora leggibile
+   (sotto le 95 battute) e colonna che occupa lo spazio che il desktop offre.
+   Il limite in px evita che su schermi molto larghi la riga diventi infinita. */
 .prose {
-  max-width: 72ch;
+  max-width: min(88ch, 940px);
+}
+
+/* Due grafici affiancati al posto di uno a tutta larghezza.
+   Con sei anni su 1200px ogni barra era larga 150px: si legge il numero,
+   non la forma. Divisi in due periodi la barra dimezza e il confronto
+   dentro e tra i due riquadri torna possibile.
+   Sotto 980px i riquadri si impilano: due grafici da 460px con sei anni
+   sarebbero peggio dell'uno a tutta pagina. */
+.due-grafici {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .due-grafici {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+/* Legenda unica per i due riquadri. Recharts ne disegnerebbe una per
+   grafico, identica: due legende per le stesse serie sono rumore. */
+.legenda-grafici {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-soft);
+}
+
+.legenda-grafici li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legenda-swatch {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  display: inline-block;
 }
 
 /* --- Rimandi a capo ----------------------------------------------------
-   Il browser, lasciato solo, spezza il testo nel punto peggiore: spesso
-   lascia una parola orfana sull'ultimo rigo ("...e i limiti"). Non e' un
-   errore di CSS, e' l'algoritmo di default (wrap) che non guarda avanti.
-   `pretty` invece evita gli orfani e distribuisce meglio l'ultimo rigo.
-   Supportato da Chromium 117+ e Safari 17.5+: dove manca, resta il
-   comportamento di prima. Nessun rischio.
-   Non lo applico ai titoli piccoli ne' ai dati numerici: li' il rigo e'
-   volutamente secco e la spaziatura conta piu' dell'estetica. */
-/* Applicato a tutto il testo di lettura, non solo alle classi note: su
-   /bandi i paragrafi sono <p> senza classe e la regola precedente non li
-   raggiungeva (misurato: 7 righe orfane, identiche con e senza la regola).
-   Esclusi i numeri e le etichette, dove il rigo deve restare secco. */
-.shell p,
-.shell li,
-.shell dd,
-.shell blockquote,
+   Qui c'era `text-wrap: pretty` su tutto il testo di lettura. Misurato sul
+   sito reale: zero differenze rispetto al wrap normale. `pretty` agisce
+   solo quando l'ultimo rigo e' orfano, e su paragrafi da 4-5 righe il
+   browser non ha margine per spostare abbastanza parole, quindi lascia
+   tutto com'era. Intanto introduceva un difetto peggiore: per evitare
+   l'orfano finale accorciava anche i righi intermedi, e in alcuni
+   paragrafi si apriva un buco a meta' colonna.
+
+   `balance` invece funziona: distribuisce il testo in righi di lunghezza
+   simile. Va usato pero' solo sul testo corto, dove il browser puo'
+   davvero riequilibrare (limite suo: 6 righi, poi smette). Sui paragrafi
+   lunghi il risultato sarebbe identico al wrap normale, ma con il rischio
+   di righi troppo corti. Quindi: balance su lede, sommari e didascalie;
+   wrap normale sui paragrafi di corpo. */
+.page-hero .lede,
+.theme-desc,
+.chart-sub,
+.risposta-breve p,
 .answer-box p,
-.report-hero p {
-  text-wrap: pretty;
+.brief li,
+.doc-section-head p {
+  text-wrap: balance;
 }
 
 /* Eccezioni: dati, etichette, didascalie corte. Un importo o un codice

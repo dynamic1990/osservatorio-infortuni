@@ -1,24 +1,9 @@
 import { getInailView } from "@/lib/inail-infortuni";
 import { getIndiceIncidenza } from "@/lib/indice-incidenza";
 import { mille, decimale } from "./format-home";
-import { IconDenunce, IconMortali, IconIncidenza, IconAnzianita } from "./home-icons";
-import informoMortali from "@/data/generated/informo-mortali-analisi.json";
+import { IconDenunce, IconMortali, IconIncidenza, IconItinere } from "./home-icons";
+import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import type { ReactNode } from "react";
-
-// Quota dei casi mortali con anzianità di lavoro entro i 6 mesi.
-// Fonte: Infor.MO (dettaglio casi mortali), profilo "anzianita".
-// Il campo copre solo i casi con anzianità dichiarata: la quota è calcolata
-// su quel sottoinsieme, non sul totale dei mortali.
-function quotaNeoassunti(anno: number): { quota: number; casi: number; totale: number } | null {
-  const serie = informoMortali.profili.anzianita;
-  const voce = serie.find((a) => a.anno === anno);
-  if (!voce) return null;
-  const brevi = new Set(["Fino a 7 giorni", ">7 gg - 1 mese", ">1-6 mesi"]);
-  const totale = voce.voci.reduce((s, v) => s + v.count, 0);
-  const casi = voce.voci.filter((v) => brevi.has(v.nome)).reduce((s, v) => s + v.count, 0);
-  if (totale === 0) return null;
-  return { quota: (casi / totale) * 100, casi, totale };
-}
 
 type Trend = { valore: string; nota: string; direzione: "su" | "giu" | "piatto" };
 
@@ -76,8 +61,20 @@ export function HomeKpiStrip() {
   // d'occhio e che costringeva a un cambio di unità dentro la stessa pagina.
   const ogniMille = decimale(nazUltimo.indice, 1);
 
-  const neo = quotaNeoassunti(2024);
-  const annoNeo = 2024;
+  // In itinere: stesso dataset multidimensionale e stesso anno consolidato
+  // degli altri KPI. Prima qui c'era la quota di morti con meno di 6 mesi di
+  // anzianità, che pero' viene da Infor.MO e si ferma al 2024: in una riga
+  // dove tutto il resto parla del 2025, quel 7,6% sembrava un dato dell'anno
+  // e non lo era. Il confronto tra lavoro e tragitto, invece, si legge con
+  // gli stessi numeri degli altri tre.
+  const md = getMultidimensionaleData();
+  const anni = md.anniDisponibili;
+  const annoCorrente = anni[anni.length - 1];
+  const annoPrima = anni[anni.length - 2];
+  const itinereOra = md.perAnno[annoCorrente].itinere;
+  const itinerePrima = md.perAnno[annoPrima].itinere;
+  const dItinere = deltaPerc(itinereOra, itinerePrima);
+  const quotaItinere = (itinereOra / md.perAnno[annoCorrente].totale) * 100;
 
   const kpi: Kpi[] = [
     {
@@ -114,15 +111,15 @@ export function HomeKpiStrip() {
       fonte: "INAIL + ISTAT/Eurostat",
     },
     {
-      icona: <IconAnzianita  />,
-      etichetta: "Morti con meno di 6 mesi di anzianità",
-      valore: neo ? `${decimale(neo.quota, 1)}%` : "\u2014",
+      icona: <IconItinere  />,
+      etichetta: "Infortuni in itinere",
+      valore: mille(itinereOra),
       trend: {
-        valore: neo ? `${neo.casi} casi su ${neo.totale} con anzianità nota` : "dato non disponibile",
-        nota: String(annoNeo),
-        direzione: "piatto",
+        valore: `${formattaPct(dItinere.pct)} sull'anno precedente`,
+        nota: `${annoCorrente} vs ${annoPrima} \u00b7 ${decimale(quotaItinere, 1)}% del totale`,
+        direzione: dItinere.dir,
       },
-      fonte: "INAIL Infor.MO",
+      fonte: "INAIL, open data",
     },
   ];
 
