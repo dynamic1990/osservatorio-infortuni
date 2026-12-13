@@ -3,6 +3,7 @@ import { ThemeHero } from "@/components/temi/theme-hero";
 import { HomeTrendPanel } from "@/components/home/home-trend-panel";
 import { SerieDecennaleWidget } from "@/components/charts/serie-decennale-widget";
 import { TrendDoppiaScalaWidget } from "@/components/charts/trend-doppia-scala-widget";
+import { MezzoItinereWidget } from "@/components/charts/mezzo-itinere-widget";
 import { HeroCongiunturaleKpi } from "@/components/charts/hero-congiunturale-kpi";
 import { andamento, territorio, ANNO_CORRENTE, ANNO_PRECEDENTE } from "@/lib/temi";
 import { mille, decimale } from "@/components/home/format-home";
@@ -128,6 +129,24 @@ export default function AndamentoTema() {
           </p>
         </div>
         <TrendDoppiaScalaWidget />
+      </section>
+
+      {/* Il mezzo di trasporto sta qui e non in /temi/persone: non e' una
+          caratteristica della persona, e' la modalita' dell'incidente. Su
+          questa pagina, che parla di come cambia il fenomeno, ha un senso
+          perche' ne mostra una componente che nessun altro grafico isola. */}
+      <section className="tema-panel" id="mezzo-di-trasporto">
+        <div className="tema-panel-head">
+          <h2>Il veicolo, quasi solo nel tragitto</h2>
+          <p>
+            La presenza di un mezzo di trasporto non e&apos; una serie da leggere da sola: il 98%
+            dei casi con un veicolo coinvolto e&apos; gia&apos; un infortunio in itinere, quindi
+            un grafico dei volumi ripeterebbe la curva qui sopra. La domanda che aggiunge
+            qualcosa e&apos; un&apos;altra: dentro l&apos;itinere, quanta parte coinvolge un
+            veicolo.
+          </p>
+        </div>
+        <MezzoItinereWidget />
       </section>
     </div>
   );

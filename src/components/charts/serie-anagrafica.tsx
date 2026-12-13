@@ -61,6 +61,26 @@ export function SerieAnagrafica({ modalita, anni }: Props) {
 
   const etaOrdine = ["0-14", "15-24", "25-34", "35-44", "45-54", "55-64", "65+"];
 
+  // Luogo di nascita: Italia o estero. E' un dato anagrafico della persona,
+  // non dell'incidente, quindi sta qui e non altrove. Le due serie si
+  // sovrappongono in una barra unica perche' sono una ripartizione esaustiva
+  // (ogni caso e' o nato in Italia o nato all'estero): affiancarle
+  // suggerirebbe un confronto tra grandezze indipendenti, che non sono.
+  const nascita = useMemo(
+    () =>
+      anni.map((anno) => {
+        const r = d.perAnno[String(anno)];
+        const ital =
+          (modalita.lavoro ? r?.nascitaLavoro?.["ITAL"] ?? 0 : 0) +
+          (modalita.itinere ? r?.nascitaItinere?.["ITAL"] ?? 0 : 0);
+        const estero =
+          (modalita.lavoro ? r?.nascitaLavoro?.["ESTERO"] ?? 0 : 0) +
+          (modalita.itinere ? r?.nascitaItinere?.["ESTERO"] ?? 0 : 0);
+        return { anno, "Nati in Italia": ital, "Nati all'estero": estero };
+      }),
+    [d, anni, modalita]
+  );
+
   return (
     <div className="due-grafici">
       <div>
@@ -128,6 +148,44 @@ export function SerieAnagrafica({ modalita, anni }: Props) {
             </BarChart>
           </ResponsiveContainer>
         </div>
+      </div>
+
+      {/* Terzo grafico a piena larghezza: con due colonne resterebbe spaiato
+          a meta' riga, e una barra da 600px con due sole serie non ha bisogno
+          di tutto quello spazio ma nemmeno di stare in mezza colonna. */}
+      <div className="grafico-largo">
+        <div className="demo-blocco-titolo">Luogo di nascita, per anno</div>
+        <div style={{ width: "100%", height: 260 }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={nascita} margin={{ top: 8, right: 8, bottom: 4, left: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
+              <XAxis dataKey="anno" tick={{ fontSize: 12, fill: AXIS }} />
+              <YAxis
+                tick={{ fontSize: 11, fill: AXIS }}
+                width={46}
+                tickFormatter={(v) => compactNumber(v)}
+              />
+              <Tooltip
+                cursor={{ fill: "rgba(27,49,57,0.05)" }}
+                content={({ active, payload, label }) => (
+                  <ChartTooltip
+                    active={active}
+                    payload={payload}
+                    label={label}
+                    labelFormatter={(l) => `Anno ${l}`}
+                  />
+                )}
+              />
+              <Bar dataKey="Nati in Italia" stackId="n" fill="#1b5162" isAnimationActive={false} />
+              <Bar dataKey="Nati all'estero" stackId="n" fill="#bccfd6" isAnimationActive={false} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+        <p className="chart-sub" style={{ marginTop: 10, marginBottom: 0 }}>
+          La quota di lavoratori nati all&apos;estero passa dal 17,4% del 2020 al 21,4% del 2025.
+          È composizione della forza lavoro, non un rischio più alto: per dirlo servirebbe il
+          denominatore degli occupati per luogo di nascita, che questa fonte non ha.
+        </p>
       </div>
     </div>
   );

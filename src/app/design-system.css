@@ -3576,6 +3576,12 @@ main {
   }
 }
 
+/* Un grafico che occupa tutta la riga dentro la griglia a due colonne. Serve
+   quando i riquadri sono tre: senza, il terzo resterebbe spaiato a meta'. */
+.grafico-largo {
+  grid-column: 1 / -1;
+}
+
 /* Legenda unica per i due riquadri. Recharts ne disegnerebbe una per
    grafico, identica: due legende per le stesse serie sono rumore. */
 .legenda-grafici {
