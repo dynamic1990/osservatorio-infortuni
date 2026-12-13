@@ -159,8 +159,9 @@ export function HomeKpiStrip() {
       </div>
 
       <p className="source-note">
-        Denunce e mortali {ultimo.anno} &middot; indice su occupati ISTAT/Eurostat 15-64
-        &middot; neoassunti calcolati sui soli casi con anzianità nota (Infor.MO)
+        Denunce, mortali, indice e infortuni in itinere: {ultimo.anno}, INAIL open data.
+        Indice calcolato sugli occupati ISTAT/Eurostat 15-64. &Egrave; l&apos;ultimo anno
+        consolidato, non una stima: il 2026 &egrave; in corso e non compare qui.
       </p>
     </section>
   );

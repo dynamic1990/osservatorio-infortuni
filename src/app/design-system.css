@@ -3501,16 +3501,13 @@ main {
    stretto. La colonna va anche centrata, cosi' il margine si divide in due
    e la pagina si legge come un blocco unico.
    880px tiene la riga sotto le 90 battute, che e' il limite oltre il quale
-   l'occhio fatica a tornare a capo. */
+   l'occhio fatica a tornare a capo.
+   Allineata a sinistra, non centrata: centrandola il testo partiva a 273px
+   mentre il titolo della sezione restava a 40px, e i due bordi non
+   combaciavano piu'. Il margine in eccesso sta a destra, dove non compete
+   con niente. */
 .prose {
   max-width: min(86ch, 880px);
-  margin-inline: auto;
-}
-
-/* Il lede e i testi di introduzione restano allineati al titolo, non
-   centrati: sono parte dell'intestazione, non del corpo. */
-.page-hero .lede {
-  margin-inline: 0;
 }
 
 /* Due grafici affiancati al posto di uno a tutta larghezza.
