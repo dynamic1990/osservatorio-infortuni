@@ -765,6 +765,10 @@ def main():
 
     output_multidim = {
         "schemaVersion": 4,
+        # Data di generazione: senza, la sitemap non puo' dare una lastmod a
+        # questa pagina e il Dataset non puo' dichiarare dateModified. E' lo
+        # stesso campo che gli altri artefatti scrivono gia'.
+        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "anniDisponibili": YEARS,
         "perAnno": {y: format_container(dataset_by_year[y], y) for y in YEARS},
         "consolidatoTotale": format_container(dataset_all, "ALL"),
