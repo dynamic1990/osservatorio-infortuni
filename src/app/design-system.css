@@ -3576,10 +3576,28 @@ main {
   }
 }
 
-/* Un grafico che occupa tutta la riga dentro la griglia a due colonne. Serve
-   quando i riquadri sono tre: senza, il terzo resterebbe spaiato a meta'. */
-.grafico-largo {
-  grid-column: 1 / -1;
+/* Tre riquadri affiancati. Con due colonne il terzo restava spaiato a meta'
+   riga con 400px di vuoto a destra; su tre colonne da ~370px le barre sono
+   larghe una cinquantina di pixel e i tre grafici si leggono come un blocco.
+   Sotto 1180px si torna a due colonne, sotto 760 a una. */
+.griglia-tre {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (max-width: 1180px) {
+  .griglia-tre {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .griglia-tre {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
 }
 
 /* Un grafico con pochi punti letti su tutta la larghezza del guscio produce

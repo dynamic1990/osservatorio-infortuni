@@ -82,7 +82,7 @@ export function SerieAnagrafica({ modalita, anni }: Props) {
   );
 
   return (
-    <div className="due-grafici">
+    <div className="griglia-tre">
       <div>
         <div className="demo-blocco-titolo">Genere, per anno</div>
         <div style={{ width: "100%", height: 260 }}>
@@ -158,9 +158,9 @@ export function SerieAnagrafica({ modalita, anni }: Props) {
       {/* Terzo grafico a piena larghezza: con due colonne resterebbe spaiato
           a meta' riga, e una barra da 600px con due sole serie non ha bisogno
           di tutto quello spazio ma nemmeno di stare in mezza colonna. */}
-      <div className="grafico-largo">
+      <div>
         <div className="demo-blocco-titolo">Luogo di nascita, per anno</div>
-        <div className="grafico-misura" style={{ width: "100%", height: 260 }}>
+        <div style={{ width: "100%", height: 260 }}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={nascita} margin={{ top: 8, right: 8, bottom: 4, left: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
