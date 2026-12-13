@@ -189,7 +189,10 @@ export function AtecoSettoriWidget() {
       righe.push({ label: "Incidenza", valore: `${tasso(p.indiceIncidenza)} per 1.000 occupati` });
     }
     if (p.indiceGravita !== undefined && p.indiceGravita !== null) {
-      righe.push({ label: "Giornate perse / 1.000 occupati", valore: `${p.indiceGravita} gg` });
+      // Il valore arriva dalla sorgente come numero e non formattato: senza
+      // `decimale` usciva "1349.7", con il punto decimale, in mezzo a un
+      // sito che scrive 1349,7 ovunque.
+      righe.push({ label: "Giornate perse / 1.000 occupati", valore: `${decimale(p.indiceGravita, 1)} gg` });
     }
     if (p.quota !== undefined && p.quota !== null) {
       righe.push({ label: "Quota sul totale", valore: `${decimale(p.quota, 1)}%` });
@@ -333,80 +336,87 @@ export function AtecoSettoriWidget() {
                 position: "relative",
               }}
             >
-              {/* Barra proporzionale: l'incidenza si vede prima di leggerla */}
-              <span
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  top: 0,
-                  bottom: 0,
-                  width: `${Math.min(100, t * 100)}%`,
-                  background: "var(--color-accent-soft)",
-                  pointerEvents: "none",
-                }}
-              />
-              <button
-                type="button"
-                onClick={() => toggle(item.key)}
-                aria-expanded={isOpen}
-                style={{
-                  position: "relative",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "var(--space-3)",
-                  width: "100%",
-                  padding: "10px 12px",
-                  border: "none",
-                  background: "transparent",
-                  cursor: "pointer",
-                  textAlign: "left",
-                  font: "inherit",
-                  color: "var(--color-text)",
-                }}
-              >
-                <span style={{ minWidth: 22, fontSize: "0.8125rem", fontWeight: 600, color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>
-                  {idx + 1}
-                </span>
+              {/* Barra e riga vivono nello stesso contenitore: la barra si
+                  ferma all'altezza dell'intestazione. Prima era ancorata al
+                  fondo della card, quindi aprendo il dettaglio si allungava
+                  su tutto il pannello e, essendo posizionata, copriva il
+                  testo con il suo fondo rosa. */}
+              <div style={{ position: "relative" }}>
                 <span
-                  style={{
-                    minWidth: 28,
-                    height: 28,
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    borderRadius: "var(--radius-md)",
-                    background: riskColor(t),
-                    color: "var(--color-raised)",
-                    fontWeight: 600,
-                    fontSize: "0.9375rem",
-                  }}
-                >
-                  {item.key}
-                </span>
-                <span className="ateco-nome">
-                  {item.nome}
-                </span>
-                <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: "0.9375rem", whiteSpace: "nowrap" }}>
-                  {tasso(item.indiceIncidenza)}‰
-                </span>
-                <span
-                  style={{
-                    fontSize: "0.75rem",
-                    color: "var(--color-text-soft)",
-                    transform: isOpen ? "rotate(180deg)" : "none",
-                    transition: "transform 0.15s ease",
-                  }}
                   aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: 0,
+                    bottom: 0,
+                    width: `${Math.min(100, t * 100)}%`,
+                    background: "var(--color-accent-soft)",
+                    pointerEvents: "none",
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => toggle(item.key)}
+                  aria-expanded={isOpen}
+                  style={{
+                    position: "relative",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "var(--space-3)",
+                    width: "100%",
+                    padding: "10px 12px",
+                    border: "none",
+                    background: "transparent",
+                    cursor: "pointer",
+                    textAlign: "left",
+                    font: "inherit",
+                    color: "var(--color-text)",
+                  }}
                 >
-                  ▾
-                </span>
-              </button>
+                  <span style={{ minWidth: 22, fontSize: "0.8125rem", fontWeight: 600, color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>
+                    {idx + 1}
+                  </span>
+                  <span
+                    style={{
+                      minWidth: 28,
+                      height: 28,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderRadius: "var(--radius-md)",
+                      background: riskColor(t),
+                      color: "var(--color-raised)",
+                      fontWeight: 600,
+                      fontSize: "0.9375rem",
+                    }}
+                  >
+                    {item.key}
+                  </span>
+                  <span className="ateco-nome">
+                    {item.nome}
+                  </span>
+                  <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: "0.9375rem", whiteSpace: "nowrap" }}>
+                    {tasso(item.indiceIncidenza)}‰
+                  </span>
+                  <span
+                    style={{
+                      fontSize: "0.75rem",
+                      color: "var(--color-text-soft)",
+                      transform: isOpen ? "rotate(180deg)" : "none",
+                      transition: "transform 0.15s ease",
+                    }}
+                    aria-hidden="true"
+                  >
+                    ▾
+                  </span>
+                </button>
+              </div>
 
               {isOpen && (
                 <div
                   ref={dettaglioRef}
                   style={{
+                    position: "relative",
                     borderTop: "1px solid var(--color-divider)",
                     padding: "var(--space-3) var(--space-4)",
                     background: "var(--color-raised)",
@@ -472,39 +482,43 @@ export function AtecoSettoriWidget() {
                   position: "relative",
                 }}
               >
-                {/* Barra proporzionale sotto la riga: il valore si vede prima
-                    di leggerlo, e resta confrontabile tra settori. */}
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    left: 0,
-                    top: 0,
-                    bottom: 0,
-                    width: `${Math.min(100, t * 100)}%`,
-                    background: "var(--color-accent-soft)",
-                    pointerEvents: "none",
-                  }}
-                />
-                <button
-                  type="button"
-                  onClick={() => toggle(chiave)}
-                  aria-expanded={isOpen}
-                  style={{
-                    position: "relative",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "var(--space-3)",
-                    width: "100%",
-                    padding: "10px 12px",
-                    border: "none",
-                    background: "transparent",
-                    cursor: "pointer",
-                    textAlign: "left",
-                    font: "inherit",
-                    color: "var(--color-text)",
-                  }}
-                >
+                {/* Barra proporzionale confinata alla riga: il valore si vede
+                    prima di leggerlo e resta confrontabile tra settori. Il
+                    contenitore e' dedicato proprio perche' la barra non segua
+                    l'altezza del pannello quando la card si apre (prima lo
+                    faceva e copriva i numeri del dettaglio). */}
+                <div style={{ position: "relative" }}>
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      left: 0,
+                      top: 0,
+                      bottom: 0,
+                      width: `${Math.min(100, t * 100)}%`,
+                      background: "var(--color-accent-soft)",
+                      pointerEvents: "none",
+                    }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => toggle(chiave)}
+                    aria-expanded={isOpen}
+                    style={{
+                      position: "relative",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "var(--space-3)",
+                      width: "100%",
+                      padding: "10px 12px",
+                      border: "none",
+                      background: "transparent",
+                      cursor: "pointer",
+                      textAlign: "left",
+                      font: "inherit",
+                      color: "var(--color-text)",
+                    }}
+                  >
                   <span style={{ minWidth: 22, fontSize: "0.8125rem", fontWeight: 600, color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>
                     {idx + 1}
                   </span>
@@ -529,23 +543,25 @@ export function AtecoSettoriWidget() {
                   <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: "0.9375rem", whiteSpace: "nowrap" }}>
                     {exactNumber(item.casi)}
                   </span>
-                  <span
-                    style={{
-                      fontSize: "0.75rem",
-                      color: "var(--color-text-soft)",
-                      transform: isOpen ? "rotate(180deg)" : "none",
-                      transition: "transform 0.15s ease",
-                    }}
-                    aria-hidden="true"
-                  >
-                    ▾
-                  </span>
-                </button>
+                    <span
+                      style={{
+                        fontSize: "0.75rem",
+                        color: "var(--color-text-soft)",
+                        transform: isOpen ? "rotate(180deg)" : "none",
+                        transition: "transform 0.15s ease",
+                      }}
+                      aria-hidden="true"
+                    >
+                      ▾
+                    </span>
+                  </button>
+                </div>
 
                 {isOpen && (
                   <div
                     ref={dettaglioRef}
                     style={{
+                      position: "relative",
                       borderTop: "1px solid var(--color-divider)",
                       padding: "var(--space-3) var(--space-4)",
                       background: "var(--color-raised)",
