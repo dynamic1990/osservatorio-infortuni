@@ -1,26 +1,14 @@
 "use client";
 
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { useModale } from "./use-modale";
 
 // Bottone "Metodologia, Formule e Fonti" con modale, come nelle altre pagine.
 // La home usa il contenuto di default (formule della piattaforma); le altre
 // pagine possono passare un contenuto dedicato con `children`.
 export function InfoModalButton({ children }: { children?: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsOpen(false);
-    };
-    if (isOpen) {
-      window.addEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "hidden";
-    }
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen]);
+  const pannelloRef = useModale(isOpen, () => setIsOpen(false));
 
   return (
     <>
@@ -39,11 +27,19 @@ export function InfoModalButton({ children }: { children?: ReactNode }) {
 
       {isOpen && (
         <div className="modal-backdrop" onClick={() => setIsOpen(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+          <div
+            ref={pannelloRef}
+            className="modal-content"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-metodologia-titolo"
+            tabIndex={-1}
+          >
             <div className="modal-header">
               <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
                 <span className="modal-badge">Documentazione Tecnica</span>
-                <h2 style={{ margin: 0, fontSize: "1.25rem", fontWeight: 700 }}>
+                <h2 id="modal-metodologia-titolo" style={{ margin: 0, fontSize: "1.25rem", fontWeight: 700 }}>
                   Metodologie di Calcolo, Formule e Fonti Ufficiali
                 </h2>
               </div>

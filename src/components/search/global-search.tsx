@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { IconArrowDown, IconArrowUp, IconChartBar, IconBook, IconCornerDownLeft, IconHome, IconBuildingBank, IconNews, IconSearch, IconX } from "@tabler/icons-react";
 import type { Icon } from "@tabler/icons-react";
+import { useModale } from "@/components/ui/use-modale";
 import {
   SEARCH_INDEX,
   fold,
@@ -214,17 +215,12 @@ export function GlobalSearch() {
 
   // Reset selezione quando cambia la query: gestito da cambiaQuery/apriRicerca.
 
-  // Focus sull'input + blocco scroll quando si apre
+  // Focus, trap e ritorno al trigger: la stessa logica del modale della
+  // metodologia. Prima l'input prendeva il focus ma alla chiusura il cursore
+  // restava dov'era, e Tab usciva dal dialog verso la pagina sotto.
+  const pannelloRef = useModale(aperta, chiudi);
   useEffect(() => {
-    if (aperta) {
-      inputRef.current?.focus();
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
+    if (aperta) inputRef.current?.focus();
   }, [aperta]);
 
   // Scroll dell'elemento attivo nel pannello
@@ -248,6 +244,7 @@ export function GlobalSearch() {
       role="presentation"
     >
       <div
+        ref={pannelloRef}
         className="modal-content"
         role="dialog"
         aria-modal="true"
