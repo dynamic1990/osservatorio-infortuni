@@ -7,6 +7,7 @@ import { compactNumber, exactNumber, tasso, decimale } from "@/lib/format";
 import { ACCENT, RISK_SCALE } from "@/lib/palette";
 import { FiltroModalita, ModalitaState } from "./filtro-modalita";
 import { SelettoreAnno } from "./selettore-anno";
+import { STIME_INCIDENZA_SETTORE, isStimaIncidenza } from "@/lib/stime";
 
 // Scala di rischio unica dell'app (RULES.md Regola 4): interpolazione continua
 // tra il primo e l'ultimo gradino di RISK_SCALE (palette.ts), niente colori locali.
@@ -71,6 +72,10 @@ export function AtecoSettoriWidget() {
   const annoData = useMemo(() => {
     return multidim.perAnno[anno] || multidim.consolidatoTotale;
   }, [multidim, anno]);
+
+  // Il 2025 settoriale e' una proiezione (vedi src/lib/stime.ts): va detto
+  // dove il numero si legge, non solo nella nota in fondo.
+  const annoStimato = isStimaIncidenza(anno);
 
   // Filtro per modalità: se entrambe attive => totale; altrimenti solo la modalità selezionata
   const filtraItem = useMemo(() => {
@@ -186,7 +191,10 @@ export function AtecoSettoriWidget() {
     // dataset si ferma a casi/lavoro/itinere/mortali, e stampare il campo
     // mancante produceva "undefined per 1.000 occupati".
     if (p.indiceIncidenza !== undefined && p.indiceIncidenza !== null) {
-      righe.push({ label: "Incidenza", valore: `${tasso(p.indiceIncidenza)} per 1.000 occupati` });
+      righe.push({
+        label: annoStimato ? `Incidenza (stima ${anno})` : "Incidenza",
+        valore: `${tasso(p.indiceIncidenza)} per 1.000 occupati`,
+      });
     }
     if (p.indiceGravita !== undefined && p.indiceGravita !== null) {
       // Il valore arriva dalla sorgente come numero e non formattato: senza
@@ -311,6 +319,22 @@ export function AtecoSettoriWidget() {
           {vista === "macro"
             ? "Tasso di Incidenza per Settore ATECO (Infortuni ogni 1.000 occupati)"
             : "Dettaglio per Divisione ATECO (2 cifre)"}
+          {vista === "macro" && annoStimato && (
+            <span
+              style={{
+                marginLeft: "var(--space-2)",
+                fontSize: "0.75rem",
+                fontWeight: 500,
+                color: "var(--color-text-soft)",
+                border: "1px solid var(--color-divider)",
+                borderRadius: "var(--radius-sm)",
+                padding: "1px 6px",
+                whiteSpace: "nowrap",
+              }}
+            >
+              stima {anno}
+            </span>
+          )}
         </span>
         <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", fontWeight: 400 }}>
           {vista === "macro"
@@ -397,6 +421,11 @@ export function AtecoSettoriWidget() {
                   </span>
                   <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: "0.9375rem", whiteSpace: "nowrap" }}>
                     {tasso(item.indiceIncidenza)}‰
+                    {annoStimato && (
+                      <span aria-label="valore stimato" title={`Stima ${anno}: ${STIME_INCIDENZA_SETTORE[Number(anno)]}`}>
+                        *
+                      </span>
+                    )}
                   </span>
                   <span
                     style={{
@@ -665,7 +694,7 @@ export function AtecoSettoriWidget() {
       )}
 
       <NotaGrafico titolo="Come si calcola l'incidenza per comparto">
-        Classificazione ATECO 2007: l&apos;incidenza settoriale è calcolata rapportando gli infortuni INAIL per macro-sezione (A–U) agli occupati 15-64 rilevati da ISTAT/Eurostat (Rilevazione sulle forze di lavoro, lfst_r_lfe2emp). Per il solo 2025 il dato di settore è una proiezione, ottenuta applicando ai valori 2024 la crescita degli occupati totali: per quell&apos;anno l&apos;incidenza va letta come stima. Il dettaglio per divisione (2 cifre) usa la decodifica ufficiale INAIL e mostra il trend 2020 – {multidim.anniDisponibili?.[multidim.anniDisponibili.length - 1]} per ciascuna divisione. Il filtro modalità consente di separare gli infortuni in occasione di lavoro da quelli in itinere per ciascun comparto. Casi non attribuiti a specifico settore (ND): {exactNumber(casiND)} ({percND}% del totale {modalita.lavoro && modalita.itinere ? "complessivo" : "della modalità selezionata"}).
+        Classificazione ATECO 2007: l&apos;incidenza settoriale è calcolata rapportando gli infortuni INAIL per macro-sezione (A–U) agli occupati 15-64 rilevati da ISTAT/Eurostat (Rilevazione sulle forze di lavoro, lfst_r_lfe2emp). Per il solo 2025 il dato di settore è una <strong>proiezione</strong>, ottenuta applicando ai valori 2024 la crescita degli occupati totali: l&apos;incidenza di quell&apos;anno è una stima, ed è contrassegnata con un asterisco ogni volta che compare in pagina (classifica, dettaglio, KPI). Il dettaglio per divisione (2 cifre) usa la decodifica ufficiale INAIL e mostra il trend 2020 – {multidim.anniDisponibili?.[multidim.anniDisponibili.length - 1]} per ciascuna divisione. Il filtro modalità consente di separare gli infortuni in occasione di lavoro da quelli in itinere per ciascun comparto. Casi non attribuiti a specifico settore (ND): {exactNumber(casiND)} ({percND}% del totale {modalita.lavoro && modalita.itinere ? "complessivo" : "della modalità selezionata"}).
       </NotaGrafico>
     </div>
   );

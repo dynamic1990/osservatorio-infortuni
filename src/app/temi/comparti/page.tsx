@@ -6,6 +6,7 @@ import { AtecoSettoriWidget } from "@/components/charts/ateco-settori-widget";
 import { settoriTema } from "@/lib/temi";
 import { decimale, mille } from "@/components/home/format-home";
 import { datasetComparti, faqComparti } from "@/lib/structured-data";
+import { isStimaIncidenza } from "@/lib/stime";
 
 export const revalidate = 86_400;
 
@@ -38,7 +39,11 @@ export default function CompartiTema() {
           {
             etichetta: "Incidenza più alta",
             valore: settoriTema.indiceMax.nome,
-            nota: `${decimale(settoriTema.indiceMax.indiceIncidenza, 1)} ogni 1.000 occupati · ${settoriTema.anno}`,
+            // Il 2025 settoriale e' una proiezione: un KPI che dice "ogni
+            // 1.000 occupati" senza dirlo si legge come dato osservato.
+            nota: `${decimale(settoriTema.indiceMax.indiceIncidenza, 1)} ogni 1.000 occupati · ${settoriTema.anno}${
+              isStimaIncidenza(settoriTema.anno) ? " (stima)" : ""
+            }`,
           },
           {
             etichetta: "Più casi mortali",
@@ -58,7 +63,11 @@ export default function CompartiTema() {
         <p>
           Nel {settoriTema.anno} il comparto con l&apos;incidenza più alta è{" "}
           <strong>{settoriTema.indiceMax.nome}</strong>, {decimale(settoriTema.indiceMax.indiceIncidenza)}{" "}
-          infortuni ogni 1.000 occupati del settore. Per casi mortali guida{" "}
+          infortuni ogni 1.000 occupati del settore
+          {isStimaIncidenza(settoriTema.anno)
+            ? ` (valore stimato: gli occupati di settore ${settoriTema.anno} sono una proiezione sui totali)`
+            : ""}
+          . Per casi mortali guida{" "}
           <strong>{settoriTema.mortaliMax.nome}</strong>, {mille(settoriTema.mortaliMax.mortali)} casi. Il{" "}
           {decimale(settoriTema.quotaSenzaSettore)}% delle denunce non ha un settore attribuito, quindi
           la classifica copre il resto del fenomeno, non il totale.

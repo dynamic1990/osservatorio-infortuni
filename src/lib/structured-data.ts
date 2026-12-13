@@ -11,6 +11,7 @@
 // che dice 1.198 quando la pagina dice 1.240 e' peggio di nessun JSON-LD.
 
 import { andamento, territorio, settoriTema, persone, benchmarkTema, ANNO_CORRENTE } from "@/lib/temi";
+import { isStimaIncidenza } from "@/lib/stime";
 import serieDecennale from "@/data/generated/inail-serie-decennale.json";
 
 // L'anno del minimo si ricava dalla serie, non si scrive: se un ETL porta il
@@ -104,7 +105,11 @@ export function datasetComparti() {
     "@context": "https://schema.org",
     "@type": "Dataset",
     name: `Infortuni sul lavoro per sezione ATECO, ${settoriTema.anno}`,
-    description: `Denunce, casi mortali e incidenza per sezione di attività economica ATECO. Anno ${settoriTema.anno}. Incidenza più alta: ${settoriTema.indiceMax.nome}, ${dec(settoriTema.indiceMax.indiceIncidenza)} ogni 1.000 occupati del settore.`,
+    description: `Denunce, casi mortali e incidenza per sezione di attività economica ATECO. Anno ${settoriTema.anno}${
+      isStimaIncidenza(settoriTema.anno)
+        ? ": incidenza stimata, con occupati di settore proiettati dai totali"
+        : ""
+    }. Incidenza più alta: ${settoriTema.indiceMax.nome}, ${dec(settoriTema.indiceMax.indiceIncidenza)} ogni 1.000 occupati del settore.`,
     url: `${SITO}/temi/comparti`,
     temporalCoverage: String(settoriTema.anno),
     spatialCoverage: { "@type": "Place", name: "Italia" },
@@ -185,7 +190,11 @@ export function faqComparti() {
   return faqTema([
     {
       question: "Qual è il settore con più infortuni in rapporto agli occupati?",
-      answer: `${settoriTema.indiceMax.nome}, con ${dec(settoriTema.indiceMax.indiceIncidenza)} infortuni ogni 1.000 occupati nel ${settoriTema.anno}. Il denominatore è quello del settore, non quello nazionale.`,
+      answer: `${settoriTema.indiceMax.nome}, con ${dec(settoriTema.indiceMax.indiceIncidenza)} infortuni ogni 1.000 occupati nel ${settoriTema.anno}. Il denominatore è quello del settore, non quello nazionale.${
+        isStimaIncidenza(settoriTema.anno)
+          ? ` Per il ${settoriTema.anno} è una stima: gli occupati di settore sono proiettati applicando ai valori dell'anno precedente la crescita degli occupati totali.`
+          : ""
+      }`,
     },
     {
       question: "Quale settore ha più casi mortali?",
