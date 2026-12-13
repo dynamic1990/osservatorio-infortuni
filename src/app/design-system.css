@@ -1642,10 +1642,25 @@ main {
 }
 
 @media (max-width: 380px) {
+  /* Qui il nome per esteso veniva nascosto del tutto, e sotto i 380px
+     restava il solo marchio: su un telefono da 375px il sito perdeva la sua
+     identita' in cima alla pagina, e sembrava che il titolo fosse sparito.
+     Non serve nasconderlo: basta rimpicciolirlo e togliere il "di
+     infortuni" dal secondo rigo, che e' la parte che non ci sta. */
+  .brand {
+    font-size: 0.9375rem;
+    gap: 6px;
+  }
   .brand span {
-    /* Sotto i 380px il nome per esteso non ci sta accanto a due comandi:
-       resta il marchio, che e' comunque il link alla home. */
-    display: none;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 130px;
+  }
+  .nav-more-btn {
+    padding: 0 9px 0 8px;
+    font-size: 0.6875rem;
   }
 }
 
