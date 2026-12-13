@@ -1726,8 +1726,19 @@ main {
   color: var(--color-text);
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
-  overflow-wrap: anywhere;
+  /* Il numero e' un dato: non si spezza mai a meta'.
+     Con overflow-wrap:anywhere "106.581" andava a capo, e un numero
+     spezzato in due righe si legge come due numeri. Se lo spazio manca,
+     si stringe il corpo (sotto), non la cifra. */
+  white-space: nowrap;
   max-width: 100%;
+}
+
+.kpi-card:nth-child(4) strong {
+  /* La quarta colonna ha la cifra piu' larga (106.581) e l'etichetta piu'
+     lunga ("Infortuni in itinere"). Un gradino in meno la fa stare su una
+     riga sola senza toccare le altre tre. */
+  font-size: clamp(1.5rem, 1.85vw, 1.9rem);
 }
 
 .kpi-label {
@@ -3484,13 +3495,22 @@ main {
 }
 
 /* Prosa lunga (report, progetto): misura di lettura.
-   72ch su un guscio da 1312px lasciava 570px di bianco a destra e spezzava
-   il testo a meta' pagina: si leggeva come una colonna stretta incollata al
-   bordo, non come la pagina. 88ch e' il compromesso: riga ancora leggibile
-   (sotto le 95 battute) e colonna che occupa lo spazio che il desktop offre.
-   Il limite in px evita che su schermi molto larghi la riga diventi infinita. */
+   72ch su un guscio da 1312px lasciava 570px di bianco a destra: una colonna
+   stretta incollata al bordo, non una pagina. Ma allargarla e basta non
+   risolve: il testo restava a sinistra con un vuoto a destra, solo piu'
+   stretto. La colonna va anche centrata, cosi' il margine si divide in due
+   e la pagina si legge come un blocco unico.
+   880px tiene la riga sotto le 90 battute, che e' il limite oltre il quale
+   l'occhio fatica a tornare a capo. */
 .prose {
-  max-width: min(88ch, 940px);
+  max-width: min(86ch, 880px);
+  margin-inline: auto;
+}
+
+/* Il lede e i testi di introduzione restano allineati al titolo, non
+   centrati: sono parte dell'intestazione, non del corpo. */
+.page-hero .lede {
+  margin-inline: 0;
 }
 
 /* Due grafici affiancati al posto di uno a tutta larghezza.
