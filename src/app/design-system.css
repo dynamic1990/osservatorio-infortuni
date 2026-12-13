@@ -44,7 +44,10 @@
   --color-blue: #1b5162;
   --color-secondary: #1b5162;
   --color-secondary-light: #edf2f8;
-  --color-chart-secondary: #ff9e94;
+  /* Era #ff9e94, 1,99:1 sul bianco: sotto il minimo di 3:1 per un elemento
+     grafico, e in pratica invisibile come seconda serie. Ora 5,00:1 sul fondo
+     carta: si legge come un colore, non come un velo. */
+  --color-chart-secondary: #b8452e;
   --color-success: #00875c;
   --color-success-soft: #e4f2ec;
   --color-warning: #8a5c14;
@@ -403,12 +406,17 @@ b {
   min-width: 0;
 }
 
-/* Nessun grafico deve allargare la pagina oltre la viewport del telefono. */
+/* Nessun grafico deve allargare la pagina oltre la viewport del telefono.
+   Questa classe non e' piu' usata da nessun componente (il widget ATECO ha
+   cambiato struttura), ma resta come difesa per chi la usasse: il vecchio
+   overflow-x: hidden era un taglio silenzioso, non una difesa. Con auto il
+   contenuto largo scorre invece di sparire. */
 .ateco-chart-scroll {
   min-width: 0;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: auto;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Mappa: il focus da tastiera deve vedersi, e deve essere diverso da hover
