@@ -5,30 +5,75 @@ import italy from "@svg-maps/italy";
 import { regioneName } from "@/lib/labels";
 import { MAP_ID_REGIONE } from "@/lib/regioni-map";
 import { MAP_EMPTY, MAP_SCALE } from "@/lib/palette";
-import { compactNumber } from "@/lib/format";
 
 interface ItalyMapProps {
-  // codice regione ("01".."20") -> casi
+  // codice regione ("01".."20") -> valore
   regions: Record<string, number>;
   onSelect: (code: string | null) => void;
   selected: string | null;
   title?: string;
+  /**
+   * Come si scrive un valore: la mappa non sa se riceve un tasso o un
+   * conteggio. Prima lo decideva da sola e scriveva sempre "casi", quindi
+   * sulla home l'incidenza per 1.000 occupati diventava "49,7 casi".
+   */
+  formatValue: (valore: number) => string;
+  /** Unità da mettere nell'aria-label: "infortuni ogni 1.000 occupati", "denunce". */
+  ariaUnit: string;
+  /**
+   * Ancoraggio della scala. Con minValue a 0 il colore più chiaro è il
+   * minimo assoluto; passando il minimo reale il gradino più chiaro
+   * corrisponde alla regione meno colpita, come dice la legenda.
+   */
+  scaleMin?: number;
+  scaleMax?: number;
 }
 
-export function ItalyMap({ regions, onSelect, selected, title }: ItalyMapProps) {
+export function ItalyMap({
+  regions,
+  onSelect,
+  selected,
+  title,
+  formatValue,
+  ariaUnit,
+  scaleMin,
+  scaleMax,
+}: ItalyMapProps) {
   const [hover, setHover] = useState<string | null>(null); // map id
 
-  const max = useMemo(() => {
-    let m = 0;
-    for (const k in regions) if (regions[k] > m) m = regions[k];
-    return m || 1;
-  }, [regions]);
+  // La scala deve descrivere la stessa trasformazione della legenda: stessi
+  // estremi, stessi gradini. Prima normalizzava su 0..max mentre la legenda
+  // mostrava min..max, così il primo gradino della legenda non compariva mai.
+  const scala = useMemo(() => {
+    let min = scaleMin;
+    let max = scaleMax;
+    if (min === undefined || max === undefined) {
+      let calcMin = Infinity;
+      let calcMax = -Infinity;
+      for (const k in regions) {
+        const v = regions[k];
+        if (!Number.isFinite(v)) continue;
+        if (v < calcMin) calcMin = v;
+        if (v > calcMax) calcMax = v;
+      }
+      if (scaleMin === undefined) min = calcMin === Infinity ? 0 : calcMin;
+      if (scaleMax === undefined) max = calcMax === -Infinity ? 1 : calcMax;
+    }
+    const minF = min ?? 0;
+    const maxF = max ?? 1;
+    return { min: minF, max: maxF === minF ? minF + 1 : maxF };
+  }, [regions, scaleMin, scaleMax]);
 
   const colorFor = (code?: string): string => {
     if (!code) return MAP_EMPTY;
-    const v = code ? regions[code] : undefined;
-    if (v === undefined) return MAP_EMPTY;
-    const idx = Math.round((v / max) * (MAP_SCALE.length - 1));
+    const v = regions[code];
+    if (v === undefined || !Number.isFinite(v)) return MAP_EMPTY;
+    const range = scala.max - scala.min;
+    const ratio = range > 0 ? (v - scala.min) / range : 1;
+    const idx = Math.min(
+      MAP_SCALE.length - 1,
+      Math.max(0, Math.round(ratio * (MAP_SCALE.length - 1)))
+    );
     return MAP_SCALE[idx];
   };
 
@@ -49,7 +94,8 @@ export function ItalyMap({ regions, onSelect, selected, title }: ItalyMapProps) 
       <svg
         viewBox={italy.viewBox}
         role="group"
-        aria-label="Mappa delle regioni italiane: infortuni ogni 1.000 occupati. Usa Tab per spostarti tra le regioni e Invio per selezionarne una."
+        aria-label={`Mappa delle regioni italiane: ${ariaUnit}. Usa Tab per spostarti tra le regioni e Invio per selezionarne una.`}
+        className="italy-map-svg"
         style={{ width: "100%", maxWidth: 460, height: "auto", display: "block", margin: "0 auto" }}
       >
         {italy.locations.map((loc: { id: string; name: string; path: string }, i: number) => {
@@ -66,7 +112,11 @@ export function ItalyMap({ regions, onSelect, selected, title }: ItalyMapProps) 
               tabIndex={code ? 0 : undefined}
               aria-label={
                 code
-                  ? `${nome}: ${valore !== undefined ? `${valore.toFixed(2).replace(".", ",")} infortuni ogni 1.000 occupati` : "nessun dato disponibile"}`
+                  ? `${nome}: ${
+                      valore !== undefined && Number.isFinite(valore)
+                        ? `${formatValue(valore)} ${ariaUnit}`
+                        : "nessun dato disponibile"
+                    }`
                   : undefined
               }
               aria-pressed={code ? isActive : undefined}
@@ -82,31 +132,39 @@ export function ItalyMap({ regions, onSelect, selected, title }: ItalyMapProps) 
               onMouseEnter={() => setHover(loc.id)}
               onMouseLeave={() => setHover(null)}
               fill={colorFor(code)}
-              stroke={isHover || isActive ? "#1a1a1a" : "#ffffff"}
-              strokeWidth={isHover || isActive ? 2 : 0.8}
+              // Tre stati, tre segni diversi: hover = bordo sottile, selezione =
+              // bordo pieno, focus = anello esterno. Prima erano lo stesso tratto
+              // e `outline: none` toglieva anche quello del browser.
+              stroke={isActive ? "#1a1a1a" : isHover ? "#5a6f77" : "#ffffff"}
+              strokeWidth={isActive ? 2 : isHover ? 1.4 : 0.8}
+              className={code ? "italy-map-region" : undefined}
               style={{
                 cursor: code ? "pointer" : "default",
-                transition: "fill 0.15s, stroke 0.15s",
+                transition: "fill 0.15s, stroke 0.15s, stroke-width 0.15s",
                 opacity: isHover || isActive ? 1 : 0.92,
-                outline: "none",
               }}
             />
           );
         })}
       </svg>
-      <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", textAlign: "center", marginTop: "var(--space-2)" }} aria-live="polite">
+      <div
+        style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", textAlign: "center", marginTop: "var(--space-2)" }}
+        aria-live="polite"
+      >
         {hoverCode ? (
           <>
             <strong>{regioneName(hoverCode)}</strong>
             {" · "}
-            {hoverValue !== undefined ? `${compactNumber(hoverValue)} casi` : "nessun dato"}
+            {hoverValue !== undefined && Number.isFinite(hoverValue)
+              ? `${formatValue(hoverValue)} ${ariaUnit}`
+              : "nessun dato"}
           </>
         ) : selected ? (
           <>
             <strong>{regioneName(selected)}</strong> selezionata (clicca o premi Invio per deselezionare)
           </>
         ) : (
-          "Passa il mouse su una regione o clicca per selezionarla"
+          "Passa il mouse su una regione, toccala o raggiungila con Tab per selezionarla"
         )}
       </div>
     </div>

@@ -43,7 +43,13 @@ export function MalattieRegioniWidget() {
 
       <div className="grid-map-panel">
         <div style={{ minWidth: 0 }}>
-          <ItalyMap regions={valoriRegioni} onSelect={setSelected} selected={selected} />
+          <ItalyMap
+            regions={valoriRegioni}
+            onSelect={setSelected}
+            selected={selected}
+            formatValue={(v) => exactNumber(v)}
+            ariaUnit="denunce"
+          />
         </div>
         <div style={{ minWidth: 0, display: "grid", gap: "var(--space-3)" }}>
           {sel && (

@@ -51,7 +51,15 @@ export function HomeRegionPanel() {
   return (
     <div className="region-content">
       <div className="region-map">
-        <ItalyMap regions={valoriMappa} selected={selezionata} onSelect={setSelezionata} />
+        <ItalyMap
+          regions={valoriMappa}
+          selected={selezionata}
+          onSelect={setSelezionata}
+          formatValue={(v) => v.toFixed(2).replace(".", ",")}
+          ariaUnit="infortuni ogni 1.000 occupati"
+          scaleMin={estremi?.min.indice}
+          scaleMax={estremi?.max.indice}
+        />
 
         {/* Scala della mappa: due estremi con il numero, cinque gradini con
             il colore reale. Senza, il colore e' decorazione. */}

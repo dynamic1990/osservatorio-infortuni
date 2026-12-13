@@ -403,6 +403,14 @@ b {
   overflow-y: auto;
 }
 
+/* Mappa: il focus da tastiera deve vedersi, e deve essere diverso da hover
+   (bordo sottile) e selezione (bordo pieno). Un anello esterno non sposta
+   la geometria della regione, quindi non crea salti. */
+.italy-map-region:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
 .ateco-chart-inner {
   min-width: 0;
   max-width: 100%;
