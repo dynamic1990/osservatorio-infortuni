@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { briciole } from "@/lib/structured-data";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { IconArrowUpRight } from "@tabler/icons-react";
@@ -115,6 +116,11 @@ const TEMI: Tema[] = [
 export default function TemiPage() {
   return (
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(briciole("/temi", "Esplora per temi")) }}
+      />
       <ThemeHero
         eyebrow="Esplorazione per temi"
         titolo={

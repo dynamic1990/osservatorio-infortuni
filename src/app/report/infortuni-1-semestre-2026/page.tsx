@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { articoloReport, briciole } from "@/lib/structured-data";
 import Link from "next/link";
 import { InfoModalButton } from "@/components/ui/info-modal";
 
@@ -122,7 +123,22 @@ export default function ReportArticlePage() {
 
         <p className="source-note">Fonte: INAIL Open Data, cadenza mensile, CSV regionali (19 archivi regionali + Valle d&apos;Aosta), vintage 31/10/2026, tutte le 20 regioni. Ultimo aggiornamento: 10 dicembre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto.</p>
       </article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            articoloReport({
+              percorso: "/report/infortuni-1-semestre-2026",
+              titolo: "Infortuni sul lavoro 2026: i dati INAIL aggiornati (gennaio-ottobre)",
+              descrizione:
+                "Quanti infortuni sul lavoro nel 2026? 518.886 denunce nei primi dieci mesi, +4,33% sul 2025, e 951 casi mortali (+6,14%). Dati INAIL su tutte le 20 regioni, con fonte e metodo.",
+        dataModifica: "2026-12-10",
+            }),
+            faqSchema,
+            briciole("/report/infortuni-1-semestre-2026", "Infortuni sul lavoro 2026: i dati INAIL aggiornati (gennaio-ottobre)"),
+          ]),
+        }}
+      />
     </div>
   );
 }

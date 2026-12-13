@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { briciole } from "@/lib/structured-data";
 import { CronacaInfortuniClient } from "@/components/charts/cronaca-infortuni-client";
 import { PageHero } from "@/components/ui/page-hero";
 
@@ -16,6 +17,11 @@ export const metadata: Metadata = metaPagina({
 export default function CronacaInfortuniPage() {
   return (
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(briciole("/cronaca-infortuni", "Cronaca di infortuni")) }}
+      />
       <PageHero
         eyebrow="Rassegna stampa · Google News RSS"
         titolo="Cronaca di infortuni"

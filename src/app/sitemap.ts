@@ -1,27 +1,10 @@
 import type { MetadataRoute } from "next";
-import { readFileSync, existsSync } from "node:fs";
-import path from "node:path";
+import { dataGenerazioneDate as lastmodDaFile, dataPiuRecenteDate } from "@/lib/dati-freschezza";
 
 const baseUrl = "https://www.osservatorioinfortuni.it";
 
-/**
- * lastmod reali: la data di generazione del dataset che alimenta la pagina.
- * Segnale di freshness per Google: solo quando i dati cambiano la pagina è "nuova".
- * Se il file scompare, la pagina resta in sitemap senza lastmod (fallback sicuro).
- */
-function lastmodDaFile(percorsoRelativo: string): Date | undefined {
-  const p = path.join(process.cwd(), percorsoRelativo);
-  if (!existsSync(p)) return undefined;
-  try {
-    const raw = JSON.parse(readFileSync(p, "utf8"));
-    const iso = raw?.generatedAt ?? raw?.extractedAt ?? raw?.meta?.generatedAt ?? raw?.stats?.generatoIl;
-    if (typeof iso !== "string") return undefined;
-    const d = new Date(iso);
-    return Number.isNaN(d.getTime()) ? undefined : d;
-  } catch {
-    return undefined;
-  }
-}
+// La lettura della data sta in src/lib/dati-freschezza.ts, insieme a quella
+// usata dai dati strutturati: sitemap e JSON-LD non possono piu' divergere.
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
@@ -52,7 +35,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/progetto",
   ];
   const lastmod: Record<string, () => Date | undefined> = {
-    "/": () => lastmodDaFile("src/data/generated/news-infortuni.json"),
+    // L'home mostra serie annuale, dati congiunturali e cronaca: la sua data
+    // e' quella della fonte piu' fresca tra queste, non solo delle notizie.
+    "/": () =>
+      dataPiuRecenteDate([
+        "src/data/generated/news-infortuni.json",
+        "src/data/generated/inail-serie-decennale.json",
+        "src/data/generated/inail-congiunturale-pari-perimetro.json",
+      ]),
     "/temi": () => lastmodDaFile("src/data/generated/inail-multidimensionale.json"),
     "/temi/andamento": () => lastmodDaFile("src/data/generated/inail-multidimensionale.json"),
     "/temi/territori": () => lastmodDaFile("src/data/generated/inail-indice-incidenza.json"),

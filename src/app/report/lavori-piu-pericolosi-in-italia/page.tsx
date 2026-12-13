@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { articoloReport, briciole } from "@/lib/structured-data";
 import Link from "next/link";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { BarreOrizzontali } from "@/components/report/barre-orizzontali";
@@ -371,7 +372,22 @@ export default function ReportLavoriPericolosiPage() {
 
         <p className="source-note">Fonte: INAIL, archivio Infor.MO (InformoWeb), casi mortali analizzati 2010-2024; serie INAIL delle denunce con esito mortale. Ultimo aggiornamento: 19 ottobre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto; la pagina <Link href="/fonti">Fonti e metodo</Link> contiene la metodologia completa.</p>
       </article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            articoloReport({
+              percorso: "/report/lavori-piu-pericolosi-in-italia",
+              titolo: "Lavori più pericolosi in Italia: settori e cause delle morti sul lavoro",
+              descrizione:
+                "Costruzioni e agricoltura in testa alle morti sul lavoro nei casi analizzati da Infor.MO (2010-2024): 3.766 casi, le cause più frequenti e i settori a rischio, con dati INAIL.",
+        dataModifica: "2026-10-19",
+            }),
+            faqSchema,
+            briciole("/report/lavori-piu-pericolosi-in-italia", "Lavori più pericolosi in Italia: settori e cause delle morti sul lavoro"),
+          ]),
+        }}
+      />
     </div>
   );
 }

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { briciole, faqPersone } from "@/lib/structured-data";
+import { dataGenerazione } from "@/lib/dati-freschezza";
 import { ThemeHero } from "@/components/temi/theme-hero";
 import { ProfiloInfortunati } from "@/components/charts/profilo-infortunati";
 import { persone, ANNO_PRECEDENTE } from "@/lib/temi";
 import { decimale, mille } from "@/components/home/format-home";
-import { faqPersone } from "@/lib/structured-data";
 
 export const revalidate = 86_400;
 
@@ -23,9 +24,10 @@ export default function PersoneTema() {
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPersone()) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([faqPersone(), briciole("/temi/persone", "Chi si infortuna: genere, età, azienda")]) }}
       />
       <ThemeHero
+        aggiornatoIl={dataGenerazione("src/data/generated/inail-multidimensionale.json")}
         eyebrow="Chi"
         titolo={
           <>

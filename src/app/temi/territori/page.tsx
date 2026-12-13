@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { briciole, datasetTerritori, faqTerritori } from "@/lib/structured-data";
+import { dataGenerazione } from "@/lib/dati-freschezza";
 import { ThemeHero } from "@/components/temi/theme-hero";
 import { RegioniIncidenzaSection } from "@/components/charts/regioni-incidenza-section";
 import { MacroAreaWidget } from "@/components/charts/macro-area-widget";
 import { LimitiDatoSection } from "@/components/charts/limiti-dato-section";
 import { territorio, ANNO_PRECEDENTE } from "@/lib/temi";
 import { decimale, mille } from "@/components/home/format-home";
-import { datasetTerritori, faqTerritori } from "@/lib/structured-data";
 
 export const revalidate = 86_400;
 
@@ -25,9 +26,10 @@ export default function TerritoriTema() {
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([datasetTerritori(), faqTerritori()]) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([datasetTerritori(), faqTerritori(), briciole("/temi/territori", "Infortuni per regione: mappa e classifica")]) }}
       />
       <ThemeHero
+        aggiornatoIl={dataGenerazione("src/data/generated/inail-indice-incidenza.json")}
         eyebrow="Geografia"
         titolo={
           <>

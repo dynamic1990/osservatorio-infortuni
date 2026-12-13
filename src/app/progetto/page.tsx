@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { briciole } from "@/lib/structured-data";
 import Image from "next/image";
 import { IconExternalLink, IconMail } from "@tabler/icons-react";
 import { LinkedInIcon } from "@/components/ui/social-icons";
@@ -80,6 +81,11 @@ const sections = [
 export default function ProgettoPage() {
   return (
     <div className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)", display: "grid", gap: "var(--space-6)" }}>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(briciole("/progetto", "Il progetto")) }}
+      />
       <PageHero
         eyebrow="Metodo · dati · trasparenza"
         titolo="Il progetto"

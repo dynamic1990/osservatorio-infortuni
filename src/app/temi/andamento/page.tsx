@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { briciole, datasetInfortuni, faqAndamento } from "@/lib/structured-data";
+import { dataGenerazione } from "@/lib/dati-freschezza";
 import { ThemeHero } from "@/components/temi/theme-hero";
 import { HomeTrendPanel } from "@/components/home/home-trend-panel";
 import { SerieDecennaleWidget } from "@/components/charts/serie-decennale-widget";
@@ -8,7 +10,6 @@ import { MezzoItinereWidget } from "@/components/charts/mezzo-itinere-widget";
 import { HeroCongiunturaleKpi } from "@/components/charts/hero-congiunturale-kpi";
 import { andamento, territorio, ANNO_CORRENTE, ANNO_PRECEDENTE } from "@/lib/temi";
 import { mille, decimale } from "@/components/home/format-home";
-import { datasetInfortuni, faqAndamento } from "@/lib/structured-data";
 
 export const revalidate = 86_400;
 
@@ -33,10 +34,11 @@ export default function AndamentoTema() {
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([datasetInfortuni(), faqAndamento()]) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([datasetInfortuni(), faqAndamento(), briciole("/temi/andamento", "Andamento degli infortuni sul lavoro")]) }}
       />
 
       <ThemeHero
+        aggiornatoIl={dataGenerazione("src/data/generated/inail-multidimensionale.json")}
         eyebrow="Tempo"
         titolo={
           <>

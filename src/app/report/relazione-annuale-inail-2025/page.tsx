@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { articoloReport, briciole } from "@/lib/structured-data";
 import Link from "next/link";
 import { InfoModalButton } from "@/components/ui/info-modal";
 
@@ -145,7 +146,22 @@ export default function ReportRelazioneAnnualePage() {
 
         <p className="source-note">Fonte: Relazione annuale INAIL 2025, presentata alla Camera dei deputati il 22 settembre 2026; dati Eurostat 2023 per i confronti internazionali. Ultimo aggiornamento: 23 settembre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto.</p>
       </article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            articoloReport({
+              percorso: "/report/relazione-annuale-inail-2025",
+              titolo: "Relazione annuale INAIL 2025: 1.198 morti sul lavoro e 98.312 malattie professionali",
+              descrizione:
+                "Presentata alla Camera la Relazione annuale INAIL 2025: calano i decessi (-3,3%, 1.198 vittime), salgono denunce di infortunio (+1,2%) e malattie professionali (+11,3%, record 26 anni). Dati, settori a rischio e PDF ufficiale.",
+        dataModifica: "2026-09-23",
+            }),
+            faqSchema,
+            briciole("/report/relazione-annuale-inail-2025", "Relazione annuale INAIL 2025: 1.198 morti sul lavoro e 98.312 malattie professionali"),
+          ]),
+        }}
+      />
     </div>
   );
 }

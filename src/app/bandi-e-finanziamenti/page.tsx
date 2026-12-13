@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { briciole } from "@/lib/structured-data";
 import { AGGIORNATO_AL, BANDI_PREVENZIONE, type BandoPrevenzione, type StatoBando } from "@/data/bandi-prevenzione";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { PageHero } from "@/components/ui/page-hero";
@@ -85,6 +86,11 @@ function BandoCard({ bando }: { bando: BandoPrevenzione }) {
 export default function BandiPrevenzionePage() {
   return (
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(briciole("/bandi-e-finanziamenti", "Bandi e finanziamenti")) }}
+      />
       <PageHero
         eyebrow="Opportunità per le imprese · INAIL · Fondi · Regioni"
         titolo="Bandi e finanziamenti per la prevenzione"

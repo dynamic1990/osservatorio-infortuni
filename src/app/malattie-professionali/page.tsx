@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { briciole } from "@/lib/structured-data";
 import { MalattieKpi } from "@/components/charts/malattie-kpi";
 import { MalattieAndamentoWidget } from "@/components/charts/malattie-andamento-widget";
 import { MalattiePatologieWidget } from "@/components/charts/malattie-patologie-widget";
@@ -22,6 +23,11 @@ export const metadata: Metadata = metaPagina({
 export default function MalattieProfessionaliPage() {
   return (
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(briciole("/malattie-professionali", "Malattie professionali")) }}
+      />
       <PageHero
         eyebrow="Open Data INAIL · Malattie professionali"
         titolo="Malattie professionali"

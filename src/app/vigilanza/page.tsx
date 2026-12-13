@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { briciole } from "@/lib/structured-data";
 import { VigilanzaKpi } from "@/components/charts/vigilanza-kpi";
 import { VigilanzaTrendWidget } from "@/components/charts/vigilanza-trend-widget";
 import { VigilanzaViolazioniWidget } from "@/components/charts/vigilanza-violazioni-widget";
@@ -24,6 +25,11 @@ export const metadata: Metadata = metaPagina({
 export default function VigilanzaPage() {
   return (
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(briciole("/vigilanza", "Vigilanza sul lavoro")) }}
+      />
       <PageHero
         eyebrow="Statistiche pubbliche · INL · INPS · INAIL"
         titolo="Vigilanza sul lavoro"

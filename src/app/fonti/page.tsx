@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { briciole } from "@/lib/structured-data";
 import { IconExternalLink } from "@tabler/icons-react";
 import { listSources } from "@/lib/sources";
 import { getSourceStatus } from "@/lib/source-status";
@@ -21,6 +22,11 @@ export default function FontiPage() {
 
   return (
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(briciole("/fonti", "Fonti e metodo")) }}
+      />
       <PageHero
         eyebrow="Registro delle fonti · Open Data"
         titolo="Fonti"

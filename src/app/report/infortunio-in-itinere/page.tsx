@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { articoloReport, briciole } from "@/lib/structured-data";
 import Link from "next/link";
 import { InfoModalButton } from "@/components/ui/info-modal";
 
@@ -237,7 +238,22 @@ export default function ReportItinerePage() {
 
         <p className="source-note">Fonte: INAIL, dati consolidati 2021-2025 e dati congiunturali provvisori gennaio-ottobre 2026. Ultimo aggiornamento: 10 dicembre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto; la pagina Fonti contiene la metodologia completa.</p>
       </article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            articoloReport({
+              percorso: "/report/infortunio-in-itinere",
+              titolo: "Infortunio in itinere: cos'è, quando è riconosciuto, dati INAIL",
+              descrizione:
+                "Cos'è l'infortunio in itinere, quando INAIL lo riconosce (art. 12 D.Lgs. 38/2000) e quanti casi ci sono in Italia: 106.581 denunce nel 2025, in crescita. Dati per regione e normativa.",
+        dataModifica: "2026-12-10",
+            }),
+            faqSchema,
+            briciole("/report/infortunio-in-itinere", "Infortunio in itinere: cos'è, quando è riconosciuto, dati INAIL"),
+          ]),
+        }}
+      />
     </div>
   );
 }

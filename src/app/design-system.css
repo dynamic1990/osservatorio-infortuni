@@ -2594,6 +2594,16 @@ main {
   margin: 0;
 }
 
+/* Riga "dati aggiornati al ...": dichiara la freschezza dove si legge il
+   dato, con la stessa data della sitemap e del dateModified nel JSON-LD. */
+.theme-aggiornato {
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin: 8px 0 0;
+  letter-spacing: 0.02em;
+}
+
 .theme-kpi-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

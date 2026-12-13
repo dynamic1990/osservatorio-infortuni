@@ -23,10 +23,29 @@ interface ThemeHeroProps {
   titolo: ReactNode;
   descrizione: string;
   kpi?: ThemeKpi[];
+  /**
+   * Data ISO dell'ultimo aggiornamento del dataset che alimenta la pagina.
+   * La stessa che la sitemap dichiara come lastmod e che il JSON-LD mette in
+   * dateModified: se le tre divergono, una delle tre sta mentendo.
+   */
+  aggiornatoIl?: string;
   children?: ReactNode;
 }
 
-export function ThemeHero({ eyebrow, titolo, descrizione, kpi, children }: ThemeHeroProps) {
+// "2026-12-10T22:48:54+00:00" -> "10 dicembre 2026". Il fuso e' quello
+// italiano: una data di generazione a tarda sera UTC e' il giorno dopo a Roma.
+function dataLeggibile(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("it-IT", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Rome",
+  });
+}
+
+export function ThemeHero({ eyebrow, titolo, descrizione, kpi, aggiornatoIl, children }: ThemeHeroProps) {
   return (
     <header className="theme-hero">
       <div className="theme-hero-copy">
@@ -37,6 +56,12 @@ export function ThemeHero({ eyebrow, titolo, descrizione, kpi, children }: Theme
         <div className="eyebrow theme-eyebrow">{eyebrow}</div>
         <h1 className="theme-title">{titolo}</h1>
         <p className="theme-desc">{descrizione}</p>
+        {aggiornatoIl && dataLeggibile(aggiornatoIl) && (
+          <p className="theme-aggiornato">
+            Dati aggiornati al{" "}
+            <time dateTime={aggiornatoIl.slice(0, 10)}>{dataLeggibile(aggiornatoIl)}</time>
+          </p>
+        )}
         {children}
         <HeroSearch compatta />
       </div>

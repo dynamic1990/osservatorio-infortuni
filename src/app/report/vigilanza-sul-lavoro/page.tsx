@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { articoloReport, briciole } from "@/lib/structured-data";
 import Link from "next/link";
 import { InfoModalButton } from "@/components/ui/info-modal";
 
@@ -276,7 +277,22 @@ export default function ReportVigilanzaPage() {
 
         <p className="source-note">Fonte: INL, Rapporti annuali sull&apos;attività di vigilanza e Monitoraggi periodici dei provvedimenti di sospensione, 2021-2025. Ultimo aggiornamento: 17 ottobre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto; la pagina Fonti contiene la metodologia completa.</p>
       </article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            articoloReport({
+              percorso: "/report/vigilanza-sul-lavoro",
+              titolo: "Vigilanza sul lavoro in Italia: ispezioni, lavoro nero e violazioni (2021-2025)",
+              descrizione:
+                "112.768 ispezioni definite nel 2025 e il 74% delle aziende irregolari: controlli INL, lavoratori in nero, sospensioni, violazioni sicurezza e patente a crediti, con i dati ufficiali.",
+        dataModifica: "2026-10-17",
+            }),
+            faqSchema,
+            briciole("/report/vigilanza-sul-lavoro", "Vigilanza sul lavoro in Italia: ispezioni, lavoro nero e violazioni (2021-2025)"),
+          ]),
+        }}
+      />
     </div>
   );
 }

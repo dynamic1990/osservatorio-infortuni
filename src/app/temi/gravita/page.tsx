@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { briciole } from "@/lib/structured-data";
 import { ThemeHero } from "@/components/temi/theme-hero";
 import { GravitaDurataWidget } from "@/components/charts/gravita-durata-widget";
 import { StagionalitaWidget } from "@/components/charts/stagionalita-widget";
@@ -21,6 +22,11 @@ export const metadata: Metadata = metaPagina({
 export default function GravitaTema() {
   return (
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(briciole("/temi/gravita", "Gravità e durata degli infortuni")) }}
+      />
       <ThemeHero
         eyebrow="Conseguenze"
         titolo={

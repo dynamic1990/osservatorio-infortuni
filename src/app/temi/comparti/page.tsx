@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { briciole, datasetComparti, faqComparti } from "@/lib/structured-data";
+import { dataGenerazione } from "@/lib/dati-freschezza";
 import Link from "next/link";
 import { ThemeHero } from "@/components/temi/theme-hero";
 import { AtecoSettoriWidget } from "@/components/charts/ateco-settori-widget";
 import { settoriTema } from "@/lib/temi";
 import { decimale, mille } from "@/components/home/format-home";
-import { datasetComparti, faqComparti } from "@/lib/structured-data";
 import { isStimaIncidenza } from "@/lib/stime";
 
 export const revalidate = 86_400;
@@ -23,9 +24,10 @@ export default function CompartiTema() {
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([datasetComparti(), faqComparti()]) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([datasetComparti(), faqComparti(), briciole("/temi/comparti", "Infortuni per comparto produttivo (ATECO)")]) }}
       />
       <ThemeHero
+        aggiornatoIl={dataGenerazione("src/data/generated/inail-multidimensionale.json")}
         eyebrow="Economia"
         titolo={
           <>

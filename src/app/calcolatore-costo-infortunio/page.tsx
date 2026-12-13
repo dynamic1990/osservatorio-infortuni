@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { briciole } from "@/lib/structured-data";
 import { CalcolatoreCosto } from "@/components/calcolatore-costo";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { PageHero } from "@/components/ui/page-hero";
@@ -27,6 +28,11 @@ const KPI_COLLETTIVITA_INAIL_2023 = [
 
 export default function CalcolatorePage() {
   return <div className="shell" style={{ paddingTop: "var(--space-2)", paddingBottom: "var(--space-12)", display: "grid", gap: "var(--space-6)" }}>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(briciole("/calcolatore-costo-infortunio", "Calcolatore del costo di un infortunio")) }}
+      />
     <PageHero
       eyebrow="Strumento per HSE e direzione"
       titolo="Quanto costa un infortunio all'azienda?"

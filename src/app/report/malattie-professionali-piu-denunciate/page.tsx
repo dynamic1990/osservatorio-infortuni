@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { articoloReport, briciole } from "@/lib/structured-data";
 import Link from "next/link";
 import { InfoModalButton } from "@/components/ui/info-modal";
 
@@ -269,7 +270,22 @@ export default function ReportMalattieProfessionaliPage() {
 
         <p className="source-note">Fonte: INAIL, dati consolidati 2021-2025 e dati congiunturali provvisori gennaio-ottobre 2026. Ultimo aggiornamento: 10 dicembre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot; in alto; la pagina Fonti contiene la metodologia completa.</p>
       </article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            articoloReport({
+              percorso: "/report/malattie-professionali-piu-denunciate",
+              titolo: "Malattie professionali più denunciate in Italia (dati 2025-2026)",
+              descrizione:
+                "Record di denunce di malattie professionali nel 2025: 98.312 casi, +11,3%, massimo da 26 anni. Le patologie più comuni (rachide, spalla, tunnel carpale), i decessi e perché i numeri crescono, con dati INAIL.",
+        dataModifica: "2026-12-10",
+            }),
+            faqSchema,
+            briciole("/report/malattie-professionali-piu-denunciate", "Malattie professionali più denunciate in Italia (dati 2025-2026)"),
+          ]),
+        }}
+      />
     </div>
   );
 }

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
+import { briciole, faqEuropa } from "@/lib/structured-data";
+import { dataGenerazione } from "@/lib/dati-freschezza";
 import { ThemeHero } from "@/components/temi/theme-hero";
 import { BenchmarkEurostatWidget } from "@/components/charts/benchmark-eurostat-widget";
 import { benchmarkTema } from "@/lib/temi";
 import { decimale } from "@/components/home/format-home";
-import { faqEuropa } from "@/lib/structured-data";
 
 export const revalidate = 86_400;
 
@@ -21,9 +22,10 @@ export default function EuropaTema() {
     <div className="shell" style={{ paddingBottom: "var(--space-12)" }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqEuropa()) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([faqEuropa(), briciole("/temi/europa", "L'Italia in Europa: benchmark Eurostat")]) }}
       />
       <ThemeHero
+        aggiornatoIl={dataGenerazione("src/data/generated/eurostat-benchmark.json")}
         eyebrow="Confronto"
         titolo={
           <>

@@ -12,6 +12,7 @@
 
 import { andamento, territorio, settoriTema, persone, benchmarkTema, ANNO_CORRENTE } from "@/lib/temi";
 import { isStimaIncidenza } from "@/lib/stime";
+import { dataGenerazione } from "@/lib/dati-freschezza";
 import serieDecennale from "@/data/generated/inail-serie-decennale.json";
 
 // L'anno del minimo si ricava dalla serie, non si scrive: se un ETL porta il
@@ -21,6 +22,32 @@ const annoMinimo = (
 ).serie.reduce((a, b) => (b.mortali < a.mortali ? b : a)).anno;
 
 const SITO = "https://www.osservatorioinfortuni.it";
+
+/**
+ * Entita' autore, una sola per tutto il sito.
+ *
+ * Prima ogni Dataset ridichiarava una Person con campi diversi (qui il nome,
+ * li' nome e jobTitle, altrove senza url): per un motore di ricerca sono tre
+ * persone diverse con lo stesso nome. Con un @id unico e i riferimenti
+ * `{"@id": ...}` i dati strutturati parlano di una persona sola.
+ */
+const AUTORE = {
+  "@type": "Person",
+  "@id": `${SITO}/progetto#autore`,
+  name: "Damiano Salvati",
+  jobTitle: "Ingegnere della sicurezza",
+  url: `${SITO}/progetto`,
+  sameAs: ["https://www.linkedin.com/in/damiano-salvati"],
+} as const;
+
+const AUTORE_REF = { "@id": `${SITO}/progetto#autore` };
+
+// Estremi reali della serie: si ricavano dai dati, non si scrivono nel nome
+// del Dataset. "2014-2025" resta vero finche' l'ETL non aggiunge un anno.
+const serieAnni = (serieDecennale as unknown as { serie: { anno: number }[] }).serie;
+const PRIMO_ANNO = serieAnni[0]?.anno ?? 2014;
+const ULTIMO_ANNO = serieAnni[serieAnni.length - 1]?.anno ?? ANNO_CORRENTE;
+
 
 // Anno bisestile: la media giornaliera su un anno di 366 giorni non e' la
 // stessa di un anno di 365. La formula e' quella gregoriana, non "diviso 4".
@@ -43,11 +70,20 @@ export function datasetInfortuni() {
   return {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "Infortuni sul lavoro in Italia, serie INAIL 2014-2025",
+    name: `Infortuni sul lavoro in Italia, serie INAIL ${PRIMO_ANNO}-${ULTIMO_ANNO}`,
     description:
       `Denunce di infortunio sul lavoro e casi mortali per anno, con tasso di incidenza calcolato sugli occupati ISTAT/Eurostat 15-64. Ultimo anno consolidato: ${ANNO_CORRENTE}, ${formatta(andamento.casi)} denunce e ${formatta(andamento.mortali)} casi mortali.`,
     url: `${SITO}/temi/andamento`,
     identifier: "osservatorio-infortuni/serie-annuale",
+    // dateModified e datePublished: la stessa data che la sitemap usa come
+    // lastmod, presa dal file che alimenta la pagina. Prima il Dataset non
+    // dichiarava quando era stato aggiornato, pur essendo un dato annuale.
+    ...(dataGenerazione("src/data/generated/inail-serie-decennale.json")
+      ? {
+          datePublished: dataGenerazione("src/data/generated/inail-serie-decennale.json"),
+          dateModified: dataGenerazione("src/data/generated/inail-serie-decennale.json"),
+        }
+      : {}),
     keywords: [
       "infortuni sul lavoro",
       "INAIL",
@@ -57,34 +93,26 @@ export function datasetInfortuni() {
       "serie storica",
       "Italia",
     ],
-    temporalCoverage: "2014/2025",
+    temporalCoverage: `${PRIMO_ANNO}/${ULTIMO_ANNO}`,
     spatialCoverage: { "@type": "Place", name: "Italia" },
     inLanguage: "it-IT",
     isAccessibleForFree: true,
     license: "https://www.gnu.org/licenses/agpl-3.0.html",
-    creator: {
-      "@type": "Person",
-      name: "Damiano Salvati",
-      jobTitle: "Ingegnere della sicurezza",
-      url: `${SITO}/progetto`,
-    },
+    creator: AUTORE,
+    author: AUTORE_REF,
     publisher: { "@type": "Organization", name: "Osservatorio Infortuni", url: SITO },
     variableMeasured: [
       { "@type": "PropertyValue", name: "Denunce di infortunio", unitText: "casi" },
       { "@type": "PropertyValue", name: "Casi mortali", unitText: "casi" },
       { "@type": "PropertyValue", name: "Incidenza", unitText: "casi per 1.000 occupati" },
     ],
-    distribution: [
-      {
-        // Il file che esiste davvero, e col nome che ha: e' il catalogo dei
-        // casi Infor.MO, non la serie annuale. Un contentUrl che punta a un
-        // artefatto diverso da quello dichiarato e' peggio di nessun link.
-        "@type": "DataDownload",
-        name: "Catalogo dei casi Infor.MO (JSON)",
-        contentUrl: `${SITO}/data/informo-catalogo.json`,
-        encodingFormat: "application/json",
-      },
-    ],
+    // Il Dataset descrive la serie annuale INAIL. Il catalogo Infor.MO e' un
+    // artefatto diverso: dichiararlo qui come distribuzione significava
+    // promettere i dati sbagliati a chi scarica. La serie sta in
+    // src/data/generated/inail-serie-decennale.json, che non e' pubblico: la
+    // pagina /fonti lo dichiara come fonte, non come file scaricabile.
+    // Quando l'ETL produrra' i CSV, questa lista si riempie davvero.
+    distribution: [],
   };
 }
 
@@ -96,11 +124,15 @@ export function datasetTerritori() {
     name: `Infortuni sul lavoro per regione, ${territorio.anno}`,
     description: `Denunce, casi mortali e indice di incidenza per 1.000 occupati nelle 20 regioni italiane. Anno ${territorio.anno}. Incidenza nazionale ${dec(territorio.indiceNazionale, 2)} per 1.000 occupati; valore più alto in ${territorio.nomeMax}, più basso in ${territorio.nomeMin}.`,
     url: `${SITO}/temi/territori`,
+    ...(dataGenerazione("src/data/generated/inail-indice-incidenza.json")
+      ? { dateModified: dataGenerazione("src/data/generated/inail-indice-incidenza.json") }
+      : {}),
     temporalCoverage: String(territorio.anno),
     spatialCoverage: { "@type": "Place", name: "Italia" },
     inLanguage: "it-IT",
     isAccessibleForFree: true,
-    creator: { "@type": "Person", name: "Damiano Salvati" },
+    creator: AUTORE,
+    author: AUTORE_REF,
     publisher: { "@type": "Organization", name: "Osservatorio Infortuni", url: SITO },
   };
 }
@@ -117,10 +149,17 @@ export function datasetComparti() {
         : ""
     }. Incidenza più alta: ${settoriTema.indiceMax.nome}, ${dec(settoriTema.indiceMax.indiceIncidenza)} ogni 1.000 occupati del settore.`,
     url: `${SITO}/temi/comparti`,
+    // inail-multidimensionale.json non dichiara generatedAt: meglio nessuna
+    // data di una data presa da un altro file. Da colmare nell'ETL.
+    ...(dataGenerazione("src/data/generated/inail-multidimensionale.json")
+      ? { dateModified: dataGenerazione("src/data/generated/inail-multidimensionale.json") }
+      : {}),
     temporalCoverage: String(settoriTema.anno),
     spatialCoverage: { "@type": "Place", name: "Italia" },
     inLanguage: "it-IT",
     isAccessibleForFree: true,
+    creator: AUTORE,
+    author: AUTORE_REF,
     publisher: { "@type": "Organization", name: "Osservatorio Infortuni", url: SITO },
   };
 }
@@ -240,4 +279,100 @@ export function faqEuropa() {
         "Il tasso standardizzato corregge per la struttura occupazionale dei paesi. Senza, il confronto internazionale misura soprattutto differenze nelle regole di denuncia e nella composizione dell'occupazione, non il rischio reale.",
     },
   ]);
+}
+
+// ---------------------------------------------------------------- Navigazione
+
+/**
+ * Nomi leggibili dei segmenti di percorso, per BreadcrumbList.
+ * Una mappa e non una euristica: "temi" da sola non dice "Temi", e un
+ * breadcrumb con "temi" minuscolo e' peggio di nessun breadcrumb.
+ */
+const NOMI_SEGMENTI: Record<string, string> = {
+  temi: "Temi",
+  andamento: "Andamento",
+  territori: "Territori",
+  comparti: "Comparti",
+  persone: "Persone",
+  gravita: "Gravità",
+  europa: "Europa",
+  report: "Report",
+  analisi: "Analisi delle cause",
+  fonti: "Fonti e metodo",
+  progetto: "Il progetto",
+};
+
+/**
+ * BreadcrumbList della pagina.
+ *
+ * Non ne esisteva nessuna: Google ricostruisce la gerarchia da sola ma la
+ * mostra peggio, e un motore di risposta non ha modo di sapere che
+ * /temi/territori sta sotto /temi. L'ultima voce e' la pagina stessa, con il
+ * suo titolo: e' quella che il breadcrumb mostra in grassetto.
+ */
+export function briciole(percorso: string, titoloPagina: string) {
+  const segmenti = percorso.split("/").filter(Boolean);
+  const voci = [{ nome: "Quadro generale", percorso: "/" }];
+  let accumulato = "";
+  for (const s of segmenti) {
+    accumulato += `/${s}`;
+    const nome = NOMI_SEGMENTI[s] ?? s;
+    voci.push({ nome, percorso: accumulato });
+  }
+  // L'ultima voce porta il titolo della pagina, non il nome del segmento.
+  voci[voci.length - 1] = { nome: titoloPagina, percorso: percorso };
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: voci.map((v, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: v.nome,
+      item: `${SITO}${v.percorso}`,
+    })),
+  };
+}
+
+/**
+ * Article per una pagina report.
+ *
+ * Le sei pagine /report/* dichiaravano solo FAQPage: per un motore di ricerca
+ * erano una raccolta di domande senza un autore, una data e un titolo
+ * editoriale. `author` e' un riferimento all'entita' unica, non una seconda
+ * Person con lo stesso nome.
+ */
+export function articoloReport({
+  percorso,
+  titolo,
+  descrizione,
+  dataPubblicazione,
+  dataModifica,
+}: {
+  percorso: string;
+  titolo: string;
+  descrizione: string;
+  dataPubblicazione?: string;
+  dataModifica?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: titolo,
+    description: descrizione,
+    url: `${SITO}${percorso}`,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITO}${percorso}` },
+    inLanguage: "it-IT",
+    isAccessibleForFree: true,
+    author: AUTORE_REF,
+    creator: AUTORE_REF,
+    publisher: { "@type": "Organization", name: "Osservatorio Infortuni", url: SITO },
+    ...(dataPubblicazione ? { datePublished: dataPubblicazione } : {}),
+    ...(dataModifica ? { dateModified: dataModifica } : {}),
+    image: [`${SITO}/og-image.png`],
+  };
+}
+
+/** Concatena piu' blocchi JSON-LD in un grafo: un solo <script>, piu' entita'. */
+export function grappolo(...blocchi: object[]): object[] {
+  return blocchi;
 }
