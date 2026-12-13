@@ -9,6 +9,7 @@ import { HeroSearch } from "@/components/home/hero-search";
 import { porte } from "@/lib/temi";
 import { datasetInfortuni } from "@/lib/structured-data";
 import serieDecennale from "@/data/generated/inail-serie-decennale.json";
+import malattieEsiti from "@/data/generated/malattie-esiti.json";
 import {
   IconTemaAndamento,
   IconTemaMortali,
@@ -26,13 +27,48 @@ export const revalidate = 86_400;
 // morti e il minimo della serie. Nessuno dei due e' scritto a mano, cosi'
 // quando l'ETL aggiorna i dati la hero cambia con loro.
 const serieStorica = (serieDecennale as unknown as {
-  serie: { anno: number; mortali: number }[];
+  serie: { anno: number; totale: number; itinere?: number; mortali: number }[];
 }).serie;
 const ultimo = serieStorica[serieStorica.length - 1];
 const minimo = serieStorica.reduce((a, b) => (b.mortali < a.mortali ? b : a));
 const annoUltimo = ultimo.anno;
-// 365 giorni: la media e' quella che si legge sui giornali, non un tasso.
-const decimaleGiorno = (ultimo.mortali / 365).toFixed(1).replace(".", ",");
+// Media aritmetica giornaliera: totale dell'anno diviso i giorni reali
+// dell'anno, non 365. Il 2024 e' bisestile, e "al giorno" su un anno di 366
+// giorni e' un numero diverso. Non e' una frequenza osservata: e' una media,
+// e la didascalia lo dice.
+function giorniAnno(anno: number): number {
+  return (anno % 4 === 0 && anno % 100 !== 0) || anno % 400 === 0 ? 366 : 365;
+}
+const decimaleGiorno = (ultimo.mortali / giorniAnno(ultimo.anno)).toFixed(1).replace(".", ",");
+
+// Le tre risposte brevi della home non si scrivono a mano: "in calo sul 2024"
+// resta vero finche' i dati non cambiano, e quando cambiano in silenzio il
+// testo mente. Qui tutto arriva dagli stessi dataset che alimentano le pagine.
+const annoPrecedente = serieStorica.find((s) => s.anno === ultimo.anno - 1);
+const variazioneMortali =
+  annoPrecedente && annoPrecedente.mortali > 0
+    ? Math.round(((ultimo.mortali - annoPrecedente.mortali) / annoPrecedente.mortali) * 1000) / 10
+    : null;
+const fraseMortali =
+  variazioneMortali === null
+    ? ""
+    : variazioneMortali > 0
+      ? `, in aumento del ${String(variazioneMortali).replace(".", ",")}% sul ${annoPrecedente?.anno}`
+      : variazioneMortali < 0
+        ? `, in calo del ${String(Math.abs(variazioneMortali)).replace(".", ",")}% sul ${annoPrecedente?.anno}`
+        : `, stabile sul ${annoPrecedente?.anno}`;
+
+// Denunce di malattia professionale e denunce in itinere dell'ultimo anno
+// consolidato: valori letti dai dataset, non cifre ricordate.
+const malattie = malattieEsiti as unknown as {
+  "2025"?: { denunce?: number };
+};
+const denunceMalattie = malattie["2025"]?.denunce;
+const denunceItinere = ultimo.itinere;
+const quotaItinere =
+  denunceItinere && ultimo.totale
+    ? Math.round((denunceItinere / ultimo.totale) * 1000) / 10
+    : null;
 
 function milleStr(n: number): string {
   // Separatore delle migliaia esplicito: dipendere dal locale del runtime
@@ -176,7 +212,7 @@ export default function HomePage() {
         </div>
 
         {/* Al posto della fotografia di repertorio: il numero che la pagina
-            non dice altrove. Tre virgola tre morti al giorno e' il dato che
+            non dice altrove. La media giornaliera e' il dato che
             resta in testa, e non ha bisogno di due persone sorridenti che
             guardano un cantiere. */}
         <div className="hero-visual hero-umber">
@@ -185,7 +221,8 @@ export default function HomePage() {
             <span className="hero-umber-testo">
               morti sul lavoro al giorno
               <em>
-                nel {annoUltimo}, in Italia
+                media aritmetica del {annoUltimo} in Italia: {milleStr(ultimo.mortali)} casi su{" "}
+                {giorniAnno(ultimo.anno)} giorni
               </em>
             </span>
             <span className="hero-umber-nota">
@@ -260,23 +297,28 @@ export default function HomePage() {
           <a className="domanda" href="/report/lavori-piu-pericolosi-in-italia">
             <span className="domanda-q">Quanti sono e dove accadono i morti sul lavoro?</span>
             <span className="domanda-a">
-              {milleStr(ultimo.mortali)} casi nel {annoUltimo}, in calo sul 2024.
-              Nei casi analizzati da Infor.MO costruzioni e agricoltura sono i
-              comparti con più vittime e la caduta dall&apos;alto la prima causa.
+              {milleStr(ultimo.mortali)} casi nel {annoUltimo}
+              {fraseMortali}. Nei casi analizzati da Infor.MO costruzioni e
+              agricoltura sono i comparti con più vittime e la caduta
+              dall&apos;alto la prima causa.
             </span>
           </a>
           <a className="domanda" href="/report/infortunio-in-itinere">
             <span className="domanda-q">L&apos;infortunio in itinere è riconosciuto?</span>
             <span className="domanda-a">
               Sì, se avviene nel tragitto tra casa e lavoro con i requisiti
-              dell&apos;art. 12 del D.Lgs. 38/2000. Sono oltre 100.000
-              denunce l&apos;anno, un quinto del totale.
+              dell&apos;art. 12 del D.Lgs. 38/2000.
+              {denunceItinere
+                ? ` Sono ${milleStr(denunceItinere)} denunce nel ${annoUltimo}${
+                    quotaItinere !== null ? `, il ${String(quotaItinere).replace(".", ",")}% del totale` : ""
+                  }.`
+                : ""}
             </span>
           </a>
           <a className="domanda" href="/report/malattie-professionali-piu-denunciate">
             <span className="domanda-q">Le malattie professionali stanno crescendo?</span>
             <span className="domanda-a">
-              98.312 denunce nel 2025, il valore più alto da 26 anni.
+              {denunceMalattie ? `${milleStr(denunceMalattie)} denunce nel 2025, il valore più alto da 26 anni.` : ""}
               Crescono le patologie del rachide e della spalla, calano
               le ipoacusie.
             </span>

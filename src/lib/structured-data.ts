@@ -22,6 +22,12 @@ const annoMinimo = (
 
 const SITO = "https://www.osservatorioinfortuni.it";
 
+// Anno bisestile: la media giornaliera su un anno di 366 giorni non e' la
+// stessa di un anno di 365. La formula e' quella gregoriana, non "diviso 4".
+function giorniAnno(anno: number): number {
+  return (anno % 4 === 0 && anno % 100 !== 0) || anno % 400 === 0 ? 366 : 365;
+}
+
 function formatta(n: number): string {
   return Math.round(n)
     .toString()
@@ -148,7 +154,7 @@ export function faqAndamento() {
     },
     {
       question: "Quanti morti sul lavoro in Italia nel 2025?",
-      answer: `${formatta(andamento.mortali)} denunce con esito mortale nel 2025, ${segno(andamento.mortaliDelta.percentuale)}${dec(Math.abs(andamento.mortaliDelta.percentuale))}% sul 2024. Sono ${dec(andamento.mortali / 365)} al giorno.`,
+      answer: `${formatta(andamento.mortali)} denunce con esito mortale nel ${andamento.ultimoAnnoSerie}, ${segno(andamento.mortaliDelta.percentuale)}${dec(Math.abs(andamento.mortaliDelta.percentuale))}% sull'anno precedente. Sono ${dec(andamento.mortali / giorniAnno(andamento.ultimoAnnoSerie ?? 2025))} al giorno come media aritmetica, non come frequenza osservata.`,
     },
     {
       question: "Che cos'è il tasso di incidenza e perché serve?",
