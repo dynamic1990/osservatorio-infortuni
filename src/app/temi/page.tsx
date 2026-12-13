@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { IconArrowUpRight } from "@tabler/icons-react";
@@ -16,12 +17,13 @@ import { mille, decimale } from "@/components/home/format-home";
 
 export const revalidate = 86_400;
 
-export const metadata: Metadata = {
-  title: "Esplora per temi | Osservatorio Infortuni sul Lavoro",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/temi",
+  titolo: "Esplora per temi",
+  descrizione:
     "Gli infortuni sul lavoro letti per tema: andamento nel tempo, territori, comparti produttivi, persone coinvolte, gravità delle lesioni e confronto europeo. Ogni tema ha i propri indicatori di apertura e i propri grafici.",
-  alternates: { canonical: "/temi" },
-};
+  tipo: "website",
+});
 
 interface Tema {
   href: string;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import { ThemeHero } from "@/components/temi/theme-hero";
 import { ProfiloInfortunati } from "@/components/charts/profilo-infortunati";
 import { persone, ANNO_PRECEDENTE } from "@/lib/temi";
@@ -7,12 +8,13 @@ import { faqPersone } from "@/lib/structured-data";
 
 export const revalidate = 86_400;
 
-export const metadata: Metadata = {
-  title: "Chi si infortuna: genere, età, azienda | Osservatorio Infortuni",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/temi/persone",
+  titolo: "Chi si infortuna: genere, età, azienda",
+  descrizione:
     "Profilo delle persone coinvolte negli infortuni sul lavoro: distribuzione per genere e fasce d'età, gestione assicurativa, esito della pratica e tipo di indennizzo. Chi sono e come finisce la loro pratica, non solo quanti sono.",
-  alternates: { canonical: "/temi/persone" },
-};
+  tipo: "website",
+});
 
 const segno = (n: number) => (n > 0 ? "+" : n < 0 ? "\u2212" : "");
 

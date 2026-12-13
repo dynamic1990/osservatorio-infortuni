@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { HomeKpiStrip } from "@/components/home/home-kpi-strip";
 import { HomeTrendPanel } from "@/components/home/home-trend-panel";
@@ -39,10 +40,20 @@ function milleStr(n: number): string {
   return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }
 
+// La home resta l'unica pagina il cui titolo non passa dal template: e' gia'
+// completo e la coda "| Osservatorio Infortuni sul Lavoro" lo allungherebbe
+// oltre i 60 caratteri. absolute lo lascia com'e'.
 export const metadata: Metadata = {
-  title: "Osservatorio Infortuni sul Lavoro | Dati e Indicatori Statistici INAIL",
-  description:
-    "Dati INAIL sugli infortuni sul lavoro in Italia: denunce, casi mortali e tassi di incidenza calcolati sugli occupati, confrontati a parità di periodo e per regione, settore ATECO e comparto produttivo, con il benchmark Eurostat.",
+  ...metaPagina({
+    percorso: "/",
+    titolo: "Osservatorio Infortuni sul Lavoro: dati INAIL e incidenza per regione",
+    descrizione:
+      "Dati INAIL sugli infortuni sul lavoro in Italia: denunce, casi mortali e tassi di incidenza calcolati sugli occupati, confrontati a parità di periodo e per regione, settore ATECO e comparto produttivo, con il benchmark Eurostat.",
+  }),
+  title: {
+    absolute:
+      "Osservatorio Infortuni sul Lavoro | Dati e Indicatori Statistici INAIL",
+  },
 };
 
 // Le otto porte, raggruppate per la domanda che pongono al lettore. In home

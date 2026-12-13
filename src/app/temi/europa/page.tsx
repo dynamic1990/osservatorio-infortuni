@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import { ThemeHero } from "@/components/temi/theme-hero";
 import { BenchmarkEurostatWidget } from "@/components/charts/benchmark-eurostat-widget";
 import { benchmarkTema } from "@/lib/temi";
@@ -7,12 +8,13 @@ import { faqEuropa } from "@/lib/structured-data";
 
 export const revalidate = 86_400;
 
-export const metadata: Metadata = {
-  title: "L'Italia in Europa: benchmark Eurostat | Osservatorio Infortuni",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/temi/europa",
+  titolo: "L'Italia in Europa: benchmark Eurostat",
+  descrizione:
     "Il tasso di incidenza standardizzato Eurostat (ESAW) mette i paesi europei sullo stesso denominatore. Dove si colloca l'Italia nella sicurezza sul lavoro rispetto a Francia, Spagna, Germania e media UE-27.",
-  alternates: { canonical: "/temi/europa" },
-};
+  tipo: "website",
+});
 
 export default function EuropaTema() {
   return (

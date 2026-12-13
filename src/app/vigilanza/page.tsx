@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import { VigilanzaKpi } from "@/components/charts/vigilanza-kpi";
 import { VigilanzaTrendWidget } from "@/components/charts/vigilanza-trend-widget";
 import { VigilanzaViolazioniWidget } from "@/components/charts/vigilanza-violazioni-widget";
@@ -12,12 +13,13 @@ import { PageHero } from "@/components/ui/page-hero";
 
 export const revalidate = 86_400;
 
-export const metadata: Metadata = {
-  title: "Vigilanza sul Lavoro | Osservatorio Infortuni sul Lavoro",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/vigilanza",
+  titolo: "Vigilanza sul Lavoro",
+  descrizione:
     "Dashboard sull'attività di vigilanza in materia di lavoro e previdenziale: serie storica 2021-2025 dei controlli ispettivi INL, INPS e INAIL, tasso di irregolarità, lavoratori in nero, provvedimenti di sospensione art. 14 D.Lgs. 81/2008, violazioni in materia di salute e sicurezza e patente a crediti.",
-  alternates: { canonical: "/vigilanza" },
-};
+  tipo: "website",
+});
 
 export default function VigilanzaPage() {
   return (

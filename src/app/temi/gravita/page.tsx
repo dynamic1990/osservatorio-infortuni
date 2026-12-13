@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import { ThemeHero } from "@/components/temi/theme-hero";
 import { GravitaDurataWidget } from "@/components/charts/gravita-durata-widget";
 import { StagionalitaWidget } from "@/components/charts/stagionalita-widget";
@@ -9,12 +10,13 @@ import { mille } from "@/components/home/format-home";
 
 export const revalidate = 86_400;
 
-export const metadata: Metadata = {
-  title: "Gravità e durata degli infortuni | Osservatorio Infortuni",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/temi/gravita",
+  titolo: "Gravità e durata degli infortuni",
+  descrizione:
     "Grado di menomazione, durata dell'inabilità temporanea, stagionalità e distribuzione per giorno della settimana: quanto pesa davvero un infortunio sul lavoro, oltre il conteggio delle denunce.",
-  alternates: { canonical: "/temi/gravita" },
-};
+  tipo: "website",
+});
 
 export default function GravitaTema() {
   return (

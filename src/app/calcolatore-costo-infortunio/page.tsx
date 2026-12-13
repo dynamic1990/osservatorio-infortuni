@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import { CalcolatoreCosto } from "@/components/calcolatore-costo";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { PageHero } from "@/components/ui/page-hero";
 
 export const revalidate = 86_400;
-export const metadata: Metadata = {
-  title: "Calcolatore del costo di un infortunio per l'azienda",
-  description: "Stima orientativa dei costi di un infortunio sul lavoro con metodologia e parametri ufficiali INAIL (Il costo dei danni da lavoro per l'azienda Italia, 2026), componenti di costo attivabili e precompilazione dai dati INAIL per settore e regione.",
-  alternates: { canonical: "/calcolatore-costo-infortunio" },
-};
+export const metadata: Metadata = metaPagina({
+  percorso: "/calcolatore-costo-infortunio",
+  titolo: "Calcolatore del costo di un infortunio per l'azienda",
+  descrizione:
+    "Stima orientativa dei costi di un infortunio sul lavoro con metodologia e parametri ufficiali INAIL (Il costo dei danni da lavoro per l'azienda Italia, 2026), componenti di costo attivabili e precompilazione dai dati INAIL per settore e regione.",
+  tipo: "website",
+});
 
 const KPI_AZIENDA_INAIL_2023 = [
   { valore: "≈ 33.000 €", label: "Costo medio complessivo per infortunio con prestazione INAIL. È il benchmark più utile per stimare l'ordine di grandezza di un evento aziendale" },

@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import { IconExternalLink } from "@tabler/icons-react";
 import { listSources } from "@/lib/sources";
 import { getSourceStatus } from "@/lib/source-status";
 import { PageHero } from "@/components/ui/page-hero";
 import artifactRegistry from "../../../scripts/ci/generated-artifacts.json";
 
-export const metadata: Metadata = {
-  title: "Fonti",
-  description: "Fonti, stato, freschezza e metodologia di Osservatorio Infortuni.",
-  alternates: { canonical: "/fonti" },
-};
+export const metadata: Metadata = metaPagina({
+  percorso: "/fonti",
+  titolo: "Fonti",
+  descrizione:
+    "Fonti, stato, freschezza e metodologia di Osservatorio Infortuni.",
+  tipo: "website",
+});
 
 export default function FontiPage() {
   const fonti = listSources();

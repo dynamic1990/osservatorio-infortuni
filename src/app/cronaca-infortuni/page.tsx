@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import { CronacaInfortuniClient } from "@/components/charts/cronaca-infortuni-client";
 import { PageHero } from "@/components/ui/page-hero";
 
 export const revalidate = 86_400;
 
-export const metadata: Metadata = {
-  title: "Cronaca di infortuni | Osservatorio Infortuni sul Lavoro",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/cronaca-infortuni",
+  titolo: "Cronaca di infortuni",
+  descrizione:
     "Rassegna stampa automatica degli infortuni gravi e mortali sul lavoro in Italia: archivio fino a 365 giorni con copertura dichiarata, KPI di periodo, mappa regionale e timeline filtrabile per categoria, regione, periodo e parole chiave. Indicatore congiunturale della cronaca, non dati INAIL.",
-  alternates: { canonical: "/cronaca-infortuni" },
-};
+  tipo: "website",
+});
 
 export default function CronacaInfortuniPage() {
   return (

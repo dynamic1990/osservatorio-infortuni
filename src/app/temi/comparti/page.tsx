@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import Link from "next/link";
 import { ThemeHero } from "@/components/temi/theme-hero";
 import { AtecoSettoriWidget } from "@/components/charts/ateco-settori-widget";
@@ -8,12 +9,13 @@ import { datasetComparti, faqComparti } from "@/lib/structured-data";
 
 export const revalidate = 86_400;
 
-export const metadata: Metadata = {
-  title: "Infortuni per comparto produttivo (ATECO) | Osservatorio Infortuni",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/temi/comparti",
+  titolo: "Infortuni per comparto produttivo (ATECO)",
+  descrizione:
     "Incidenza e giornate perse per sezione ATECO: edilizia, trasporti, agricoltura, manifattura. Il rischio per comparto produttivo con dettaglio per divisione economica, normalizzato sugli occupati del settore.",
-  alternates: { canonical: "/temi/comparti" },
-};
+  tipo: "website",
+});
 
 export default function CompartiTema() {
   return (

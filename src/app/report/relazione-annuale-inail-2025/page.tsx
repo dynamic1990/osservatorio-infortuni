@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import Link from "next/link";
 import { InfoModalButton } from "@/components/ui/info-modal";
 
-export const metadata: Metadata = {
-  title: "Relazione annuale INAIL 2025: 1.198 morti sul lavoro e 98.312 malattie professionali",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/report/relazione-annuale-inail-2025",
+  titolo: "Relazione annuale INAIL 2025: 1.198 morti sul lavoro e 98.312 malattie professionali",
+  descrizione:
     "Presentata alla Camera la Relazione annuale INAIL 2025: calano i decessi (-3,3%, 1.198 vittime), salgono denunce di infortunio (+1,2%) e malattie professionali (+11,3%, record 26 anni). Dati, settori a rischio e PDF ufficiale.",
-  alternates: { canonical: "/report/relazione-annuale-inail-2025" },
-};
+  tipo: "article",
+});
 
 const faq = [
   { question: "Quanti morti sul lavoro in Italia nel 2025?", answer: "1.198 denunce con esito mortale: 1.189 lavoratori e 9 studenti. È un calo del 3,3% rispetto alle 1.239 del 2024, ma resta una media di circa 3 vittime al giorno." },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import { ThemeHero } from "@/components/temi/theme-hero";
 import { RegioniIncidenzaSection } from "@/components/charts/regioni-incidenza-section";
 import { MacroAreaWidget } from "@/components/charts/macro-area-widget";
@@ -9,12 +10,13 @@ import { datasetTerritori, faqTerritori } from "@/lib/structured-data";
 
 export const revalidate = 86_400;
 
-export const metadata: Metadata = {
-  title: "Infortuni per regione: mappa e classifica | Osservatorio Infortuni",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/temi/territori",
+  titolo: "Infortuni per regione: mappa e classifica",
+  descrizione:
     "Mappa del rischio infortunistico per regione e macro-area ISTAT, con tassi di incidenza normalizzati sugli occupati, letalità e impatto. Include i limiti che rendono una classifica territoriale meno ovvia di quanto sembri.",
-  alternates: { canonical: "/temi/territori" },
-};
+  tipo: "website",
+});
 
 const segno = (n: number) => (n > 0 ? "+" : n < 0 ? "\u2212" : "");
 

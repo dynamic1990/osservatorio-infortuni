@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import Link from "next/link";
 import { InfoModalButton } from "@/components/ui/info-modal";
 
-export const metadata: Metadata = {
-  title: "Vigilanza sul lavoro in Italia: ispezioni, lavoro nero e violazioni (2021-2025)",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/report/vigilanza-sul-lavoro",
+  titolo: "Vigilanza sul lavoro in Italia: ispezioni, lavoro nero e violazioni (2021-2025)",
+  descrizione:
     "112.768 ispezioni definite nel 2025 e il 74% delle aziende irregolari: controlli INL, lavoratori in nero, sospensioni, violazioni sicurezza e patente a crediti, con i dati ufficiali.",
-  alternates: { canonical: "/report/vigilanza-sul-lavoro" },
-};
+  tipo: "article",
+});
 
 const faq = [
   {

@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import { AGGIORNATO_AL, BANDI_PREVENZIONE, type BandoPrevenzione, type StatoBando } from "@/data/bandi-prevenzione";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { PageHero } from "@/components/ui/page-hero";
 
 export const revalidate = 86_400;
 
-export const metadata: Metadata = {
-  title: "Bandi e Finanziamenti per la Prevenzione | Osservatorio Infortuni sul Lavoro",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/bandi-e-finanziamenti",
+  titolo: "Bandi e Finanziamenti per la Prevenzione",
+  descrizione:
     "Raccolta curata dei bandi e finanziamenti per le imprese che investono in prevenzione e sicurezza sul lavoro: INAIL ISI, fondi interprofessionali, Regioni. Scadenze, importi e link ufficiali.",
-  alternates: { canonical: "/bandi-e-finanziamenti" },
-};
+  tipo: "website",
+});
 
 // Lo stato e' un'informazione, non un allarme: si legge come testo colorato
 // con un quadratino davanti. Prima era una pastiglia piena, e una pastiglia

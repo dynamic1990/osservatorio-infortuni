@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import { MalattieKpi } from "@/components/charts/malattie-kpi";
 import { MalattieAndamentoWidget } from "@/components/charts/malattie-andamento-widget";
 import { MalattiePatologieWidget } from "@/components/charts/malattie-patologie-widget";
@@ -10,12 +11,13 @@ import { PageHero } from "@/components/ui/page-hero";
 
 export const revalidate = 86_400;
 
-export const metadata: Metadata = {
-  title: "Malattie Professionali | Osservatorio Infortuni sul Lavoro",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/malattie-professionali",
+  titolo: "Malattie Professionali",
+  descrizione:
     "Dashboard sulle malattie professionali in Italia: denunce INAIL a confronto tra i semestri 2025 e 2026, patologie ICD-10 più denunciate, distribuzione per regione, decessi per malattia professionale riconosciuta (2021-2025) e conteggio preciso di denunce riconosciute, rigettate e in istruttoria alla rilevazione semestrale INAIL.",
-  alternates: { canonical: "/malattie-professionali" },
-};
+  tipo: "website",
+});
 
 export default function MalattieProfessionaliPage() {
   return (

@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import Image from "next/image";
 import { IconExternalLink, IconMail } from "@tabler/icons-react";
 import { LinkedInIcon } from "@/components/ui/social-icons";
 import { PageHero } from "@/components/ui/page-hero";
 
-export const metadata: Metadata = {
-  title: "Il progetto",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/progetto",
+  titolo: "Il progetto",
+  descrizione:
     "Metodologia, architettura, fonti e limiti dell'Osservatorio Infortuni sul Lavoro.",
-  alternates: { canonical: "/progetto" },
-};
+  tipo: "website",
+});
 
 const CONTATORI = [
   {

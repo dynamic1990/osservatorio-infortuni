@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import { ThemeHero } from "@/components/temi/theme-hero";
 import { HomeTrendPanel } from "@/components/home/home-trend-panel";
 import { SerieDecennaleWidget } from "@/components/charts/serie-decennale-widget";
@@ -11,12 +12,13 @@ import { datasetInfortuni, faqAndamento } from "@/lib/structured-data";
 
 export const revalidate = 86_400;
 
-export const metadata: Metadata = {
-  title: "Andamento degli infortuni sul lavoro | Osservatorio Infortuni",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/temi/andamento",
+  titolo: "Andamento degli infortuni sul lavoro",
+  descrizione:
     "Dodici anni di denunce INAIL e casi mortali, con il tasso di incidenza normalizzato sugli occupati ISTAT/Eurostat: come cambia il fenomeno infortunistico dal 2014 al 2025, al netto delle variazioni della platea occupazionale.",
-  alternates: { canonical: "/temi/andamento" },
-};
+  tipo: "website",
+});
 
 const segno = (n: number) => (n > 0 ? "+" : n < 0 ? "\u2212" : "");
 const pct = (n: number) => `${segno(n)}${Math.abs(n).toFixed(1).replace(".", ",")}%`;

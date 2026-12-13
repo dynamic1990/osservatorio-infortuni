@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import ReportExplorer, { type ReportItem } from "@/components/report/report-explorer";
 import { PageHero } from "@/components/ui/page-hero";
 
-export const metadata: Metadata = {
-  title: "Report | Osservatorio Infortuni sul Lavoro",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/report",
+  titolo: "Report",
+  descrizione:
     "Report brevi sui dati INAIL: infortuni, morti sul lavoro, malattie professionali, vigilanza e cause, con fonti e metodo.",
-  alternates: { canonical: "/report" },
-};
+  tipo: "website",
+});
 
 const REPORT: ReportItem[] = [
   {

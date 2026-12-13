@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import Link from "next/link";
 import { InfoModalButton } from "@/components/ui/info-modal";
 
-export const metadata: Metadata = {
-  title: "Malattie professionali più denunciate in Italia (dati 2025-2026)",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/report/malattie-professionali-piu-denunciate",
+  titolo: "Malattie professionali più denunciate in Italia (dati 2025-2026)",
+  descrizione:
     "Record di denunce di malattie professionali nel 2025: 98.312 casi, +11,3%, massimo da 26 anni. Le patologie più comuni (rachide, spalla, tunnel carpale), i decessi e perché i numeri crescono, con dati INAIL.",
-  alternates: { canonical: "/report/malattie-professionali-piu-denunciate" },
-};
+  tipo: "article",
+});
 
 const faq = [
   {
