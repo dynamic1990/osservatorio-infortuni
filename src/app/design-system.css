@@ -1655,11 +1655,12 @@ main {
     height: 24px !important;
   }
   .brand span {
+    /* Due righe, non una: a questa larghezza il nome intero non ci sta
+       accanto a ricerca e menu, e l'ellissi ("Osservator...") su un
+       wordmark e' peggio di uno spezzato voluto. Con line-height stretto
+       legge come un marchio su due righe, non come un errore. */
     display: block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 138px;
+    line-height: 1.15;
   }
   .nav-more-btn {
     padding: 0 8px 0 7px;
