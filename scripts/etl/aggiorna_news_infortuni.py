@@ -629,6 +629,11 @@ def estrai_luogo(titolo: str) -> tuple[str | None, str | None]:
     # 3) regione citata
     for reg in REGIONI_NOMI:
         if _contiene_luogo(tl, reg):
+            # "Trentino" da solo è la provincia autonoma di Trento, ma nel
+            # filtro è la regione: tenerlo come etichetta a sé creava due voci
+            # ("Trentino" e "Trentino-Alto Adige") per lo stesso territorio.
+            if reg == "Trentino":
+                return None, "Trentino-Alto Adige"
             # migliora con la provincia se presente nel titolo
             for prov, preg in PROVINCE:
                 if preg == reg and len(prov) > 4 and _contiene_luogo(tl, prov):
