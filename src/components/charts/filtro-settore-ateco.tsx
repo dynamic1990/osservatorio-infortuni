@@ -140,7 +140,7 @@ export function FiltroSettoreAteco({ value, onChange, perimetro, disabled }: Pro
         <option value="">Tutte le attività economiche</option>
         {sezioni.map((s) => (
           <option key={s.sezione} value={s.sezione}>
-            {nomeSezione(s.sezione)} ({s.casi.toLocaleString("it-IT")})
+            {nomeSezione(s.sezione)} ({s.casi.toLocaleString("it-IT", { useGrouping: "always" })})
           </option>
         ))}
       </select>

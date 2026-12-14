@@ -235,7 +235,7 @@ export default function ReportLavoriPericolosiPage() {
                   {SETTORI.map((r) => (
                     <tr key={r.nome}>
                       <td>{r.nome}</td>
-                      <td>{r.casi.toLocaleString("it-IT")}</td>
+                      <td>{r.casi.toLocaleString("it-IT", { useGrouping: "always" })}</td>
                       <td>{r.quota}</td>
                     </tr>
                   ))}
@@ -287,7 +287,7 @@ export default function ReportLavoriPericolosiPage() {
                   {DINAMICHE.map((r) => (
                     <tr key={r.nome}>
                       <td>{r.nome}</td>
-                      <td>{r.casi.toLocaleString("it-IT")}</td>
+                      <td>{r.casi.toLocaleString("it-IT", { useGrouping: "always" })}</td>
                       <td>{r.quota}</td>
                     </tr>
                   ))}
@@ -318,7 +318,7 @@ export default function ReportLavoriPericolosiPage() {
                 {FATTORI.map((r) => (
                   <tr key={r.nome}>
                     <td>{r.nome}</td>
-                    <td>{r.fattori.toLocaleString("it-IT")}</td>
+                    <td>{r.fattori.toLocaleString("it-IT", { useGrouping: "always" })}</td>
                     <td>{r.quota}</td>
                   </tr>
                 ))}

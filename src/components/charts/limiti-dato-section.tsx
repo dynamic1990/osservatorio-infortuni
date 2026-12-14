@@ -20,7 +20,7 @@ import { SelettoreAnno } from "./selettore-anno";
 // Sezione dedicata ai limiti del dato: tre cose che il sito dichiara invece di
 // nascondere, perché cambiano il modo in cui vanno letti tutti gli altri numeri.
 
-const num = (v: number, dec = 1) => v.toLocaleString("it-IT", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+const num = (v: number, dec = 1) => v.toLocaleString("it-IT", { useGrouping: "always", minimumFractionDigits: dec, maximumFractionDigits: dec });
 
 function pearson(xs: number[], ys: number[]): number {
   const n = xs.length;
@@ -205,7 +205,7 @@ export function LimitiDatoSection() {
                       <div className="tooltip-row">
                         <span>Morti / denunce:</span>
                         <strong>
-                          {p.mortali} su {p.casi.toLocaleString("it-IT")}
+                          {p.mortali} su {p.casi.toLocaleString("it-IT", { useGrouping: "always" })}
                         </strong>
                       </div>
                     </div>
@@ -258,7 +258,7 @@ export function LimitiDatoSection() {
                 />
               </div>
               <span style={{ fontSize: "0.875rem", textAlign: "right", color: "var(--color-text-soft)" }}>
-                {num(r.quota)}% · {r.casi.toLocaleString("it-IT")}
+                {num(r.quota)}% · {r.casi.toLocaleString("it-IT", { useGrouping: "always" })}
               </span>
             </div>
           ))}
@@ -315,7 +315,7 @@ export function LimitiDatoSection() {
                 />
               </div>
               <span style={{ fontSize: "0.875rem", textAlign: "right", color: "var(--color-text-soft)" }}>
-                {num(r.tasso)}% · {r.totale.toLocaleString("it-IT")}
+                {num(r.tasso)}% · {r.totale.toLocaleString("it-IT", { useGrouping: "always" })}
               </span>
             </div>
           ))}

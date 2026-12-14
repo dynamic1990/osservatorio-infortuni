@@ -3,6 +3,7 @@ import { metaPagina } from "@/lib/seo";
 import { articoloReport, briciole } from "@/lib/structured-data";
 import Link from "next/link";
 import { InfoModalButton } from "@/components/ui/info-modal";
+import malattie from "@/data/generated/malattie-professionali.json";
 
 export const metadata: Metadata = metaPagina({
   percorso: "/report/malattie-professionali-piu-denunciate",
@@ -16,7 +17,7 @@ const faq = [
   {
     question: "Qual è la malattia professionale più denunciata in Italia?",
     answer:
-      "Le malattie dell'apparato muscolo-scheletrico da sovraccarico biomeccanico: ernie e discopatie del rachide (23,6% delle denunce), patologie della spalla o cuffia dei rotatori (19,9%) e sindromi canalicolari come il tunnel carpale (9,9%). Insieme sono il 53,4% del totale.",
+      "Le malattie dell'apparato muscolo-scheletrico da sovraccarico biomeccanico: ernie e discopatie del rachide (23,5% delle denunce), patologie della spalla o cuffia dei rotatori (19,8%) e sindromi canalicolari come il tunnel carpale (9,9%). Insieme sono il 53,2% del totale.",
   },
   {
     question: "Quante denunce di malattia professionale ci sono state nel 2025?",
@@ -61,26 +62,33 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 // Serie ricostruita dalle denunce totali per anno (riconosciute + rigettate + in istruttoria)
 const SERIE_DENUNCE = [
-  { anno: 2021, denunce: 55.198, delta: null },
-  { anno: 2022, denunce: 60.623, delta: "+9,8%" },
-  { anno: 2023, denunce: 72.575, delta: "+19,7%" },
-  { anno: 2024, denunce: 88.338, delta: "+21,7%" },
-  { anno: 2025, denunce: 98.312, delta: "+11,3%" },
+  { anno: 2021, denunce: 55198, delta: null },
+  { anno: 2022, denunce: 60623, delta: "+9,8%" },
+  { anno: 2023, denunce: 72575, delta: "+19,7%" },
+  { anno: 2024, denunce: 88338, delta: "+21,7%" },
+  { anno: 2025, denunce: 98312, delta: "+11,3%" },
 ];
 
-const PATOLOGIE = [
-  { nome: "Ernie e discopatie del rachide", casi: 36.518, quota: "23,6%", maschi: "75,9%" },
-  { nome: "Patologie della spalla (cuffia dei rotatori)", casi: 30.885, quota: "19,9%", maschi: "70,8%" },
-  { nome: "Codice non indicato", casi: 24.507, quota: "15,8%", maschi: "75,9%" },
-  { nome: "Sindromi canalicolari (tunnel carpale)", casi: 15.400, quota: "9,9%", maschi: "62,9%" },
-  { nome: "Epicondiliti e tendinopatie", casi: 11.524, quota: "7,4%", maschi: "70,6%" },
-  { nome: "Ipoacusia da rumore", casi: 7.699, quota: "5,0%", maschi: "96,8%" },
-];
+// Le sei patologie arrivano dal dataset, non da cifre scritte a mano: prima
+// erano piu' basse del 12% e la quota accanto, calcolata sul dataset, le
+// smentiva. Cosi' la tabella non puo' divergere dalla fonte.
+const formattaQuota = (n: number) =>
+  `${n.toLocaleString("it-IT", { useGrouping: "always", minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+
+const PATOLOGIE = [...malattie.categorie]
+  .sort((a, b) => b.casi - a.casi)
+  .slice(0, 6)
+  .map((c) => ({
+    nome: c.nome,
+    casi: c.casi,
+    quota: formattaQuota(c.quota),
+    maschi: formattaQuota(c.quotaMaschi),
+  }));
 
 const DECESSI = [
-  { anno: 2021, casi: 1.134, silicosiAsbestosi: 219 },
-  { anno: 2022, casi: 1.120, silicosiAsbestosi: 232 },
-  { anno: 2023, casi: 1.000, silicosiAsbestosi: 184 },
+  { anno: 2021, casi: 1134, silicosiAsbestosi: 219 },
+  { anno: 2022, casi: 1120, silicosiAsbestosi: 232 },
+  { anno: 2023, casi: 1000, silicosiAsbestosi: 184 },
   { anno: 2024, casi: 877, silicosiAsbestosi: 125 },
   { anno: 2025, casi: 722, silicosiAsbestosi: 100 },
 ];
@@ -114,7 +122,7 @@ export default function ReportMalattieProfessionaliPage() {
               </section>
               <section className="modal-section">
                 <h3 className="modal-section-title">3. Limitazioni</h3>
-                <p className="modal-text">Una quota rilevante di denunce (15,8%) arriva con codice clinico non indicato: le quote per patologia sono quindi una soglia minima. I dati 2026 sono provvisori e verranno riclassificati nel tempo. Metodo completo nella sezione <Link href="/fonti">Fonti e metodo</Link>.</p>
+                <p className="modal-text">Una quota rilevante di denunce (16,0%) arriva con codice clinico non indicato: le quote per patologia sono quindi una soglia minima. I dati 2026 sono provvisori e verranno riclassificati nel tempo. Metodo completo nella sezione <Link href="/fonti">Fonti e metodo</Link>.</p>
               </section>
             </InfoModalButton>
           </div>
@@ -123,7 +131,7 @@ export default function ReportMalattieProfessionaliPage() {
         <section className="answer-box" aria-labelledby="risposta-diretta">
           <h2 id="risposta-diretta">Quali sono le malattie professionali più denunciate in Italia?</h2>
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>
-            Nel <strong>2025</strong> le denunce di malattia professionale in Italia sono state <strong>98.312</strong>: il numero più alto degli ultimi 26 anni, <strong>+11,3%</strong> sul 2024. Le patologie più denunciate sono quelle da <strong>sovraccarico biomeccanico</strong>: ernie e discopatie del rachide (23,6%), patologie della spalla (19,9%) e tunnel carpale (9,9%).
+            Nel <strong>2025</strong> le denunce di malattia professionale in Italia sono state <strong>98.312</strong>: il numero più alto degli ultimi 26 anni, <strong>+11,3%</strong> sul 2024. Le patologie più denunciate sono quelle da <strong>sovraccarico biomeccanico</strong>: ernie e discopatie del rachide (23,5%), patologie della spalla (19,8%) e tunnel carpale (9,9%).
           </p>
           <p style={{ margin: "var(--space-4) 0 0" }}>
             Nei <strong>primi dieci mesi del 2026</strong> le denunce sono <strong>94.394</strong>, <strong>+15,8%</strong> sullo stesso periodo del 2025 (81.494). La crescita resta sopra il 15% anche allargando la finestra: nel primo semestre l&apos;aumento era +16,7%.
@@ -135,7 +143,7 @@ export default function ReportMalattieProfessionaliPage() {
           <ul>
             <li>98.312 denunce di malattia professionale nel 2025, record da 26 anni (+11,3%)</li>
             <li>Gennaio-ottobre 2026: 94.394 denunce, +15,8% sullo stesso periodo del 2025</li>
-            <li>Ernie e discopatie del rachide in testa: 23,6% delle denunce</li>
+            <li>Ernie e discopatie del rachide in testa: 23,5% delle denunce</li>
             <li>Solo il 36,6% delle denunce 2025 risulta riconosciuto (36.019 casi); il 42,0% fra le pratiche definite</li>
             <li>4.853 decessi per malattia professionale riconosciuta nel quinquennio 2021-2025, in calo</li>
             <li>63.136 lavoratori coinvolti dalle denunce 2025</li>
@@ -160,7 +168,7 @@ export default function ReportMalattieProfessionaliPage() {
                 {SERIE_DENUNCE.map((r) => (
                   <tr key={r.anno}>
                     <td>{r.anno}</td>
-                    <td>{r.denunce.toLocaleString("it-IT")}</td>
+                    <td>{r.denunce.toLocaleString("it-IT", { useGrouping: "always" })}</td>
                     <td>{r.delta ?? "—"}</td>
                   </tr>
                 ))}
@@ -174,7 +182,7 @@ export default function ReportMalattieProfessionaliPage() {
 
         <Section title="Le patologie più denunciate: il sovraccarico biomeccanico domina">
           <p style={{ margin: 0, lineHeight: 1.7 }}>
-            Le prime tre patologie sono tutte da <strong>sovraccarico biomeccanico</strong> e insieme coprono il <strong>53,4%</strong> delle denunce: ernie e discopatie del rachide, patologie della spalla e sindromi canalicolari come il tunnel carpale. Sono le malattie legate a movimenti ripetuti, sollevamento di carichi e posture, tipiche di manifattura, logistica, edilizia e agricoltura.
+            Le tre principali patologie da <strong>sovraccarico biomeccanico</strong> coprono insieme il <strong>53,2%</strong> delle denunce: ernie e discopatie del rachide, patologie della spalla e sindromi canalicolari come il tunnel carpale. Sono le malattie legate a movimenti ripetuti, sollevamento di carichi e posture, tipiche di manifattura, logistica, edilizia e agricoltura.
           </p>
           <div style={{ overflowX: "auto" }}>
             <table className="report-table">
@@ -191,7 +199,7 @@ export default function ReportMalattieProfessionaliPage() {
                 {PATOLOGIE.map((p) => (
                   <tr key={p.nome}>
                     <td style={{ padding: "var(--space-2)", fontWeight: 600 }}>{p.nome}</td>
-                    <td>{p.casi.toLocaleString("it-IT")}</td>
+                    <td>{p.casi.toLocaleString("it-IT", { useGrouping: "always" })}</td>
                     <td>{p.quota}</td>
                     <td>{p.maschi}</td>
                   </tr>
@@ -200,7 +208,7 @@ export default function ReportMalattieProfessionaliPage() {
             </table>
           </div>
           <p style={{ margin: 0, lineHeight: 1.7 }}>
-            Il <strong>tunnel carpale</strong> merita un approfondimento: la sindrome del tunnel carpale (G56.0) è la malattia professionale con la quota femminile più alta tra le principali (37,1% delle denunce), tipica dei lavori ripetitivi di polso e mano. L&apos;<strong>ipoacusia da rumore</strong> è invece quasi esclusivamente maschile (96,8%) e riflette l&apos;esposizione storica in industria e edilizia.
+            Il <strong>tunnel carpale</strong> merita un approfondimento: la sindrome del tunnel carpale (G56.0) è la malattia professionale con la quota femminile più alta tra le principali (37,1% delle denunce), tipica dei lavori ripetitivi di polso e mano. L&apos;<strong>ipoacusia da rumore</strong> è invece quasi esclusivamente maschile (96,7%) e riflette l&apos;esposizione storica in industria e edilizia.
           </p>
         </Section>
 
@@ -231,7 +239,7 @@ export default function ReportMalattieProfessionaliPage() {
                 {DECESSI.map((r) => (
                   <tr key={r.anno}>
                     <td>{r.anno}</td>
-                    <td>{r.casi.toLocaleString("it-IT")}</td>
+                    <td>{r.casi.toLocaleString("it-IT", { useGrouping: "always" })}</td>
                     <td>{r.silicosiAsbestosi}</td>
                   </tr>
                 ))}

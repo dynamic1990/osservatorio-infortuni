@@ -277,7 +277,7 @@ export function FiltroDimensioneAziendale({ perimetro = { mortali: true, gravi: 
         Classi dimensionali (raccomandazione UE 2003/361): micro 0-9, piccole 10-49, medie 50-249,
         grandi 250+ addetti. Le quote sono sul totale del cluster e dell&apos;anno. Delta = variazione
         % dei casi rispetto all&apos;anno precedente. Casi nel periodo:{" "}
-        {clusterTutte?.casi.toLocaleString("it-IT") ?? "n.d."} (di cui {clusterNondich?.casi ?? 0} con
+        {clusterTutte?.casi.toLocaleString("it-IT", { useGrouping: "always" }) ?? "n.d."} (di cui {clusterNondich?.casi ?? 0} con
         dimensione non dichiarata).
       </NotaGrafico>
 
@@ -340,7 +340,7 @@ export function FiltroDimensioneAziendale({ perimetro = { mortali: true, gravi: 
                   <strong style={{ fontSize: "0.9375rem", display: "block" }}>{cluster.nome}</strong>
                   <div style={{ marginTop: 6, display: "flex", gap: 8, alignItems: "baseline" }}>
                     <span style={{ fontSize: "1.35rem", lineHeight: 1, fontWeight: 600, color: "var(--color-accent)" }}>
-                      {casi.toLocaleString("it-IT")}
+                      {casi.toLocaleString("it-IT", { useGrouping: "always" })}
                     </span>
                     <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>casi nel {anno}</span>
                     <Delta prev={casiPrev} curr={casi} />
@@ -357,7 +357,7 @@ export function FiltroDimensioneAziendale({ perimetro = { mortali: true, gravi: 
                           <div style={{ display: "flex", justifyContent: "space-between", gap: "var(--space-2)", fontSize: "0.875rem" }}>
                             <span style={{ color: "var(--color-text-soft)" }}>{v.nome}</span>
                             <span style={{ display: "flex", gap: 6, alignItems: "baseline", flexShrink: 0 }}>
-                              <strong>{v.quota.toLocaleString("it-IT", { maximumFractionDigits: 1 })}%</strong>
+                              <strong>{v.quota.toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 1 })}%</strong>
                               <Delta prev={prev} curr={v.count} />
                             </span>
                           </div>

@@ -8,6 +8,7 @@ import { IconArrowUpRight } from "@tabler/icons-react";
 import { HeroSearch } from "@/components/home/hero-search";
 import { porte } from "@/lib/temi";
 import { datasetInfortuni } from "@/lib/structured-data";
+import { getTrendDati } from "@/lib/trend-home";
 import serieDecennale from "@/data/generated/inail-serie-decennale.json";
 import malattieEsiti from "@/data/generated/malattie-esiti.json";
 import {
@@ -26,6 +27,8 @@ export const revalidate = 86_400;
 // Numeri della hero, calcolati dalla serie storica: la media giornaliera dei
 // morti e il minimo della serie. Nessuno dei due e' scritto a mano, cosi'
 // quando l'ETL aggiorna i dati la hero cambia con loro.
+const datiTrend = getTrendDati();
+
 const serieStorica = (serieDecennale as unknown as {
   serie: { anno: number; totale: number; itinere?: number; mortali: number }[];
 }).serie;
@@ -231,7 +234,7 @@ export default function HomePage() {
       {/* 3. Insight: andamento nel tempo e classifica territoriale */}
       <section className="insights-grid" aria-label="Andamento e territorio">
         <article className="panel">
-          <HomeTrendPanel />
+          <HomeTrendPanel dati={datiTrend} />
         </article>
         <article className="panel" id="mappa-regioni">
           <div className="panel-heading">

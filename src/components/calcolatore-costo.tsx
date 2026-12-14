@@ -13,8 +13,8 @@ import { SANZIONI_81_08, OSCILLAZIONE_PREMIO, tassoPerMillePerAteco, costoAssenz
 // media di 21 giorni lavorativi/mese). Valore orientativo, modificabile dall'utente.
 const GIORNI_LAVORATIVI_MESE = 21;
 
-const euro = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
-const number = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 });
+const euro = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0, useGrouping: "always" });
+const number = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0, useGrouping: "always" });
 
 function Input({ label, value, onChange, suffix, min = 0, step = 1 }: { label: string; value: number; onChange: (v: number) => void; suffix?: string; min?: number; step?: number }) {
   return <label style={{ display: "grid", gap: 5, fontSize: "0.875rem" }}>

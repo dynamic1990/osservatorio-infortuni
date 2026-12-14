@@ -39,7 +39,7 @@ export function BarreOrizzontali({ voci, unita = "casi", colore = ACCENT, massim
             <div className="barra-report-testa">
               <span className="barra-report-nome">{v.nome}</span>
               <span className="barra-report-cifra">
-                {v.valore.toLocaleString("it-IT")}
+                {v.valore.toLocaleString("it-IT", { useGrouping: "always" })}
                 {v.quota ? <span className="barra-report-quota"> · {v.quota}</span> : null}
               </span>
             </div>

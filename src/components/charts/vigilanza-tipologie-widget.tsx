@@ -91,7 +91,7 @@ export function VigilanzaTipologieWidget() {
                   if (p < 7) return "";
                   return (
                     <text x={entry?.x} y={entry?.y} fill="#ffffff" fontSize={11} fontWeight={700} textAnchor="middle" dominantBaseline="central">
-                      {`${p.toLocaleString("it-IT", { maximumFractionDigits: 1 })}%`}
+                      {`${p.toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 1 })}%`}
                     </text>
                   );
                 }}
@@ -102,7 +102,7 @@ export function VigilanzaTipologieWidget() {
               </Pie>
               <Tooltip
                 formatter={(val, name) => [
-                  `${exactNumber(Number(val ?? 0))} (${perc(Number(val ?? 0)).toLocaleString("it-IT", { maximumFractionDigits: 1 })}%)`,
+                  `${exactNumber(Number(val ?? 0))} (${perc(Number(val ?? 0)).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 1 })}%)`,
                   String(name),
                 ]}
               />
@@ -157,7 +157,7 @@ export function VigilanzaTipologieWidget() {
               <span style={{ flex: 1, fontWeight: 500, lineHeight: 1.35 }}>{f.nome}</span>
               <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{exactNumber(f.valore)}</span>
               <span style={{ width: 64, textAlign: "right", color: "var(--color-text-soft)", fontVariantNumeric: "tabular-nums" }}>
-                {perc(f.valore).toLocaleString("it-IT", { maximumFractionDigits: 1 })}%
+                {perc(f.valore).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 1 })}%
               </span>
             </div>
           ))}

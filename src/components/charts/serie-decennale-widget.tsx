@@ -114,11 +114,11 @@ export function SerieDecennaleWidget() {
                     <div className="tooltip-title">Anno {label}</div>
                     <div className="tooltip-row">
                       <span>Denunce totali:</span>
-                      <strong>{Number(p.casi).toLocaleString("it-IT")}</strong>
+                      <strong>{Number(p.casi).toLocaleString("it-IT", { useGrouping: "always" })}</strong>
                     </div>
                     <div className="tooltip-row">
                       <span>Casi mortali:</span>
-                      <strong>{Number(p.mortali).toLocaleString("it-IT")}</strong>
+                      <strong>{Number(p.mortali).toLocaleString("it-IT", { useGrouping: "always" })}</strong>
                     </div>
                     <div className="tooltip-row">
                       <span>Incidenza (‰ occ.):</span>

@@ -175,5 +175,5 @@ export function deltaVoce(prevCount?: number, currCount?: number) {
 export function formattaDelta(d: number | undefined, pct: number | undefined) {
   if (d === undefined || pct === undefined) return "n.d.";
   const segno = d > 0 ? "+" : "";
-  return `${segno}${d.toLocaleString("it-IT")} (${segno}${pct.toFixed(1).replace(".", ",")}%)`;
+  return `${segno}${d.toLocaleString("it-IT", { useGrouping: "always" })} (${segno}${pct.toFixed(1).replace(".", ",")}%)`;
 }

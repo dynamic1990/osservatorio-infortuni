@@ -73,8 +73,8 @@ export function CausePerSettore() {
       {/* Nota di copertura */}
       {copertura && (
         <p className="source-note" style={{ marginBottom: 0 }}>
-          Incrocio calcolato su {copertura.casiConIncrocio?.toLocaleString("it-IT")} casi su{" "}
-          {copertura.casiTotali?.toLocaleString("it-IT")} con settore e causa classificati
+          Incrocio calcolato su {copertura.casiConIncrocio?.toLocaleString("it-IT", { useGrouping: "always" })} casi su{" "}
+          {copertura.casiTotali?.toLocaleString("it-IT", { useGrouping: "always" })} con settore e causa classificati
           (periodo {periodoIncrocio}). Quote riferite al totale casi del settore.
         </p>
       )}
@@ -113,7 +113,7 @@ export function CausePerSettore() {
               <span style={{ display: "grid", gap: 2, minWidth: 0 }}>
                 <strong style={{ fontSize: "1rem", lineHeight: 1.3 }}>{s.settore}</strong>
                 <span style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
-                  {s.casi.toLocaleString("it-IT")} casi · {s.casiConCausa.toLocaleString("it-IT")} con causa classificata
+                  {s.casi.toLocaleString("it-IT", { useGrouping: "always" })} casi · {s.casiConCausa.toLocaleString("it-IT", { useGrouping: "always" })} con causa classificata
                 </span>
               </span>
               <span style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexShrink: 0 }}>
@@ -150,7 +150,7 @@ export function CausePerSettore() {
                         {c.causa}
                       </span>
                       <strong style={{ flexShrink: 0, color: "var(--color-text-soft)" }}>
-                        {c.casi} ({c.quota.toLocaleString("it-IT", { maximumFractionDigits: 1 })}%)
+                        {c.casi} ({c.quota.toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 1 })}%)
                       </strong>
                     </div>
                     <div

@@ -5,9 +5,9 @@ import { getVigilanzaData } from "@/lib/vigilanza";
 import { exactNumber } from "@/lib/format";
 
 function formatEuro(v: number): string {
-  if (v >= 1_000_000_000) return `${(v / 1_000_000_000).toLocaleString("it-IT", { maximumFractionDigits: 2 })} mld €`;
-  if (v >= 1_000_000) return `${(v / 1_000_000).toLocaleString("it-IT", { maximumFractionDigits: 0 })} mln €`;
-  return `${v.toLocaleString("it-IT")} €`;
+  if (v >= 1_000_000_000) return `${(v / 1_000_000_000).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 2 })} mld €`;
+  if (v >= 1_000_000) return `${(v / 1_000_000).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 0 })} mln €`;
+  return `${v.toLocaleString("it-IT", { useGrouping: "always" })} €`;
 }
 
 export function VigilanzaPanoramicaWidget() {

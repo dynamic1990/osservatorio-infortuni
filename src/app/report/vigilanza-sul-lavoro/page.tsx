@@ -60,27 +60,27 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 const SERIE = [
-  { anno: 2021, controlli: 117.608, definite: 84.679, irregolari: 58.146, tasso: "69,0%" },
-  { anno: 2022, controlli: 100.192, definite: 82.183, irregolari: 59.023, tasso: "72,0%" },
-  { anno: 2023, controlli: 111.281, definite: 80.280, irregolari: 59.445, tasso: "74,0%" },
-  { anno: 2024, controlli: 158.069, definite: 108.267, irregolari: 80.245, tasso: "74,1%" },
-  { anno: 2025, controlli: 157.381, definite: 112.768, irregolari: 83.488, tasso: "74,0%" },
+  { anno: 2021, controlli: 117608, definite: 84679, irregolari: 58146, tasso: "69,0%" },
+  { anno: 2022, controlli: 100192, definite: 82183, irregolari: 59023, tasso: "72,0%" },
+  { anno: 2023, controlli: 111281, definite: 80280, irregolari: 59445, tasso: "74,0%" },
+  { anno: 2024, controlli: 158069, definite: 108267, irregolari: 80245, tasso: "74,1%" },
+  { anno: 2025, controlli: 157381, definite: 112768, irregolari: 83488, tasso: "74,0%" },
 ];
 
 const SOMMERSO = [
-  { anno: 2021, nero: 20.571, caporalato: 1.352, interposizioni: 13.198, violSicurezza: 17.643, recupero: "1,11 mld €" },
-  { anno: 2022, nero: 19.932, caporalato: 1.051, interposizioni: 13.082, violSicurezza: 25.481, recupero: "1,15 mld €" },
-  { anno: 2023, nero: 21.170, caporalato: 3.208, interposizioni: 11.448, violSicurezza: 36.680, recupero: "1,22 mld €" },
-  { anno: 2024, nero: 23.401, caporalato: 1.226, interposizioni: 13.458, violSicurezza: 83.330, recupero: "1,22 mld €" },
-  { anno: 2025, nero: 22.503, caporalato: 895, interposizioni: 14.570, violSicurezza: 89.851, recupero: "1,29 mld €" },
+  { anno: 2021, nero: 20571, caporalato: 1352, interposizioni: 13198, violSicurezza: 17643, recupero: "1,11 mld €" },
+  { anno: 2022, nero: 19932, caporalato: 1051, interposizioni: 13082, violSicurezza: 25481, recupero: "1,15 mld €" },
+  { anno: 2023, nero: 21170, caporalato: 3208, interposizioni: 11448, violSicurezza: 36680, recupero: "1,22 mld €" },
+  { anno: 2024, nero: 23401, caporalato: 1226, interposizioni: 13458, violSicurezza: 83330, recupero: "1,22 mld €" },
+  { anno: 2025, nero: 22503, caporalato: 895, interposizioni: 14570, violSicurezza: 89851, recupero: "1,29 mld €" },
 ];
 
 const SOSPENSIONI = [
-  { anno: 2021, tot: 3.971, sicurezza: 330 },
-  { anno: 2022, tot: 8.210, sicurezza: 2.814 },
-  { anno: 2023, tot: 11.174, sicurezza: 4.098 },
-  { anno: 2024, tot: 15.002, sicurezza: 5.601 },
-  { anno: 2025, tot: 13.263, sicurezza: 4.949 },
+  { anno: 2021, tot: 3971, sicurezza: 330 },
+  { anno: 2022, tot: 8210, sicurezza: 2814 },
+  { anno: 2023, tot: 11174, sicurezza: 4098 },
+  { anno: 2024, tot: 15002, sicurezza: 5601 },
+  { anno: 2025, tot: 13263, sicurezza: 4949 },
 ];
 
 export default function ReportVigilanzaPage() {
@@ -161,9 +161,9 @@ export default function ReportVigilanzaPage() {
                 {SERIE.map((r) => (
                   <tr key={r.anno}>
                     <td>{r.anno}</td>
-                    <td>{r.controlli.toLocaleString("it-IT")}</td>
-                    <td>{r.definite.toLocaleString("it-IT")}</td>
-                    <td>{r.irregolari.toLocaleString("it-IT")}</td>
+                    <td>{r.controlli.toLocaleString("it-IT", { useGrouping: "always" })}</td>
+                    <td>{r.definite.toLocaleString("it-IT", { useGrouping: "always" })}</td>
+                    <td>{r.irregolari.toLocaleString("it-IT", { useGrouping: "always" })}</td>
                     <td>{r.tasso}</td>
                   </tr>
                 ))}
@@ -202,10 +202,10 @@ export default function ReportVigilanzaPage() {
                 {SOMMERSO.map((r) => (
                   <tr key={r.anno}>
                     <td>{r.anno}</td>
-                    <td>{r.nero.toLocaleString("it-IT")}</td>
-                    <td>{r.caporalato.toLocaleString("it-IT")}</td>
-                    <td>{r.interposizioni.toLocaleString("it-IT")}</td>
-                    <td>{r.violSicurezza.toLocaleString("it-IT")}</td>
+                    <td>{r.nero.toLocaleString("it-IT", { useGrouping: "always" })}</td>
+                    <td>{r.caporalato.toLocaleString("it-IT", { useGrouping: "always" })}</td>
+                    <td>{r.interposizioni.toLocaleString("it-IT", { useGrouping: "always" })}</td>
+                    <td>{r.violSicurezza.toLocaleString("it-IT", { useGrouping: "always" })}</td>
                     <td>{r.recupero}</td>
                   </tr>
                 ))}
@@ -244,8 +244,8 @@ export default function ReportVigilanzaPage() {
                 {SOSPENSIONI.map((r) => (
                   <tr key={r.anno}>
                     <td>{r.anno}</td>
-                    <td>{r.tot.toLocaleString("it-IT")}</td>
-                    <td>{r.sicurezza.toLocaleString("it-IT")}</td>
+                    <td>{r.tot.toLocaleString("it-IT", { useGrouping: "always" })}</td>
+                    <td>{r.sicurezza.toLocaleString("it-IT", { useGrouping: "always" })}</td>
                   </tr>
                 ))}
               </tbody>

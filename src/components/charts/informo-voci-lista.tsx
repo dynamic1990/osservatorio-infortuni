@@ -109,7 +109,7 @@ export function InformoVociLista({
   }, [aggregato, casiAnno, attivi]);
 
   const etichettaPeriodo = aggregato
-    ? `${attivi[0]}-${attivi[attivi.length - 1]} · ${attivi.length} anni · ${totalePeriodoVisibile?.toLocaleString("it-IT") ?? "—"} ${unita}`
+    ? `${attivi[0]}-${attivi[attivi.length - 1]} · ${attivi.length} anni · ${totalePeriodoVisibile?.toLocaleString("it-IT", { useGrouping: "always" }) ?? "—"} ${unita}`
     : null;
 
   return (
@@ -165,10 +165,10 @@ export function InformoVociLista({
           Totale di periodo: {etichettaPeriodo}
           {casiPeriodoVisibili !== null && (
             <span style={{ fontWeight: 400, marginLeft: 8 }}>
-              {casiPeriodoVisibili.toLocaleString("it-IT")} casi analizzati
+              {casiPeriodoVisibili.toLocaleString("it-IT", { useGrouping: "always" })} casi analizzati
               {totalePeriodoVisibile !== null &&
                 totalePeriodoVisibile > casiPeriodoVisibili && (
-                  <> · {totalePeriodoVisibile.toLocaleString("it-IT")} voci classificate</>
+                  <> · {totalePeriodoVisibile.toLocaleString("it-IT", { useGrouping: "always" })} voci classificate</>
                 )}
             </span>
           )}
@@ -199,7 +199,7 @@ export function InformoVociLista({
                 </div>
               </div>
               <div className="voci-valori">
-                <span className="voci-count">{v.count.toLocaleString("it-IT")}</span>
+                <span className="voci-count">{v.count.toLocaleString("it-IT", { useGrouping: "always" })}</span>
                 {aggregato ? (
                   <span className="voci-delta neutro">
                     {(v.quota ?? 0).toFixed(1).replace(".", ",")}%

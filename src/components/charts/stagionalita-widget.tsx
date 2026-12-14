@@ -76,7 +76,7 @@ export function StagionalitaWidget() {
             <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
             <XAxis dataKey="mese" tick={{ fontSize: 12 }} />
             <YAxis tick={{ fontSize: 12 }} width={54} tickFormatter={(v) => (Number(v) >= 1000 ? `${(Number(v) / 1000).toFixed(0)}k` : v)} />
-            <Tooltip formatter={(val) => [Number(val ?? 0).toLocaleString("it-IT"), "Casi"]} />
+            <Tooltip formatter={(val) => [Number(val ?? 0).toLocaleString("it-IT", { useGrouping: "always" }), "Casi"]} />
             <Legend verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: 14, fontSize: "0.875rem" }} />
             <ReferenceLine y={media} stroke={AXIS} strokeDasharray="4 4" label={{ value: "Media anno", position: "insideTopRight", fontSize: 11 }} />
             <Line type="monotone" dataKey="casi" name="Casi denunciati" stroke={ACCENT} strokeWidth={2.5} dot={{ r: 3, fill: ACCENT }} isAnimationActive={false} />
@@ -86,8 +86,8 @@ export function StagionalitaWidget() {
 
       <NotaGrafico titolo="Come leggere la distribuzione mensile">
         Distribuzione per mese di accadimento nell&apos;anno selezionato, dato consolidato INAIL 2020-2025
-        (tutte le regioni). Totale anno: <strong>{totAnno.toLocaleString("it-IT")}</strong> casi, picco mensile{" "}
-        <strong>{max.toLocaleString("it-IT")}</strong> ({meseMax}), minimo <strong>{min.toLocaleString("it-IT")}</strong>.
+        (tutte le regioni). Totale anno: <strong>{totAnno.toLocaleString("it-IT", { useGrouping: "always" })}</strong> casi, picco mensile{" "}
+        <strong>{max.toLocaleString("it-IT", { useGrouping: "always" })}</strong> ({meseMax}), minimo <strong>{min.toLocaleString("it-IT", { useGrouping: "always" })}</strong>.
         La stagionalità produttiva (edilizia, agricoltura) spiega gli andamenti: utile per pianificare le
         campagne di prevenzione. Per gli anni 2014-2019 la disaggregazione mensile non è esposta dalle API
         INAIL; resta disponibile la serie annuale consolidata nella sezione dedicata.

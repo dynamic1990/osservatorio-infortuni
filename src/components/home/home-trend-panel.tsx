@@ -10,8 +10,6 @@ import {
   Tooltip,
   CartesianGrid,
 } from "recharts";
-import { getIndiceIncidenza } from "@/lib/indice-incidenza";
-import { getInailView } from "@/lib/inail-infortuni";
 import { mille, decimale } from "./format-home";
 import { ACCENT, AXIS, GRID } from "@/lib/palette";
 
@@ -51,28 +49,35 @@ function scalaTonda(min: number, max: number): { dominio: [number, number]; tick
   return { dominio: [basso, alto], tick: passo };
 }
 
-export function HomeTrendPanel() {
-  const indice = getIndiceIncidenza();
-  const { viste } = getInailView();
+// I dati arrivano dal server: questo componente e' client solo per i due
+// pulsanti (periodo e metrica). Prima chiamava getInailView() qui, che
+// importa i contratti zod: 20 KB di validatore nel bundle di ogni pagina.
+export interface TrendDati {
+  annuale: { anno: number; denunce: number; indice: number }[];
+  mensile: { key: string; casi: number }[];
+}
+
+export function HomeTrendPanel({ dati }: { dati: TrendDati }) {
+  const { annuale, mensile } = dati;
   const [periodo, setPeriodo] = useState<Periodo>("annuale");
   const [metrica, setMetrica] = useState<Metrica>("denunce");
 
   const datiAnnuale = useMemo(
     () =>
-      indice.nazionale.map((n) => ({
+      annuale.map((n) => ({
         asse: String(n.anno),
-        valore: metrica === "denunce" ? n.casi : n.indice,
+        valore: metrica === "denunce" ? n.denunce : n.indice,
       })),
-    [indice, metrica],
+    [annuale, metrica],
   );
 
   const datiMensile = useMemo(
     () =>
-      viste.serieMensile.map((m) => ({
+      mensile.map((m) => ({
         asse: etichettaMese(m.key),
         valore: m.casi,
       })),
-    [viste],
+    [mensile],
   );
 
   const isAnnuale = periodo === "annuale";

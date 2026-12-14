@@ -63,7 +63,7 @@ export function MalattieKpi() {
     },
     {
       label: "2026 vs 2025, stesso periodo",
-      value: `${deltaPerc !== null && deltaPerc > 0 ? "+" : ""}${(deltaPerc ?? 0).toLocaleString("it-IT", { maximumFractionDigits: 1 })}%`,
+      value: `${deltaPerc !== null && deltaPerc > 0 ? "+" : ""}${(deltaPerc ?? 0).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 1 })}%`,
       sub: `${trendUp ? "+" : ""}${exactNumber(delta)} denunce in piu'`,
       accent: trendUp,
     },

@@ -80,7 +80,7 @@ export function MalattieEsitiWidget() {
             <div className="metric-value" style={{ whiteSpace: "normal", overflowWrap: "anywhere" }}>
               {exactNumber(anno2025.riconosciute)}{" "}
               <span style={{ fontSize: "0.68em", fontWeight: 600, color: "var(--color-text-soft)" }}>
-                {quotaDen(anno2025.riconosciute).toLocaleString("it-IT")}%
+                {quotaDen(anno2025.riconosciute).toLocaleString("it-IT", { useGrouping: "always" })}%
               </span>
             </div>
             <div className="metric-sub">
@@ -100,7 +100,7 @@ export function MalattieEsitiWidget() {
             <div className="metric-value" style={{ whiteSpace: "normal", overflowWrap: "anywhere" }}>
               {exactNumber(anno2025.rigettate)}{" "}
               <span style={{ fontSize: "0.68em", fontWeight: 600, color: "var(--color-text-soft)" }}>
-                {quotaDen(anno2025.rigettate).toLocaleString("it-IT")}%
+                {quotaDen(anno2025.rigettate).toLocaleString("it-IT", { useGrouping: "always" })}%
               </span>
             </div>
             <div className="metric-sub">
@@ -120,7 +120,7 @@ export function MalattieEsitiWidget() {
             <div className="metric-value" style={{ whiteSpace: "normal", overflowWrap: "anywhere" }}>
               {exactNumber(anno2025.inIstruttoria)}{" "}
               <span style={{ fontSize: "0.68em", fontWeight: 600, color: "var(--color-text-soft)" }}>
-                {quotaDen(anno2025.inIstruttoria).toLocaleString("it-IT")}%
+                {quotaDen(anno2025.inIstruttoria).toLocaleString("it-IT", { useGrouping: "always" })}%
               </span>
             </div>
             <div className="metric-sub">
@@ -220,11 +220,11 @@ export function MalattieEsitiWidget() {
                     {p.nome}
                   </span>
                   <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
-                    {p.riconosciute.toLocaleString("it-IT")} riconosciute / {def.toLocaleString("it-IT")} definite
+                    {p.riconosciute.toLocaleString("it-IT", { useGrouping: "always" })} riconosciute / {def.toLocaleString("it-IT", { useGrouping: "always" })} definite
                   </span>
                 </span>
                 <span className="pat-valore" style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums", fontSize: "0.9375rem", whiteSpace: "nowrap", flexShrink: 0 }}>
-                  {p.tassoPerc.toLocaleString("it-IT")}%
+                  {p.tassoPerc.toLocaleString("it-IT", { useGrouping: "always" })}%
                 </span>
                 <span className="pat-bar" style={{ display: "block", height: 5, borderRadius: 3, marginTop: 2, background: `linear-gradient(to right, ${colore} ${Math.min(p.tassoPerc, 100)}%, rgba(0,0,0,0.07) ${Math.min(p.tassoPerc, 100)}%)` }} />
               </div>
@@ -232,8 +232,8 @@ export function MalattieEsitiWidget() {
           })}
         </div>
         <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)", marginTop: "var(--space-2)" }}>
-          {dati.notaPatologie} Inoltre {dati.nonDeterminati.rigettatiNonD.toLocaleString("it-IT")} pratiche
-          rigettate e {dati.nonDeterminati.riconosciutiNonD.toLocaleString("it-IT")} riconosciute (tutti gli anni)
+          {dati.notaPatologie} Inoltre {dati.nonDeterminati.rigettatiNonD.toLocaleString("it-IT", { useGrouping: "always" })} pratiche
+          rigettate e {dati.nonDeterminati.riconosciutiNonD.toLocaleString("it-IT", { useGrouping: "always" })} riconosciute (tutti gli anni)
           hanno ICD non determinato (escluse dal tasso per patologia).
         </div>
       </div>
