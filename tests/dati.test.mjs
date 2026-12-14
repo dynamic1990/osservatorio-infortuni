@@ -279,3 +279,63 @@ test("multidimensionale: la quota di casi senza settore è calcolata sul totale 
     assert.equal(ndTotale, ndAteco, `${anno}: ND regioni ${ndTotale} vs ND ATECO ${ndAteco}`);
   }
 });
+
+// --- Giornate perse -------------------------------------------------------
+//
+// La sezione "Quanto lavoro si perde" poggia su un artefatto con una stima.
+// Una stima senza invarianti e' un numero inventato con un formato carino:
+// questi controlli verificano che il valore osservato coincida con la fonte
+// gia' pubblicata, che il 2025 resti dichiarato come aperto, e che la stima
+// non finisca fuori da un ordine di grandezza plausibile.
+
+const giornate = load("giornate-perse.json");
+
+test("giornate perse: l'osservato coincide con il multidimensionale", () => {
+  for (const riga of giornate.serie) {
+    const anno = multidim.perAnno[riga.anno];
+    assert.ok(anno, `anno ${riga.anno} assente dal multidimensionale`);
+    assert.equal(riga.giorni, anno.giorni, `anno ${riga.anno}: giornate diverse tra i due artefatti`);
+    assert.equal(riga.casiConGiorni, anno.casiConGiorni, `anno ${riga.anno}: casi con giornate diversi`);
+    assert.equal(riga.occupati, anno.occupati, `anno ${riga.anno}: occupati diversi`);
+  }
+});
+
+test("giornate perse: lavoro + itinere ricostruisce il totale", () => {
+  for (const riga of giornate.serie) {
+    assert.equal(riga.giorniLavoro + riga.giorniItinere, riga.giorni, `anno ${riga.anno}`);
+    assert.ok(riga.casiConGiorni <= riga.casi, `anno ${riga.anno}: più casi con giornate che casi`);
+  }
+});
+
+test("giornate perse: la durata media e' coerente con giornate e casi", () => {
+  for (const riga of giornate.serie) {
+    const atteso = riga.giorni / riga.casiConGiorni;
+    assert.ok(Math.abs(riga.durataMedia - atteso) < 0.02, `anno ${riga.anno}: ${riga.durataMedia} vs ${atteso}`);
+  }
+});
+
+test("giornate perse: l'ultimo anno resta dichiarato come aperto e stimato", () => {
+  const ultimo = giornate.serie[giornate.serie.length - 1];
+  assert.ok(ultimo.quotaAperti > 1, "l'ultimo anno non risulta aperto: la sezione perderebbe l'avvertenza");
+  assert.ok(ultimo.giorniStimati > ultimo.giorni, "la stima non supera l'osservato");
+  // La stima non deve raddoppiare il dato: se lo fa, il metodo e' rotto.
+  assert.ok(ultimo.giorniStimati < ultimo.giorni * 1.3, "stima fuori scala");
+});
+
+test("giornate perse: il backtest dichiara un errore piccolo e coerente", () => {
+  assert.ok(giornate.backtest.length >= 2, "servono almeno due anni di controprova");
+  for (const b of giornate.backtest) {
+    assert.ok(Math.abs(b.errorePerc) < 5, `${b.anno}: errore ${b.errorePerc}% troppo alto per pubblicare la stima`);
+    assert.ok(b.deltaDaCasiAperti > 0, `${b.anno}: la chiusura delle pratiche non aggiunge giornate`);
+    // Le due componenti devono ricomporre il delta totale.
+    assert.equal(b.deltaDaCasiAperti + b.deltaDaRevisioni, b.deltaTotale, `${b.anno}: componenti non sommano`);
+  }
+});
+
+test("giornate perse: l'intervallo contiene tutte le stime", () => {
+  const { intervallo, stimeEmpiriche, metodoAggregato } = giornate.copertura;
+  const stime = [...stimeEmpiriche.map((s) => s.giorni), metodoAggregato.giorni];
+  assert.equal(intervallo.minGiorni, Math.min(...stime));
+  assert.equal(intervallo.maxGiorni, Math.max(...stime));
+  assert.ok(giornate.copertura.osservato.giorni <= intervallo.minGiorni, "l'osservato deve stare sotto l'intervallo");
+});

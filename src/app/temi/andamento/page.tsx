@@ -9,6 +9,7 @@ import { SerieDecennaleWidget } from "@/components/charts/serie-decennale-widget
 import { TrendDoppiaScalaWidget } from "@/components/charts/trend-doppia-scala-widget";
 import { MezzoItinereWidget } from "@/components/charts/mezzo-itinere-widget";
 import { HeroCongiunturaleKpi } from "@/components/charts/hero-congiunturale-kpi";
+import { GiornatePerseWidget } from "@/components/charts/giornate-perse-widget";
 import { andamento, territorio, ANNO_CORRENTE, ANNO_PRECEDENTE } from "@/lib/temi";
 import { mille, decimale } from "@/components/home/format-home";
 
@@ -134,6 +135,25 @@ export default function AndamentoTema() {
           </p>
         </div>
         <TrendDoppiaScalaWidget />
+      </section>
+
+      {/* Le giornate perse stanno qui e non in /temi/gravita: quella pagina
+          parla di quanto e' grave un singolo evento (menomazione, durata per
+          caso), questa di quanto tempo si perde in totale. Sono due domande
+          diverse, e il numero che risponde alla seconda non e' la somma di
+          nessuna riga della prima. */}
+      <section className="tema-panel" id="giornate-perse">
+        <div className="tema-panel-head">
+          <h2>Quanto lavoro si perde</h2>
+          <p>
+            Le denunce dicono quante volte accade, non quanto pesa. Le giornate di inabilità
+            indennizzate dicono il tempo di lavoro che un infortunio porta via: nel 2025 sono{" "}
+            <strong>10,3 milioni</strong>, circa 444 ogni 1.000 occupati. Ma quell&apos;anno ha ancora
+            il 4,6% delle pratiche aperte, quindi la cifra è un minimo, non un consuntivo: qui sotto
+            c&apos;è anche quanto vale a pratica chiusa, e su quale prova si regge la stima.
+          </p>
+        </div>
+        <GiornatePerseWidget />
       </section>
 
       {/* Il mezzo di trasporto sta qui e non in /temi/persone: non e' una

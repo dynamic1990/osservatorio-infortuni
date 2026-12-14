@@ -1,0 +1,231 @@
+{
+ "schemaVersion": 1,
+ "datasetId": "inail_giornate_perse",
+ "generatedAt": "2026-12-14T18:59:58+00:00",
+ "fonte": {
+  "owner": "INAIL - Istituto Nazionale Assicurazione contro gli Infortuni sul Lavoro",
+  "dataset": "Infortuni sul lavoro, dati con cadenza semestrale (archivio CSV per regione)",
+  "url": "https://dati.inail.it/opendata/downloads/daticoncadenzasemestraleinfortuni/zip/DatiConCadenzaSemestraleInfortuni<Regione>_csv.zip",
+  "rilevazione": "30/04/2026",
+  "licenza": "Italian Open Data License v2.0",
+  "denominatore": "Eurostat/ISTAT lfst_r_lfe2emp, occupati 15-64 anni"
+ },
+ "periodo": {
+  "annoDa": 2021,
+  "annoA": 2025
+ },
+ "metodo": {
+  "giornate": "Somma del campo GiorniIndennizzati per anno di accadimento, tutte le 20 regioni.",
+  "durataMedia": "Giornate / casi con giornate indennizzate (> 0).",
+  "durataMediaDefiniti": "Giornate / casi con pratica definita (esclusi gli in istruttoria).",
+  "giorniPer1000Occupati": "Giornate / occupati residenti 15-64 x 1.000.",
+  "stimaMaturita": "Giornate osservate + casi in istruttoria x durata media dei casi definiti dello stesso anno. La stima non include le rettifiche che nei rilasci successivi arrivano sui casi gia' definiti: il backtest le misura a parte, perche' nel confronto aggregato i due effetti si compensano e nasconderlo darebbe una falsa sicurezza.",
+  "mediaUfficialeInail": "L'INAIL pubblica in tabella B7.1.1 una media con denominatore piu' ampio (infortuni indennizzati): 32,46 giorni nel 2025 contro i 33,68 calcolati qui. Le due misure non sono in contraddizione, misurano perimetri diversi."
+ },
+ "limiti": [
+  "I giorni di prognosi della prima certificazione non sono pubblicati: l'open data espone solo le giornate indennizzate a pratica chiusa. Non esiste in questa fonte un indicatore di prognosi media iniziale.",
+  "Le denunce sono provvisorie e si consolidano nel tempo: un anno recente ha piu' pratiche aperte e meno giornate contate, quindi la serie grezza tende a mostrare un calo che non c'e'.",
+  "Il consolidamento ha due componenti distinte: la chiusura delle pratiche aperte e le rettifiche sui casi gia' definiti. La stima a maturita' copre solo la prima; il backtest misura anche la seconda.",
+  "La franchigia legale (assenza fino a 3 giorni) vale zero giornate per costruzione: non e' un dato mancante.",
+  "Le giornate riguardano l'inabilita' temporanea assoluta indennizzata, non l'assenza effettiva dal lavoro: i due valori possono divergere per carenze, integrazioni contrattuali e riprese parziali.",
+  "Il 2020 resta fuori dalla serie pubblicata perche' proviene da una rilevazione diversa."
+ ],
+ "backtest": [
+  {
+   "anno": "2023",
+   "baseRilevazione": "31/10/2025",
+   "confrontoRilevazione": "30/04/2026",
+   "giorniOsservatiBase": 11819712,
+   "quotaApertiBase": 1.6,
+   "giorniStimati": 12007308,
+   "giorniOsservatiFinali": 11910020,
+   "errorePerc": 0.82,
+   "deltaTotale": 90308,
+   "deltaDaCasiAperti": 40528,
+   "deltaDaRevisioni": 49780,
+   "casiApertiBase": 9223,
+   "casiApertiAgganciati": 9174,
+   "giorniPerCasoGiaAperto": 4.39,
+   "tassoRevisioniPerc": 0.42
+  },
+  {
+   "anno": "2024",
+   "baseRilevazione": "31/10/2025",
+   "confrontoRilevazione": "30/04/2026",
+   "giorniOsservatiBase": 11406773,
+   "quotaApertiBase": 2.6,
+   "giorniStimati": 11714177,
+   "giorniOsservatiFinali": 11742131,
+   "errorePerc": -0.24,
+   "deltaTotale": 335358,
+   "deltaDaCasiAperti": 195448,
+   "deltaDaRevisioni": 139910,
+   "casiApertiBase": 15578,
+   "casiApertiAgganciati": 15461,
+   "giorniPerCasoGiaAperto": 12.55,
+   "tassoRevisioniPerc": 1.23
+  }
+ ],
+ "copertura": {
+  "osservato": {
+   "giorni": 10318136,
+   "giorniPer1000Occupati": 443.8
+  },
+  "stimeEmpiriche": [
+   {
+    "basataSu": "2023",
+    "giorni": 10483927,
+    "giorniPer1000Occupati": 450.9
+   },
+   {
+    "basataSu": "2024",
+    "giorni": 10795119,
+    "giorniPer1000Occupati": 464.3
+   }
+  ],
+  "intervallo": {
+   "minGiorni": 10483927,
+   "maxGiorni": 10820652
+  },
+  "metodoAggregato": {
+   "giorni": 10820652,
+   "giorniPer1000Occupati": 465.4,
+   "nota": "Casi aperti valorizzati con la durata media dei definiti dello stesso anno. E' il metodo che il backtest misura con l'errore piu' basso in aggregato, ma solo perche' sovrastima la chiusura e sottostima le rettifiche: i due errori si compensano."
+  }
+ },
+ "avvertenza": {
+  "anno": "2025",
+  "quotaAperti": 4.6,
+  "giorniOsservati": 10318136,
+  "giorniStimati": 10820652,
+  "testo": "Il 2025 ha il 4.6% delle denunce ancora in istruttoria: le giornate pubblicate (10.318.136) sono un minimo. non un consuntivo."
+ },
+ "serie": [
+  {
+   "anno": "2021",
+   "giorni": 11977635,
+   "giorniLavoro": 9895489,
+   "giorniItinere": 2082146,
+   "casi": 564418,
+   "casiLavoro": 479523,
+   "casiItinere": 84895,
+   "casiConGiorni": 323330,
+   "casiConGiorniLavoro": 276257,
+   "casiConGiorniItinere": 47073,
+   "durataMediaLavoro": 35.82,
+   "durataMediaItinere": 44.23,
+   "casiAperti": 4690,
+   "quotaAperti": 0.8,
+   "durataMedia": 37.04,
+   "durataMediaDefiniti": 21.4,
+   "occupati": 21849200,
+   "giorniPer1000Occupati": 548.2,
+   "giorniStimati": 12077996,
+   "giorniStimatiPer1000Occupati": 552.8,
+   "vintageOmogeneo": true
+  },
+  {
+   "anno": "2022",
+   "giorni": 12247473,
+   "giorniLavoro": 10049258,
+   "giorniItinere": 2198215,
+   "casi": 703535,
+   "casiLavoro": 608062,
+   "casiItinere": 95473,
+   "casiConGiorni": 384021,
+   "casiConGiorniLavoro": 333807,
+   "casiConGiorniItinere": 50214,
+   "durataMediaLavoro": 30.1,
+   "durataMediaItinere": 43.78,
+   "casiAperti": 8659,
+   "quotaAperti": 1.2,
+   "durataMedia": 31.89,
+   "durataMediaDefiniti": 17.63,
+   "occupati": 22412500,
+   "giorniPer1000Occupati": 546.5,
+   "giorniStimati": 12400091,
+   "giorniStimatiPer1000Occupati": 553.3,
+   "vintageOmogeneo": true
+  },
+  {
+   "anno": "2023",
+   "giorni": 11910020,
+   "giorniLavoro": 9677106,
+   "giorniItinere": 2232914,
+   "casi": 590316,
+   "casiLavoro": 490090,
+   "casiItinere": 100226,
+   "casiConGiorni": 321782,
+   "casiConGiorniLavoro": 269569,
+   "casiConGiorniItinere": 52213,
+   "durataMediaLavoro": 35.9,
+   "durataMediaItinere": 42.77,
+   "casiAperti": 7678,
+   "quotaAperti": 1.3,
+   "durataMedia": 37.01,
+   "durataMediaDefiniti": 20.44,
+   "occupati": 22834900,
+   "giorniPer1000Occupati": 521.6,
+   "giorniStimati": 12066970,
+   "giorniStimatiPer1000Occupati": 528.4,
+   "vintageOmogeneo": true
+  },
+  {
+   "anno": "2024",
+   "giorni": 11742131,
+   "giorniLavoro": 9511368,
+   "giorniItinere": 2230763,
+   "casi": 593637,
+   "casiLavoro": 489617,
+   "casiItinere": 104020,
+   "casiConGiorni": 316756,
+   "casiConGiorniLavoro": 262902,
+   "casiConGiorniItinere": 53854,
+   "durataMediaLavoro": 36.18,
+   "durataMediaItinere": 41.42,
+   "casiAperti": 11231,
+   "quotaAperti": 1.9,
+   "durataMedia": 37.07,
+   "durataMediaDefiniti": 20.16,
+   "occupati": 23150000,
+   "giorniPer1000Occupati": 507.2,
+   "giorniStimati": 11968564,
+   "giorniStimatiPer1000Occupati": 517.0,
+   "vintageOmogeneo": true
+  },
+  {
+   "anno": "2025",
+   "giorni": 10318136,
+   "giorniLavoro": 8367241,
+   "giorniItinere": 1950895,
+   "casi": 600640,
+   "casiLavoro": 494059,
+   "casiItinere": 106581,
+   "casiConGiorni": 306341,
+   "casiConGiorniLavoro": 254429,
+   "casiConGiorniItinere": 51912,
+   "durataMediaLavoro": 32.89,
+   "durataMediaItinere": 37.58,
+   "casiAperti": 27894,
+   "quotaAperti": 4.6,
+   "durataMedia": 33.68,
+   "durataMediaDefiniti": 18.02,
+   "occupati": 23251400,
+   "giorniPer1000Occupati": 443.8,
+   "giorniStimati": 10820652,
+   "giorniStimatiPer1000Occupati": 465.4,
+   "vintageOmogeneo": true
+  }
+ ],
+ "fuoriSerie": [
+  {
+   "anno": "2020",
+   "giorni": 13436352,
+   "casi": 572403,
+   "casiConGiorni": 367945,
+   "casiAperti": 4372,
+   "vintageOmogeneo": false,
+   "motivo": "Unica fonte con il 2020 e' l'archivio con rilevazione 31/10/2025: mescolarla alla serie 30/04/2026 falserebbe il confronto."
+  }
+ ]
+}
