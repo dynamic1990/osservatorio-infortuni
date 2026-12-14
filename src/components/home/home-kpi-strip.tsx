@@ -1,8 +1,8 @@
 import { getInailView } from "@/lib/inail-infortuni";
 import { getIndiceIncidenza } from "@/lib/indice-incidenza";
 import { mille, decimale } from "./format-home";
-import { IconDenunce, IconMortali, IconIncidenza, IconItinere } from "./home-icons";
-import { getMultidimensionaleData } from "@/lib/multidimensionale";
+import { IconDenunce, IconMortali, IconIncidenza, IconGiornatePerse } from "./home-icons";
+import giornatePerse from "@/data/generated/giornate-perse.json";
 import type { ReactNode } from "react";
 
 type Trend = { valore: string; nota: string; direzione: "su" | "giu" | "piatto" };
@@ -62,19 +62,28 @@ export function HomeKpiStrip() {
   const ogniMille = decimale(nazUltimo.indice, 1);
 
   // In itinere: stesso dataset multidimensionale e stesso anno consolidato
-  // degli altri KPI. Prima qui c'era la quota di morti con meno di 6 mesi di
-  // anzianità, che pero' viene da Infor.MO e si ferma al 2024: in una riga
-  // dove tutto il resto parla del 2025, quel 7,6% sembrava un dato dell'anno
-  // e non lo era. Il confronto tra lavoro e tragitto, invece, si legge con
-  // gli stessi numeri degli altri tre.
-  const md = getMultidimensionaleData();
-  const anni = md.anniDisponibili;
-  const annoCorrente = anni[anni.length - 1];
-  const annoPrima = anni[anni.length - 2];
-  const itinereOra = md.perAnno[annoCorrente].itinere;
-  const itinerePrima = md.perAnno[annoPrima].itinere;
-  const dItinere = deltaPerc(itinereOra, itinerePrima);
-  const quotaItinere = (itinereOra / md.perAnno[annoCorrente].totale) * 100;
+  // La quarta colonna parlava di infortuni in itinere: un quarto modo di
+  // contare la stessa cosa gia' contata dalle prime tre. Al suo posto sta
+  // l'unica grandezza della fascia che non e' una frequenza ma un tempo:
+  // quante giornate di lavoro si perdono, in valore assoluto e ogni 1.000
+  // occupati. Le giornate sono lo stesso dataset delle altre colonne (INAIL
+  // open data) e lo stesso anno consolidato, quindi la riga resta omogenea.
+  const giornate = giornatePerse as unknown as {
+    serie: Array<{
+      anno: string;
+      giorni: number;
+      giorniPer1000Occupati: number;
+      casiAperti: number;
+      quotaAperti: number;
+    }>;
+  };
+  const gOra = giornate.serie[giornate.serie.length - 1];
+  const gPrima = giornate.serie[giornate.serie.length - 2];
+  const dIncidenzaGiorni = deltaPerc(gOra.giorniPer1000Occupati, gPrima.giorniPer1000Occupati);
+
+  // Un anno con molte pratiche aperte ha meno giornate contate di quante ne
+  // avra' a chiusura: il KPI dichiara il minimo e la nota dice perche'.
+  const annoAperto = gOra.quotaAperti >= 3;
 
   const kpi: Kpi[] = [
     {
@@ -111,15 +120,18 @@ export function HomeKpiStrip() {
       fonte: "INAIL + ISTAT/Eurostat",
     },
     {
-      icona: <IconItinere  />,
-      etichetta: "Infortuni in itinere",
-      valore: mille(itinereOra),
+      icona: <IconGiornatePerse  />,
+      etichetta: "Giornate perse",
+      // Milioni, non l'intero: "10.318.136" non sta nella colonna a nessun
+      // corpo leggibile, e un numero che va a capo si legge come due numeri.
+      // La cifra esatta sta nella nota e nella pagina tematica.
+      valore: `${decimale(gOra.giorni / 1_000_000, 2)} mln`,
       trend: {
-        valore: `${formattaPct(dItinere.pct)} sull'anno precedente`,
-        nota: `${annoCorrente} vs ${annoPrima} \u00b7 ${decimale(quotaItinere, 1)}% del totale`,
-        direzione: dItinere.dir,
+        valore: `${decimale(gOra.giorniPer1000Occupati, 1)} ogni 1.000 occupati (${formattaPct(dIncidenzaGiorni.pct)})`,
+        nota: `${gOra.anno} vs ${gPrima.anno}${annoAperto ? ` \u00b7 ${decimale(gOra.quotaAperti, 1)}% pratiche aperte, valore minimo` : ""}`,
+        direzione: dIncidenzaGiorni.dir,
       },
-      fonte: "INAIL, open data",
+      fonte: "INAIL + ISTAT/Eurostat",
     },
   ];
 
@@ -159,9 +171,16 @@ export function HomeKpiStrip() {
       </div>
 
       <p className="source-note">
-        Denunce, mortali, indice e infortuni in itinere: {ultimo.anno}, INAIL open data.
+        Denunce, mortali, indice e giornate perse: {ultimo.anno}, INAIL open data.
         Indice calcolato sugli occupati ISTAT/Eurostat 15-64. &Egrave; l&apos;ultimo anno
         consolidato, non una stima: il 2026 &egrave; in corso e non compare qui.
+        {annoAperto && (
+          <>
+            {" "}Le giornate {gOra.anno} sono un minimo: il {decimale(gOra.quotaAperti, 1)}%
+            delle denunce &egrave; ancora in istruttoria, quindi mancano le giornate di chi
+            non &egrave; stato definito.
+          </>
+        )}
       </p>
     </section>
   );

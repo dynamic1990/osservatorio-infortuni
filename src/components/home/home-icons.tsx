@@ -1,4 +1,4 @@
-import { IconClipboardList, IconHeartbeat, IconGauge, IconUserPlus, IconChartLine, IconChartBar, IconDatabase, IconNews, IconHeartX, IconMapPin, IconUsers, IconWorld, IconScale, IconCrane, IconBandage, IconCalendarStats, IconRoute } from "@tabler/icons-react";
+import { IconClipboardList, IconHeartbeat, IconGauge, IconUserPlus, IconChartLine, IconChartBar, IconDatabase, IconNews, IconHeartX, IconMapPin, IconUsers, IconWorld, IconScale, IconCrane, IconBandage, IconCalendarStats, IconRoute, IconHourglassHigh } from "@tabler/icons-react";
 
 // Unica famiglia di icone: Tabler (tratto 1.6), geometria costante.
 // Scelta del 14 settembre, applicata qui: Lucide resta disponibile come
@@ -26,6 +26,13 @@ export const IconAnzianita = ({ size = 22 }: { size?: number }) => (
 
 export const IconItinere = ({ size = 22 }: { size?: number }) => (
   <IconRoute size={size} strokeWidth={STROKE} aria-hidden />
+);
+
+// Giornate perse: una clessidra, non un calendario. Il calendario dice
+// "quando", la clessidra dice "quanto tempo se ne va", che e' la grandezza
+// della quarta colonna della fascia KPI.
+export const IconGiornatePerse = ({ size = 22 }: { size?: number }) => (
+  <IconHourglassHigh size={size} strokeWidth={STROKE} aria-hidden />
 );
 
 export const IconAnalisi = ({ size = 22 }: { size?: number }) => (
