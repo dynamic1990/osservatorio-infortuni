@@ -159,7 +159,7 @@ export function VigilanzaViolazioniDettaglioWidget() {
         </div>
       </div>
 
-      <NotaGrafico titolo="Fonte e definizione delle violazioni">
+      <NotaGrafico titolo="Fonte e perimetro delle violazioni accertate">
         Fonte: INL, Monitoraggio attività di vigilanza, Irregolarità accertate per settore produttivo (2021-2025)
         e per sezione ATECO (2021-2024). Le violazioni in materia di salute e sicurezza si riferiscono al
         D.Lgs. 81/2008; la serie &quot;penali&quot; è la quota con rilevanza penale.
