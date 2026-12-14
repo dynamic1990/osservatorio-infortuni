@@ -8,9 +8,9 @@ import { PageHero } from "@/components/ui/page-hero";
 export const revalidate = 86_400;
 export const metadata: Metadata = metaPagina({
   percorso: "/calcolatore-costo-infortunio",
-  titolo: "Calcolatore del costo di un infortunio per l'azienda",
+  titolo: "Costo di un infortunio: calcolatore",
   descrizione:
-    "Stima orientativa dei costi di un infortunio sul lavoro con metodologia e parametri ufficiali INAIL (Il costo dei danni da lavoro per l'azienda Italia, 2026), componenti di costo attivabili e precompilazione dai dati INAIL per settore e regione.",
+    "Stima orientativa del costo di un infortunio: assenza, sostituzione, fermo, sanzioni, danno di immagine. Parametri INAIL 2026, dati 2023.",
   tipo: "website",
 });
 

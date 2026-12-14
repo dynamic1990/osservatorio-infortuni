@@ -22,7 +22,7 @@ export const metadata: Metadata = metaPagina({
   percorso: "/temi",
   titolo: "Esplora per temi",
   descrizione:
-    "Gli infortuni sul lavoro letti per tema: andamento nel tempo, territori, comparti produttivi, persone coinvolte, gravità delle lesioni e confronto europeo. Ogni tema ha i propri indicatori di apertura e i propri grafici.",
+    "Gli infortuni sul lavoro letti per tema: andamento, territori, comparti, persone, gravità e confronto europeo. Ogni tema con i suoi indicatori.",
   tipo: "website",
 });
 

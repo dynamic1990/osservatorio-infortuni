@@ -14,9 +14,9 @@ export const revalidate = 86_400;
 
 export const metadata: Metadata = metaPagina({
   percorso: "/temi/territori",
-  titolo: "Infortuni per regione: mappa e classifica",
+  titolo: "Infortuni per regione: classifica",
   descrizione:
-    "Mappa del rischio infortunistico per regione e macro-area ISTAT, con tassi di incidenza normalizzati sugli occupati, letalità e impatto. Include i limiti che rendono una classifica territoriale meno ovvia di quanto sembri.",
+    "Mappa del rischio per regione e macro-area ISTAT: incidenza per 1.000 occupati, letalità e limiti della classifica territoriale.",
   tipo: "website",
 });
 

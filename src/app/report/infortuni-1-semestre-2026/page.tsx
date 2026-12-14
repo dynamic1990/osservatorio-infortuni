@@ -6,9 +6,9 @@ import { InfoModalButton } from "@/components/ui/info-modal";
 
 export const metadata: Metadata = metaPagina({
   percorso: "/report/infortuni-1-semestre-2026",
-  titolo: "Infortuni sul lavoro 2026: i dati INAIL aggiornati (gennaio-ottobre)",
+  titolo: "Infortuni sul lavoro 2026: i dati",
   descrizione:
-    "Quanti infortuni sul lavoro nel 2026? 518.886 denunce nei primi dieci mesi, +4,33% sul 2025, e 951 casi mortali (+6,14%). Dati INAIL su tutte le 20 regioni, con fonte e metodo.",
+    "518.886 denunce nei primi dieci mesi del 2026, +4,33% sul 2025, e 951 casi mortali (+6,14%). Dati INAIL per tutte le 20 regioni.",
   tipo: "article",
 });
 

@@ -14,9 +14,9 @@ export const revalidate = 86_400;
 
 export const metadata: Metadata = metaPagina({
   percorso: "/malattie-professionali",
-  titolo: "Malattie Professionali",
+  titolo: "Malattie professionali: dati INAIL",
   descrizione:
-    "Dashboard sulle malattie professionali in Italia: denunce INAIL a confronto tra i semestri 2025 e 2026, patologie ICD-10 più denunciate, distribuzione per regione, decessi per malattia professionale riconosciuta (2021-2025) e conteggio preciso di denunce riconosciute, rigettate e in istruttoria alla rilevazione semestrale INAIL.",
+    "Malattie professionali in Italia: denunce INAIL 2025-2026, patologie ICD-10 più denunciate, regioni, decessi 2021-2025 ed esiti delle pratiche.",
   tipo: "website",
 });
 

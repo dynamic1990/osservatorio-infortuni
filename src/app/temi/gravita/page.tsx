@@ -15,7 +15,7 @@ export const metadata: Metadata = metaPagina({
   percorso: "/temi/gravita",
   titolo: "Gravità e durata degli infortuni",
   descrizione:
-    "Grado di menomazione, durata dell'inabilità temporanea, stagionalità e distribuzione per giorno della settimana: quanto pesa davvero un infortunio sul lavoro, oltre il conteggio delle denunce.",
+    "Grado di menomazione, durata dell'inabilità, stagionalità e giorno della settimana: quanto pesa un infortunio oltre il conteggio.",
   tipo: "website",
 });
 

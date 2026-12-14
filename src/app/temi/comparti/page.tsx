@@ -13,9 +13,9 @@ export const revalidate = 86_400;
 
 export const metadata: Metadata = metaPagina({
   percorso: "/temi/comparti",
-  titolo: "Infortuni per comparto produttivo (ATECO)",
+  titolo: "Infortuni per comparto ATECO",
   descrizione:
-    "Incidenza e giornate perse per sezione ATECO: edilizia, trasporti, agricoltura, manifattura. Il rischio per comparto produttivo con dettaglio per divisione economica, normalizzato sugli occupati del settore.",
+    "Incidenza e giornate perse per sezione ATECO: edilizia, trasporti, agricoltura, manifattura, normalizzate sugli occupati del settore.",
   tipo: "website",
 });
 

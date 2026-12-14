@@ -80,18 +80,17 @@ function milleStr(n: number): string {
 }
 
 // La home resta l'unica pagina il cui titolo non passa dal template: e' gia'
-// completo e la coda "| Osservatorio Infortuni sul Lavoro" lo allungherebbe
-// oltre i 60 caratteri. absolute lo lascia com'e'.
+// completo e la coda "| Osservatorio Infortuni" lo allungherebbe oltre i 60
+// caratteri. absolute lo lascia com'e'.
 export const metadata: Metadata = {
   ...metaPagina({
     percorso: "/",
-    titolo: "Osservatorio Infortuni sul Lavoro: dati INAIL e incidenza per regione",
+    titolo: "Osservatorio Infortuni sul Lavoro: dati INAIL",
     descrizione:
-      "Dati INAIL sugli infortuni sul lavoro in Italia: denunce, casi mortali e tassi di incidenza calcolati sugli occupati, confrontati a parità di periodo e per regione, settore ATECO e comparto produttivo, con il benchmark Eurostat.",
+      "Dati INAIL sugli infortuni sul lavoro in Italia: denunce, casi mortali e incidenza per regione, settore ATECO e comparto, con benchmark Eurostat.",
   }),
   title: {
-    absolute:
-      "Osservatorio Infortuni sul Lavoro | Dati e Indicatori Statistici INAIL",
+    absolute: "Osservatorio Infortuni sul Lavoro: dati INAIL",
   },
 };
 

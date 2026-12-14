@@ -6,9 +6,9 @@ import { InfoModalButton } from "@/components/ui/info-modal";
 
 export const metadata: Metadata = metaPagina({
   percorso: "/report/infortunio-in-itinere",
-  titolo: "Infortunio in itinere: cos'è, quando è riconosciuto, dati INAIL",
+  titolo: "Infortunio in itinere: dati 2025",
   descrizione:
-    "Cos'è l'infortunio in itinere, quando INAIL lo riconosce (art. 12 D.Lgs. 38/2000) e quanti casi ci sono in Italia: 106.581 denunce nel 2025, in crescita. Dati per regione e normativa.",
+    "Infortunio in itinere: cos'è, quando INAIL lo riconosce e quanti casi. 106.581 denunce nel 2025, dati per regione e art. 12 D.Lgs. 38/2000.",
   tipo: "article",
 });
 

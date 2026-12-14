@@ -11,9 +11,9 @@ export const revalidate = 86_400;
 
 export const metadata: Metadata = metaPagina({
   percorso: "/temi/europa",
-  titolo: "L'Italia in Europa: benchmark Eurostat",
+  titolo: "Italia in Europa: benchmark Eurostat",
   descrizione:
-    "Il tasso di incidenza standardizzato Eurostat (ESAW) mette i paesi europei sullo stesso denominatore. Dove si colloca l'Italia nella sicurezza sul lavoro rispetto a Francia, Spagna, Germania e media UE-27.",
+    "Il tasso di incidenza standardizzato Eurostat (ESAW) e la posizione dell'Italia rispetto a Francia, Spagna, Germania e media UE-27.",
   tipo: "website",
 });
 

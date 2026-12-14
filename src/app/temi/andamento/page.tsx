@@ -20,7 +20,7 @@ export const metadata: Metadata = metaPagina({
   percorso: "/temi/andamento",
   titolo: "Andamento degli infortuni sul lavoro",
   descrizione:
-    "Dodici anni di denunce INAIL e casi mortali, con il tasso di incidenza normalizzato sugli occupati ISTAT/Eurostat: come cambia il fenomeno infortunistico dal 2014 al 2025, al netto delle variazioni della platea occupazionale.",
+    "Denunce INAIL e casi mortali 2014-2025, con l'incidenza normalizzata sugli occupati ISTAT/Eurostat e il minimo della serie.",
   tipo: "website",
 });
 

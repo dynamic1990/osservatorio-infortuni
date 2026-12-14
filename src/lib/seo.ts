@@ -27,14 +27,17 @@ export function metaPagina({
   titolo,
   descrizione,
   tipo = "website",
+  titoloAssoluto = false,
 }: {
   percorso: string;
   titolo: string;
   descrizione: string;
   tipo?: "website" | "article";
+  /** True quando il titolo è già completo e non deve prendere il suffisso del layout. */
+  titoloAssoluto?: boolean;
 }): Metadata {
   return {
-    title: titolo,
+    title: titoloAssoluto ? { absolute: titolo } : titolo,
     description: descrizione,
     alternates: { canonical: percorso },
     openGraph: {

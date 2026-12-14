@@ -7,9 +7,9 @@ import { BarreOrizzontali } from "@/components/report/barre-orizzontali";
 
 export const metadata: Metadata = metaPagina({
   percorso: "/report/lavori-piu-pericolosi-in-italia",
-  titolo: "Lavori più pericolosi in Italia: settori e cause delle morti sul lavoro",
+  titolo: "Lavori più pericolosi: le cause",
   descrizione:
-    "Costruzioni e agricoltura in testa alle morti sul lavoro nei casi analizzati da Infor.MO (2010-2024): 3.766 casi, le cause più frequenti e i settori a rischio, con dati INAIL.",
+    "Costruzioni e agricoltura in testa nei casi Infor.MO 2010-2024: 3.766 casi, caduta dall'alto prima causa, con le serie INAIL dei morti.",
   tipo: "article",
 });
 

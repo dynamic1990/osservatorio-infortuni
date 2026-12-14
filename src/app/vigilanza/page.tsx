@@ -18,7 +18,7 @@ export const metadata: Metadata = metaPagina({
   percorso: "/vigilanza",
   titolo: "Vigilanza sul Lavoro",
   descrizione:
-    "Dashboard sull'attività di vigilanza in materia di lavoro e previdenziale: serie storica 2021-2025 dei controlli ispettivi INL, INPS e INAIL, tasso di irregolarità, lavoratori in nero, provvedimenti di sospensione art. 14 D.Lgs. 81/2008, violazioni in materia di salute e sicurezza e patente a crediti.",
+    "Vigilanza 2021-2025: controlli INL, INPS e INAIL, tasso di irregolarità, lavoratori in nero, sospensioni art. 14 e patente a crediti.",
   tipo: "website",
 });
 

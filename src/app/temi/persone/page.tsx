@@ -11,9 +11,9 @@ export const revalidate = 86_400;
 
 export const metadata: Metadata = metaPagina({
   percorso: "/temi/persone",
-  titolo: "Chi si infortuna: genere, età, azienda",
+  titolo: "Chi si infortuna: genere e età",
   descrizione:
-    "Profilo delle persone coinvolte negli infortuni sul lavoro: distribuzione per genere e fasce d'età, gestione assicurativa, esito della pratica e tipo di indennizzo. Chi sono e come finisce la loro pratica, non solo quanti sono.",
+    "Profilo delle persone coinvolte: genere, fasce d'età, gestione assicurativa, esito della pratica e tipo di indennizzo, con dati INAIL.",
   tipo: "website",
 });
 

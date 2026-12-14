@@ -6,9 +6,9 @@ import { InfoModalButton } from "@/components/ui/info-modal";
 
 export const metadata: Metadata = metaPagina({
   percorso: "/report/relazione-annuale-inail-2025",
-  titolo: "Relazione annuale INAIL 2025: 1.198 morti sul lavoro e 98.312 malattie professionali",
+  titolo: "Relazione INAIL 2025: 1.198 morti",
   descrizione:
-    "Presentata alla Camera la Relazione annuale INAIL 2025: calano i decessi (-3,3%, 1.198 vittime), salgono denunce di infortunio (+1,2%) e malattie professionali (+11,3%, record 26 anni). Dati, settori a rischio e PDF ufficiale.",
+    "Relazione annuale INAIL 2025: 1.198 morti sul lavoro (-3,3%), 600.000 denunce e 98.312 malattie professionali. Dati, settori e PDF ufficiale.",
   tipo: "article",
 });
 

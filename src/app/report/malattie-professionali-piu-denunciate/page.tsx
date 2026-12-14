@@ -7,9 +7,9 @@ import malattie from "@/data/generated/malattie-professionali.json";
 
 export const metadata: Metadata = metaPagina({
   percorso: "/report/malattie-professionali-piu-denunciate",
-  titolo: "Malattie professionali più denunciate in Italia (dati 2025-2026)",
+  titolo: "Malattie professionali: 98.312 casi",
   descrizione:
-    "Record di denunce di malattie professionali nel 2025: 98.312 casi, +11,3%, massimo da 26 anni. Le patologie più comuni (rachide, spalla, tunnel carpale), i decessi e perché i numeri crescono, con dati INAIL.",
+    "98.312 denunce nel 2025, +11,3%, record da 26 anni. Le patologie più comuni (rachide, spalla, tunnel carpale), i decessi e le cause.",
   tipo: "article",
 });
 

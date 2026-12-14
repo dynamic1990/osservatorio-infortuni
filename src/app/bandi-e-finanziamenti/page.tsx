@@ -9,9 +9,9 @@ export const revalidate = 86_400;
 
 export const metadata: Metadata = metaPagina({
   percorso: "/bandi-e-finanziamenti",
-  titolo: "Bandi e Finanziamenti per la Prevenzione",
+  titolo: "Bandi per la prevenzione sul lavoro",
   descrizione:
-    "Raccolta curata dei bandi e finanziamenti per le imprese che investono in prevenzione e sicurezza sul lavoro: INAIL ISI, fondi interprofessionali, Regioni. Scadenze, importi e link ufficiali.",
+    "Bandi e finanziamenti per la prevenzione sul lavoro: INAIL ISI, fondi interprofessionali, Regioni. Scadenze, importi e link ufficiali.",
   tipo: "website",
 });
 

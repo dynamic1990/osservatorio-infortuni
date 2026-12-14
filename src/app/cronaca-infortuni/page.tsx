@@ -18,7 +18,7 @@ export const metadata: Metadata = metaPagina({
   percorso: "/cronaca-infortuni",
   titolo: "Cronaca di infortuni",
   descrizione:
-    "Rassegna stampa automatica degli infortuni gravi e mortali sul lavoro in Italia: archivio fino a 365 giorni con copertura dichiarata, KPI di periodo, mappa regionale e timeline filtrabile per categoria, regione, periodo e parole chiave. Indicatore congiunturale della cronaca, non dati INAIL.",
+    "Rassegna stampa automatica degli infortuni gravi e mortali in Italia: KPI di periodo, mappa regionale e timeline filtrabile. Non sono dati INAIL.",
   tipo: "website",
 });
 

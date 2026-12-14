@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   title: {
     default:
       "Osservatorio Infortuni sul Lavoro | Dati INAIL, Morti sul Lavoro e Incidenza per Regione",
-    template: "%s | Osservatorio Infortuni sul Lavoro",
+    template: "%s | Osservatorio Infortuni",
   },
   description:
     "Piattaforma indipendente di trasparenza e monitoraggio statistico sugli infortuni sul lavoro in Italia: dati congiunturali a parità di periodo, media giornaliera dei morti sul lavoro, tassi di incidenza e gravità normalizzati sugli occupati, serie storica, benchmark europeo Eurostat, mappa del rischio territoriale e comparti produttivi ATECO. Realizzata da Ing. Damiano Salvati.",
