@@ -15,14 +15,15 @@
     "lint": "eslint . --max-warnings=0",
     "lint:ui": "eslint src/app/fonti/page.tsx src/components/ui/site-nav.tsx --max-warnings=0",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs && python3 -m unittest discover -s tests -p 'test_*.py' && python3 -m unittest discover -s tests/etl -p 'test_*.py'",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs && python3 -m unittest discover -s tests -p 'test_*.py' && python3 -m unittest discover -s tests/etl -p 'test_*.py' && npm run test:cifre",
     "test:dati": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:etl": "python3 -m unittest discover -s tests -p 'test_*.py' && python3 -m unittest discover -s tests/etl -p 'test_*.py'",
     "etl:infortuni": "python3 scripts/etl/inail_infortuni_snapshot.py",
     "test:snapshots": "python3 scripts/ci/validate-generated-artifacts.py",
     "test:settimana": "python3 scripts/ci/validate-settimana.py",
     "audit:sources": "python3 scripts/audit/controlla_fonti.py",
-    "etl:csv": "python3 scripts/etl/esporta_serie_csv.py"
+    "etl:csv": "python3 scripts/etl/esporta_serie_csv.py",
+    "test:cifre": "python3 scripts/ci/check_numeri_pagine.py"
   },
   "dependencies": {
     "@next/third-parties": "^16.4.2",
