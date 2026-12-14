@@ -12,6 +12,7 @@ import { HeroCongiunturaleKpi } from "@/components/charts/hero-congiunturale-kpi
 import { GiornatePerseWidget } from "@/components/charts/giornate-perse-widget";
 import { andamento, territorio, ANNO_CORRENTE, ANNO_PRECEDENTE } from "@/lib/temi";
 import { mille, decimale } from "@/components/home/format-home";
+import { getTrendDati } from "@/lib/trend-home";
 
 export const revalidate = 86_400;
 
@@ -122,7 +123,7 @@ export default function AndamentoTema() {
             vuoti. I mesi recenti sono provvisori: non si sommano agli anni consolidati.
           </p>
         </div>
-        <HomeTrendPanel />
+        <HomeTrendPanel dati={getTrendDati()} />
       </section>
 
       <section className="tema-panel" id="evoluzione-incidenza">
