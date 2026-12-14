@@ -221,7 +221,11 @@ export function GiornatePerseWidget() {
             </strong>
           </div>
           <div>
-            <span className="giornate-kpi-side-label">Occupati (denominatore)</span>
+            {/* "Occupati (denominatore)" sforava di 5px su mobile dentro una
+                cella da 100px: la parola piu' lunga non stava. Il dettaglio del
+                denominatore sta gia' nella nota metodologica sotto il grafico,
+                dove serve davvero. */}
+            <span className="giornate-kpi-side-label">Occupati</span>
             <strong>{compactNumber(riga.occupati)}</strong>
           </div>
         </div>

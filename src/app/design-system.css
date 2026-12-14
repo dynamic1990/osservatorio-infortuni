@@ -4988,6 +4988,9 @@ details[open] > summary::before {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-text-muted);
+  /* Le etichette di questa fascia stanno in celle da 100px su mobile: senza
+     a capo una parola lunga sfonda la cella e allarga la griglia. */
+  overflow-wrap: anywhere;
 }
 
 .giornate-kpi-side strong {
