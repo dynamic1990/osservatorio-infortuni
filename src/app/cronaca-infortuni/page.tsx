@@ -2,10 +2,17 @@ import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
 import { briciole } from "@/lib/structured-data";
 import { CronacaInfortuniClient } from "@/components/charts/cronaca-infortuni-client";
+import news from "@/data/generated/news-infortuni.json";
 import { PageHero } from "@/components/ui/page-hero";
 import { InfoTip, Approfondimento } from "@/components/ui/info-tip";
 
 export const revalidate = 86_400;
+
+// Copertura reale dell'archivio: il dataset si costruisce giorno per giorno e
+// la finestra massima (365) non è la copertura. Dichiarare 365 quando i dati
+// arrivano a 90 giorni è falso.
+const COPERTURA = (news as unknown as { copertura?: { giorni?: number; dal?: string; al?: string } }).copertura;
+const COVER = COPERTURA?.giorni ?? 0;
 
 export const metadata: Metadata = metaPagina({
   percorso: "/cronaca-infortuni",
@@ -36,7 +43,7 @@ export default function CronacaInfortuniPage() {
         meta={
           <>
             <span>Aggiornamento giornaliero</span>
-            <span>Archivio fino a 365 giorni</span>
+            <span>{COPERTURA?.dal && COPERTURA?.al ? `Copertura: ${COPERTURA.dal.split("-").reverse().join("/")} - ${COPERTURA.al.split("-").reverse().join("/")}` : `Copertura: ${COVER} giorni`}</span>
             <span>Ogni voce rimanda all&apos;articolo originale</span>
           </>
         }

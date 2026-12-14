@@ -153,6 +153,97 @@ COMUNI_NOTI = {
     "citywave": ("Milano", "Lombardia"),
     "city wave": ("Milano", "Lombardia"),
     "citilyfe": ("Milano", "Lombardia"),
+    # Comune di Cene (Bergamo): tre schede del 12-13 dicembre 2026 restavano
+    # senza luogo e una finiva a Roma/Lazio per il "roma" dentro "retromarcia".
+    "cene": ("Bergamo", "Lombardia"),
+    # Comuni che ritornano nei titoli di cronaca e che il dizionario non
+    # conosceva. Aggiunti con la provincia verificata, non dedotta.
+    "sarezzo": ("Brescia", "Lombardia"),
+    "fiano romano": ("Roma", "Lazio"),
+    "galatina": ("Lecce", "Puglia"),
+    "cannara": ("Perugia", "Umbria"),
+    "arcore": ("Monza-Brianza", "Lombardia"),
+    "san gennaro vesuviano": ("Napoli", "Campania"),
+    "sgurgola": ("Frosinone", "Lazio"),
+    # Aggettivi geografici che nei titoli sostituiscono il nome della città
+    # ("nel Bresciano", "il Veneziano", "casertano"). Con il confine di parola
+    # non sono più presi per sottostringa: vanno elencati.
+    "bresciano": ("Brescia", "Lombardia"),
+    "veneziano": ("Venezia", "Veneto"),
+    "lodigiano": ("Lodi", "Lombardia"),
+    "casertano": ("Caserta", "Campania"),
+    "ferrarese": ("Ferrara", "Emilia-Romagna"),
+    "pesarese": ("Pesaro-Urbino", "Marche"),
+    "aretino": ("Arezzo", "Toscana"),
+    "senese": ("Siena", "Toscana"),
+    "bergamasco": ("Bergamo", "Lombardia"),
+    "comasco": ("Como", "Lombardia"),
+    "pavese": ("Pavia", "Lombardia"),
+    "cremonese": ("Cremona", "Lombardia"),
+    "mantovano": ("Mantova", "Lombardia"),
+    "brianzolo": ("Monza-Brianza", "Lombardia"),
+    "torinese": ("Torino", "Piemonte"),
+    "biellese": ("Biella", "Piemonte"),
+    "vercellese": ("Vercelli", "Piemonte"),
+    "novarese": ("Novara", "Piemonte"),
+    "alessandrino": ("Alessandria", "Piemonte"),
+    "cuneese": ("Cuneo", "Piemonte"),
+    "genovese": ("Genova", "Liguria"),
+    "savonese": ("Savona", "Liguria"),
+    "imperiese": ("Imperia", "Liguria"),
+    "bolognese": ("Bologna", "Emilia-Romagna"),
+    "modenese": ("Modena", "Emilia-Romagna"),
+    "parmense": ("Parma", "Emilia-Romagna"),
+    "piacentino": ("Piacenza", "Emilia-Romagna"),
+    "ravennate": ("Ravenna", "Emilia-Romagna"),
+    "riminese": ("Rimini", "Emilia-Romagna"),
+    "padovano": ("Padova", "Veneto"),
+    "trevisano": ("Treviso", "Veneto"),
+    "veronese": ("Verona", "Veneto"),
+    "vicentino": ("Vicenza", "Veneto"),
+    "rodigino": ("Rovigo", "Veneto"),
+    "bellunese": ("Belluno", "Veneto"),
+    "fiorentino": ("Firenze", "Toscana"),
+    "pisano": ("Pisa", "Toscana"),
+    "livornese": ("Livorno", "Toscana"),
+    "lucchese": ("Lucca", "Toscana"),
+    "grossetano": ("Grosseto", "Toscana"),
+    "pistorese": ("Pistoia", "Toscana"),
+    "perugino": ("Perugia", "Umbria"),
+    "ternano": ("Terni", "Umbria"),
+    "anconetano": ("Ancona", "Marche"),
+    "maceratese": ("Macerata", "Marche"),
+    "ascolano": ("Ascoli Piceno", "Marche"),
+    "pesaro": ("Pesaro-Urbino", "Marche"),
+    "chietino": ("Chieti", "Abruzzo"),
+    "pescarese": ("Pescara", "Abruzzo"),
+    "teramano": ("Teramo", "Abruzzo"),
+    "frosinone": ("Frosinone", "Lazio"),
+    "napoletano": ("Napoli", "Campania"),
+    "salernitano": ("Salerno", "Campania"),
+    "avellinese": ("Avellino", "Campania"),
+    "beneventano": ("Benevento", "Campania"),
+    "foggiano": ("Foggia", "Puglia"),
+    "barese": ("Bari", "Puglia"),
+    "tarantino": ("Taranto", "Puglia"),
+    "brindisino": ("Brindisi", "Puglia"),
+    "lecce": ("Lecce", "Puglia"),
+    "cosentino": ("Cosenza", "Calabria"),
+    "catanzarese": ("Catanzaro", "Calabria"),
+    "crotone": ("Crotone", "Calabria"),
+    "vibonese": ("Vibo Valentia", "Calabria"),
+    "palermitano": ("Palermo", "Sicilia"),
+    "catania": ("Catania", "Sicilia"),
+    "messinese": ("Messina", "Sicilia"),
+    "siracusano": ("Siracusa", "Sicilia"),
+    "trapanese": ("Trapani", "Sicilia"),
+    "agrigentino": ("Agrigento", "Sicilia"),
+    "cagliaritano": ("Cagliari", "Sardegna"),
+    "sassarese": ("Sassari", "Sardegna"),
+    "nuorese": ("Nuoro", "Sardegna"),
+    "oristanese": ("Oristano", "Sardegna"),
+    "vco": ("Verbano-Cusio-Ossola", "Piemonte"),
+    "verbano": ("Verbano-Cusio-Ossola", "Piemonte"),
 }
 
 # Unisce i due dizionari per la ricerca luogo: prima i comuni (più specifici),
@@ -499,6 +590,20 @@ def is_itinere(titolo: str) -> bool:
     ))
 
 
+def _contiene_luogo(testo: str, nome: str) -> bool:
+    """True se il nome compare nel testo come parola intera.
+
+    Prima il confronto era una sottostringa semplice: "roma" sta dentro
+    "retromarcia", e "operaio investito a Cene" veniva assegnato a Roma/Lazio.
+    Il confine di parola (a-z) evita il caso e lascia intatti i nomi composti
+    ("Reggio Emilia", "Friuli-Venezia Giulia" non hanno lettere accanto).
+    """
+    n = nome.lower().strip()
+    if not n:
+        return False
+    return re.search(rf"(?<![a-z]){re.escape(n)}(?![a-z])", testo) is not None
+
+
 def estrai_luogo(titolo: str) -> tuple[str | None, str | None]:
     """Best-effort: restituisce (provincia, regione) dal titolo, o (None, None)."""
     tl = titolo.lower()
@@ -512,16 +617,21 @@ def estrai_luogo(titolo: str) -> tuple[str | None, str | None]:
                 return prov, reg
 
     # 2) comuni noti (alias + dizionario comuni ricorrenti)
+    # "cene" è anche il plurale di cena: vale solo con l'iniziale maiuscola,
+    # come si scrive il comune di Bergamo. Senza questa guardia un titolo su
+    # una cena aziendale finirebbe in Lombardia.
     for nome, prov, reg in LUOGHI_ORDINATI:
-        if nome in tl:
+        if nome == "cene" and not re.search(r"\bCene\b", titolo):
+            continue
+        if _contiene_luogo(tl, nome):
             return prov, reg
 
     # 3) regione citata
     for reg in REGIONI_NOMI:
-        if reg.lower() in tl:
+        if _contiene_luogo(tl, reg):
             # migliora con la provincia se presente nel titolo
             for prov, preg in PROVINCE:
-                if preg == reg and len(prov) > 4 and prov.lower() in tl:
+                if preg == reg and len(prov) > 4 and _contiene_luogo(tl, prov):
                     return prov, reg
             return None, reg
 
@@ -533,7 +643,7 @@ def estrai_luogo(titolo: str) -> tuple[str | None, str | None]:
         # comune (plurale di lode) e genera falsi positivi.
         if len(prov) < 4 or prov.lower() == "lodi":
             continue
-        if prov.lower() in tl:
+        if _contiene_luogo(tl, prov):
             if best is None or len(prov) > len(best[0]):
                 best = (prov, reg)
     if best:

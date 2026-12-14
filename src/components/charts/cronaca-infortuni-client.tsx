@@ -170,6 +170,12 @@ export function CronacaInfortuniClient() {
 
   const visibili = filtrate.slice(0, limite);
 
+  // La copertura geografica va dichiarata: il luogo viene letto dal titolo
+  // con un dizionario di comuni, non da un campo della fonte, quindi non è
+  // completo. Un filtro per regione che tace su questo fa credere di vedere
+  // tutta la cronaca di una regione.
+  const conLuogo = eventi.filter((n) => n.regione).length;
+
   return (
     <div style={{ display: "grid", gap: "var(--space-6)" }}>
       {/* Timeline con filtri */}
@@ -177,7 +183,8 @@ export function CronacaInfortuniClient() {
         <div className="doc-section-head" style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "var(--space-3)", flexWrap: "wrap" }}>
           <h2>La cronaca giorno per giorno</h2>
           <span className="page-kpi-note">
-            {filtrate.length} voci{regione !== "tutte" ? ` in ${regione}` : ""}
+            {filtrate.length} voci{regione !== "tutte" ? ` in ${regione}` : ""} · luogo noto per{" "}
+            {conLuogo} su {eventi.length}
           </span>
         </div>
 
