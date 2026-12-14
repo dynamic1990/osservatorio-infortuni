@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { SelettoreAnno } from "./selettore-anno";
+import { NotaGrafico } from "./nota-grafico";
 
 // Tipi del dataset precalcolato (informo-cluster-dimensionali.json)
 interface VoceQuota {
@@ -260,8 +261,11 @@ export function FiltroDimensioneAziendale({ perimetro = { mortali: true, gravi: 
         </div>
       </div>
 
-      {/* Nota di copertura */}
-      <p className="source-note" style={{ margin: 0 }}>
+      {/* Nota di copertura: stava sempre aperta sotto i filtri, 350 caratteri
+          fra archivio, sezione ATECO, classi dimensionali e casi nel periodo.
+          Chi sceglie un filtro ha gia' capito cosa filtra; la definizione delle
+          classi serve quando si leggono le card. */}
+      <NotaGrafico titolo="Copertura dei dati e classi dimensionali">
         {perimetro.gravi && perimetro.mortali
           ? "Archivio: mortali + gravi (somma dei due archivi). "
           : perimetro.gravi
@@ -275,7 +279,7 @@ export function FiltroDimensioneAziendale({ perimetro = { mortali: true, gravi: 
         % dei casi rispetto all&apos;anno precedente. Casi nel periodo:{" "}
         {clusterTutte?.casi.toLocaleString("it-IT") ?? "n.d."} (di cui {clusterNondich?.casi ?? 0} con
         dimensione non dichiarata).
-      </p>
+      </NotaGrafico>
 
       {/* Dimensioni: pulsanti che portano alla card corrispondente */}
       <div style={{ display: "flex", gap: "var(--space-1)", flexWrap: "wrap", alignItems: "center" }}>

@@ -19,6 +19,7 @@ import {
 } from "@/lib/vigilanza-dettaglio";
 import { exactNumber } from "@/lib/format";
 import { AXIS, GRID, PALETTE } from "@/lib/palette";
+import { NotaGrafico } from "./nota-grafico";
 
 /** Perché si sospende: casistiche delle gravi violazioni SSL (art. 14). */
 export function VigilanzaCasisticheWidget() {
@@ -122,16 +123,16 @@ export function VigilanzaCasisticheWidget() {
         </ResponsiveContainer>
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexWrap: "wrap" }}>
-        <div style={{ fontWeight: 600, fontSize: "1.1rem" }}>
-          {exactNumber(totale)} motivazioni
-        </div>
-        <p className="source-note" style={{ margin: 0 }}>
-          Fonte: INL, Monitoraggio periodico dei provvedimenti di sospensione (art. 14, D.Lgs. 81/2008),
-          anno 2025, casistiche per gravi violazioni in materia di salute e sicurezza. Un provvedimento può
-          riportare più motivazioni. Il filtro mostra la composizione per settore.
-        </p>
+      <div style={{ fontWeight: 600, fontSize: "1.1rem" }}>
+        {exactNumber(totale)} motivazioni
       </div>
+
+      <NotaGrafico titolo="Fonte e conteggio delle motivazioni">
+        Fonte: INL, Monitoraggio periodico dei provvedimenti di sospensione (art. 14, D.Lgs. 81/2008),
+        anno 2025, casistiche per gravi violazioni in materia di salute e sicurezza. Un provvedimento può
+        riportare più motivazioni, quindi la somma delle barre supera il numero dei provvedimenti. Il filtro
+        mostra la composizione per settore.
+      </NotaGrafico>
     </div>
   );
 }

@@ -18,6 +18,7 @@ import {
 } from "@/lib/vigilanza-dettaglio";
 import { exactNumber } from "@/lib/format";
 import { ACCENT, AXIS, GRID, PALETTE } from "@/lib/palette";
+import { NotaGrafico } from "./nota-grafico";
 
 /** Violazioni in materia di salute e sicurezza: per settore (2021-2025) e per sezione ATECO (2021-2024). */
 export function VigilanzaViolazioniDettaglioWidget() {
@@ -158,11 +159,11 @@ export function VigilanzaViolazioniDettaglioWidget() {
         </div>
       </div>
 
-      <p className="source-note" style={{ margin: 0 }}>
+      <NotaGrafico titolo="Fonte e definizione delle violazioni">
         Fonte: INL, Monitoraggio attività di vigilanza, Irregolarità accertate per settore produttivo (2021-2025)
         e per sezione ATECO (2021-2024). Le violazioni in materia di salute e sicurezza si riferiscono al
         D.Lgs. 81/2008; la serie &quot;penali&quot; è la quota con rilevanza penale.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

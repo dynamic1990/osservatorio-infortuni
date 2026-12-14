@@ -2,6 +2,7 @@ import { getInailView } from "@/lib/inail-infortuni";
 import { getIndiceIncidenza } from "@/lib/indice-incidenza";
 import { mille, decimale } from "./format-home";
 import { IconDenunce, IconMortali, IconIncidenza, IconGiornatePerse } from "./home-icons";
+import { NotaGrafico } from "../charts/nota-grafico";
 import giornatePerse from "@/data/generated/giornate-perse.json";
 import type { ReactNode } from "react";
 
@@ -195,25 +196,33 @@ export function HomeKpiStrip() {
         ))}
       </div>
 
-      <p className="source-note">
-        Denunce, mortali, indice e giornate perse: {ultimo.anno}, INAIL open data.
-        Indice calcolato sugli occupati ISTAT/Eurostat 15-64. &Egrave; l&apos;ultimo anno
-        consolidato, non una stima: il 2026 &egrave; in corso e non compare qui.
-        {annoAperto && (
-          <>
-            {" "}Le giornate {gOra.anno} sono un minimo: il {decimale(gOra.quotaAperti, 1)}%
-            delle denunce &egrave; ancora in istruttoria, quindi mancano le giornate di chi
-            non &egrave; stato definito.
-            {caloStimato && (
-              <>
-                {" "}A pratica chiusa il calo sul {gPrima.anno} &egrave; stimato tra{" "}
-                {formattaPct(caloStimato.max)} e {formattaPct(caloStimato.min)}, non{" "}
-                {formattaPct(dIncidenzaGiorni.pct)}.
-              </>
-            )}
-          </>
-        )}
-      </p>
+      {/* Il -12,5% del KPI e' calcolato sul 2025 osservato, che pero' e' un
+          minimo: se la riga che lo dice restasse dentro il richiudibile, il
+          numero grande resterebbe falso finche' nessuno apre. Quindi la
+          correzione sta fuori, in una riga sola; fonte e base di calcolo,
+          che servono a chi vuole verificare, stanno dentro. */}
+      {annoAperto && caloStimato && (
+        <p className="source-note">
+          Le giornate {gOra.anno} sono un minimo: {decimale(gOra.quotaAperti, 1)}% delle pratiche
+          è ancora aperto. A pratica chiusa il calo sul {gPrima.anno} è stimato tra{" "}
+          {formattaPct(caloStimato.max)} e {formattaPct(caloStimato.min)}, non{" "}
+          {formattaPct(dIncidenzaGiorni.pct)}.
+        </p>
+      )}
+
+      <NotaGrafico titolo="Fonte e base di calcolo di questi numeri">
+        <p>
+          Denunce, mortali, indice e giornate perse: {ultimo.anno}, INAIL open data. Indice
+          calcolato sugli occupati ISTAT/Eurostat 15-64. &Egrave; l&apos;ultimo anno consolidato,
+          non una stima: il 2026 &egrave; in corso e non compare qui.
+          {annoAperto && (
+            <>
+              {" "}Nelle giornate perse mancano le giornate delle pratiche non ancora definite:
+              il valore &egrave; quindi un minimo, non un consuntivo.
+            </>
+          )}
+        </p>
+      </NotaGrafico>
     </section>
   );
 }

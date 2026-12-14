@@ -18,6 +18,7 @@ import {
 import { exactNumber } from "@/lib/format";
 import { ChartTooltip } from "./chart-tooltip";
 import { ACCENT, GRID, PALETTE } from "@/lib/palette";
+import { NotaGrafico } from "./nota-grafico";
 
 /** Sospensioni art. 14 per settore: totale e divisione lavoro nero vs gravi violazioni SSL. */
 export function VigilanzaSospensioniSettoreWidget() {
@@ -217,11 +218,11 @@ export function VigilanzaSospensioniSettoreWidget() {
         )}
       </div>
 
-      <p className="source-note" style={{ margin: 0 }}>
+      <NotaGrafico titolo="Fonte e perimetro della serie">
         Fonte: INL, Monitoraggio periodico dei provvedimenti di sospensione (art. 14, D.Lgs. 81/2008).
         La divisione tra lavoro nero e gravi violazioni SSL è disponibile dal 2022; per gli anni precedenti
         è mostrato il totale. La vista &quot;Composizione&quot; con tutti i settori confronta l&apos;ultimo anno disponibile.
-      </p>
+      </NotaGrafico>
     </div>
   );
 }

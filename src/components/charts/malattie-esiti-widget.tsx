@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { SelettoreAnno } from "./selettore-anno";
+import { NotaGrafico } from "./nota-grafico";
 import {
   ResponsiveContainer,
   BarChart,
@@ -237,9 +238,10 @@ export function MalattieEsitiWidget() {
         </div>
       </div>
 
-      {/* Nota metodologica */}
-      <div style={{ background: "var(--color-surface)", borderRadius: "var(--radius-md)", padding: "var(--space-3) var(--space-4)", fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>
-        <strong style={{ color: "var(--color-text)" }}>Come leggere questo numero.</strong>{" "}
+      {/* Era un riquadro grigio sempre aperto in coda al widget: 600 caratteri
+          sull'esito amministrativo, il piu' lungo della pagina e il piu'
+          distante dal numero che spiega. */}
+      <NotaGrafico titolo="Come leggere gli esiti di queste denunce">
         I valori sono il conteggio esatto delle pratiche alla rilevazione del {dati.dataRilevazione}
         (dataset open data INAIL, cadenza semestrale), non stime: ogni denuncia ha un esito
         amministrativo (riconosciuta, rigettata, in istruttoria). Il numero è una fotografia: le
@@ -247,7 +249,7 @@ export function MalattieEsitiWidget() {
         2025) saranno definite nella rilevazione successiva e il conteggio verrà aggiornato. Il tasso
         di riconoscimento si calcola sui soli casi definiti (riconosciute / definite). Le denunce
         possono essere plurime: più pratiche per lo stesso lavoratore.
-      </div>
+      </NotaGrafico>
 
       <p className="source-note">
         Fonte: INAIL Open Data, DatiSemestraliMalattieProfessionaliDataProt, rilevazione{" "}
