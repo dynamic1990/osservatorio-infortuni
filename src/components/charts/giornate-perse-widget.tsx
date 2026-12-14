@@ -132,16 +132,24 @@ export function GiornatePerseWidget() {
     () =>
       serie.map((r) => {
         const v = valore(r);
+        const aperto = annoAperto(r);
         return {
           anno: r.anno,
           valore: Number(v.toFixed(2)),
-          stimato: metrica === "durata" ? null : Number(
-            (metrica === "perOccupati"
-              ? (r.giorniStimati / r.occupati) * 1000
-              : r.giorniStimati
-            ).toFixed(2)
-          ),
-          aperto: annoAperto(r),
+          // La stima ha senso solo dove la pratica non e' chiusa. Sugli anni
+          // definiti il valore stimato differisce di poco dall'osservato, e
+          // disegnarlo comunque faceva sembrare che anche il 2021-2024 fossero
+          // numeri ipotetici: una linea tratteggiata sopra cinque anni veri.
+          stimato:
+            metrica === "durata" || !aperto
+              ? null
+              : Number(
+                  (metrica === "perOccupati"
+                    ? (r.giorniStimati / r.occupati) * 1000
+                    : r.giorniStimati
+                  ).toFixed(2)
+                ),
+          aperto,
         };
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
