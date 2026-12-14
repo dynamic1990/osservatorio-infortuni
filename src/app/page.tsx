@@ -192,14 +192,6 @@ export default function HomePage() {
 
           <HeroSearch />
 
-          <div className="hero-quick">
-            <span>Vai subito a:</span>
-            <a href="/report/lavori-piu-pericolosi-in-italia">Morti sul lavoro</a>
-            <a href="/temi/comparti">Costruzioni</a>
-            <a href="/temi/territori">Lombardia</a>
-            <a href="/report/infortunio-in-itinere">In itinere</a>
-          </div>
-
           <div className="hero-actions">
             <a className="button button-primary" href="/temi">
               Scegli un tema <span aria-hidden="true">&rarr;</span>

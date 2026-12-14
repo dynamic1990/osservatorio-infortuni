@@ -1281,32 +1281,6 @@ main {
   background: var(--color-accent-strong);
 }
 
-/* Ricerche rapide sotto la barra */
-.hero-quick {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
-  margin-bottom: 20px;
-}
-
-.hero-quick a {
-  border: 1px solid var(--color-border);
-  border-radius: 0;
-  padding: 4px 10px;
-  color: var(--color-text-soft);
-  text-decoration: none;
-  font-weight: 600;
-  background: var(--color-raised);
-}
-
-.hero-quick a:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
 /* Pulsanti del prototipo: pill pieni */
 .button {
   padding: 11px 20px;
@@ -4617,7 +4591,6 @@ details[open] > summary::before {
 @media print {
   .site-header,
   .hero-search,
-  .hero-quick,
   .hero-actions,
   .btn-info-header,
   .back-to-top,
