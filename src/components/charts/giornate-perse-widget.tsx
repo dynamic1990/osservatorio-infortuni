@@ -140,8 +140,12 @@ export function GiornatePerseWidget() {
           // definiti il valore stimato differisce di poco dall'osservato, e
           // disegnarlo comunque faceva sembrare che anche il 2021-2024 fossero
           // numeri ipotetici: una linea tratteggiata sopra cinque anni veri.
+          //
+          // Con un solo canale selezionato la stima non compare: l'artefatto
+          // la calcola sul totale, e disegnarla sopra una barra di solo lavoro
+          // o solo itinere confronterebbe due perimetri diversi.
           stimato:
-            metrica === "durata" || !aperto
+            metrica === "durata" || !aperto || ambito !== "totale"
               ? null
               : Number(
                   (metrica === "perOccupati"
