@@ -75,7 +75,9 @@ export function HomeKpiStrip() {
       giorniPer1000Occupati: number;
       casiAperti: number;
       quotaAperti: number;
+      occupati: number;
     }>;
+    copertura: { intervallo: { minGiorni: number; maxGiorni: number } };
   };
   const gOra = giornate.serie[giornate.serie.length - 1];
   const gPrima = giornate.serie[giornate.serie.length - 2];
@@ -84,6 +86,29 @@ export function HomeKpiStrip() {
   // Un anno con molte pratiche aperte ha meno giornate contate di quante ne
   // avra' a chiusura: il KPI dichiara il minimo e la nota dice perche'.
   const annoAperto = gOra.quotaAperti >= 3;
+
+  // Il -12,5% che si legge nel trend e' calcolato sul valore osservato, che
+  // per il 2025 e' un minimo: mostrarlo da solo contraddirebbe la pagina
+  // tematica, dove a pratica chiusa il calo e' piu' contenuto. La nota in
+  // calce riporta l'intervallo, cosi' le due pagine dicono la stessa cosa.
+  // I due estremi si riportano per 1.000 occupati, come il trend: confrontare
+  // una percentuale calcolata sui tassi con una calcolata sui totali
+  // mescolerebbe due misure che differiscono proprio per la crescita degli
+  // occupati.
+  const tassoStimato = (giorni: number) =>
+    gOra.occupati > 0 ? (giorni / gOra.occupati) * 1000 : 0;
+  const caloStimato = annoAperto
+    ? {
+        min:
+          ((tassoStimato(giornate.copertura.intervallo.minGiorni) - gPrima.giorniPer1000Occupati) /
+            gPrima.giorniPer1000Occupati) *
+          100,
+        max:
+          ((tassoStimato(giornate.copertura.intervallo.maxGiorni) - gPrima.giorniPer1000Occupati) /
+            gPrima.giorniPer1000Occupati) *
+          100,
+      }
+    : null;
 
   const kpi: Kpi[] = [
     {
@@ -179,6 +204,13 @@ export function HomeKpiStrip() {
             {" "}Le giornate {gOra.anno} sono un minimo: il {decimale(gOra.quotaAperti, 1)}%
             delle denunce &egrave; ancora in istruttoria, quindi mancano le giornate di chi
             non &egrave; stato definito.
+            {caloStimato && (
+              <>
+                {" "}A pratica chiusa il calo sul {gPrima.anno} &egrave; stimato tra{" "}
+                {formattaPct(caloStimato.max)} e {formattaPct(caloStimato.min)}, non{" "}
+                {formattaPct(dIncidenzaGiorni.pct)}.
+              </>
+            )}
           </>
         )}
       </p>
