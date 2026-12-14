@@ -182,7 +182,7 @@ export default function ReportMalattieProfessionaliPage() {
 
         <Section title="Le patologie più denunciate: il sovraccarico biomeccanico domina">
           <p style={{ margin: 0, lineHeight: 1.7 }}>
-            Le prime tre patologie sono tutte da <strong>sovraccarico biomeccanico</strong> e insieme coprono il <strong>53,2%</strong> delle denunce: ernie e discopatie del rachide, patologie della spalla e sindromi canalicolari come il tunnel carpale. Sono le malattie legate a movimenti ripetuti, sollevamento di carichi e posture, tipiche di manifattura, logistica, edilizia e agricoltura.
+            Le tre principali patologie da <strong>sovraccarico biomeccanico</strong> coprono insieme il <strong>53,2%</strong> delle denunce: ernie e discopatie del rachide, patologie della spalla e sindromi canalicolari come il tunnel carpale. Sono le malattie legate a movimenti ripetuti, sollevamento di carichi e posture, tipiche di manifattura, logistica, edilizia e agricoltura.
           </p>
           <div style={{ overflowX: "auto" }}>
             <table className="report-table">
