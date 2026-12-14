@@ -11,7 +11,7 @@ export const revalidate = 86_400;
 
 export const metadata: Metadata = metaPagina({
   percorso: "/temi/europa",
-  titolo: "Italia in Europa: benchmark Eurostat",
+  titolo: "Italia in Europa: benchmark UE",
   descrizione:
     "Il tasso di incidenza standardizzato Eurostat (ESAW) e la posizione dell'Italia rispetto a Francia, Spagna, Germania e media UE-27.",
   tipo: "website",

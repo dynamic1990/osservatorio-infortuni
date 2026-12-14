@@ -18,7 +18,7 @@ export const revalidate = 86_400;
 
 export const metadata: Metadata = metaPagina({
   percorso: "/temi/andamento",
-  titolo: "Andamento degli infortuni sul lavoro",
+  titolo: "Andamento degli infortuni",
   descrizione:
     "Denunce INAIL e casi mortali 2014-2025, con l'incidenza normalizzata sugli occupati ISTAT/Eurostat e il minimo della serie.",
   tipo: "website",
