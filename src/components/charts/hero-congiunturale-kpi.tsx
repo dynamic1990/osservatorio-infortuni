@@ -16,6 +16,7 @@ import metaRaw from "@/data/generated/inail-infortuni-serie.meta.json";
 import { compactNumber, exactNumber, decimale } from "@/lib/format";
 import { GRID, MODAL_COLORS, PALETTE } from "@/lib/palette";
 import { FiltroModalita, type ModalitaState } from "@/components/charts/filtro-modalita";
+import { NotaGrafico } from "@/components/charts/nota-grafico";
 
 const MESI_NOMI = ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"];
 const MESI_NOMI_LUNGHI = [
@@ -311,9 +312,19 @@ export function HeroCongiunturaleKpi() {
             </BarChart>
           </ResponsiveContainer>
         </div>
-        <div className="source-note" style={{ marginTop: "var(--space-2)" }}>
-          Nota metodologica: ogni barra è il flusso denunciato in quel mese, non un cumulato; la somma delle barre dà il totale del periodo. Confronto a pari periodo ({etichettaPeriodo}) su tutte le 20 regioni. Ogni anno è letto alla propria rilevazione (fine {etichettaMeseFinale}), quindi il confronto è a pari ritardo dalla fine del periodo e non su dati definitivi. I dati 2025 e 2026 sono denunce mensili provvisorie soggette a consolidamento e non sono sommati alle serie storiche consolidate 2021-2025.
-        </div>
+        <NotaGrafico titolo="Che cosa misura questo confronto">
+          <p>
+            Ogni barra è il flusso denunciato in quel mese, non un cumulato; la somma delle barre
+            dà il totale del periodo. Confronto a pari periodo ({etichettaPeriodo}) su tutte le 20
+            regioni.
+          </p>
+          <p>
+            Ogni anno è letto alla propria rilevazione (fine {etichettaMeseFinale}), quindi il
+            confronto è a pari ritardo dalla fine del periodo e non su dati definitivi. I dati 2025
+            e 2026 sono denunce mensili provvisorie soggette a consolidamento e non sono sommati
+            alle serie storiche consolidate 2021-2025.
+          </p>
+        </NotaGrafico>
       </div>
     </div>
   );

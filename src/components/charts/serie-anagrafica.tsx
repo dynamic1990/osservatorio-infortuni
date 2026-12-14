@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { NotaGrafico } from "./nota-grafico";
 import {
   ResponsiveContainer,
   BarChart,
@@ -190,10 +191,12 @@ export function SerieAnagrafica({ modalita, anni }: Props) {
           <li><span className="legenda-swatch" style={{ background: "#1b5162" }} aria-hidden />Nati in Italia</li>
           <li><span className="legenda-swatch" style={{ background: "#bccfd6" }} aria-hidden />Nati all&apos;estero</li>
         </ul>
-        <p className="chart-sub" style={{ marginTop: 10, marginBottom: 0 }}>
-          Nati all&apos;estero: 17,4% nel 2020, 21,4% nel 2025. È composizione della forza
-          lavoro, non un rischio più alto.
-        </p>
+        <NotaGrafico titolo="Luogo di nascita: composizione, non rischio">
+          <p>
+            Nati all&apos;estero: 17,4% nel 2020, 21,4% nel 2025. È composizione della forza
+            lavoro, non un rischio più alto.
+          </p>
+        </NotaGrafico>
       </div>
     </div>
   );

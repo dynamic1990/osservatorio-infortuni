@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
 import { FiltroModalita, type ModalitaState } from "./filtro-modalita";
+import { NotaGrafico } from "./nota-grafico";
 import { SerieAnagrafica } from "./serie-anagrafica";
 import { SeriePratiche } from "./serie-pratiche";
 
@@ -48,11 +49,13 @@ export function ProfiloInfortunati() {
           </p>
         </div>
         <SerieAnagrafica modalita={modalita} anni={anni} />
-        <p className="chart-sub" style={{ marginTop: 10, marginBottom: 0 }}>
-          Le fasce centrali concentrano più casi perché è lì che sta la maggior parte della forza
-          lavoro, non perché quel lavoro sia più pericoloso: per dirlo servirebbe il denominatore
-          degli occupati per classe d&apos;età, che questa fonte non ha.
-        </p>
+        <NotaGrafico titolo="Perché le fasce centrali contano più casi">
+          <p>
+            Le fasce centrali concentrano più casi perché è lì che sta la maggior parte della forza
+            lavoro, non perché quel lavoro sia più pericoloso: per dirlo servirebbe il denominatore
+            degli occupati per classe d&apos;età, che questa fonte non ha.
+          </p>
+        </NotaGrafico>
       </section>
 
       <section className="tema-panel" id="pratica">
@@ -67,11 +70,13 @@ export function ProfiloInfortunati() {
           </p>
         </div>
         <SeriePratiche modalita={modalita} anni={anni} />
-        <p className="chart-sub" style={{ marginTop: 10, marginBottom: 0 }}>
-          Nel 2025 la quota di pratiche ancora in istruttoria sale molto: molte posizioni non sono
-          ancora definite, quindi la quota dei riconosciuti scende senza che sia cambiato il merito.
-          Il secondo grafico va letto con questa cautela, non come un calo di tutele.
-        </p>
+        <NotaGrafico titolo="Perché nel 2025 i riconoscimenti calano">
+          <p>
+            Nel 2025 la quota di pratiche ancora in istruttoria sale molto: molte posizioni non sono
+            ancora definite, quindi la quota dei riconosciuti scende senza che sia cambiato il merito.
+            Il secondo grafico va letto con questa cautela, non come un calo di tutele.
+          </p>
+        </NotaGrafico>
       </section>
     </div>
   );

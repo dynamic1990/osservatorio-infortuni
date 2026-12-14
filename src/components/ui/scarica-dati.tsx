@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IconDownload } from "@tabler/icons-react";
 
 /**
  * Righe "Scarica i dati" per le pagine tematiche.
@@ -15,10 +16,25 @@ const FILE = [
   { href: "/data/serie-comparti.csv", nome: "Serie per comparto", nota: "sezioni ATECO, 2020-2025" },
 ];
 
-export function ScaricaDati({ cosa = "questi dati" }: { cosa?: string }) {
+/**
+ * Dove sta: nella pagina Fonti e metodo, non in fondo a ogni pagina tematica.
+ *
+ * Prima compariva in coda a /temi/andamento, /temi/comparti e /temi/territori,
+ * con lo stesso elenco di file ogni volta. Tre copie della stessa cosa
+ * occupavano la fine di ogni percorso di lettura e nessuna diceva cosa
+ * contenesse davvero un file: chi arrivava in fondo trovava tre link e una
+ * nota tecnica, senza il contesto per decidere se scaricarli.
+ *
+ * Qui invece il contesto c'e': la pagina dichiara fonte, cadenza e limiti, e
+ * un CSV accanto alla sua scheda si legge per quello che e'. Le pagine
+ * tematiche linkano questa sezione invece di ripeterla.
+ */
+export function ScaricaDati({ cosa = "i dati" }: { cosa?: string }) {
   return (
-    <div className="scarica-dati">
-      <span className="scarica-dati-titolo">Scarica {cosa}</span>
+    <div className="scarica-dati" id="scarica">
+      <span className="scarica-dati-titolo">
+        <IconDownload size={14} strokeWidth={1.8} aria-hidden /> Scarica {cosa}
+      </span>
       <ul>
         {FILE.map((f) => (
           <li key={f.href}>

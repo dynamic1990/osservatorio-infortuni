@@ -5,6 +5,8 @@ import { IconExternalLink } from "@tabler/icons-react";
 import { listSources } from "@/lib/sources";
 import { getSourceStatus } from "@/lib/source-status";
 import { PageHero } from "@/components/ui/page-hero";
+import { ScaricaDati } from "@/components/ui/scarica-dati";
+import { NotaGrafico } from "@/components/charts/nota-grafico";
 import artifactRegistry from "../../../scripts/ci/generated-artifacts.json";
 
 export const metadata: Metadata = metaPagina({
@@ -164,6 +166,80 @@ export default function FontiPage() {
           </section>
         );
       })}
+
+      {/* Il download sta qui e non in fondo a ogni pagina tematica: un CSV si
+          legge per quello che e' solo se accanto c'e' la scheda della fonte
+          che lo produce. In coda a tre pagine diverse era lo stesso elenco
+          ripetuto, senza il contesto per decidere se scaricarlo. */}
+      <section className="doc-section" id="scarica" aria-label="Scarica i dati">
+        <h2 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: 600, letterSpacing: "-0.02em" }}>
+          Scarica i dati
+        </h2>
+        <div style={{ color: "var(--color-text-muted)", fontSize: "0.8125rem", marginBottom: "var(--space-3)" }}>
+          Serie complete in CSV, le stesse che alimentano i grafici
+        </div>
+        <ScaricaDati cosa="le serie complete" />
+      </section>
+
+      {/* Le formule stanno qui, non sotto ogni grafico. Sotto un grafico una
+          formula occupa spazio che il lettore paga a ogni visita, anche
+          quando non gli serve: la chiede una volta su venti. Qui invece e'
+          raggiungibile da tutte le pagine con un link, ed e' il posto in cui
+          chi controlla un numero si aspetta di trovarla. */}
+      <section className="doc-section" id="metodo" aria-label="Come sono calcolati gli indicatori">
+        <h2 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: 600, letterSpacing: "-0.02em" }}>
+          Come sono calcolati gli indicatori
+        </h2>
+        <div style={{ color: "var(--color-text-muted)", fontSize: "0.8125rem", marginBottom: "var(--space-3)" }}>
+          Le formule degli indicatori che compaiono nelle pagine
+        </div>
+
+        <NotaGrafico titolo="Tasso di incidenza, letalità e giornate perse" aperta>
+          <p>
+            <strong>Tasso di incidenza</strong> = (infortuni / occupati residenti) × 1.000. Il
+            denominatore sono gli occupati 15-64 anni da Eurostat/ISTAT{" "}
+            <code>lfst_r_lfe2emp</code>: non solo gli assicurati INAIL, quindi il tasso non va
+            letto come una probabilità individuale.
+          </p>
+          <p>
+            <strong>Letalità</strong> = (infortuni mortali / infortuni denunciati) × 100. Misura
+            quanto è grave ciò che viene denunciato, non quanto è rischioso lavorare: una regione
+            che denuncia poco può avere letalità alta senza avere più morti.
+          </p>
+          <p>
+            <strong>Durata media per caso</strong> = giornate di inabilità indennizzate / casi con
+            giornate indennizzate (&gt; 0). La franchigia legale (assenza fino a 3 giorni) vale zero
+            giornate per costruzione.
+          </p>
+          <p>
+            <strong>Giornate perse ogni 1.000 occupati</strong> = (giornate indennizzate / occupati)
+            × 1.000. È un indice di impatto sul territorio, non di gravità per evento: un territorio
+            con molti infortuni brevi può avere un valore alto e una letalità bassa.
+          </p>
+        </NotaGrafico>
+
+        <NotaGrafico titolo="Giornate perse: perché il 2025 è un minimo">
+          <p>
+            Le denunce si consolidano nel tempo. Un anno recente ha più pratiche in istruttoria, e le
+            giornate di chi non è ancora stato definito non sono contate da nessuna parte: la serie
+            grezza mostra quindi un calo che in parte non esiste.
+          </p>
+          <p>
+            <strong>Stima a pratica chiusa</strong> = giornate osservate + casi in istruttoria ×
+            durata media dei casi già definiti nello stesso anno. Il metodo è misurato, non
+            dichiarato: confrontando due rilevazioni dello stesso anno (31/10/2025 e 30/04/2026) si
+            vede che il consolidamento ha due componenti, la chiusura delle pratiche aperte e le
+            rettifiche sui casi già definiti, e che la stima copre solo la prima. L&apos;errore in
+            aggregato resta sotto l&apos;1% sul 2023 e il 2024.
+          </p>
+          <p>
+            <strong>Giorni di prognosi:</strong> non ci sono. L&apos;open data INAIL espone solo le
+            giornate indennizzate a pratica chiusa (campo <code>GiorniIndennizzati</code>), non i
+            giorni di prognosi della prima certificazione medica. Un indicatore di prognosi media
+            iniziale non è calcolabile da questa fonte.
+          </p>
+        </NotaGrafico>
+      </section>
     </div>
   );
 }

@@ -4,7 +4,6 @@ import { briciole, datasetComparti, faqComparti } from "@/lib/structured-data";
 import { dataGenerazione } from "@/lib/dati-freschezza";
 import Link from "next/link";
 import { ThemeHero } from "@/components/temi/theme-hero";
-import { ScaricaDati } from "@/components/ui/scarica-dati";
 import { AtecoSettoriWidget } from "@/components/charts/ateco-settori-widget";
 import { settoriTema } from "@/lib/temi";
 import { decimale, mille } from "@/components/home/format-home";
@@ -106,7 +105,9 @@ export default function CompartiTema() {
         </Link>
       </section>
     
-      <ScaricaDati />
+      <p className="source-note">
+        La serie per comparto in CSV si scarica da <Link href="/fonti#scarica">Fonti e metodo</Link>.
+      </p>
     </div>
   );
 }

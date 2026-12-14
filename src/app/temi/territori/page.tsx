@@ -3,7 +3,7 @@ import { metaPagina } from "@/lib/seo";
 import { briciole, datasetTerritori, faqTerritori } from "@/lib/structured-data";
 import { dataGenerazione } from "@/lib/dati-freschezza";
 import { ThemeHero } from "@/components/temi/theme-hero";
-import { ScaricaDati } from "@/components/ui/scarica-dati";
+import Link from "next/link";
 import { RegioniIncidenzaSection } from "@/components/charts/regioni-incidenza-section";
 import { MacroAreaWidget } from "@/components/charts/macro-area-widget";
 import { LimitiDatoSection } from "@/components/charts/limiti-dato-section";
@@ -118,7 +118,9 @@ export default function TerritoriTema() {
         <LimitiDatoSection />
       </section>
     
-      <ScaricaDati />
+      <p className="source-note">
+        La serie per regione in CSV si scarica da <Link href="/fonti#scarica">Fonti e metodo</Link>.
+      </p>
     </div>
   );
 }

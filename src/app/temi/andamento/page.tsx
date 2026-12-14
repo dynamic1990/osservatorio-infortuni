@@ -3,7 +3,7 @@ import { metaPagina } from "@/lib/seo";
 import { briciole, datasetInfortuni, faqAndamento } from "@/lib/structured-data";
 import { dataGenerazione } from "@/lib/dati-freschezza";
 import { ThemeHero } from "@/components/temi/theme-hero";
-import { ScaricaDati } from "@/components/ui/scarica-dati";
+import Link from "next/link";
 import { HomeTrendPanel } from "@/components/home/home-trend-panel";
 import { SerieDecennaleWidget } from "@/components/charts/serie-decennale-widget";
 import { TrendDoppiaScalaWidget } from "@/components/charts/trend-doppia-scala-widget";
@@ -148,9 +148,7 @@ export default function AndamentoTema() {
           <p>
             Le denunce dicono quante volte accade, non quanto pesa. Le giornate di inabilità
             indennizzate dicono il tempo di lavoro che un infortunio porta via: nel 2025 sono{" "}
-            <strong>10,3 milioni</strong>, circa 444 ogni 1.000 occupati. Ma quell&apos;anno ha ancora
-            il 4,6% delle pratiche aperte, quindi la cifra è un minimo, non un consuntivo: qui sotto
-            c&apos;è anche quanto vale a pratica chiusa, e su quale prova si regge la stima.
+            <strong>10,3 milioni</strong>, circa 444 ogni 1.000 occupati.
           </p>
         </div>
         <GiornatePerseWidget />
@@ -164,17 +162,17 @@ export default function AndamentoTema() {
         <div className="tema-panel-head">
           <h2>Il veicolo, quasi solo nel tragitto</h2>
           <p>
-            La presenza di un mezzo di trasporto non e&apos; una serie da leggere da sola: il 98%
-            dei casi con un veicolo coinvolto e&apos; gia&apos; un infortunio in itinere, quindi
-            un grafico dei volumi ripeterebbe la curva qui sopra. La domanda che aggiunge
-            qualcosa e&apos; un&apos;altra: dentro l&apos;itinere, quanta parte coinvolge un
-            veicolo.
+            Dentro l&apos;itinere, quanta parte coinvolge un veicolo. Un grafico dei volumi
+            ripeterebbe la curva qui sopra: il 98% dei casi con un veicolo è già in itinere.
           </p>
         </div>
         <MezzoItinereWidget />
       </section>
     
-      <ScaricaDati />
+      <p className="source-note">
+        I CSV con le serie complete si scaricano da <Link href="/fonti#scarica">Fonti e metodo</Link>,
+        dove ogni file sta accanto alla scheda della fonte che lo produce.
+      </p>
     </div>
   );
 }

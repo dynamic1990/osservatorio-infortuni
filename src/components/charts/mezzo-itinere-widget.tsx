@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { NotaGrafico } from "./nota-grafico";
 import {
   ResponsiveContainer,
   BarChart,
@@ -135,12 +136,14 @@ export function MezzoItinereWidget() {
         <li><span className="legenda-swatch" style={{ background: "#1b5162" }} aria-hidden />Con veicolo</li>
         <li><span className="legenda-swatch" style={{ background: "#bccfd6" }} aria-hidden />Senza veicolo</li>
       </ul>
-      <p className="chart-sub" style={{ marginTop: 10, marginBottom: 0 }}>
-        Il 68,2% degli infortuni in itinere del 2025 ha coinvolto un veicolo, contro il
-        70,6% del 2020. La discesa è lenta ma costante. In occasione di lavoro il veicolo
-        compare solo nel 3,5% dei casi: quasi tutto il rischio da circolazione nel dato
-        INAIL sta nel tragitto casa-lavoro, non nel lavoro.
-      </p>
+      <NotaGrafico titolo="Il veicolo, dentro e fuori dal tragitto">
+        <p>
+          Il 68,2% degli infortuni in itinere del 2025 ha coinvolto un veicolo, contro il 70,6%
+          del 2020. La discesa è lenta ma costante. In occasione di lavoro il veicolo compare
+          solo nel 3,5% dei casi: quasi tutto il rischio da circolazione nel dato INAIL sta nel
+          tragitto casa-lavoro, non nel lavoro.
+        </p>
+      </NotaGrafico>
     </div>
   );
 }
