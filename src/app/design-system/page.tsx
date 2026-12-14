@@ -40,7 +40,7 @@ const ACCENTI: Swatch[] = [
   { nome: "Rosso scuro", token: "--color-accent-strong", hex: "#a81400" },
   { nome: "Rosso tenue", token: "--color-accent-soft", hex: "#fdeeea" },
   { nome: "Link", token: "--color-link", hex: "#016bc1", nota: "5,42:1 su bianco" },
-  { nome: "Successo", token: "--color-success", hex: "#00875c", nota: "4,55:1 su bianco" },
+  { nome: "Successo", token: "--color-success", hex: "#007d55", nota: "4,83:1 su carta" },
   { nome: "Avviso", token: "--color-warning", hex: "#8a5c14" },
 ];
 

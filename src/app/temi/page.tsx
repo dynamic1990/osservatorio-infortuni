@@ -102,7 +102,7 @@ const TEMI: Tema[] = [
   {
     href: "/temi/europa",
     eyebrow: "Confronto",
-    colore: "#00875c",
+    colore: "#007d55",
     titolo: "L'Italia in Europa",
     descrizione:
       "Il tasso standardizzato Eurostat (ESAW) mette i paesi sullo stesso denominatore demografico. Senza, il confronto internazionale misura soprattutto differenze nelle regole di denuncia.",
