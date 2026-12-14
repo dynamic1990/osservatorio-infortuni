@@ -65,24 +65,24 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 const SERIE_ITINERE = [
-  { anno: 2021, denunce: 84.895, delta: null, morti: 282, quota: "15,0%" },
-  { anno: 2022, denunce: 95.473, delta: "+12,5%", morti: 345, quota: "13,6%" },
-  { anno: 2023, denunce: 100.226, delta: "+5,0%", morti: 277, quota: "17,0%" },
-  { anno: 2024, denunce: 104.020, delta: "+3,8%", morti: 303, quota: "17,5%" },
-  { anno: 2025, denunce: 106.581, delta: "+2,5%", morti: 301, quota: "17,7%" },
+  { anno: 2021, denunce: 84895, delta: null, morti: 282, quota: "15,0%" },
+  { anno: 2022, denunce: 95473, delta: "+12,5%", morti: 345, quota: "13,6%" },
+  { anno: 2023, denunce: 100226, delta: "+5,0%", morti: 277, quota: "17,0%" },
+  { anno: 2024, denunce: 104020, delta: "+3,8%", morti: 303, quota: "17,5%" },
+  { anno: 2025, denunce: 106581, delta: "+2,5%", morti: 301, quota: "17,7%" },
 ];
 
 const TOP_REGIONI = [
-  { regione: "Lombardia", denunce: 21.402, morti: 55 },
-  { regione: "Emilia-Romagna", denunce: 12.634, morti: 25 },
-  { regione: "Veneto", denunce: 11.909, morti: 38 },
-  { regione: "Lazio", denunce: 11.234, morti: 29 },
-  { regione: "Toscana", denunce: 8.971, morti: 20 },
-  { regione: "Piemonte", denunce: 8.466, morti: 23 },
-  { regione: "Sicilia", denunce: 5.028, morti: 27 },
-  { regione: "Puglia", denunce: 4.530, morti: 10 },
-  { regione: "Liguria", denunce: 4.044, morti: 5 },
-  { regione: "Campania", denunce: 3.793, morti: 24 },
+  { regione: "Lombardia", denunce: 21402, morti: 55 },
+  { regione: "Emilia-Romagna", denunce: 12634, morti: 25 },
+  { regione: "Veneto", denunce: 11909, morti: 38 },
+  { regione: "Lazio", denunce: 11234, morti: 29 },
+  { regione: "Toscana", denunce: 8971, morti: 20 },
+  { regione: "Piemonte", denunce: 8466, morti: 23 },
+  { regione: "Sicilia", denunce: 5028, morti: 27 },
+  { regione: "Puglia", denunce: 4530, morti: 10 },
+  { regione: "Liguria", denunce: 4044, morti: 5 },
+  { regione: "Campania", denunce: 3793, morti: 24 },
 ];
 
 export default function ReportItinerePage() {
@@ -174,7 +174,7 @@ export default function ReportItinerePage() {
                 {SERIE_ITINERE.map((r) => (
                   <tr key={r.anno}>
                     <td>{r.anno}</td>
-                    <td>{r.denunce.toLocaleString("it-IT")}</td>
+                    <td>{r.denunce.toLocaleString("it-IT", { useGrouping: "always" })}</td>
                     <td>{r.delta ?? "—"}</td>
                     <td>{r.morti}</td>
                     <td>{r.quota}</td>
@@ -208,7 +208,7 @@ export default function ReportItinerePage() {
                   <tr key={r.regione}>
                     <td>{i + 1}</td>
                     <td>{r.regione}</td>
-                    <td>{r.denunce.toLocaleString("it-IT")}</td>
+                    <td>{r.denunce.toLocaleString("it-IT", { useGrouping: "always" })}</td>
                     <td>{r.morti}</td>
                   </tr>
                 ))}

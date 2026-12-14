@@ -97,7 +97,7 @@ function decimaliMetrica(m: Metrica): number {
 
 function formattaMetrica(m: Metrica, v: number): string {
   const dec = decimaliMetrica(m);
-  return v.toLocaleString("it-IT", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  return v.toLocaleString("it-IT", { useGrouping: "always", minimumFractionDigits: dec, maximumFractionDigits: dec });
 }
 
 export function RegioniIncidenzaSection() {
@@ -219,7 +219,7 @@ export function RegioniIncidenzaSection() {
   // Totale casi in franchigia legale nell'anno selezionato (per la nota metodologica)
   const franchigiaNazionale = useCallback(() => {
     const tot = annoData.regioni.reduce((acc, r) => acc + (r.franchigia?.totale ?? 0), 0);
-    return tot.toLocaleString("it-IT");
+    return tot.toLocaleString("it-IT", { useGrouping: "always" });
   }, [annoData]);
 
   // Totali nazionali per le quote nel tooltip (dall'anno selezionato)
@@ -788,7 +788,7 @@ export function RegioniIncidenzaSection() {
                             <div className="tooltip-row">
                               <span>Letalità:</span>
                               <strong>
-                                {p.casiPerimetro > 0 ? ((Number(p.mortiPerimetro ?? 0) / Number(p.casiPerimetro)) * 100).toLocaleString("it-IT", { minimumFractionDigits: 3, maximumFractionDigits: 3 }) : "0,000"}%
+                                {p.casiPerimetro > 0 ? ((Number(p.mortiPerimetro ?? 0) / Number(p.casiPerimetro)) * 100).toLocaleString("it-IT", { useGrouping: "always", minimumFractionDigits: 3, maximumFractionDigits: 3 }) : "0,000"}%
                               </strong>
                             </div>
                             <div className="tooltip-row">
@@ -878,7 +878,7 @@ export function RegioniIncidenzaSection() {
           {[
             { etichetta: "Denunce / 1.000 occ.", nord: formattaMetrica("incidenza", decomposizione.nord.denunce), sud: formattaMetrica("incidenza", decomposizione.sud.denunce), ratio: decomposizione.ratioDenunce, },
             { etichetta: "Letalità (%)", nord: formattaMetrica("letalita", decomposizione.nord.letalita), sud: formattaMetrica("letalita", decomposizione.sud.letalita), ratio: decomposizione.ratioLetalita, },
-            { etichetta: "Morti / 100.000 occ.", nord: decomposizione.nord.mortiPerOccupato.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), sud: decomposizione.sud.mortiPerOccupato.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), ratio: decomposizione.ratioMorti, },
+            { etichetta: "Morti / 100.000 occ.", nord: decomposizione.nord.mortiPerOccupato.toLocaleString("it-IT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 }), sud: decomposizione.sud.mortiPerOccupato.toLocaleString("it-IT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 }), ratio: decomposizione.ratioMorti, },
           ].map((c) => (
             <div key={c.etichetta} style={{ background: "var(--color-raised)", border: "1px solid var(--color-divider)", borderRadius: 4, padding: 8 }}>
               <div style={{ fontSize: "0.75rem", textTransform: "uppercase", color: "var(--color-text-soft)", marginBottom: 4 }}>
@@ -893,7 +893,7 @@ export function RegioniIncidenzaSection() {
                 <strong>{c.sud}</strong>
               </div>
               <div style={{ marginTop: 4, fontSize: "0.8125rem", color: "var(--color-text-soft)" }}>
-                Sud / Nord: <strong>{c.ratio.toLocaleString("it-IT", { maximumFractionDigits: 2 })}x</strong>
+                Sud / Nord: <strong>{c.ratio.toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 2 })}x</strong>
               </div>
             </div>
           ))}

@@ -108,7 +108,7 @@ export function MezzoItinereWidget() {
                         }}
                       >
                         <span>Casi in itinere</span>
-                        <strong>{riga._casi.toLocaleString("it-IT")}</strong>
+                        <strong>{riga._casi.toLocaleString("it-IT", { useGrouping: "always" })}</strong>
                       </div>
                     ) : null}
                   </div>

@@ -20,8 +20,8 @@ import { ACCENT, AXIS, GRID, PALETTE } from "@/lib/palette";
 const formatEtichetta = (v: unknown): string => {
   const n = Number(v ?? 0);
   if (Number.isNaN(n)) return "";
-  if (n >= 1_000_000) return `${(n / 1_000_000).toLocaleString("it-IT", { maximumFractionDigits: 1 })} M`;
-  if (n >= 1_000) return `${(n / 1_000).toLocaleString("it-IT", { maximumFractionDigits: 0 })} k`;
+  if (n >= 1_000_000) return `${(n / 1_000_000).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 1 })} M`;
+  if (n >= 1_000) return `${(n / 1_000).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 0 })} k`;
   return String(n);
 };
 

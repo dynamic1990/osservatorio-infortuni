@@ -2,23 +2,23 @@ export function compactNumber(value?: number | string | null): string {
   if (value === undefined || value === null || value === "") return "0";
   const num = Number(value);
   if (isNaN(num)) return "0";
-  if (num >= 1_000_000) return `${(num / 1_000_000).toLocaleString("it-IT", { maximumFractionDigits: 2 })} M`;
-  if (num >= 1_000) return `${(num / 1_000).toLocaleString("it-IT", { maximumFractionDigits: 1 })} k`;
-  return num.toLocaleString("it-IT");
+  if (num >= 1_000_000) return `${(num / 1_000_000).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 2 })} M`;
+  if (num >= 1_000) return `${(num / 1_000).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 1 })} k`;
+  return num.toLocaleString("it-IT", { useGrouping: "always" });
 }
 
 export function exactNumber(value?: number | string | null): string {
   if (value === undefined || value === null || value === "") return "0";
   const num = Number(value);
   if (isNaN(num)) return "0";
-  return num.toLocaleString("it-IT");
+  return num.toLocaleString("it-IT", { useGrouping: "always" });
 }
 
 export function percent(value?: number | string | null, digits = 1): string {
   if (value === undefined || value === null || value === "") return "0,0%";
   const num = Number(value);
   if (isNaN(num)) return "0,0%";
-  return `${(num * 100).toLocaleString("it-IT", { maximumFractionDigits: digits })}%`;
+  return `${(num * 100).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: digits })}%`;
 }
 
 /**
@@ -35,6 +35,7 @@ export function tasso(valore?: number | string | null, cifre = 2): string {
   const num = Number(valore);
   if (isNaN(num)) return "0,00";
   return num.toLocaleString("it-IT", {
+    useGrouping: "always",
     minimumFractionDigits: cifre,
     maximumFractionDigits: cifre,
   });
@@ -49,6 +50,7 @@ export function decimale(n: number | string | null | undefined, cifre = 1): stri
   const num = Number(n);
   if (!Number.isFinite(num)) return (0).toFixed(cifre).replace(".", ",");
   return num.toLocaleString("it-IT", {
+    useGrouping: "always",
     minimumFractionDigits: cifre,
     maximumFractionDigits: cifre,
   });

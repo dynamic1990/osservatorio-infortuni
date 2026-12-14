@@ -51,14 +51,14 @@ export function InformoKpi() {
       <div className="page-kpi">
         <div className="page-kpi-cell">
           <span className="page-kpi-label">Casi 2024</span>
-          <strong className="page-kpi-value">{totale?.toLocaleString("it-IT") ?? "—"}</strong>
+          <strong className="page-kpi-value">{totale?.toLocaleString("it-IT", { useGrouping: "always" }) ?? "—"}</strong>
           <span className="page-kpi-note">analizzati nell&apos;anno, sul totale dell&apos;archivio</span>
         </div>
 
         <div className="page-kpi-cell is-accent">
           <span className="page-kpi-label">Dettaglio completo</span>
           <strong className="page-kpi-value">
-            {corrente.copertura !== undefined ? `${corrente.copertura.toLocaleString("it-IT")}%` : "—"}
+            {corrente.copertura !== undefined ? `${corrente.copertura.toLocaleString("it-IT", { useGrouping: "always" })}%` : "—"}
           </strong>
           <span className="page-kpi-note">dei casi dell&apos;archivio con dinamica e fattori</span>
         </div>
@@ -66,10 +66,10 @@ export function InformoKpi() {
         <div className="page-kpi-cell">
           <span className="page-kpi-label">Quota sul totale nazionale</span>
           <strong className="page-kpi-value">
-            {data.quotaPeriodo !== undefined ? `${data.quotaPeriodo.toLocaleString("it-IT")}%` : "—"}
+            {data.quotaPeriodo !== undefined ? `${data.quotaPeriodo.toLocaleString("it-IT", { useGrouping: "always" })}%` : "—"}
           </strong>
           <span className="page-kpi-note">
-            dei {data.totaleMortaliNazionali?.toLocaleString("it-IT") ?? "—"} morti denunciati
+            dei {data.totaleMortaliNazionali?.toLocaleString("it-IT", { useGrouping: "always" }) ?? "—"} morti denunciati
             2014-2024 (serie INAIL)
           </span>
         </div>

@@ -106,7 +106,7 @@ export function BenchmarkEurostatWidget() {
                 {p.isItaly ? "🇮🇹 Italia" : p.isEU ? "🇪🇺 UE-27" : p.nome}
               </span>
               <span style={{ fontWeight: 600, fontSize: "1.05rem", color: p.isItaly ? "var(--color-accent)" : "inherit" }}>
-                {p.tassoIncidenzaStandardizzato.toLocaleString("it-IT")}
+                {p.tassoIncidenzaStandardizzato.toLocaleString("it-IT", { useGrouping: "always" })}
               </span>
             </div>
             <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
@@ -132,7 +132,7 @@ export function BenchmarkEurostatWidget() {
                       <div className="tooltip-row" key={String(ent.dataKey)}>
                         <span>{nomi[String(ent.dataKey)] || String(ent.dataKey)}:</span>
                         <strong>
-                          {ent.value == null ? "n.d." : `${Number(ent.value).toLocaleString("it-IT")} morti / 100k`}
+                          {ent.value == null ? "n.d." : `${Number(ent.value).toLocaleString("it-IT", { useGrouping: "always" })} morti / 100k`}
                         </strong>
                       </div>
                     ))}

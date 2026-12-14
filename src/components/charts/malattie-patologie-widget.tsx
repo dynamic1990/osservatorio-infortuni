@@ -34,7 +34,7 @@ export function MalattiePatologieWidget() {
       label: "Variazione vs gen-ott 2025",
       valore: `${delta >= 0 ? "+" : ""}${exactNumber(delta)} (${deltaPerc !== null ? (deltaPerc >= 0 ? "+" : "") + decimale(deltaPerc, 1) + "%" : "n.d."})`,
     });
-    righe.push({ label: "Quota sul totale", valore: `${(c.quota ?? 0).toLocaleString("it-IT", { maximumFractionDigits: 1 })}%` });
+    righe.push({ label: "Quota sul totale", valore: `${(c.quota ?? 0).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 1 })}%` });
     righe.push({ label: "Codici ICD-10 più frequenti", valore: c.topCodici.map((t) => `${t.codice} (${exactNumber(t.casi)})`).join(" · ") || "n.d." });
     return righe;
   };

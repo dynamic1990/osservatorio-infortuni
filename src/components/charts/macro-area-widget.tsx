@@ -137,7 +137,7 @@ export function MacroAreaWidget() {
               <div style={{ fontSize: "0.9375rem", fontWeight: 600 }}>{r.area}</div>
               <div>
                 <div style={{ fontSize: "1.7rem", fontWeight: 600, fontVariantNumeric: "tabular-nums", lineHeight: 1.1 }}>
-                  {r.indice.toLocaleString("it-IT", { maximumFractionDigits: 2 })}
+                  {r.indice.toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 2 })}
                   <span style={{ fontSize: "0.9375rem", fontWeight: 600, color: "var(--color-text-soft)" }}>‰</span>
                 </div>
                 <div style={{ fontSize: "0.8125rem", color: "var(--color-text-soft)" }}>incidenza per 1.000 occupati</div>
@@ -151,8 +151,8 @@ export function MacroAreaWidget() {
                   }}
                 >
                   {peggiora ? "▲" : "▼"} {r.delta > 0 ? "+" : ""}
-                  {r.delta.toLocaleString("it-IT", { maximumFractionDigits: 2 })}‰ vs {Number(anno) - 1} ({r.deltaPerc > 0 ? "+" : ""}
-                  {r.deltaPerc.toLocaleString("it-IT", { maximumFractionDigits: 1 })}%)
+                  {r.delta.toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 2 })}‰ vs {Number(anno) - 1} ({r.deltaPerc > 0 ? "+" : ""}
+                  {r.deltaPerc.toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 1 })}%)
                 </div>
               ) : (
                 <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>Serie disponibile dal 2020</div>

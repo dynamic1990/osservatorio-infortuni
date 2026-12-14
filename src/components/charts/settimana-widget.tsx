@@ -295,6 +295,7 @@ export function SettimanaWidget() {
                             {scala === "assoluto"
                               ? exactNumber(Math.round(valore))
                               : valore.toLocaleString("it-IT", {
+                                  useGrouping: "always",
                                   maximumFractionDigits: 0,
                                 })}
                             {quota !== null ? (
@@ -404,6 +405,7 @@ export function SettimanaWidget() {
                   <td style={{ textAlign: "right" }}>
                     {voce?.indiceVsFeriale !== null && voce?.indiceVsFeriale !== undefined
                       ? voce.indiceVsFeriale.toLocaleString("it-IT", {
+                          useGrouping: "always",
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,
                         })

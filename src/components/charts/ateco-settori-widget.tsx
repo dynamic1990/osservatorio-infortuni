@@ -183,7 +183,7 @@ export function AtecoSettoriWidget() {
     }
     righe.push({ label: "Esiti mortali", valore: exactNumber(p.mortali ?? 0) });
     if (p.giorni !== undefined) {
-      const media = p.durataMedia ? ` (media ${Number(p.durataMedia).toLocaleString("it-IT", { maximumFractionDigits: 1 })} gg/caso)` : "";
+      const media = p.durataMedia ? ` (media ${Number(p.durataMedia).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 1 })} gg/caso)` : "";
       righe.push({ label: "Giornate di inabilità", valore: `${compactNumber(p.giorni)} gg${media}` });
     }
     // Queste voci esistono solo per le macro-sezioni: li' la sorgente porta

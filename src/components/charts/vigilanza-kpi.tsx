@@ -13,9 +13,9 @@ interface KpiItem {
 }
 
 function formatEuro(v: number): string {
-  if (v >= 1_000_000_000) return `${(v / 1_000_000_000).toLocaleString("it-IT", { maximumFractionDigits: 2 })} mld €`;
-  if (v >= 1_000_000) return `${(v / 1_000_000).toLocaleString("it-IT", { maximumFractionDigits: 0 })} mln €`;
-  return `${v.toLocaleString("it-IT")} €`;
+  if (v >= 1_000_000_000) return `${(v / 1_000_000_000).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 2 })} mld €`;
+  if (v >= 1_000_000) return `${(v / 1_000_000).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 0 })} mln €`;
+  return `${v.toLocaleString("it-IT", { useGrouping: "always" })} €`;
 }
 
 export function VigilanzaKpi() {
@@ -32,9 +32,9 @@ export function VigilanzaKpi() {
     },
     {
       label: "Tasso di irregolarità",
-      value: `${ultimo.tassoIrregolarita.toLocaleString("it-IT")}%`,
+      value: `${ultimo.tassoIrregolarita.toLocaleString("it-IT", { useGrouping: "always" })}%`,
       sub: precedente
-        ? `aziende irregolari: ${exactNumber(ultimo.ispezioniIrregolari)} su ${exactNumber(ultimo.ispezioniDefinite)} definite · ${ultimo.tassoIrregolarita >= precedente.tassoIrregolarita ? "+" : ""}${(ultimo.tassoIrregolarita - precedente.tassoIrregolarita).toLocaleString("it-IT", { maximumFractionDigits: 1 })} pt vs ${precedente.anno}`
+        ? `aziende irregolari: ${exactNumber(ultimo.ispezioniIrregolari)} su ${exactNumber(ultimo.ispezioniDefinite)} definite · ${ultimo.tassoIrregolarita >= precedente.tassoIrregolarita ? "+" : ""}${(ultimo.tassoIrregolarita - precedente.tassoIrregolarita).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 1 })} pt vs ${precedente.anno}`
         : `aziende irregolari: ${exactNumber(ultimo.ispezioniIrregolari)} su ${exactNumber(ultimo.ispezioniDefinite)} definite`,
       accent: false,
     },
@@ -46,7 +46,7 @@ export function VigilanzaKpi() {
     {
       label: "Violazioni sicurezza 2025",
       value: exactNumber(ultimo.violazioniSicurezza),
-      sub: precedente ? `penali D.Lgs. 81/2008 · ${ultimo.violazioniSicurezza >= precedente.violazioniSicurezza ? "+" : ""}${((ultimo.violazioniSicurezza - precedente.violazioniSicurezza) / precedente.violazioniSicurezza * 100).toLocaleString("it-IT", { maximumFractionDigits: 1 })}% vs ${precedente.anno}` : undefined,
+      sub: precedente ? `penali D.Lgs. 81/2008 · ${ultimo.violazioniSicurezza >= precedente.violazioniSicurezza ? "+" : ""}${((ultimo.violazioniSicurezza - precedente.violazioniSicurezza) / precedente.violazioniSicurezza * 100).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 1 })}% vs ${precedente.anno}` : undefined,
       accent: true,
     },
   ];

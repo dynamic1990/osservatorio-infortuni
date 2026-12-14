@@ -61,7 +61,7 @@ export function MalattieRegioniWidget() {
               </div>
               {sel.deltaPerc !== null && (
                 <div style={{ marginTop: "var(--space-2)", fontSize: "0.875rem" }}>
-                  Variazione: <strong style={{ color: (sel.deltaPerc ?? 0) >= 0 ? "var(--color-accent)" : "var(--color-success)" }}>{(sel.deltaPerc ?? 0) >= 0 ? "+" : ""}{(sel.deltaPerc ?? 0).toLocaleString("it-IT", { maximumFractionDigits: 1 })}%</strong>
+                  Variazione: <strong style={{ color: (sel.deltaPerc ?? 0) >= 0 ? "var(--color-accent)" : "var(--color-success)" }}>{(sel.deltaPerc ?? 0) >= 0 ? "+" : ""}{(sel.deltaPerc ?? 0).toLocaleString("it-IT", { useGrouping: "always", maximumFractionDigits: 1 })}%</strong>
                 </div>
               )}
               <div style={{ marginTop: "var(--space-2)" }}>
