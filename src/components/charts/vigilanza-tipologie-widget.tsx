@@ -11,7 +11,7 @@ import { PALETTE } from "@/lib/palette";
 const TIPOLOGIE: { key: keyof TipologieViolazioni; nome: string }[] = [
   { key: "violazioniSicurezza", nome: "Violazioni salute e sicurezza (penali)" },
   { key: "violazioniAmministrative", nome: "Violazioni amministrative (altre)" },
-  { key: "lavoroNero", nome: "Lavoratori in nero" },
+  { key: "lavoroNero", nome: "Lavoratori in nero (solo INL)" },
   { key: "interpositori", nome: "Fenomeni interpositori" },
   { key: "violazioniPenaliAltre", nome: "Violazioni penali (altre)" },
   { key: "orarioLavoro", nome: "Violazioni orario di lavoro" },
@@ -171,7 +171,9 @@ export function VigilanzaTipologieWidget() {
         disciplina. La voce <em>violazioni salute e sicurezza</em> include le violazioni penali D.Lgs. 81/2008; la
         crescita dal 2023 riflette anche il potenziamento dell&apos;azione ispettiva. Nel 2021 la colonna “orario di
         lavoro” non era rilevata separatamente (valore non disponibile). Le tipologie oltre la sesta in ordine di
-        grandezza sono aggregate nella voce <em>Altre tipologie</em>.
+        grandezza sono aggregate nella voce <em>Altre tipologie</em>. Il dato <strong>lavoratori in nero</strong> di
+        questa tabella è il solo perimetro INL (18.397 nel 2025); il totale INL+INPS+INAIL è 22.503, mostrato nella
+        pagina Vigilanza. Sono due perimetri diversi, non due versioni dello stesso numero.
       </NotaGrafico>
     </div>
   );

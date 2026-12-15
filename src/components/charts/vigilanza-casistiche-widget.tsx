@@ -55,6 +55,17 @@ export function VigilanzaCasisticheWidget() {
     [chartData]
   );
 
+  // Le sospensioni per gravi violazioni SSL sono un dato del dataset, non
+  // una cifra scritta nella didascalia. Una sospensione puo' avere piu'
+  // carenze, quindi questo totale non coincide con la somma delle barre.
+  const sospensioniGravi = useMemo(() => {
+    const anni = dati.sospensioniSettori.map((r) => r.anno);
+    const anno = anni.length ? Math.max(...anni) : 0;
+    return dati.sospensioniSettori
+      .filter((r) => r.anno === anno)
+      .reduce((acc, r) => acc + (r.adottateGraviSsl ?? 0), 0);
+  }, [dati.sospensioniSettori]);
+
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}>
@@ -64,7 +75,7 @@ export function VigilanzaCasisticheWidget() {
           </div>
           <div style={{ fontSize: "0.875rem", color: "var(--color-text-soft)" }}>
             {settore === "Tutti i settori"
-              ? "Motivazioni delle 3.708 sospensioni per gravi violazioni SSL (art. 14, D.Lgs. 81/2008)"
+              ? `Motivazioni delle ${exactNumber(sospensioniGravi)} sospensioni per gravi violazioni SSL (art. 14, D.Lgs. 81/2008)`
               : `Motivazioni nel settore ${settore}`}
           </div>
         </div>
