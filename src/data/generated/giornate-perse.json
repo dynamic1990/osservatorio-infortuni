@@ -19,7 +19,7 @@
   "durataMedia": "Giornate / casi con giornate indennizzate (> 0).",
   "durataMediaDefiniti": "Giornate / casi con pratica definita (esclusi gli in istruttoria).",
   "giorniPer1000Occupati": "Giornate / occupati residenti 15-64 x 1.000.",
-  "stimaMaturita": "Giornate osservate + casi in istruttoria x durata media dei casi definiti dello stesso anno. La stima non include le rettifiche che nei rilasci successivi arrivano sui casi gia' definiti: il backtest le misura a parte, perche' nel confronto aggregato i due effetti si compensano e nasconderlo darebbe una falsa sicurezza.",
+  "stimaMaturita": "Giornate osservate + casi in istruttoria x durata media per caso gia' aperto misurata nei due anni di backtest (8,47 giorni, media di 4,39 e 12,55). Le rettifiche che nei rilasci successivi arrivano sui casi gia' definiti restano fuori da questo numero: il backtest le misura a parte (0,42% e 1,23%, circa 127.000 giornate sul 2025) e l'intervallo empirico le include.",
   "mediaUfficialeInail": "L'INAIL pubblica in tabella B7.1.1 una media con denominatore piu' ampio (infortuni indennizzati): 32,46 giorni nel 2025 contro i 33,68 calcolati qui. Le due misure non sono in contraddizione, misurano perimetri diversi."
  },
  "limiti": [
@@ -85,19 +85,19 @@
   ],
   "intervallo": {
    "minGiorni": 10483927,
-   "maxGiorni": 10820652
+   "maxGiorni": 10795119
   },
   "metodoAggregato": {
-   "giorni": 10820652,
-   "giorniPer1000Occupati": 465.4,
-   "nota": "Casi aperti valorizzati con la durata media dei definiti dello stesso anno. E' il metodo che il backtest misura con l'errore piu' basso in aggregato, ma solo perche' sovrastima la chiusura e sottostima le rettifiche: i due errori si compensano."
+   "giorni": 10554398,
+   "giorniPer1000Occupati": 453.9,
+   "nota": "Casi aperti valorizzati a 8,47 giorni, la media misurata nei due anni di backtest (4,39 e 12,55). Le revisioni sui casi gia' definiti non sono incluse qui: sono nella voce stimeEmpiriche, che le misura anno per anno."
   }
  },
  "avvertenza": {
   "anno": "2025",
   "quotaAperti": 4.6,
   "giorniOsservati": 10318136,
-  "giorniStimati": 10820652,
+  "giorniStimati": 10554398,
   "testo": "Il 2025 ha il 4.6% delle denunce ancora in istruttoria: le giornate pubblicate (10.318.136) sono un minimo. non un consuntivo."
  },
  "serie": [
@@ -212,8 +212,8 @@
    "durataMediaDefiniti": 18.02,
    "occupati": 23251400,
    "giorniPer1000Occupati": 443.8,
-   "giorniStimati": 10820652,
-   "giorniStimatiPer1000Occupati": 465.4,
+   "giorniStimati": 10554398,
+   "giorniStimatiPer1000Occupati": 453.9,
    "vintageOmogeneo": true
   }
  ],

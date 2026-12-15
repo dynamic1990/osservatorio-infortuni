@@ -237,8 +237,9 @@ export function GiornatePerseWidget() {
           ancora in istruttoria, quindi {num(riga.giorni)} giornate sono un <em>minimo</em>: mancano le
           giornate di chi non è ancora stato definito. A pratica chiusa il valore atteso sta tra{" "}
           <strong>{num(dati.copertura.intervallo.minGiorni)}</strong> e{" "}
-          <strong>{num(dati.copertura.intervallo.maxGiorni)}</strong> giornate, secondo due metodi
-          indipendenti misurati sugli anni già chiusi. Anche il limite alto resta sotto il 2024
+          <strong>{num(dati.copertura.intervallo.maxGiorni)}</strong> giornate, con due scenari
+          misurati sugli anni già chiusi. La stima centrale è {num(dati.avvertenza.giorniStimati)}.
+          Anche il limite alto resta sotto il 2024
           ({num(serie[serie.length - 2].giorni)}): il calo è reale, non un artefatto.
         </p>
       )}
@@ -344,8 +345,11 @@ export function GiornatePerseWidget() {
         <p>
           <strong>Stima a pratica chiusa.</strong> Il {dati.avvertenza.anno} ha il{" "}
           {decimale(dati.avvertenza.quotaAperti, 1)}% delle denunce in istruttoria. Ai casi aperti si
-          attribuisce la durata media dei casi già definiti nello stesso anno. Il metodo è stato provato su
-          anni che nel frattempo si sono chiusi, confrontando due rilevazioni dello stesso anno:
+          attribuisce la durata media per caso già aperto misurata nei due anni di backtest (8,47 giorni,
+          media di 4,39 e 12,55), non la durata dei casi definiti dello stesso anno. Le revisioni sui casi
+          già definiti restano fuori: valgono circa 127.000 giornate sul 2025 e sono incluse nell&apos;intervallo.
+          Il metodo è stato provato su anni che nel frattempo si sono chiusi, confrontando due rilevazioni
+          dello stesso anno:
         </p>
         <ul>
           {dati.backtest.map((b) => (
