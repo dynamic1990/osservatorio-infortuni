@@ -9,6 +9,10 @@ import { MalattieDecessiWidget } from "@/components/charts/malattie-decessi-widg
 import { MalattieEsitiWidget } from "@/components/charts/malattie-esiti-widget";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { PageHero } from "@/components/ui/page-hero";
+import { RispostaBreve } from "@/components/ui/risposta-breve";
+import { mille } from "@/components/home/format-home";
+import malattie from "@/data/generated/malattie-professionali.json";
+import esiti from "@/data/generated/malattie-esiti.json";
 
 export const revalidate = 86_400;
 
@@ -19,6 +23,29 @@ export const metadata: Metadata = metaPagina({
     "Malattie professionali in Italia: denunce INAIL 2025-2026, patologie ICD-10 più denunciate, regioni, decessi 2021-2025 ed esiti delle pratiche.",
   tipo: "website",
 });
+
+// Cifre del blocco risposta: dal dataset, non scritte a mano.
+const NAT = malattie.nazionale;
+const CAT = Object.fromEntries(malattie.categorie.map((c) => [c.key, c])) as Record<string, { casi: number; quota: number }>;
+// Il totale annuale non e' NAT.perAnno["2025"]: quello e' il parziale
+// gennaio-ottobre, lo stesso periodo del 2026 citato nella prima frase.
+// L'anno intero si ricava dalla serie degli esiti, dove ogni pratica e'
+// riconosciuta, rigettata o in istruttoria.
+const serieDen = (esiti as unknown as {
+  denuncePerAnno?: { anno: number | string; riconosciute: number; rigettate: number; inIstruttoria: number }[];
+}).denuncePerAnno ?? [];
+const totaleDen = (anno: string) => {
+  const r = serieDen.find((d) => String(d.anno) === anno);
+  return r ? r.riconosciute + r.rigettate + r.inIstruttoria : 0;
+};
+const DEN_2025 = totaleDen("2025");
+const den24 = totaleDen("2024");
+const delta2025 = den24 > 0 ? ((DEN_2025 - den24) / den24) * 100 : 0;
+// Variazione col segno esplicito: evita la scelta dell'articolo davanti al
+// numero ("del 11,3%" / "dell'8%") e lascia leggere il verso a colpo d'occhio.
+const conSegno = (n: number) =>
+  `${n > 0 ? "+" : n < 0 ? "\u2212" : "\u00b1"}${Math.abs(n).toFixed(1).replace(".", ",")}%`;
+const quota = (c?: { quota: number }) => (c ? c.quota.toFixed(1).replace(".", ",") : "—");
 
 export default function MalattieProfessionaliPage() {
   return (
@@ -35,6 +62,17 @@ export default function MalattieProfessionaliPage() {
         meta={<span>Denunce protocollate · aggiornamento semestrale</span>}
         azioni={<InfoModalButton />}
       />
+
+      <RispostaBreve id="risposta-malattie">
+        <p>
+          Nei primi dieci mesi del 2026 l&apos;INAIL ha protocollato {mille(NAT.perAnno["2026"])} denunce di
+          malattia professionale: {conSegno(NAT.confrontoPrimoSemestre.deltaPerc)} sullo stesso periodo del
+          2025 ({mille(NAT.perAnno["2025"])}). Le più frequenti sono le patologie da sovraccarico biomeccanico:
+          ernie e discopatie del rachide ({quota(CAT.RACHIDE)}%), spalla ({quota(CAT.SPALLA)}%) e sindromi
+          canalicolari ({quota(CAT.CANALICOLARI)}%). Nel 2025 le denunce sono state{" "}
+          {mille(DEN_2025)}, {conSegno(delta2025)} sul 2024. Fonte: open data INAIL.
+        </p>
+      </RispostaBreve>
 
       {/* KPI di sintesi */}
       <section className="doc-section" aria-label="Sintesi malattie professionali">

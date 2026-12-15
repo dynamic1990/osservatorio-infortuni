@@ -217,6 +217,12 @@ export const benchmarkTema = {
   // Media UE: serve accanto all'Italia, perche' un tasso da solo non dice se
   // il paese sta sopra o sotto il contesto in cui opera.
   mediaUE: benchmark.rankingUltimoAnno.find((p) => p.isEU)?.tassoIncidenzaStandardizzato ?? null,
+  // Estremi della classifica: servono al blocco risposta in apertura, che
+  // deve dire dove sta l'Italia rispetto a chi sta sopra e sotto. Calcolati
+  // qui e non scritti a mano, cosi' quando Eurostat aggiorna il dataset il
+  // testo cambia con lui.
+  massimo: [...benchmark.rankingUltimoAnno].sort((a, b) => b.tassoIncidenzaStandardizzato - a.tassoIncidenzaStandardizzato)[0] ?? null,
+  minimo: [...benchmark.rankingUltimoAnno].sort((a, b) => a.tassoIncidenzaStandardizzato - b.tassoIncidenzaStandardizzato)[0] ?? null,
 };
 
 // ---------------------------------------------------------------- Porte

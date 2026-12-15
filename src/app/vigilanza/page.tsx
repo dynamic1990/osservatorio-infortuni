@@ -11,6 +11,9 @@ import { VigilanzaSospensioniSettoreWidget } from "@/components/charts/vigilanza
 import { VigilanzaViolazioniDettaglioWidget } from "@/components/charts/vigilanza-violazioni-dettaglio-widget";
 import { InfoModalVigilanza } from "@/components/ui/info-modal-vigilanza";
 import { PageHero } from "@/components/ui/page-hero";
+import { RispostaBreve } from "@/components/ui/risposta-breve";
+import { mille, decimale } from "@/components/home/format-home";
+import vigilanza from "@/data/generated/vigilanza-inl.json";
 
 export const revalidate = 86_400;
 
@@ -21,6 +24,20 @@ export const metadata: Metadata = metaPagina({
     "Vigilanza 2021-2025: controlli INL, INPS e INAIL, tasso di irregolarità, lavoratori in nero, sospensioni art. 14 e patente a crediti.",
   tipo: "website",
 });
+
+// Ultimo anno della serie, dal dataset che alimenta i KPI sotto.
+const SERIE = (vigilanza as unknown as { serie: Record<string, number | string>[] }).serie;
+const VIG = SERIE[SERIE.length - 1] as unknown as {
+  anno: number;
+  controlliAvviati: number;
+  ispezioniDefinite: number;
+  tassoIrregolarita: number;
+  lavoratoriInNero: number;
+  sospensioni: number;
+  violazioniSicurezza: number;
+  recuperoEuro: number;
+};
+const mld = (n: number) => `${(n / 1_000_000_000).toFixed(2).replace(".", ",")} mld €`;
 
 export default function VigilanzaPage() {
   return (
@@ -37,6 +54,17 @@ export default function VigilanzaPage() {
         meta={<span>Rapporto annuale INL 2025</span>}
         azioni={<InfoModalVigilanza />}
       />
+
+      <RispostaBreve id="risposta-vigilanza">
+        <p>
+          Nel {VIG.anno} INL, INPS e INAIL hanno avviato {mille(VIG.controlliAvviati)} controlli e definito{" "}
+          {mille(VIG.ispezioniDefinite)} ispezioni: il {decimale(VIG.tassoIrregolarita, 1)}% delle aziende
+          ispezionate è risultata irregolare. Sono emersi {mille(VIG.lavoratoriInNero)} lavoratori in nero,{" "}
+          {mille(VIG.sospensioni)} provvedimenti di sospensione dell&apos;attività e {mille(VIG.violazioniSicurezza)}{" "}
+          violazioni in materia di salute e sicurezza, con {mld(VIG.recuperoEuro)} di contributi e premi
+          recuperati. Fonte: Rapporto annuale INL {VIG.anno}.
+        </p>
+      </RispostaBreve>
 
       {/* 2. KPI di Sintesi */}
       <section className="doc-section" aria-label="Sintesi Vigilanza INL" id="vigilanza-in-numeri">

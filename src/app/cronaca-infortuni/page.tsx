@@ -5,6 +5,8 @@ import { CronacaInfortuniClient } from "@/components/charts/cronaca-infortuni-cl
 import news from "@/data/generated/news-infortuni.json";
 import { PageHero } from "@/components/ui/page-hero";
 import { InfoTip, Approfondimento } from "@/components/ui/info-tip";
+import { RispostaBreve } from "@/components/ui/risposta-breve";
+import { mille } from "@/components/home/format-home";
 
 export const revalidate = 86_400;
 
@@ -13,6 +15,10 @@ export const revalidate = 86_400;
 // arrivano a 90 giorni è falso.
 const COPERTURA = (news as unknown as { copertura?: { giorni?: number; dal?: string; al?: string } }).copertura;
 const COVER = COPERTURA?.giorni ?? 0;
+const TOTALE = (news as unknown as { notizie: { regione?: string | null }[] }).notizie.length;
+const CON_LUOGO = (news as unknown as { notizie: { regione?: string | null }[] }).notizie.filter((n) => n.regione).length;
+const STATS = (news as unknown as { stats: { ultimi7: { totale: number } } }).stats;
+const dataBreve = (iso?: string) => (iso ? iso.split("-").reverse().join("/") : "—");
 
 export const metadata: Metadata = metaPagina({
   percorso: "/cronaca-infortuni",
@@ -48,6 +54,17 @@ export default function CronacaInfortuniPage() {
           </>
         }
       />
+
+      <RispostaBreve id="risposta-cronaca">
+        <p>
+          L&apos;archivio copre {COVER} giorni di cronaca, dal {dataBreve(COPERTURA?.dal)} al{" "}
+          {dataBreve(COPERTURA?.al)}: {mille(TOTALE)} eventi gravi o mortali raccontati dalla stampa
+          italiana, con {mille(STATS.ultimi7.totale)} voci negli ultimi sette giorni. Il luogo è noto per{" "}
+          {mille(CON_LUOGO)} eventi su {mille(TOTALE)}, perché viene letto dal titolo. Non sono dati INAIL:
+          sono un indicatore congiunturale della cronaca, e un evento raccontato da più testate pesa una
+          volta sola.
+        </p>
+      </RispostaBreve>
 
       {/* Come si legge la cronaca.
           Prima erano due paragrafi pieni che spingevano la timeline sotto la

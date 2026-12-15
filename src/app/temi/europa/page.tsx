@@ -6,6 +6,7 @@ import { ThemeHero } from "@/components/temi/theme-hero";
 import { BenchmarkEurostatWidget } from "@/components/charts/benchmark-eurostat-widget";
 import { benchmarkTema } from "@/lib/temi";
 import { decimale } from "@/components/home/format-home";
+import { RispostaBreve } from "@/components/ui/risposta-breve";
 
 export const revalidate = 86_400;
 
@@ -48,6 +49,20 @@ export default function EuropaTema() {
           },
         ]}
       />
+
+      <RispostaBreve id="risposta-europa">
+        <p>
+          Nel {benchmarkTema.anno} l&apos;Italia ha un tasso di {decimale(benchmarkTema.italia ?? 0, 2)} infortuni
+          mortali ogni centomila occupati, contro una media UE-27 di{" "}
+          {decimale(benchmarkTema.mediaUE ?? 0, 2)}: è il {benchmarkTema.posizione}º valore su{" "}
+          {benchmarkTema.totalePaesi} paesi confrontati. Il tasso più alto è{" "}
+          {benchmarkTema.massimo?.nome} con {decimale(benchmarkTema.massimo?.tassoIncidenzaStandardizzato ?? 0, 2)},
+          il più basso {benchmarkTema.minimo?.nome} con{" "}
+          {decimale(benchmarkTema.minimo?.tassoIncidenzaStandardizzato ?? 0, 2)}. Il dato è standardizzato
+          Eurostat (ESAW) e riguarda i soli infortuni mortali: la propensione alla denuncia non è corretta
+          dal tasso.
+        </p>
+      </RispostaBreve>
 
       <section className="tema-panel">
         <div className="tema-panel-head">

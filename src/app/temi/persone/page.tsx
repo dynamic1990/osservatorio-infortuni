@@ -6,6 +6,8 @@ import { ThemeHero } from "@/components/temi/theme-hero";
 import { ProfiloInfortunati } from "@/components/charts/profilo-infortunati";
 import { persone, ANNO_PRECEDENTE } from "@/lib/temi";
 import { decimale, mille } from "@/components/home/format-home";
+import { RispostaBreve } from "@/components/ui/risposta-breve";
+import multidim from "@/data/generated/inail-multidimensionale.json";
 
 export const revalidate = 86_400;
 
@@ -18,6 +20,39 @@ export const metadata: Metadata = metaPagina({
 });
 
 const segno = (n: number) => (n > 0 ? "+" : n < 0 ? "\u2212" : "");
+
+// Dati del blocco risposta, dallo stesso dataset dei grafici.
+const MD = multidim as unknown as {
+  anniDisponibili: string[];
+  perAnno: Record<string, {
+    totale: number;
+    fasceEta: Record<string, number>;
+    esito: Record<string, number>;
+    tassoRigetto: number;
+  }>;
+};
+const ANNO = MD.anniDisponibili[MD.anniDisponibili.length - 1];
+const ANNO_DATI = MD.perAnno[ANNO];
+const totaleAnno = ANNO_DATI.totale;
+const tassoRigetto = ANNO_DATI.tassoRigetto;
+const inIstruttoria = ANNO_DATI.esito?.["I"] ?? 0;
+
+// Le fasce nel dataset sono a gruppi di dieci anni: le etichette si scrivono
+// qui una volta, non a mano nel testo.
+const ETICHETTE_FASCIA: Record<string, string> = {
+  "0-14": "fino a 14 anni",
+  "15-24": "15-24 anni",
+  "25-34": "25-34 anni",
+  "35-44": "35-44 anni",
+  "45-54": "45-54 anni",
+  "55-64": "55-64 anni",
+  "65+": "65 anni e oltre",
+};
+const fasce = Object.entries(ANNO_DATI.fasceEta ?? {});
+const fasciaMax = fasce.reduce((a, b) => (b[1] > a[1] ? b : a), fasce[0] ?? ["", 0]);
+const fasciaMin = fasce.reduce((a, b) => (b[1] < a[1] ? b : a), fasce[0] ?? ["", 0]);
+const fasciaNome = ETICHETTE_FASCIA[fasciaMax[0]] ?? fasciaMax[0];
+const fasciaMinNome = ETICHETTE_FASCIA[fasciaMin[0]] ?? fasciaMin[0];
 
 export default function PersoneTema() {
   return (
@@ -58,6 +93,17 @@ export default function PersoneTema() {
           },
         ]}
       />
+
+      <RispostaBreve id="risposta-persone">
+        <p>
+          Nel {ANNO} gli uomini sono il {decimale(persone.quotaMaschi ?? 0, 1)}% degli infortunati con genere
+          dichiarato e le donne il {decimale(persone.quotaFemmine ?? 0, 1)}%. La fascia d&apos;età più colpita è{" "}
+          {fasciaNome} con {mille(fasciaMax[1])} casi, la meno colpita {fasciaMinNome} con {mille(fasciaMin[1])}.
+          Sulle {mille(totaleAnno)} denunce {ANNO}, il {decimale(tassoRigetto, 1)}% delle pratiche definite
+          viene respinto e {mille(inIstruttoria)} pratiche sono ancora in istruttoria. Fonte: open data INAIL
+          {ANNO}.
+        </p>
+      </RispostaBreve>
 
       <ProfiloInfortunati />
     </div>

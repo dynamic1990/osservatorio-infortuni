@@ -9,6 +9,8 @@ import { InformoPerimetro } from "@/components/charts/informo-perimetro";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { PageHero } from "@/components/ui/page-hero";
 import { PageIndex } from "@/components/ui/page-index";
+import { RispostaBreve } from "@/components/ui/risposta-breve";
+import { mille } from "@/components/home/format-home";
 import {
   getInformoAnalisi,
   getInformoGraviAnalisi,
@@ -308,6 +310,19 @@ export function AnalisiCauseContent() {
   // Casi reali per anno (dalla serie dell'archivio): servono all'etichetta
   // del totale di periodo, distinta dalle voci classificate.
   const casiAnno = analisiEffettiva.serie.map((s) => ({ anno: s.anno, casi: s.casiAnalizzati }));
+  const casiTotaliPeriodo = casiAnno.reduce((acc, c) => acc + c.casi, 0);
+  // Prime due modalità dell'ultimo anno, dalla serie che alimenta il grafico:
+  // ordinarle qui evita di scrivere a mano una classifica che cambia.
+  const ultimeModalita = analisiEffettiva.incidenti[analisiEffettiva.incidenti.length - 1]?.voci ?? [];
+  const ordinate = [...ultimeModalita].sort((a, b) => b.count - a.count);
+  // "Caduta di persona dall'alto" e "Caduta dall'alto di gravi" sono due voci
+  // distinte nello stesso fenomeno: sommarle da' la misura vera della prima
+  // causa, che altrimenti sembra due cose diverse e piu' piccole.
+  const caduteAlto = ordinate
+    .filter((v) => v.nome.toLowerCase().includes("caduta") && v.nome.toLowerCase().includes("alto"))
+    .reduce((acc, v) => acc + v.count, 0);
+  const primoAnno = casiAnno[0]?.anno ?? 2010;
+  const ultimoAnno = casiAnno[casiAnno.length - 1]?.anno ?? 2024;
 
   const labelPerimetro =
     PERIMETRI_INFORMO.find((p) => p.id === perimetro)?.label ?? "Mortali e gravi";
@@ -327,6 +342,18 @@ export function AnalisiCauseContent() {
         }
         azioni={<InfoModalButton />}
       />
+
+      <RispostaBreve id="risposta-cause">
+        <p>
+          L&apos;archivio Infor.MO dell&apos;INAIL raccoglie i casi di infortunio sul lavoro analizzati in
+          profondità dalle ASL: {mille(casiTotaliPeriodo)} casi fra il {primoAnno} e il {ultimoAnno}, di cui{" "}
+          {mille(casiAnno.length > 0 ? casiAnno[casiAnno.length - 1].casi : 0)} nell&apos;ultimo anno. Nel{" "}
+          {ultimoAnno} le cadute dall&apos;alto, nelle due varianti che l&apos;archivio distingue, sono{" "}
+          {mille(caduteAlto)} casi su {mille(casiAnno[casiAnno.length - 1]?.casi ?? 0)}: quasi uno su due. Non è
+          un censimento dei morti sul lavoro: è il sottoinsieme che le ASL hanno analizzato, e la copertura
+          varia per anno.
+        </p>
+      </RispostaBreve>
 
       {/* I due filtri che governano tutta la pagina. Stanno subito sotto la
           testata, non dentro una card: sono controlli del documento. */}

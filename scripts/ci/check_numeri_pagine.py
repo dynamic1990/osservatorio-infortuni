@@ -105,9 +105,53 @@ def check_quote_prosa() -> None:
         ok += 1
 
 
+def check_risposte_brevi() -> None:
+    """I blocchi "In breve" non devono contenere cifre scritte a mano.
+
+    Il rischio non e' il numero sbagliato oggi, e' il numero giusto che
+    invecchia in silenzio: "98.312 denunce nel 2025" resta in pagina anche
+    quando il dataset dice altro. Il blocco deve leggere dai dataset come i
+    grafici che sta introducendo. La regola e' meccanica: dentro il blocco non
+    compaiono cifre letterali con separatore delle migliaia o percentuali
+    scritte a mano; tutto passa da una variabile o da una funzione di formato.
+    """
+    global ok
+    pagine = [
+        "src/app/temi/europa/page.tsx",
+        "src/app/temi/gravita/page.tsx",
+        "src/app/temi/persone/page.tsx",
+        "src/app/malattie-professionali/page.tsx",
+        "src/app/vigilanza/page.tsx",
+        "src/app/cronaca-infortuni/page.tsx",
+        "src/app/analisi-delle-cause/analisi-cause-content.tsx",
+    ]
+    for rel in pagine:
+        f = ROOT / rel
+        if not f.exists():
+            fail(f"risposta: {rel} non esiste piu'")
+            continue
+        sorgente = f.read_text(encoding="utf-8")
+        m = re.search(r"<RispostaBreve.*?</RispostaBreve>", sorgente, re.S)
+        if not m:
+            fail(f"risposta: {rel} non ha il blocco <RispostaBreve>")
+            continue
+        blocco = m.group(0)
+        # Un numero con il punto delle migliaia dentro il testo del blocco e'
+        # una cifra scritta a mano: le altre arrivano da {variabile}.
+        if re.search(r"(?<![\w.])\d{1,3}\.\d{3}(?!\d)", blocco):
+            fail(f"risposta: {rel} contiene una cifra in chiaro con separatore migliaia")
+            continue
+        # Percentuali letterali: "23,5%" va da quota(), non dal testo.
+        if re.search(r"(?<![\w{])\d+,\d+\s*%", blocco):
+            fail(f"risposta: {rel} contiene una percentuale scritta a mano")
+            continue
+        ok += 1
+
+
 def main() -> int:
     check_malattie_tabella()
     check_quote_prosa()
+    check_risposte_brevi()
     print(f"OK={ok} FAIL={len(errori)}")
     for e in errori:
         print(f"  [FAIL] {e}")

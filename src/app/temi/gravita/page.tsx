@@ -7,7 +7,9 @@ import { StagionalitaWidget } from "@/components/charts/stagionalita-widget";
 import { SettimanaWidget } from "@/components/charts/settimana-widget";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { persone } from "@/lib/temi";
-import { mille } from "@/components/home/format-home";
+import { mille, decimale } from "@/components/home/format-home";
+import { RispostaBreve } from "@/components/ui/risposta-breve";
+import multidim from "@/data/generated/inail-multidimensionale.json";
 
 export const revalidate = 86_400;
 
@@ -18,6 +20,24 @@ export const metadata: Metadata = metaPagina({
     "Grado di menomazione, durata dell'inabilità, stagionalità e giorno della settimana: quanto pesa un infortunio oltre il conteggio.",
   tipo: "website",
 });
+
+// Ultimo anno consolidato e sue classi: il blocco risposta non scrive cifre a
+// mano, le prende dal dataset che alimenta anche i grafici sotto.
+const MD = multidim as unknown as {
+  anniDisponibili: string[];
+  perAnno: Record<string, {
+    totale: number;
+    durataMedia: number;
+    gravita: Record<string, number>;
+    durata: Record<string, number>;
+  }>;
+};
+const ANNO = MD.anniDisponibili[MD.anniDisponibili.length - 1];
+const ANNO_DATI = MD.perAnno[ANNO];
+const totaleAnno = ANNO_DATI.totale;
+const gravita = ANNO_DATI.gravita;
+const durata = ANNO_DATI.durata;
+const durataMedia = ANNO_DATI.durataMedia;
 
 export default function GravitaTema() {
   return (
@@ -50,6 +70,17 @@ export default function GravitaTema() {
           },
         ]}
       />
+
+      <RispostaBreve id="risposta-gravita">
+        <p>
+          Nel {ANNO} su {mille(totaleAnno)} infortuni denunciati {mille(gravita.rendita)} hanno prodotto una
+          rendita diretta, cioè una menomazione accertata dal 16% in su, e {mille(gravita.capitale)} un
+          indennizzo in capitale fra il 6% e il 15%. Il resto non lascia menomazione: {mille(gravita.nessuna)}{" "}
+          casi. La durata media dell&apos;assenza è {decimale(durataMedia, 0)} giorni, ma la media nasconde due
+          code opposte: {mille(durata.zero)} infortuni senza un giorno di assenza e {mille(durata.grave90)} oltre
+          i 90 giorni. Fonte: open data INAIL {ANNO}.
+        </p>
+      </RispostaBreve>
 
       <section className="tema-panel" id="gravita-inabilita">
         <div className="tema-panel-head">
