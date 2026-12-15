@@ -33,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/report/infortuni-1-semestre-2026",
     "/fonti",
     "/progetto",
+    "/privacy",
   ];
   const lastmod: Record<string, () => Date | undefined> = {
     // L'home mostra serie annuale, dati congiunturali e cronaca: la sua data
