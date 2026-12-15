@@ -213,7 +213,7 @@ export function SerieDecennaleWidget() {
         l&apos;INAIL passano da circa 49.000 nel 2021 a 120.000 nel 2022 (una denuncia su sei, contro una su
         dodici l&apos;anno prima). Al netto dei contagi la crescita si riduce dal +24,6% al +13,2%. La
         concentrazione anomala si vede anche nei dati: il settore Sanità e assistenza sociale cresce del
-        +90,3%, da solo spiega quasi metà dell&apos;incremento nazionale (66.858 denunce su 139.117), e il
+        +82,5%, da solo spiega quasi metà dell&apos;incremento nazionale (66.858 denunce su 139.117), e il
         59,8% dell&apos;aumento complessivo riguarda personale femminile. Sono proporzioni compatibili con la
         composizione dei contagi, non con un cambiamento delle modalità di accadimento degli infortuni
         tradizionali. Il picco del 2020 nei casi mortali ha la stessa natura. Fonte della spiegazione:
