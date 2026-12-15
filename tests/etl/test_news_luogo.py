@@ -51,6 +51,14 @@ class LuogoNelTitolo(unittest.TestCase):
         self.assertEqual(etl.estrai_luogo("Incidente a Reggio Emilia"), ("Reggio Emilia", "Emilia-Romagna"))
         self.assertEqual(etl.estrai_luogo("Tragedia a Milano, operaio muore"), ("Milano", "Lombardia"))
 
+    def test_trentino(self):
+        # "nel Trentino" non e' un comune: resta il riferimento regionale,
+        # senza inventare una provincia.
+        self.assertEqual(
+            etl.estrai_luogo("Operaio morto nel Trentino, caduto da un'impalcatura"),
+            (None, "Trentino-Alto Adige"),
+        )
+
     def test_vco(self):
         self.assertEqual(etl.estrai_luogo("Morti sul lavoro, una vittima nel Vco nei primi dieci mesi del 2026")[0], "Verbano-Cusio-Ossola")
 

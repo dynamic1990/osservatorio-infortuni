@@ -668,6 +668,18 @@ def news_datetime(item: dict) -> datetime:
         return datetime.min.replace(tzinfo=timezone.utc)
 
 
+def giorni_copertura(date_arch: list[datetime]) -> int:
+    """Giorni di calendario coperti, estremi inclusi.
+
+    Il calcolo sui timestamp sottrae un giorno quando il primo articolo e'
+    pubblicato dopo mezzanotte e l'ultimo prima: 15/09-14/12 sono 91 giorni,
+    non 90. Il conteggio deve usare le date, non gli istanti.
+    """
+    if not date_arch:
+        return 0
+    return (date_arch[-1].date() - date_arch[0].date()).days + 1
+
+
 EVENT_STOPWORDS = {
     "incidente", "infortunio", "infortuni", "lavoro", "operaio", "operaia",
     "operai", "lavoratore", "lavoratrice", "lavoratori", "morto", "morta",
@@ -1429,9 +1441,7 @@ def main() -> int:
     copertura = {
         "dal": date_arch[0].date().isoformat() if date_arch else None,
         "al": date_arch[-1].date().isoformat() if date_arch else None,
-        "giorni": (
-            (date_arch[-1] - date_arch[0]).days + 1 if date_arch else 0
-        ),
+        "giorni": giorni_copertura(date_arch),
         "finestraMassima": ARCHIVIO_GIORNI,
         "nota": (
             "L'archivio si costruisce giorno per giorno e conserva al massimo "
