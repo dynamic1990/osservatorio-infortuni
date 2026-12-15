@@ -6,6 +6,7 @@ import { ThemeHero } from "@/components/temi/theme-hero";
 import { ProfiloInfortunati } from "@/components/charts/profilo-infortunati";
 import { persone, ANNO_PRECEDENTE } from "@/lib/temi";
 import { decimale, mille } from "@/components/home/format-home";
+import { calcolaEsitoPratiche } from "@/lib/kpi";
 import { RispostaBreve } from "@/components/ui/risposta-breve";
 import multidim from "@/data/generated/inail-multidimensionale.json";
 
@@ -34,8 +35,13 @@ const MD = multidim as unknown as {
 const ANNO = MD.anniDisponibili[MD.anniDisponibili.length - 1];
 const ANNO_DATI = MD.perAnno[ANNO];
 const totaleAnno = ANNO_DATI.totale;
-const tassoRigetto = ANNO_DATI.tassoRigetto;
 const inIstruttoria = ANNO_DATI.esito?.["I"] ?? 0;
+// Denominatore della frase "sulle pratiche definite": P + N + F. Le
+// franchigie (F) hanno una decisione, non sono procedimenti in corso; le
+// istruttorie (I) restano fuori. Il 13,8% del dataset e' N sulle denunce
+// totali, un perimetro diverso: non va usato con questa etichetta.
+const { respinte, definite: praticheDefinite, tasso: tassoRigettoDefinite } =
+  calcolaEsitoPratiche(ANNO_DATI.esito);
 
 // Le fasce nel dataset sono a gruppi di dieci anni: le etichette si scrivono
 // qui una volta, non a mano nel testo.
@@ -99,9 +105,9 @@ export default function PersoneTema() {
           Nel {ANNO} gli uomini sono il {decimale(persone.quotaMaschi ?? 0, 1)}% degli infortunati con genere
           dichiarato e le donne il {decimale(persone.quotaFemmine ?? 0, 1)}%. La fascia d&apos;età più colpita è{" "}
           {fasciaNome} con {mille(fasciaMax[1])} casi, la meno colpita {fasciaMinNome} con {mille(fasciaMin[1])}.
-          Sulle {mille(totaleAnno)} denunce {ANNO}, il {decimale(tassoRigetto, 1)}% delle pratiche definite
-          viene respinto e {mille(inIstruttoria)} pratiche sono ancora in istruttoria. Fonte: open data INAIL{" "}
-          {ANNO}.
+          Sulle {mille(totaleAnno)} denunce {ANNO}, {mille(respinte)} pratiche sono respinte: il{" "}
+          {decimale(tassoRigettoDefinite, 1)}% delle {mille(praticheDefinite)} pratiche definite. Altre{" "}
+          {mille(inIstruttoria)} pratiche sono ancora in istruttoria. Fonte: open data INAIL {ANNO}.
         </p>
       </RispostaBreve>
 
