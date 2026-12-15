@@ -23,6 +23,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 import hashlib
@@ -165,6 +166,14 @@ COMUNI_NOTI = {
     "arcore": ("Monza-Brianza", "Lombardia"),
     "san gennaro vesuviano": ("Napoli", "Campania"),
     "sgurgola": ("Frosinone", "Lazio"),
+    # Comuni che sembrano nomi di persona ("Termini Imerese", "San Severo"):
+    # senza questa voce victim_names li legge come vittime e la regola "stesso
+    # nome = stesso evento" fonde due morti diversi nello stesso paese.
+    "termini imerese": ("Palermo", "Sicilia"),
+    "san severo": ("Foggia", "Puglia"),
+    "civita castellana": ("Viterbo", "Lazio"),
+    "porto sant'elpidio": ("Fermo", "Marche"),
+    "mazara del vallo": ("Trapani", "Sicilia"),
     # Aggettivi geografici che nei titoli sostituiscono il nome della città
     # ("nel Bresciano", "il Veneziano", "casertano"). Con il confine di parola
     # non sono più presi per sottostringa: vanno elencati.
@@ -705,7 +714,7 @@ EVENT_ANCHORS = {
 
 FOLLOWUP_MARKERS = {
     "lutto", "cordoglio", "ricordo", "chi era", "sindacati", "sicurezza",
-    "controlli", "funerali", "funerale", "comune", "cittadino",
+    "controlli", "funerali", "funerale", "comune", "cittadino", "autopsia",
 }
 
 
@@ -777,9 +786,28 @@ NAME_PATTERN = re.compile(
     r"\b([A-ZÀ-Ž][a-zà-ž]+)\s+([A-ZÀ-Ž][a-zà-ž]+)\b"
 )
 
-def victim_names(item: dict) -> set[str]:
-    """Nomi propri (Nome Cognome) estraibili dal titolo."""
-    testo = item.get("titolo", "")
+def _e_toponimo(name: str) -> bool:
+    """Vero se la stringa e' un luogo noto, non un nome di persona.
+
+    "Termini Imerese" e "Vibo Valentia" hanno la forma Nome Cognome. Senza
+    questo filtro la regola "stesso nome = stesso evento" unisce due morti
+    diversi nello stesso comune. Oltre ai comuni in elenco si coprono i
+    prefissi dei nomi composti ("Porto Sant" dentro "Porto Sant'Elpidio").
+    """
+    if extract_comune(name):
+        return True
+    cand = normalize_place(name)
+    for nome, _, _ in LUOGHI_ORDINATI:
+        pn = normalize_place(nome)
+        if not pn:
+            continue
+        if pn == cand or (pn.startswith(cand) and not pn[len(cand)].isalnum()):
+            return True
+    return False
+
+
+@lru_cache(maxsize=8192)
+def _victim_names_titolo(testo: str) -> frozenset[str]:
     nomi = set()
     for m in NAME_PATTERN.finditer(testo):
         name = m.group(0)
@@ -790,8 +818,15 @@ def victim_names(item: dict) -> set[str]:
         # Esclude le parole stop/vuote che sembrano nomi
         if not re.search(r"[aeiouàèéìòù]", name):
             continue
+        if _e_toponimo(name):
+            continue
         nomi.add(name)
-    return nomi
+    return frozenset(nomi)
+
+
+def victim_names(item: dict) -> set[str]:
+    """Nomi propri (Nome Cognome) estraibili dal titolo, senza toponimi."""
+    return set(_victim_names_titolo(item.get("titolo", "")))
 
 
 def extract_comune(titolo: str) -> str | None:
@@ -1044,6 +1079,93 @@ def luogo_specifico(item: dict) -> set[str]:
     return places - regioni
 
 
+# Localita' citate nel titolo ma fuori dall'elenco dei comuni noti:
+# "a Pollina", "nel Palermitano", "a CityLife". Servono solo al confronto
+# tra articoli: non diventano provincia o regione nella scheda.
+PREPOSIZIONE_LUOGO = re.compile(
+    r"\b(?:a|ad|in|nel|nella|nello|nei|negli|presso|sul|sulla|dal|dalla)\s+"
+    r"([A-ZÀ-Ž][a-zà-ž]{2,})"
+)
+# "Pollina, operaio muore in cava": il toponimo apre il titolo e non ha una
+# preposizione davanti. La virgola lo distingue da un titolo che inizia con
+# una parola generica ("Tragedia sul lavoro...").
+TOPONIMO_A_INIZIO = re.compile(r"^\s*([A-ZÀ-Ž][a-zà-ž]{2,})\s*,")
+
+# Parole che seguono una preposizione e sembrano un nome proprio, ma non
+# sono un luogo. La lista resta corta: meglio non riconoscere una localita'
+# rara che accorpare due fatti diversi.
+NON_SONO_LUOGHI = {
+    "causa", "seguito", "bordo", "ospedale", "cantiere", "azienda", "lavoro",
+    "casa", "strada", "provincia", "comune", "zona", "centro", "porto",
+    "mare", "terra", "notte", "giorno", "mattina", "pomeriggio", "sera",
+    "fine", "italia", "europa", "natale", "pasqua", "ferragosto",
+    "tragedia", "incidente", "infortunio", "operaio", "morto", "muore",
+    "cantiere", "lavoro", "ferito", "vittima", "uomo", "donna", "giovane",
+    "lutto", "autopsia", "protesta", "dolore", "cordoglio", "sindacati",
+    "sicurezza", "controlli", "funerali", "comune", "cittadino",
+    "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
+    "agosto", "settembre", "ottobre", "novembre", "dicembre",
+}
+
+
+@lru_cache(maxsize=8192)
+def _localita_non_nota_titolo(titolo: str) -> frozenset[str]:
+    """Localita' non in elenco trovate nel solo titolo (risultato in cache).
+
+    Il confronto tra gruppi chiama questa funzione centinaia di migliaia di
+    volte: senza cache l'ETL passava da secondi a minuti. La cache e' per
+    titolo, quindi non dipende dall'ordine degli articoli.
+    """
+    note = set()
+    for pattern in (PREPOSIZIONE_LUOGO, TOPONIMO_A_INIZIO):
+        for m in pattern.finditer(titolo):
+            token = normalize_place(m.group(1))
+            if len(token) < 4 or token in NON_SONO_LUOGHI:
+                continue
+            note.add(token)
+    if not note:
+        return frozenset()
+
+    # Toglie i toponimi che l'elenco dei comuni noti sa gia' riconoscere.
+    tl = normalize_place(titolo)
+    for nome, _, _ in LUOGHI_ORDINATI:
+        nome_norm = normalize_place(nome)
+        if nome_norm and re.search(rf"(?<![a-z]){re.escape(nome_norm)}(?![a-z])", tl):
+            note.discard(nome_norm)
+    for regione in REGIONI_NOMI:
+        regione_norm = normalize_place(regione)
+        if re.search(rf"(?<![a-z]){re.escape(regione_norm)}(?![a-z])", tl):
+            note.discard(regione_norm)
+    return frozenset(note)
+
+
+def localita_non_nota(item: dict) -> set[str]:
+    """Toponimi non in elenco, ricavati dalla preposizione che li introduce.
+
+    Il comune di Pollina non e' in COMUNI_NOTI: senza questo passaggio i
+    quattordici articoli sulla cava restavano quattordici eventi. La funzione
+    restituisce solo cio' che 'event_places' non sa gia' riconoscere, cosi'
+    non indebolisce i confronti sui comuni noti.
+    """
+    return set(_localita_non_nota_titolo(item.get("titolo", "")))
+
+
+def vittime_incompatibili(a: dict, b: dict) -> bool:
+    """Due articoli che parlano di persone diverse non sono lo stesso evento.
+
+    E' la guardia che impedisce di fondere due morti distinti nello stesso
+    paese nella stessa settimana: nomi diversi, o eta' dichiarate diverse,
+    bastano a tenerli separati anche quando condividono il toponimo.
+    """
+    nomi_a, nomi_b = victim_names(a), victim_names(b)
+    if nomi_a and nomi_b and not (nomi_a & nomi_b):
+        return True
+    eta_a, eta_b = victim_age(a.get("titolo", "")), victim_age(b.get("titolo", ""))
+    if eta_a and eta_b and not (eta_a & eta_b):
+        return True
+    return False
+
+
 def is_same_event(a: dict, b: dict) -> bool:
     """Confronto prudente tra articoli sullo stesso evento.
 
@@ -1061,6 +1183,39 @@ def is_same_event(a: dict, b: dict) -> bool:
     # cronaca singola ("Esplosione in officina a Roma"). Mescolarli farebbe
     # sparire l'evento vero dal gruppo e gonfierebbe/azzera i KPI.
     if (a.get("tipo") == "report") != (b.get("tipo") == "report"):
+        # Eccezione: il follow-up locale di un fatto (lutto, autopsia,
+        # funerali) resta lo stesso evento anche se il titolo allarga il
+        # discorso ai numeri. Un bilancio di periodo senza aggancio locale
+        # resta fuori.
+        if (
+            localita_non_nota(a) & localita_non_nota(b)
+            and delta_days <= 1.5
+            and (is_followup(a) or is_followup(b))
+            and not vittime_incompatibili(a, b)
+        ):
+            return True
+        return False
+
+    # Localita' non in elenco ma ripetuta ("a Pollina"): la finestra e'
+    # stretta (36 ore) perche' il toponimo da solo non distingue due fatti
+    # diversi nello stesso paese; la guardia sulle vittime fa il resto.
+    if localita_non_nota(a) & localita_non_nota(b) and delta_days <= 1.5:
+        # Il solo toponimo non basta: nello stesso paese possono convivere
+        # un cantiere ferroviario e una cava. Serve la stessa dinamica
+        # (travolto, crollo, caduto), un titolo molto simile, oppure un
+        # follow-up (autopsia, lutto) che riprende lo stesso fatto.
+        if not vittime_incompatibili(a, b):
+            if (
+                event_anchors(a) & event_anchors(b)
+                or title_similarity(a.get("titolo", ""), b.get("titolo", "")) >= 0.35
+                or is_followup(a) != is_followup(b)
+            ):
+                return True
+
+    # La guardia sulle vittime viene prima delle chiavi forti: se i nomi o
+    # le eta' dichiarate sono incompatibili, sono due persone diverse anche
+    # quando condividono il paese e la dinamica.
+    if vittime_incompatibili(a, b):
         return False
 
     # Chiave fortissima: stesso nome della vittima -> stesso evento
@@ -1195,23 +1350,37 @@ def dedupe_eventi(items: list[dict]) -> list[dict]:
     Il contatore dei KPI resta quindi "eventi distinti", non notizie.
     """
     ordinati = sorted(items, key=news_datetime, reverse=True)
+    # Primo passo: stesso link, stesso articolo. Due titoli che differiscono
+    # per una coda ("... Proclamato lo sciopero") non devono produrre due
+    # righe ne' due eventi nei KPI.
     gruppi: list[list[dict]] = []
+    per_link: dict[str, list[dict]] = {}
     for item in ordinati:
-        # Stesso link = stesso articolo, sempre: due titoli che differiscono
-        # per una coda ("... Proclamato lo sciopero") non devono produrre due
-        # righe né due eventi nei KPI.
-        stesso_link = next(
-            (g for g in gruppi if any(m.get("link") == item.get("link") for m in g)),
-            None,
-        )
-        if stesso_link is not None:
-            stesso_link.append(item)
-            continue
-        gruppo = next((g for g in gruppi if any(is_same_event(item, other) for other in g)), None)
-        if gruppo is None:
-            gruppi.append([item])
+        link = item.get("link")
+        if link and link in per_link:
+            per_link[link].append(item)
         else:
-            gruppo.append(item)
+            gruppo = [item]
+            gruppi.append(gruppo)
+            if link:
+                per_link[link] = gruppo
+
+    # Secondo passo: unisce i gruppi che descrivono lo stesso evento.
+    # La soglia vive in is_same_event (nome, eta', luogo noto o non noto,
+    # similarita' dei titoli): qui si applica in modo transitivo, cosi' un
+    # articolo che non somiglia al capo ma a una fonte del gruppo entra
+    # comunque nello stesso evento.
+    assorbito = [False] * len(gruppi)
+    for i in range(len(gruppi)):
+        if assorbito[i]:
+            continue
+        for j in range(i + 1, len(gruppi)):
+            if assorbito[j]:
+                continue
+            if any(is_same_event(a, b) for a in gruppi[i] for b in gruppi[j]):
+                gruppi[i].extend(gruppi[j])
+                assorbito[j] = True
+    gruppi = [g for i, g in enumerate(gruppi) if not assorbito[i]]
 
     out = []
     for g in gruppi:

@@ -44,6 +44,17 @@ class TestVictimKeys(unittest.TestCase):
         self.assertEqual(etl.victim_age("Operaio di 0 anni"), set())
         self.assertEqual(etl.victim_age("Operaio di 200 anni"), set())
 
+    def test_toponimi_non_sono_nomi_di_persona(self):
+        # Regressione 2026-12-15: "Termini Imerese", "Vibo Valentia" e gli
+        # altri comuni in forma Nome Cognome venivano letti come vittime.
+        comuni = [
+            "Vibo Valentia", "Reggio Emilia", "San Severo", "Ascoli Piceno",
+            "Termini Imerese", "Civita Castellana", "Porto Sant'Elpidio",
+        ]
+        for comune in comuni:
+            with self.subTest(comune=comune):
+                self.assertEqual(etl.victim_names(item(f"Operaio di 49 anni muore a {comune}")), set())
+
 
 class TestSameEvent(unittest.TestCase):
     def test_stesso_nome_vittima(self):
@@ -59,6 +70,27 @@ class TestSameEvent(unittest.TestCase):
     def test_parafrasi_stesso_luogo(self):
         a = item("Muore operaio schiacciato a Caivano", data="2026-10-10 10:00:00 +0000")
         b = item("Caivano, operaio schiacciato dal muro: muore in ospedale", data="2026-10-10 16:00:00 +0000")
+        self.assertTrue(etl.is_same_event(a, b))
+
+    def test_due_eta_diverse_stesso_comune_restano_distinti(self):
+        # Regressione 2026-12-15: la regola "stesso nome = stesso evento"
+        # scattava prima della guardia sulle eta' e fondeva due morti diversi
+        # in comuni che sembrano nomi di persona. Deve valere per tutti e sei.
+        comuni = [
+            "Vibo Valentia", "Reggio Emilia", "San Severo",
+            "Ascoli Piceno", "Termini Imerese", "Civita Castellana",
+        ]
+        for comune in comuni:
+            with self.subTest(comune=comune):
+                a = item(f"Operaio di 49 anni muore schiacciato a {comune}", data="2026-10-10 08:00:00 +0000")
+                b = item(f"Operaio di 52 anni muore schiacciato a {comune}", data="2026-10-10 09:00:00 +0000")
+                self.assertFalse(etl.is_same_event(a, b))
+
+    def test_stessa_eta_stesso_comune_si_uniscono(self):
+        # La guardia non deve impedire il caso vero: stessa eta', stesso
+        # comune, stessa dinamica nella stessa finestra.
+        a = item("Operaio di 49 anni muore schiacciato a Vibo Valentia", data="2026-10-10 08:00:00 +0000")
+        b = item("Vibo Valentia, operaio 49enne muore schiacciato in cantiere", data="2026-10-10 09:00:00 +0000")
         self.assertTrue(etl.is_same_event(a, b))
 
     def test_zevio_e_faenza_restano_distinti(self):
@@ -128,6 +160,39 @@ class TestSameEvent(unittest.TestCase):
 
 
 class TestDedupeEventi(unittest.TestCase):
+    def test_tre_schede_stesso_infortunio(self):
+        # Lo stesso fatto raccontato da tre testate: una riga, due fonti.
+        items = [
+            item("Operaio di 49 anni muore travolto da una frana a Pollina", data="2026-11-18 12:00:00 +0000"),
+            item("Pollina, operaio 49enne muore in cava: travolto dal materiale", data="2026-11-18 14:00:00 +0000"),
+            item("Tragedia sul lavoro a Pollina, muore un operaio di 49 anni", data="2026-11-18 16:00:00 +0000"),
+        ]
+        out = etl.dedupe_eventi(items)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(len(out[0]["fonti"]), 2)
+
+    def test_pollina_cava_un_solo_evento(self):
+        # Regressione 2026-12-15: Pollina non e' in COMUNI_NOTI, quindi i
+        # quattordici articoli sulla stessa cava restavano quattordici eventi.
+        items = [
+            item("Tragedia sul lavoro a Pollina operaio muore travolto da una frana in una cava", data="2026-11-18 15:51:30 +0000"),
+            item("Operaio 49enne muore in cava a Pollina, travolto da un crollo di terra", data="2026-11-18 13:34:04 +0000"),
+            item("Tragedia a Pollina, morto operaio travolto da una frana in una cava", data="2026-11-18 13:17:53 +0000"),
+            item("Un morto sul lavoro a Pollina. L'operaio travolto dalla terra in una cava", data="2026-11-18 13:01:16 +0000"),
+            item("Operaio morto a Pollina, disposta autopsia, l'operaio caduto da un costone", data="2026-11-19 08:00:00 +0000"),
+        ]
+        out = etl.dedupe_eventi(items)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(len(out[0]["fonti"]), 4)
+
+    def test_due_morti_diversi_stesso_paese_restano_distinti(self):
+        # Stessa localita' e stesso giorno, ma due vittime diverse: 49 e 52
+        # anni. Non devono finire nello stesso evento.
+        a = item("Tragedia sul lavoro a Pollina, operaio di 49 anni muore in cava", data="2026-11-18 12:00:00 +0000")
+        b = item("Tragedia sul lavoro a Pollina, operaio di 52 anni muore in cava", data="2026-11-18 13:00:00 +0000")
+        self.assertFalse(etl.is_same_event(a, b))
+        self.assertEqual(len(etl.dedupe_eventi([a, b])), 2)
+
     def test_gruppo_un_solo_capo(self):
         items = [
             item("Caivano, Salvatore Calignano è morto dopo una caduta da un capannone", data="2026-10-10 08:00:00 +0000"),
