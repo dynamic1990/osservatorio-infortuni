@@ -199,7 +199,10 @@ export default function FontiPage() {
             <strong>Tasso di incidenza</strong> = (infortuni / occupati residenti) × 1.000. Il
             denominatore sono gli occupati 15-64 anni da Eurostat/ISTAT{" "}
             <code>lfst_r_lfe2emp</code>: non solo gli assicurati INAIL, quindi il tasso non va
-            letto come una probabilità individuale.
+            letto come una probabilità individuale. Il valore 2025 usato nei tassi è{" "}
+            <strong>23.251.200</strong>; il dataset multidimensionale INAIL riporta{" "}
+            <strong>23.251.400</strong>, una differenza di 200 unità tra due estrazioni della stessa
+            fonte che non sposta i tassi oltre il secondo decimale.
           </p>
           <p>
             <strong>Letalità</strong> = (infortuni mortali / infortuni denunciati) × 100. Misura

@@ -46,7 +46,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     landingUrl: "https://dati.inail.it/portale/it/dataset/infortuni-sul-lavoro/dati-con-cadenza-mensile.html",
     apiUrl: "https://dati.inail.it/opendata/downloads/daticoncadenzamensileinfortuni/zip/DatiConCadenzaMensileInfortuni<Regione>_csv.zip",
     format: "CSV in archivio ZIP (download diretto per regione)",
-    coverage: "Record singoli pseudonimizzati; tutte e 20 le regioni, finestra 2025-01..2026-09",
+    coverage: "Record singoli pseudonimizzati; tutte e 20 le regioni, finestra 2025-01..2026-10",
     frequency: "Mensile",
     status: "active",
     notes:
