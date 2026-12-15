@@ -30,6 +30,7 @@ const COLONNE: { titolo: string; link: { href: string; label: string }[] }[] = [
     link: [
       { href: "/fonti", label: "Fonti e metodo" },
       { href: "/progetto", label: "Il progetto" },
+      { href: "/privacy", label: "Privacy e cookie" },
     ],
   },
 ];
