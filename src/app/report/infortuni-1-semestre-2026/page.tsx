@@ -16,7 +16,7 @@ const faq = [
   { question: "Quanti infortuni sul lavoro ci sono stati in Italia nel 2026?", answer: "518.886 denunce all'INAIL nei primi dieci mesi (gennaio-ottobre), dato provvisorio, +4,33% rispetto allo stesso periodo del 2025." },
   { question: "Quanti sono i morti sul lavoro nel 2026?", answer: "951 denunce con esito mortale da gennaio a ottobre, 55 in più rispetto allo stesso periodo del 2025 (+6,14%)." },
   { question: "Quanti morti sul lavoro ci sono ogni giorno?", answer: "Nei primi dieci mesi del 2026 le denunce con esito mortale sono state 951 in 304 giorni: poco più di 3 al giorno. Su base annua il dato degli ultimi anni si colloca intorno a 1.200 casi." },
-  { question: "Quali sono i settori più colpiti dagli infortuni?", answer: "Nel 2024: manifattura per numero di denunce, costruzioni per morti sul lavoro (223), davanti a manifattura e trasporti (177 ciascuno)." },
+  { question: "Quali sono i settori più colpiti dagli infortuni?", answer: "Nel 2025: manifattura per numero di denunce, costruzioni per morti sul lavoro (209), davanti a manifattura (190) e trasporti (158)." },
   { question: "Quali regioni registrano più infortuni?", answer: "Nei primi dieci mesi del 2026: Lombardia (96.802), Emilia-Romagna (67.906), Veneto (61.149), Toscana (40.513) e Lazio (39.087). La crescita più forte è della Sicilia (+7,5%)." },
   { question: "Che differenza c'è tra occasione di lavoro e itinere?", answer: "L'occasione di lavoro è l'attività lavorativa in sé. L'itinere è il percorso tra casa e lavoro, o gli spostamenti connessi nei limiti previsti. Nel 2026, gennaio-ottobre: 430.447 in occasione, 88.439 in itinere." },
   { question: "Perché i numeri possono cambiare?", answer: "I dati sono provvisori: le denunce vengono integrate e riclassificate nel tempo. I definitivi arrivano con le successive pubblicazioni INAIL." },
@@ -50,7 +50,7 @@ export default function ReportArticlePage() {
             <InfoModalButton>
               <section className="modal-section">
                 <h3 className="modal-section-title">1. Fonti dei dati</h3>
-                <p className="modal-text">Dati INAIL congiunturali provvisori (denunce di infortunio) per il confronto a pari periodo gennaio-ottobre 2026 vs 2025, su tutte e 20 le regioni, lette dai CSV mensili regionali (vintage 31/10/2026). I dati di dettaglio su genere, età, settori, gravità e durata si riferiscono all&apos;ultimo anno consolidato disponibile, il 2024.</p>
+                <p className="modal-text">Dati INAIL congiunturali provvisori (denunce di infortunio) per il confronto a pari periodo gennaio-ottobre 2026 vs 2025, su tutte e 20 le regioni, lette dai CSV mensili regionali (vintage 31/10/2026). I dati di dettaglio su genere, età, settori, gravità e durata si riferiscono al 2025, ultimo anno consolidato disponibile.</p>
               </section>
               <section className="modal-section">
                 <h3 className="modal-section-title">2. Metodo e perimetro</h3>
@@ -65,7 +65,7 @@ export default function ReportArticlePage() {
               </section>
               <section className="modal-section">
                 <h3 className="modal-section-title">3. Limitazioni</h3>
-                <p className="modal-text">La disaggregazione per genere, età, settore, gravità e durata si riferisce al 2024, perché è l&apos;ultimo anno consolidato; il confronto a pari periodo usa i dati provvisori 2026. I dettagli e il metodo completo sono consultabili nella sezione <Link href="/fonti">Fonti e metodo</Link>.</p>
+                <p className="modal-text">La disaggregazione per genere, età, settore, gravità e durata si riferisce al 2025, l&apos;ultimo anno consolidato; il confronto a pari periodo usa i dati provvisori 2026. I dettagli e il metodo completo sono consultabili nella sezione <Link href="/fonti">Fonti e metodo</Link>.</p>
               </section>
             </InfoModalButton>
           </div>
@@ -96,17 +96,17 @@ export default function ReportArticlePage() {
           <p style={{ color: "var(--color-text-muted)", fontSize: "0.9375rem", margin: 0 }}>Confronto a pari periodo, gennaio-ottobre 2026 vs 2025, tutte le 20 regioni. Per approfondire le letture territoriali e il metodo, consulta la sezione <Link href="/fonti">Fonti e metodo</Link>.</p>
         </Section>
 
-        <Section title="Genere ed età (dettaglio su ultimo anno consolidato, 2024)">
-          <p style={{ margin: 0, lineHeight: 1.7 }}>Gli uomini concentrano circa i due terzi delle denunce (64,2%), le donne il 35,8%. Per età, le fasce più colpite sono quelle centrali: 45-54 anni (22%), 55-64 (18,3%), 25-34 (17,4%) e 35-44 (16,9%). Insieme, i lavoratori tra 45 e 64 anni superano il 40% del totale.</p>
+        <Section title="Genere ed età (dettaglio 2025)">
+          <p style={{ margin: 0, lineHeight: 1.7 }}>Gli uomini concentrano circa i due terzi delle denunce (63,7%), le donne il 36,3%. Per età, le fasce più colpite sono quelle centrali: 45-54 anni (21,3%), 55-64 (18,6%), 25-34 (17,4%) e 35-44 (16,7%). Insieme, i lavoratori tra 45 e 64 anni sfiorano il 40% del totale.</p>
         </Section>
 
-        <Section title="I settori più colpiti dagli infortuni (dettaglio 2024)">
-          <p style={{ margin: 0, lineHeight: 1.7 }}>Le attività manifatturiere guidano per numero di denunce (89.804), seguite da sanità e assistenza sociale (51.526), commercio (46.792), trasporti e magazzinaggio (45.096) e costruzioni (44.870). Sul fronte degli esiti mortali la gerarchia cambia: <strong>le costruzioni sono il settore con più morti sul lavoro (223 nel 2024)</strong>, davanti a manifattura e trasporti (177 ciascuno). In termini di singole attività, spiccano assistenza sanitaria, lavori di costruzione specializzati e commercio al dettaglio.</p>
+        <Section title="I settori più colpiti dagli infortuni (dettaglio 2025)">
+          <p style={{ margin: 0, lineHeight: 1.7 }}>Le attività manifatturiere guidano per numero di denunce (88.025), seguite da sanità e assistenza sociale (51.997), commercio (47.373), costruzioni (45.032) e trasporti e magazzinaggio (43.587). Sul fronte degli esiti mortali la gerarchia cambia: <strong>le costruzioni sono il settore con più morti sul lavoro (209 nel 2025)</strong>, davanti a manifattura (190) e trasporti (158). In termini di singole attività, spiccano assistenza sanitaria, lavori di costruzione specializzati e commercio al dettaglio.</p>
           <p style={{ margin: 0, lineHeight: 1.7 }}>Le dinamiche delle cause sono approfondite in <Link href="/analisi-delle-cause">Analisi delle cause</Link>; per il quadro dell&apos;azione preventiva si può consultare anche la pagina <Link href="/vigilanza">Vigilanza</Link>.</p>
         </Section>
 
-        <Section title="Gravità del danno e inabilità (dettaglio 2024)">
-          <p style={{ margin: 0, lineHeight: 1.7 }}>Nell&apos;88,0% delle denunce non risultano postumi permanenti. Dove il danno è riconosciuto: franchigia nel 6,5% dei casi, capitale nel 4,5%, rendita nell&apos;1,1%. La durata media dell&apos;inabilità temporanea è di <strong>37,1 giorni</strong>, con 71.401 casi con menomazione; le giornate perse sono <strong>507,2 per 1.000 occupati</strong> (indice di impatto, non di gravità per evento). La letalità, cioè i mortali ogni 100 denunce, è dello <strong>0,209%</strong>.</p>
+        <Section title="Gravità del danno e inabilità (dettaglio 2025)">
+          <p style={{ margin: 0, lineHeight: 1.7 }}>Nel 90,2% delle denunce non risultano postumi permanenti. Dove il danno è riconosciuto: franchigia nel 5,7% dei casi, capitale nel 3,4%, rendita nello 0,7%. La durata media dell&apos;inabilità temporanea è di <strong>33,7 giorni</strong>, con 59.124 casi con menomazione; le giornate perse sono <strong>443,8 per 1.000 occupati</strong> (indice di impatto, non di gravità per evento). La letalità, cioè i mortali ogni 100 denunce, è dello <strong>0,199%</strong>.</p>
           <p style={{ margin: 0, lineHeight: 1.7 }}>Il tema si inserisce nel quadro più ampio delle <Link href="/malattie-professionali">malattie professionali</Link>, che hanno tempi e criteri di lettura differenti.</p>
         </Section>
 
