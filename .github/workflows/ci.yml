@@ -52,5 +52,11 @@ jobs:
       - name: ETL unit tests
         run: python3 -m unittest discover -s tests -p 'test_*.py' && python3 -m unittest discover -s tests/etl -p 'test_*.py'
 
+      # La guardia sulle cifre in pagina esisteva ma la CI non la eseguiva:
+      # un controllo che non gira non ferma nulla. Deve stare prima della
+      # build, cosi' una cifra sbagliata non arriva al deploy.
+      - name: Cifre in pagina
+        run: npm run test:cifre
+
       - name: Build
         run: npm run build

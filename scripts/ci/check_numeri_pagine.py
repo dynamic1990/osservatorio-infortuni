@@ -148,10 +148,105 @@ def check_risposte_brevi() -> None:
         ok += 1
 
 
+def check_percentuali_derivate() -> None:
+    """Le percentuali calcolate da un rapporto devono tornare col dataset.
+
+    Sono le tre che il 15/12 erano scritte a mano e sbagliate: la crescita
+    della sanità, la quota di veicoli in itinere e il tasso di rigetto sulle
+    pratiche definite. Il controllo legge il dataset, non la pagina, e
+    fallisce se il testo non porta il valore atteso (o non usa la variabile).
+    """
+    global ok
+    md = json.loads((ROOT / "src" / "data" / "generated" / "inail-multidimensionale.json").read_text(encoding="utf-8"))
+    anni = md["anniDisponibili"]
+    anno = anni[-1]
+
+    # Sanità e assistenza sociale: ATECO Q, 2021 -> 2022.
+    def casi_settore(anno_dati: str) -> int:
+        for r in md["perAnno"][anno_dati]["atecoMacro"]:
+            if r["key"] == "Q":
+                return r["casi"]
+        return 0
+    q21, q22 = casi_settore("2021"), casi_settore("2022")
+    if q21 and q22:
+        atteso = round((q22 / q21 - 1) * 100, 1)
+        testo = f"+{str(atteso).replace('.', ',')}%"
+        sorgente = (ROOT / "src" / "components" / "charts" / "serie-decennale-widget.tsx").read_text(encoding="utf-8")
+        if testo not in sorgente:
+            fail(f"sanita: la pagina non dichiara {testo} ({q22}/{q21})")
+        else:
+            ok += 1
+
+    # Veicoli in itinere: con mezzo che sono in itinere / con mezzo totali.
+    # La formula vive in src/lib/kpi.ts e il test Node la confronta col
+    # dataset. Qui si controlla che temi.ts la usi davvero, senza correzioni
+    # a mano: se qualcuno aggiunge "* 1,21" il controllo fallisce.
+    mezzo = md["perAnno"][anno].get("mezzo", {}).get("CON_MEZZO", 0)
+    mezzo_itinere = md["perAnno"][anno].get("mezzoItinere", {}).get("CON_MEZZO", 0)
+    if mezzo:
+        atteso = round(mezzo_itinere / mezzo * 100, 1)
+        if atteso != 80.9:
+            fail(f"itinere: il dataset non da' piu' 80,9% ({mezzo_itinere}/{mezzo} = {atteso}%)")
+        else:
+            ok += 1
+        pagina = (ROOT / "src" / "app" / "temi" / "andamento" / "page.tsx").read_text(encoding="utf-8")
+        temi = (ROOT / "src" / "lib" / "temi.ts").read_text(encoding="utf-8")
+        kpi = (ROOT / "src" / "lib" / "kpi.ts").read_text(encoding="utf-8")
+        if "quotaVeicoloItinere" not in pagina:
+            fail(f"itinere: la pagina non usa il valore calcolato ({atteso}%)")
+        elif not re.search(
+            r"export const quotaVeicoloItinere = calcolaQuotaVeicoloItinere\(\s*"
+            r"corrente\.mezzo,\s*corrente\.mezzoItinere\s*\)\s*;",
+            temi,
+        ):
+            fail("itinere: temi.ts non assegna il risultato della funzione, senza correzioni a mano")
+        elif "conMezzoItinere / conMezzo" not in kpi:
+            fail("itinere: kpi.ts non calcola piu' conMezzoItinere / conMezzo")
+        else:
+            ok += 1
+
+    # Pratiche definite: P + N + F. Il tasso deve usare questo denominatore,
+    # non il totale delle denunce, e il numeratore N deve restare N.
+    pagina = (ROOT / "src" / "app" / "temi" / "persone" / "page.tsx").read_text(encoding="utf-8")
+    kpi = (ROOT / "src" / "lib" / "kpi.ts").read_text(encoding="utf-8")
+    esito = md["perAnno"][anno]["esito"]
+    respinte = esito["N"]
+    definite = esito["P"] + esito["N"] + esito["F"]
+    tasso = round(respinte / definite * 100, 1)
+    if (respinte, definite, tasso) != (83168, 572746, 14.5):
+        fail(f"persone: il dataset non da' piu' 83.168/572.746 = 14,5% ({respinte}/{definite} = {tasso}%)")
+    elif "const respinte = esito?.[\"N\"] ?? 0" not in kpi:
+        fail("persone: kpi.ts non usa N come numeratore")
+    elif "(esito?.[\"P\"] ?? 0) + respinte + (esito?.[\"F\"] ?? 0)" not in kpi:
+        fail("persone: kpi.ts non usa P + N + F come denominatore")
+    elif "import { calcolaEsitoPratiche }" not in pagina:
+        fail("persone: la pagina non usa la funzione di calcolo")
+    elif "mille(respinte)" not in pagina or "mille(praticheDefinite)" not in pagina:
+        fail("persone: la pagina non espone numeratore e denominatore")
+    else:
+        ok += 1
+
+
+def check_gravita_quadratura() -> None:
+    """Le quattro voci di gravità devono sommare al totale pubblicato."""
+    global ok
+    md = json.loads((ROOT / "src" / "data" / "generated" / "inail-multidimensionale.json").read_text(encoding="utf-8"))
+    anno = md["anniDisponibili"][-1]
+    dati = md["perAnno"][anno]
+    g = dati["gravita"]
+    somma = g["nessuna"] + g["franchigia"] + g["capitale"] + g["rendita"]
+    if somma != dati["totale"]:
+        fail(f"gravita: le quattro voci sommano {somma}, il totale e' {dati['totale']}")
+    else:
+        ok += 1
+
+
 def main() -> int:
     check_malattie_tabella()
     check_quote_prosa()
     check_risposte_brevi()
+    check_percentuali_derivate()
+    check_gravita_quadratura()
     print(f"OK={ok} FAIL={len(errori)}")
     for e in errori:
         print(f"  [FAIL] {e}")
