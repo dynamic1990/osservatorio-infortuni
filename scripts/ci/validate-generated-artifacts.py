@@ -39,6 +39,16 @@ def main() -> int:
         check(digest == artifact.get("sha256"), f"hash divergente: {path_text}")
         check(path.stat().st_size == artifact.get("bytes"), f"dimensione divergente: {path_text}")
 
+    # Ogni JSON generato deve essere nel registro: un file fuori controllo
+    # puo' cambiare senza che nessuno confronti l'hash. Il 15/12 erano 4 su
+    # 24 (giornate-perse, informo-gravi, province-sardegna, vigilanza-dettaglio).
+    generati = {p.relative_to(ROOT).as_posix() for p in DATA_DIR.glob("*.json")}
+    fuori_registro = sorted(generati - seen_paths)
+    check(
+        not fuori_registro,
+        "artifact generati non registrati: " + ", ".join(fuori_registro),
+    )
+
     meta_path = DATA_DIR / "inail-infortuni-serie.meta.json"
     viste_path = DATA_DIR / "inail-infortuni-viste.json"
 
