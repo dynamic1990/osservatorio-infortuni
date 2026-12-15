@@ -15,6 +15,7 @@ import serieDecennale from "@/data/generated/inail-serie-decennale.json";
 import serieTemporale from "@/data/generated/inail-infortuni-temporale.json";
 import eurostat from "@/data/generated/eurostat-benchmark.json";
 import { regioneName } from "@/lib/labels";
+import { calcolaQuotaVeicoloItinere } from "@/lib/kpi";
 
 interface AnnoMultidim {
   totale: number;
@@ -25,6 +26,8 @@ interface AnnoMultidim {
   generi: Record<string, number>;
   gravita: Record<string, number>;
   esito?: Record<string, number>;
+  mezzo?: Record<string, number>;
+  mezzoItinere?: Record<string, number>;
   atecoMacro: {
     key: string;
     nome: string;
@@ -43,6 +46,14 @@ export const ANNO_PRECEDENTE = ANNI[ANNI.length - 2];
 
 const corrente = PER_ANNO[String(ANNO_CORRENTE)];
 const precedente = PER_ANNO[String(ANNO_PRECEDENTE)];
+
+// Quota dei casi con un veicolo che sono in itinere (72.646 / 89.777 nel
+// 2025). Non e' il rapporto inverso: 68,2% e' la quota dell'itinere che
+// coinvolge un veicolo. La frase in /temi/andamento parla del primo.
+export const quotaVeicoloItinere = calcolaQuotaVeicoloItinere(
+  corrente.mezzo,
+  corrente.mezzoItinere
+);
 
 export interface Delta {
   assoluto: number;

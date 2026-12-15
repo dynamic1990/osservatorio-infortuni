@@ -10,7 +10,7 @@ import { TrendDoppiaScalaWidget } from "@/components/charts/trend-doppia-scala-w
 import { MezzoItinereWidget } from "@/components/charts/mezzo-itinere-widget";
 import { HeroCongiunturaleKpi } from "@/components/charts/hero-congiunturale-kpi";
 import { GiornatePerseWidget } from "@/components/charts/giornate-perse-widget";
-import { andamento, territorio, ANNO_CORRENTE, ANNO_PRECEDENTE } from "@/lib/temi";
+import { andamento, territorio, quotaVeicoloItinere, ANNO_CORRENTE, ANNO_PRECEDENTE } from "@/lib/temi";
 import { mille, decimale } from "@/components/home/format-home";
 import { getTrendDati } from "@/lib/trend-home";
 
@@ -164,7 +164,7 @@ export default function AndamentoTema() {
           <h2>Il veicolo, quasi solo nel tragitto</h2>
           <p>
             Dentro l&apos;itinere, quanta parte coinvolge un veicolo. Un grafico dei volumi
-            ripeterebbe la curva qui sopra: il 98% dei casi con un veicolo è già in itinere.
+            ripeterebbe la curva qui sopra: {quotaVeicoloItinere === null ? "quasi tutti" : `l'${decimale(quotaVeicoloItinere, 1)}%`} dei casi con un veicolo è già in itinere.
           </p>
         </div>
         <MezzoItinereWidget />
