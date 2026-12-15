@@ -100,7 +100,7 @@ export default function PersoneTema() {
           dichiarato e le donne il {decimale(persone.quotaFemmine ?? 0, 1)}%. La fascia d&apos;età più colpita è{" "}
           {fasciaNome} con {mille(fasciaMax[1])} casi, la meno colpita {fasciaMinNome} con {mille(fasciaMin[1])}.
           Sulle {mille(totaleAnno)} denunce {ANNO}, il {decimale(tassoRigetto, 1)}% delle pratiche definite
-          viene respinto e {mille(inIstruttoria)} pratiche sono ancora in istruttoria. Fonte: open data INAIL
+          viene respinto e {mille(inIstruttoria)} pratiche sono ancora in istruttoria. Fonte: open data INAIL{" "}
           {ANNO}.
         </p>
       </RispostaBreve>
