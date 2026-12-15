@@ -332,6 +332,15 @@ test("giornate perse: il backtest dichiara un errore piccolo e coerente", () => 
   }
 });
 
+test("giornate perse: la stima usa la durata misurata nel backtest", () => {
+  const ultimo = giornate.serie[giornate.serie.length - 1];
+  const media = giornate.backtest.reduce((a, b) => a + b.giorniPerCasoGiaAperto, 0) / giornate.backtest.length;
+  const atteso = Math.round(ultimo.giorni + ultimo.casiAperti * media);
+  assert.equal(ultimo.giorniStimati, atteso, `stima ${ultimo.giorniStimati}, attesa ${atteso} con ${media.toFixed(2)} gg/caso`);
+  assert.equal(giornate.copertura.metodoAggregato.giorni, atteso, "il metodo aggregato non coincide con la serie");
+  assert.ok(ultimo.giorniStimati <= giornate.copertura.intervallo.maxGiorni, "la stima supera il proprio intervallo empirico");
+});
+
 test("giornate perse: l'intervallo contiene tutte le stime", () => {
   const { intervallo, stimeEmpiriche, metodoAggregato } = giornate.copertura;
   const stime = [...stimeEmpiriche.map((s) => s.giorni), metodoAggregato.giorni];

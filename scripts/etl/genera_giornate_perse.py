@@ -48,6 +48,7 @@ non lo trova qui, e questo script non lo inventa.
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import zipfile
@@ -60,6 +61,7 @@ RAW = RADICE / "data" / "raw"
 RAW_2020 = RADICE / "data" / "raw.bak_2020_2024"
 GEN = RADICE / "src" / "data" / "generated"
 USCITA = GEN / "giornate-perse.json"
+REGISTRY = RADICE / "scripts" / "ci" / "generated-artifacts.json"
 
 # Anni omogenei: tutti dalla rilevazione 30/04/2026. Il 2020 esiste solo
 # nell'archivio precedente (rilevazione 31/10/2025) e resta fuori dalla serie
@@ -142,6 +144,19 @@ def stima_maturita(dati: dict) -> float:
         return float(dati["giorni"])
     media_definiti = dati["giorni"] / definiti
     return dati["giorni"] + dati["casiAperti"] * media_definiti
+
+
+def stima_da_backtest(dati: dict, giorni_per_caso_aperto: float) -> int:
+    """Stima a maturita' con la durata per caso aperto misurata nel backtest.
+
+    La formula precedente usava la durata media dei definiti dello stesso
+    anno (18,02 nel 2025). Il backtest misura invece quanti giorni porta
+    davvero un caso che era aperto: 4,39 nel 2023 e 12,55 nel 2024. Qui si
+    usa la loro media (8,47), non un'assunzione. Le revisioni sui casi gia'
+    definiti restano fuori: sono misurate a parte e incluse nell'intervallo
+    empirico, non in questo numero.
+    """
+    return round(dati["giorni"] + dati["casiAperti"] * giorni_per_caso_aperto)
 
 
 def main() -> int:
@@ -243,6 +258,18 @@ def main() -> int:
 
     ultimo = serie[-1]
 
+    # La stima aggregata usa la durata misurata nel backtest, non quella dei
+    # definiti dello stesso anno: 8,47 giorni per caso aperto (media di 4,39
+    # e 12,55). Cosi' il numero pubblicato e il suo backtest parlano la
+    # stessa lingua.
+    durata_backtest = sum(b["giorniPerCasoGiaAperto"] for b in backtest) / len(backtest)
+    stima_backtest = stima_da_backtest(ultimo, durata_backtest)
+    ultimo["giorniStimati"] = stima_backtest
+    ultimo["giorniStimatiPer1000Occupati"] = (
+        round(stima_backtest / occ_anno[ultimo["anno"]] * 1000, 1)
+        if occ_anno[ultimo["anno"]] else 0.0
+    )
+
     # Intervallo sul 2025 costruito con i due tassi misurati, non con la sola
     # media dei definiti. Il metodo aggregato (serie[*].giorniStimati) usa
     # un'ipotesi; questi due estremi usano quello che e' successo davvero nei
@@ -266,7 +293,7 @@ def main() -> int:
         "metodoAggregato": {
             "giorni": ultimo["giorniStimati"],
             "giorniPer1000Occupati": ultimo["giorniStimatiPer1000Occupati"],
-            "nota": "Casi aperti valorizzati con la durata media dei definiti dello stesso anno. E' il metodo che il backtest misura con l'errore piu' basso in aggregato, ma solo perche' sovrastima la chiusura e sottostima le rettifiche: i due errori si compensano.",
+            "nota": "Casi aperti valorizzati a 8,47 giorni, la media misurata nei due anni di backtest (4,39 e 12,55). Le revisioni sui casi gia' definiti non sono incluse qui: sono nella voce stimeEmpiriche, che le misura anno per anno.",
         },
         "stimeEmpiriche": stime_empiriche,
         "intervallo": {
@@ -292,7 +319,7 @@ def main() -> int:
             "durataMedia": "Giornate / casi con giornate indennizzate (> 0).",
             "durataMediaDefiniti": "Giornate / casi con pratica definita (esclusi gli in istruttoria).",
             "giorniPer1000Occupati": "Giornate / occupati residenti 15-64 x 1.000.",
-            "stimaMaturita": "Giornate osservate + casi in istruttoria x durata media dei casi definiti dello stesso anno. La stima non include le rettifiche che nei rilasci successivi arrivano sui casi gia' definiti: il backtest le misura a parte, perche' nel confronto aggregato i due effetti si compensano e nasconderlo darebbe una falsa sicurezza.",
+            "stimaMaturita": "Giornate osservate + casi in istruttoria x durata media per caso gia' aperto misurata nei due anni di backtest (8,47 giorni, media di 4,39 e 12,55). Le rettifiche che nei rilasci successivi arrivano sui casi gia' definiti restano fuori da questo numero: il backtest le misura a parte (0,42% e 1,23%, circa 127.000 giornate sul 2025) e l'intervallo empirico le include.",
             "mediaUfficialeInail": "L'INAIL pubblica in tabella B7.1.1 una media con denominatore piu' ampio (infortuni indennizzati): 32,46 giorni nel 2025 contro i 33,68 calcolati qui. Le due misure non sono in contraddizione, misurano perimetri diversi.",
         },
         "limiti": [
@@ -318,6 +345,28 @@ def main() -> int:
 
     USCITA.write_text(json.dumps(artefatto, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"[ok] {USCITA.relative_to(RADICE)} ({USCITA.stat().st_size:,} byte)")
+
+    # Il registro SHA va aggiornato nello stesso passaggio: altrimenti il
+    # giorno dopo la CI fallisce per un hash che nessuno ha toccato.
+    rel = USCITA.relative_to(RADICE).as_posix()
+    content = USCITA.read_bytes()
+    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    entries = registry.get("artifacts", registry)
+    digest = hashlib.sha256(content).hexdigest()
+    voce = next((e for e in entries if e.get("path") == rel), None)
+    if voce is None:
+        entries.append({
+            "artifactId": "giornate-perse",
+            "path": rel,
+            "kind": "generated-json",
+            "bytes": len(content),
+            "sha256": digest,
+        })
+    else:
+        voce["bytes"] = len(content)
+        voce["sha256"] = digest
+    REGISTRY.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[registry] {rel} {digest[:12]}")
 
     for riga in serie:
         print(
