@@ -17,8 +17,8 @@ import { GRID, AXIS } from "@/lib/palette";
 // Il mezzo di trasporto NON come serie di volumi.
 //
 // La tentazione era un grafico "denunce con mezzo, 2020-2025" accanto a quello
-// dell'itinere. Ma i due dati sono quasi la stessa curva: il 98% dei casi con
-// un veicolo coinvolto e' gia' un caso in itinere, quindi la serie dei volumi
+// dell'itinere. Ma i due dati sono quasi la stessa curva: l'80,9% dei casi
+// con un veicolo coinvolto e' gia' un caso in itinere, quindi la serie dei volumi
 // ripeterebbe quella che sta tre sezioni sopra, con un altro nome sull'asse.
 //
 // Quello che aggiunge informazione e' un'altra domanda: dentro l'itinere,
