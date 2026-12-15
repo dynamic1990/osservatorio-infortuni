@@ -715,6 +715,11 @@ EVENT_ANCHORS = {
 FOLLOWUP_MARKERS = {
     "lutto", "cordoglio", "ricordo", "chi era", "sindacati", "sicurezza",
     "controlli", "funerali", "funerale", "comune", "cittadino", "autopsia",
+    # Seguito giudiziario o investigativo dello stesso fatto: l'articolo del
+    # giorno dopo non ripete eta' o dinamica ("sequestrata l'autocisterna,
+    # si indaga sulle cause"), quindi senza questi marcatori restava un
+    # evento separato (Baveno, 24-25 ottobre).
+    "sequestr", "si indaga",
 }
 
 
@@ -1083,13 +1088,16 @@ def luogo_specifico(item: dict) -> set[str]:
 # "a Pollina", "nel Palermitano", "a CityLife". Servono solo al confronto
 # tra articoli: non diventano provincia o regione nella scheda.
 PREPOSIZIONE_LUOGO = re.compile(
-    r"\b(?:a|ad|in|nel|nella|nello|nei|negli|presso|sul|sulla|dal|dalla)\s+"
-    r"([A-ZÀ-Ž][a-zà-ž]{2,})"
+    r"(?i:\b(?:a|ad|in|nel|nella|nello|nei|negli|presso|sul|sulla|dal|dalla)\s+)"
+    r"([A-ZÀ-Ž][a-zà-ž]{2,}|[A-ZÀ-Ž]{3,})"
 )
 # "Pollina, operaio muore in cava": il toponimo apre il titolo e non ha una
 # preposizione davanti. La virgola lo distingue da un titolo che inizia con
-# una parola generica ("Tragedia sul lavoro...").
-TOPONIMO_A_INIZIO = re.compile(r"^\s*([A-ZÀ-Ž][a-zà-ž]{2,})\s*,")
+# una parola generica ("Tragedia sul lavoro..."). Il trattino copre la forma
+# di testata "BAVENO - Incidente mortale sul lavoro".
+TOPONIMO_A_INIZIO = re.compile(
+    r"^\s*([A-ZÀ-Ž][a-zà-ž]{2,}|[A-ZÀ-Ž]{3,})\s*(?:,|\s[–—]\s|\s-\s)"
+)
 
 # Parole che seguono una preposizione e sembrano un nome proprio, ma non
 # sono un luogo. La lista resta corta: meglio non riconoscere una localita'
@@ -1166,6 +1174,27 @@ def vittime_incompatibili(a: dict, b: dict) -> bool:
     return False
 
 
+REGIONI_NORMALIZZATE = {normalize_place(r) for r in REGIONI_NOMI}
+
+
+@lru_cache(maxsize=8192)
+def _regioni_titolo(titolo: str) -> frozenset[str]:
+    """Regioni implicate dai luoghi citati nel titolo.
+
+    Un titolo che cita comuni di due regioni diverse racconta piu' fatti:
+    "Crolla un solaio a Treviso. Travolto dalla terra in una cava nel
+    Palermitano" (ANSA) teneva insieme l'evento di Treviso e quello di
+    Pollina. Solo i luoghi del titolo, non i campi provincia/regione del
+    feed, che descrivono l'articolo e non il fatto.
+    """
+    luoghi = event_places({"titolo": titolo})
+    return frozenset(luoghi & REGIONI_NORMALIZZATE)
+
+
+def evento_regioni(item: dict) -> set[str]:
+    return set(_regioni_titolo(item.get("titolo", "")))
+
+
 def is_same_event(a: dict, b: dict) -> bool:
     """Confronto prudente tra articoli sullo stesso evento.
 
@@ -1176,6 +1205,13 @@ def is_same_event(a: dict, b: dict) -> bool:
     """
     delta_days = abs((news_datetime(a) - news_datetime(b)).total_seconds()) / 86400
     if delta_days > 4:
+        return False
+
+    # Un titolo che copre due regioni diverse racconta piu' fatti (rassegna o
+    # bilancio di giornata): non puo' fare da ponte tra due eventi, altrimenti
+    # la cava di Pollina e il solaio crollato a Treviso finiscono nello stesso
+    # gruppo solo perche' un'agenzia li ha messi nello stesso titolo.
+    if len(evento_regioni(a)) >= 2 or len(evento_regioni(b)) >= 2:
         return False
 
     # I report statistici vivono su un piano diverso: un bilancio di periodo
@@ -1196,15 +1232,28 @@ def is_same_event(a: dict, b: dict) -> bool:
             return True
         return False
 
-    # Localita' non in elenco ma ripetuta ("a Pollina"): la finestra e'
-    # stretta (36 ore) perche' il toponimo da solo non distingue due fatti
-    # diversi nello stesso paese; la guardia sulle vittime fa il resto.
+    # Localita' non in elenco ma ripetuta ("a Baveno", "a Pollina"): la
+    # finestra e' stretta (36 ore) perche' il toponimo da solo non distingue
+    # due fatti diversi nello stesso paese. Il toponimo non e' un luogo noto,
+    # quindi non entra in luogo_specifico. Il ramo riconosce anche le forme
+    # di testata ("BAVENO - Incidente mortale", "INCIDENTE MORTALE A BAVENO"),
+    # che prima sfuggivano e lasciavano lo stesso fatto in due gruppi.
     if localita_non_nota(a) & localita_non_nota(b) and delta_days <= 1.5:
-        # Il solo toponimo non basta: nello stesso paese possono convivere
-        # un cantiere ferroviario e una cava. Serve la stessa dinamica
-        # (travolto, crollo, caduto), un titolo molto simile, oppure un
-        # follow-up (autopsia, lutto) che riprende lo stesso fatto.
         if not vittime_incompatibili(a, b):
+            # Il solo toponimo non basta: nello stesso paese possono
+            # convivere due fatti diversi. Se le dinamiche si contraddicono
+            # (caduta contro investimento) sono due eventi e restano separati
+            # anche quando una parola in comune supera la soglia. Altrimenti
+            # servono la stessa dinamica, un titolo simile, un aggancio forte
+            # (nome, eta') o un follow-up che riprende lo stesso fatto.
+            dyn_a = semantic_dinamica(a.get("titolo", ""))
+            dyn_b = semantic_dinamica(b.get("titolo", ""))
+            if dyn_a and dyn_b and not (dyn_a & dyn_b):
+                return False
+            if victim_names(a) & victim_names(b):
+                return True
+            if victim_age(a.get("titolo", "")) & victim_age(b.get("titolo", "")):
+                return True
             if (
                 event_anchors(a) & event_anchors(b)
                 or title_similarity(a.get("titolo", ""), b.get("titolo", "")) >= 0.35
@@ -1367,20 +1416,58 @@ def dedupe_eventi(items: list[dict]) -> list[dict]:
 
     # Secondo passo: unisce i gruppi che descrivono lo stesso evento.
     # La soglia vive in is_same_event (nome, eta', luogo noto o non noto,
-    # similarita' dei titoli): qui si applica in modo transitivo, cosi' un
-    # articolo che non somiglia al capo ma a una fonte del gruppo entra
-    # comunque nello stesso evento.
-    assorbito = [False] * len(gruppi)
+    # similarita' dei titoli). L'unione e' a chiusura transitiva: se A
+    # somiglia a C e B somiglia a C, allora A, B e C sono lo stesso evento
+    # anche quando A e B non si somigliano. Con il solo passo greedy questo
+    # non succedeva: C veniva assorbito in un gruppo prima che l'altro lo
+    # incontrasse, e lo stesso fatto restava spezzato in due (Baveno,
+    # 24 ottobre: due gruppi con la stessa testata in entrambi).
+    genitore = list(range(len(gruppi)))
+
+    def _radice(x: int) -> int:
+        while genitore[x] != x:
+            genitore[x] = genitore[genitore[x]]
+            x = genitore[x]
+        return x
+
+    # Le vittime sono un vincolo anche a livello di gruppo: la chiusura
+    # transitiva puo' altrimenti incatenare due eventi diversi passando per
+    # articoli che non citano ne' eta' ne' nomi (due fatti in provincia di
+    # Palermo finivano nello stesso evento per il solo toponimo).
+    eta_gruppo = {
+        i: set().union(*(victim_age(x.get("titolo", "")) for x in gruppo))
+        for i, gruppo in enumerate(gruppi)
+    }
+    nomi_gruppo = {
+        i: set().union(*(victim_names(x) for x in gruppo))
+        for i, gruppo in enumerate(gruppi)
+    }
+
+    def _vittime_compatibili(i: int, j: int) -> bool:
+        eta_i, eta_j = eta_gruppo[i], eta_gruppo[j]
+        if eta_i and eta_j and not (eta_i & eta_j):
+            return False
+        nomi_i, nomi_j = nomi_gruppo[i], nomi_gruppo[j]
+        if nomi_i and nomi_j and not (nomi_i & nomi_j):
+            return False
+        return True
+
     for i in range(len(gruppi)):
-        if assorbito[i]:
-            continue
         for j in range(i + 1, len(gruppi)):
-            if assorbito[j]:
+            ri, rj = _radice(i), _radice(j)
+            if ri == rj:
+                continue
+            if not _vittime_compatibili(ri, rj):
                 continue
             if any(is_same_event(a, b) for a in gruppi[i] for b in gruppi[j]):
-                gruppi[i].extend(gruppi[j])
-                assorbito[j] = True
-    gruppi = [g for i, g in enumerate(gruppi) if not assorbito[i]]
+                genitore[rj] = ri
+                eta_gruppo[ri] |= eta_gruppo.pop(rj)
+                nomi_gruppo[ri] |= nomi_gruppo.pop(rj)
+
+    fusi: dict[int, list[dict]] = {}
+    for i, gruppo in enumerate(gruppi):
+        fusi.setdefault(_radice(i), []).extend(gruppo)
+    gruppi = list(fusi.values())
 
     out = []
     for g in gruppi:

@@ -203,6 +203,99 @@ class TestDedupeEventi(unittest.TestCase):
         self.assertEqual(len(out), 1)
         self.assertEqual(len(out[0]["fonti"]), 2)
 
+    def test_baveno_un_solo_evento(self):
+        # Regressione 2026-12-15 (bloccante Audit): un solo incidente del
+        # 24 ottobre a Baveno usciva in due gruppi, con la stessa testata in
+        # entrambi. Cause: il toponimo in maiuscolo sfuggiva a localita_non_nota
+        # e l'unione non era transitiva.
+        items = [
+            item("Incidente mortale sul lavoro a Baveno, sequestrata l'autocisterna: si indaga sulle cause",
+                 data="2026-10-25 07:00:00 +0000", fonte="La Stampa"),
+            item("Incidente mortale sul lavoro a Baveno, la vittima è un 48enne residente nel milanese",
+                 data="2026-10-24 14:41:00 +0000", fonte="VCO Azzurra TV"),
+            item("Incidente mortale sul lavoro a Baveno, la vittima è un 48enne residente nel milanese",
+                 data="2026-10-24 14:41:00 +0000", fonte="VCO Azzurra TV"),
+            item("Tragedia sul lavoro a Baveno: 48enne schiacciato e ucciso da un camion",
+                 data="2026-10-24 12:33:47 +0000", fonte="malpensa24"),
+            item("Schiacciato tra un camion e un muro | muore sul lavoro un 48enne a Baveno",
+                 data="2026-10-24 10:29:37 +0000", fonte="Zazoom Social News"),
+            item("INCIDENTE MORTALE SUL LAVORO A BAVENO",
+                 data="2026-10-24 09:15:10 +0000", fonte="Verbania Milleventi"),
+            item("BAVENO – Incidente mortale sul lavoro, deceduto un 48enne",
+                 data="2026-10-24 08:17:03 +0000", fonte="VercelliOggi.it"),
+            item("Baveno, operaio di 48 anni muore schiacciato tra un camion e un muro: tragedia sul lavoro",
+                 data="2026-10-24 09:00:01 +0000", fonte="Torino Cronaca"),
+            item("Un uomo di 48 anni vittima di un incidente mortale sul lavoro a Baveno",
+                 data="2026-10-24 07:52:21 +0000", fonte="Eco Risveglio"),
+            item("Tragedia a Baveno: uomo di 48 anni muore sul lavoro",
+                 data="2026-10-24 07:26:00 +0000", fonte="VCO Azzurra TV"),
+            item("Schiacciato tra il camion e il muro, muore sul lavoro a Baveno",
+                 data="2026-10-24 07:26:00 +0000", fonte="RaiNews"),
+            item("Muore schiacciato tra il camion e il muro: tragico incidente sul lavoro a Baveno",
+                 data="2026-10-24 07:23:11 +0000", fonte="NovaraToday"),
+        ]
+        out = etl.dedupe_eventi(items)
+        self.assertEqual(len(out), 1, [x["titolo"] for x in out])
+        self.assertEqual(len(out[0]["fonti"]), 11)
+
+    def test_baveno_maiuscolo_non_perde_il_luogo(self):
+        # Il toponimo in maiuscolo e la forma "BAVENO - ..." devono valere
+        # come localita': prima sfuggivano e lo stesso fatto restava diviso.
+        a = item("INCIDENTE MORTALE SUL LAVORO A BAVENO", data="2026-10-24 09:15:10 +0000")
+        b = item("BAVENO – Incidente mortale sul lavoro, deceduto un 48enne", data="2026-10-24 08:17:03 +0000")
+        self.assertEqual(etl.localita_non_nota(a), {"baveno"})
+        self.assertEqual(etl.localita_non_nota(b), {"baveno"})
+        self.assertTrue(etl.is_same_event(a, b))
+
+    def test_unione_transitiva_stesso_evento(self):
+        # A e B non si somigliano, ma entrambi somigliano a C: con il solo
+        # passo greedy restavano due eventi (Moretta, 18 novembre).
+        a = item("Incidente mortale sul lavoro a Moretta: deceduto 46enne",
+                 data="2026-11-18 16:57:05 +0000", fonte="Ideawebtv.it")
+        b = item("Incidente mentre lavora vicino alla cisterna del latte: operaio muore in una cascina a Moretta",
+                 data="2026-11-18 15:54:00 +0000", fonte="La Stampa")
+        c = item("Moretta, esplode la cisterna del latte: un operaio di 46 anni è morto",
+                 data="2026-11-18 08:00:00 +0000", fonte="Quotidiano Piemontese")
+        self.assertFalse(etl.is_same_event(a, b))
+        self.assertTrue(etl.is_same_event(a, c))
+        self.assertTrue(etl.is_same_event(b, c))
+        self.assertEqual(len(etl.dedupe_eventi([a, b, c])), 1)
+
+    def test_due_fatti_diversi_stesso_comune_fuori_elenco(self):
+        # Stesso comune non in elenco, stesso giorno, nessuna eta' citata:
+        # due dinamiche diverse non devono fondersi (richiesta Audit).
+        a = item("Trecate, operaio muore cadendo dal tetto di un capannone",
+                 data="2026-10-24 08:00:00 +0000", fonte="Notizia Oggi")
+        b = item("Trecate, camion investe e uccide un operaio in cantiere",
+                 data="2026-10-24 09:00:00 +0000", fonte="Ticino Notizie")
+        self.assertFalse(etl.is_same_event(a, b))
+        self.assertEqual(len(etl.dedupe_eventi([a, b])), 2)
+
+    def test_due_morti_diverse_stesso_comune_fuori_elenco(self):
+        # Stesse condizioni ma eta' diverse: restano due eventi anche a
+        # livello di gruppo (la guardia vale sui gruppi, non solo sui singoli).
+        a = item("Fabriano, operaio di 49 anni muore schiacciato nella pressa",
+                 data="2026-10-24 08:00:00 +0000", fonte="Corriere Adriatico")
+        b = item("Fabriano, operaio di 52 anni muore schiacciato in un cantiere",
+                 data="2026-10-24 09:00:00 +0000", fonte="RaiNews")
+        self.assertFalse(etl.is_same_event(a, b))
+        self.assertEqual(len(etl.dedupe_eventi([a, b])), 2)
+
+    def test_titolo_che_copre_due_regioni_non_fa_da_ponte(self):
+        # ANSA: "Crolla un solaio a Treviso. Travolto dalla terra in una cava
+        # nel Palermitano" sono due fatti: non deve unire Pollina e Treviso.
+        ponte = item("Crolla un solaio, morto un operaio a Treviso. Travolto dalla terra in una cava, incidente nel Palermitano",
+                     data="2026-11-18 10:00:00 +0000", fonte="ANSA")
+        pollina = item("Tragedia sul lavoro a Pollina, operaio di 49 anni travolto da una frana in una cava",
+                       data="2026-11-18 13:00:00 +0000", fonte="QdS")
+        treviso = item("Treviso, crolla un solaio durante la ristrutturazione: morto operaio di 53 anni",
+                       data="2026-11-18 11:00:00 +0000", fonte="Tgcom24")
+        self.assertFalse(etl.is_same_event(ponte, pollina))
+        self.assertFalse(etl.is_same_event(ponte, treviso))
+        out = etl.dedupe_eventi([ponte, pollina, treviso])
+        raggruppati = {x["titolo"]: len(x.get("fonti") or []) for x in out}
+        self.assertEqual(len(out), 3, raggruppati)
+
     def test_eventi_distinti_restano_distinti(self):
         items = [
             item("Operaio morto a Roma in un cantiere", data="2026-10-10 08:00:00 +0000"),
