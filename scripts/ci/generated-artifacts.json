@@ -77,14 +77,16 @@
       "path": "public/data/informo-cause-settori.json",
       "kind": "generated-json",
       "bytes": 28401,
-      "sha256": "08a69d854495624641d0b6f42827d098ac46b0fa108f998a807befb8cc16bf50"
+      "sha256": "08a69d854495624641d0b6f42827d098ac46b0fa108f998a807befb8cc16bf50",
+      "note": "File pubblico servito a runtime, non rigenerato dalla pipeline principale: resta nel registro perche' e' usato da cause-per-settore.tsx e filtro-dimensione-aziendale.tsx."
     },
     {
       "artifactId": "informo-cluster-dimensionali",
       "path": "public/data/informo-cluster-dimensionali.json",
       "kind": "generated-json",
       "bytes": 214542,
-      "sha256": "e12ca805fcede5e2199724d40c8f08667dca1737a73fbfb74175e3486f9d554f"
+      "sha256": "e12ca805fcede5e2199724d40c8f08667dca1737a73fbfb74175e3486f9d554f",
+      "note": "File pubblico servito a runtime, non rigenerato dalla pipeline principale: resta nel registro perche' e' usato da cause-per-settore.tsx e filtro-dimensione-aziendale.tsx."
     },
     {
       "artifactId": "informo-gravi-analisi",
@@ -155,6 +157,34 @@
       "kind": "generated-json",
       "bytes": 2493,
       "sha256": "7d6fb0e7acc0395e9bacda046588c9ef17e8cc45a980652405ca0db8d9c87145"
+    },
+    {
+      "artifactId": "giornate-perse",
+      "path": "src/data/generated/giornate-perse.json",
+      "kind": "generated-json",
+      "bytes": 7914,
+      "sha256": "b5efb70bcf1f74194f9c62a6ed0737bf4e8d02a35e11ed75c04747b43b92aebb"
+    },
+    {
+      "artifactId": "informo-gravi",
+      "path": "src/data/generated/informo-gravi.json",
+      "kind": "generated-json",
+      "bytes": 3265338,
+      "sha256": "bebf934257adb5d30262948c170662f75cd1a8ed8ae3c0bacc79f97c98e8e552"
+    },
+    {
+      "artifactId": "province-sardegna-mappatura",
+      "path": "src/data/generated/province-sardegna-mappatura.json",
+      "kind": "generated-json",
+      "bytes": 79318,
+      "sha256": "7134afbcd5bbb8dd495c5fd9cf983405b82cae08149b138254ebf29ce1a67054"
+    },
+    {
+      "artifactId": "vigilanza-dettaglio",
+      "path": "src/data/generated/vigilanza-dettaglio.json",
+      "kind": "generated-json",
+      "bytes": 102203,
+      "sha256": "454610fd4b093055e812bb753eccd8b9c0a9d7f7844cfccfb3fa4bf6999b92a8"
     }
   ]
 }
