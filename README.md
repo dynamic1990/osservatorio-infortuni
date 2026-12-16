@@ -56,6 +56,10 @@ Il registro completo, con URL, copertura, note metodologiche e stato di integraz
 
 Il sito pubblica snapshot verificati, non interroga le API in tempo reale durante la navigazione. Un audit automatico, separato dal Radar e schedulato dal Gateway (automazione mensile, non GitHub Actions), controlla il 15 di ogni mese gli endpoint delle fonti ufficiali. L'audit confronta le risposte con la baseline precedente e segnala possibili cambiamenti, ma non inserisce nuovi dati senza una revisione.
 
+### Testo dei dataset Infor.MO
+
+Le narrative dei casi Infor.MO arrivano dall'API INAIL passando per più conversioni di codifica. Il 15 dicembre 2026 otto file in `public/data/` contenevano 465 stringhe con UTF-8 letto come Latin-1 ("attivitÃ industriali", "Altro (var. energia) â€¦"). La riparazione sta in `scripts/etl/ripara_encoding_informo.py`: è idempotente e tocca solo i valori di testo, mai chiavi, conteggi o struttura. `scripts/audit/audit_dati.py` ora fallisce se una stringa doppiamente codificata torna nei file pubblicati, così il difetto non può ripresentarsi in silenzio.
+
 ## Struttura
 
 - `src/app/` pagine e API

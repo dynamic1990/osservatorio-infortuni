@@ -184,8 +184,8 @@ grazie del serif si toccano.
   tabella dei colori e vanno ricalcolati se cambia un token.
 - Su fondo navy non si usa `--color-text-soft` (3,18:1): al suo posto
   `--color-ink-subtle` (6,57:1).
-- Aree cliccabili: minimo **44px** su touch.
-- Focus visibile: contorno 2px in `--color-accent` con offset.
+- Aree cliccabili: minimo **44px** su touch. Vale per i controlli (nav, campo di ricerca, filtri) sotto i 900px; i link dentro un periodo di testo ne sono esclusi, come prevede il criterio 2.5.8.
+- Focus visibile: contorno 2px in `--color-accent` con offset. Il campo di ricerca dell'hero ha `outline: none` sull'`input` (per non disegnare un secondo anello dentro la cornice): il contorno va sul contenitore con `:focus-within`.
 - Nessuna informazione affidata al solo colore.
 
 ## Stampa
@@ -259,6 +259,10 @@ JSON-LD che dice 1.198 quando la pagina dice 1.240 sarebbe peggio di nessuno.
 - `prefers-reduced-motion` rispettato.
 - Contrasti verificati con misurazione automatica su home, andamento, cause e
   report: zero violazioni.
+
+### Date e HTML statico (dicembre 2026)
+
+Le pagine sono ISR con `revalidate = 86_400`. Un'etichetta relativa ("oggi", "ieri") calcolata in render finisce nell'HTML e resta lì fino alla rigenerazione: il giorno dopo è falsa, e il client che la ricalcola produce un errore di idratazione. Regola: **l'HTML porta la data assoluta, il relativo compare dopo il mount**. Le funzioni stanno in `src/lib/format-date.ts`, con il fuso fissato a `Europe/Rome`, e sono coperte da `tests/format-date.test.mjs`.
 
 ## Debito dichiarato
 
