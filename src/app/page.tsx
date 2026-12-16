@@ -27,8 +27,8 @@ export const revalidate = 86_400;
    del CCO. Vive qui e in nessun altro posto: quando arriva il testo si
    cambiano due stringhe in questa costante, non il markup. */
 const TESTI_REPORT = {
-  riga: "TESTO IN ATTESA DI CONFERMA: una riga che invita a consultare i report per approfondire il fenomeno infortunistico.",
-  pulsante: "TESTO IN ATTESA DI CONFERMA",
+  riga: "Sei report per andare oltre il totale: cause, luoghi, malattie, itinere, vigilanza.",
+  pulsante: "Leggi i report",
 };
 
 // Numeri della hero, calcolati dalla serie storica: la media giornaliera dei
@@ -252,15 +252,13 @@ export default function HomePage() {
         ))}
       </nav>
 
-      {/* 5. I report. Prima qui c'erano tre domande frequenti con la risposta
-             in una riga: ma quella risposta la dà già il report, per esteso e
-             con la fonte. Un invito e un pulsante fanno lo stesso lavoro senza
-             duplicare il contenuto, e portano dove il lettore può verificare. */}
-      <section className="home-report" aria-labelledby="home-report-invito">
-        <h2 className="home-report-invito" id="home-report-invito">
-          {TESTI_REPORT.riga}
-        </h2>
-        <a className="button button-primary home-report-pulsante" href="/report">
+      {/* 5. I report. Le tre domande frequenti che stavano qui sono salite in
+             cima a /report, dove il lettore che vuole approfondire arriva: in
+             home restava una risposta di una riga che il report dà meglio. Un
+             invito e un pulsante portano dove il contenuto c'è per intero. */}
+      <section className="home-report" aria-label="Report">
+        <p className="home-report-riga">{TESTI_REPORT.riga}</p>
+        <a className="button button-primary" href="/report">
           {TESTI_REPORT.pulsante} <span aria-hidden="true">&rarr;</span>
         </a>
       </section>
