@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { IconExternalLink, IconFilter } from "@tabler/icons-react";
 import newsRaw from "@/data/generated/news-infortuni.json";
+import { etichettaGiorno, formatData, formatDataCompleta } from "@/lib/format-date";
 
 interface FonteExtra {
   titolo: string;
@@ -43,30 +44,16 @@ interface NewsPayload {
   notizie: Notizia[];
 }
 
-function formatData(dataStr: string): string {
-  try {
-    return new Date(dataStr).toLocaleDateString("it-IT", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    });
-  } catch {
-    return dataStr;
-  }
-}
-
-function formatDataCompleta(dataStr: string): string {
-  try {
-    return new Date(dataStr).toLocaleDateString("it-IT", {
-      weekday: "short",
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    });
-  } catch {
-    return dataStr;
-  }
-}
+/* Sintesi che non dicono niente in più rispetto al tag: il tag dice già
+   "mortale" o "grave", e la riga ripeteva lo stesso fatto con altre parole su
+   434 voci su 977. Si mostrano solo le sintesi che aggiungono la dinamica
+   ("Caduto dall'alto, vittima deceduta"). La regola è una lista chiusa perché
+   il testo viene dall'ETL e non ha un campo che distingua generico e dinamica. */
+const SINTESI_GENERICHE = new Set([
+  "Infortunio sul lavoro",
+  "Infortunio con vittima deceduta",
+  "Infortunio con conseguenze gravi",
+]);
 
 function numFontiPerEvento(n: Notizia): number {
   return (n.fonti?.length ?? 0) + 1;
@@ -113,6 +100,14 @@ export function CronacaInfortuniClient() {
   const [ricerca, setRicerca] = useState<string>("");
   const [limite, setLimite] = useState<number>(40);
   const [popupFonti, setPopupFonti] = useState<Notizia | null>(null);
+
+  // Le etichette "oggi"/"ieri" dipendono dall'orologio e non possono stare
+  // nell'HTML statico: la pagina è ISR e resta la stessa fino a 24 ore, quindi
+  // un "oggi" cotto alla build diventa falso il giorno dopo, e il client che
+  // lo ricalcola produce un errore di idratazione React #418. Fino al mount
+  // (stringa vuota) si mostra la data assoluta, identica sui due lati.
+  const [oggiISO, setOggiISO] = useState("");
+  useEffect(() => setOggiISO(new Date().toISOString()), []);
 
   // Timestamp deterministico: la data di generazione del dataset (identica su
   // server e client, cambia solo a ogni rebuild ETL). Con i filtri temporali
@@ -252,25 +247,13 @@ export function CronacaInfortuniClient() {
         {/* Timeline */}
         <div style={{ display: "grid", gap: "var(--space-2)" }}>
           {visibili.map((n, i) => {
-            const data = new Date(n.data);
             const badge = badgeFor(n.categoria);
-            const oggi = new Date();
-            const giorniFa = Math.max(0, Math.round((oggi.getTime() - data.getTime()) / 86400_000));
             const numFonti = (n.fonti?.length ?? 0) + 1;
             return (
-              <div
-                key={`${n.link}-${i}`}
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "auto 1fr",
-                  gap: "var(--space-4)",
-                  padding: "var(--space-3) 0",
-                  borderTop: "1px solid var(--color-divider)",
-                }}
-              >
+              <div className="cronaca-voce" key={`${n.link}-${i}`}>
                 <div style={{ textAlign: "center", minWidth: 52 }}>
                   <div style={{ fontSize: "0.75rem", color: "var(--color-text-muted)", textTransform: "uppercase" }}>
-                    {giorniFa === 0 ? "oggi" : giorniFa === 1 ? "ieri" : formatData(n.data).replace(/\d+ /, "")}
+                    {etichettaGiorno(n.data, oggiISO, oggiISO !== "")}
                   </div>
                   <div
                     style={{
@@ -283,23 +266,13 @@ export function CronacaInfortuniClient() {
                   </div>
                 </div>
                 <div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 2 }}>
-                    <a
-                      href={n.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{ fontSize: "0.9375rem", lineHeight: 1.35, color: "inherit", textDecoration: "none" }}
-                    >
+                  <div className="cronaca-riga-titolo">
+                    <a className="cronaca-titolo" href={n.link} target="_blank" rel="noreferrer">
                       {n.titolo}
                     </a>
                     <span
+                      className="cronaca-tag"
                       style={{
-                        fontSize: "0.8125rem",
-                        fontWeight: 600,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.05em",
-                        padding: "2px 7px",
-                        borderRadius: "var(--radius-sm)",
                         background: badge.bg,
                         border: `1px solid ${badge.border}`,
                         color: badge.fg,
@@ -308,7 +281,7 @@ export function CronacaInfortuniClient() {
                       {badge.label}
                     </span>
                   </div>
-                  {n.sintesi && n.sintesi !== "Infortunio sul lavoro" && (
+                  {n.sintesi && !SINTESI_GENERICHE.has(n.sintesi) && (
                     <span style={{ display: "block", fontSize: "0.875rem", color: "var(--color-text-soft)", fontStyle: "italic", marginTop: 4 }}>
                       {n.sintesi}
                     </span>
