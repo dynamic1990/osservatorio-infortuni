@@ -2210,8 +2210,8 @@ main {
    link serve ad approfondire. E' anche il blocco che un motore di risposta
    cita per intero, quindi ogni riga deve reggersi da sola, senza il resto
    della pagina. */
-.home-domande {
-  margin-bottom: var(--space-4);
+.report-domande {
+  margin-bottom: var(--space-8);
 }
 
 .domande-grid {
@@ -5159,4 +5159,30 @@ details[open] > summary::before {
   .modal-backdrop {
     animation: none;
   }
+}
+
+/* Invito ai report in fondo alla home. Prende il posto delle tre domande
+   frequenti, che ora stanno in cima a /report: stessa posizione, un invito
+   invece di tre risposte. Riga e pulsante impilati e allineati a sinistra:
+   il testo e' una frase, non un titolo, quindi non ha un H2. Il pulsante e'
+   un link: si apre in scheda, si copia, e Google lo segue. */
+.home-report {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  padding: var(--space-6);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.home-report-riga {
+  margin: 0;
+  max-width: 46rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  text-wrap: pretty;
 }

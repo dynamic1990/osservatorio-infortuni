@@ -3,6 +3,7 @@ import { metaPagina } from "@/lib/seo";
 import { briciole } from "@/lib/structured-data";
 import ReportExplorer, { type ReportItem } from "@/components/report/report-explorer";
 import { PageHero } from "@/components/ui/page-hero";
+import { domandeFrequenti } from "@/lib/domande-frequenti";
 
 export const metadata: Metadata = metaPagina({
   percorso: "/report",
@@ -85,6 +86,11 @@ const REPORT: ReportItem[] = [
 // ferma al 17 ottobre mentre il report piu' recente e' del 10 dicembre.
 // Un sito che dichiara una data vecchia accanto a una card nuova perde
 // credibilita' proprio sull'unica cosa che vende, la verificabilita'.
+// Le tre risposte brevi che prima stavano in fondo alla home: il CCO le ha
+// spostate qui, dove chi vuole approfondire arriva. I numeri vengono dai
+// dataset (src/lib/domande-frequenti.ts), non da questo file.
+const DOMANDE = domandeFrequenti();
+
 const ULTIMO_REPORT = [...REPORT].sort((a, b) => (a.isoDate < b.isoDate ? 1 : -1))[0];
 const DATA_AGGIORNAMENTO = ULTIMO_REPORT.date;
 
@@ -102,6 +108,20 @@ export default function ReportIndexPage() {
         lede="Un report per ogni domanda che arriva più spesso. Cinque minuti di lettura, i dati aggiornati e il link alla fonte accanto a ogni numero."
         meta={<span>{REPORT.length} report · ogni numero con la sua fonte</span>}
       />
+
+      <section aria-labelledby="domande-frequenti" className="report-domande">
+        <div className="doc-section-head">
+          <h2 id="domande-frequenti">Le domande che si fanno tutti</h2>
+        </div>
+        <div className="domande-grid">
+          {DOMANDE.map((domanda) => (
+            <a className="domanda" key={domanda.href} href={domanda.href}>
+              <span className="domanda-q">{domanda.domanda}</span>
+              <span className="domanda-a">{domanda.risposta}</span>
+            </a>
+          ))}
+        </div>
+      </section>
 
       <section aria-labelledby="report-esplora">
         <div className="doc-section-head">
