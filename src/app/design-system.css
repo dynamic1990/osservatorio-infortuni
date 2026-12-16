@@ -4612,6 +4612,14 @@ details[open] > summary::before {
   .filter-input {
     min-height: 44px;
   }
+  /* Controlli dei grafici e dei filtri costruiti con stili inline: tendine,
+     toggle del perimetro, paginazione delle schede, righe cliccabili delle
+     classifiche. Il selettore prende solo i <button> senza classe, cioè
+     quelli che non hanno già una regola propria (pill, nav, icone). */
+  main select,
+  main button:not([class]) {
+    min-height: 44px;
+  }
 }
 
 /* Feed della cronaca: il tag stava dentro il flusso del titolo e, sui titoli
