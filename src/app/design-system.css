@@ -4630,8 +4630,21 @@ details[open] > summary::before {
   }
   /* Il pulsante "Metodologia, formule e fonti" e il campo di ricerca: sono
      controlli, non testo. */
-  .btn-info-header {
-    min-height: 44px;
+  /* Pulsanti, pill dei filtri e righe cliccabili: alcune di queste regole
+     arrivano dopo la media query che le portava a 44px, o hanno un'altezza
+     inline, quindi qui la dichiarazione è esplicita. */
+  .button,
+  .btn-pill,
+  .btn-info-header,
+  .segmented button,
+  .region-riga {
+    min-height: 44px !important;
+  }
+  /* Il pallino "i" che spiega un tag: non arriva a 44 senza deformare la
+     riga di testo, ma il minimo AA del criterio 2.5.8 è 24. */
+  .info-tip-bottone {
+    min-width: 28px;
+    min-height: 28px !important;
   }
   .hero-search input {
     min-height: 44px;
