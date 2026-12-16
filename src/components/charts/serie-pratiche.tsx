@@ -12,7 +12,7 @@ import {
   Legend,
 } from "recharts";
 import { getMultidimensionaleData } from "@/lib/multidimensionale";
-import { GRID, AXIS, ACCENT, INK } from "@/lib/palette";
+import { GRID, AXIS, ACCENT, INK, PALETTE } from "@/lib/palette";
 import type { ModalitaState } from "./filtro-modalita";
 // Tooltip dedicato: i valori di questi grafici sono gia' percentuali. Il
 // ChartTooltip condiviso ricalcola la quota sul totale delle serie mostrate,
@@ -27,6 +27,7 @@ function tooltipQuote({
   label?: unknown;
 }) {
   if (!active || !payload?.length) return null;
+  const haFranchigia = payload.some((p) => String(p.name ?? "").startsWith("Franchigia"));
   return (
     <div className="custom-chart-tooltip">
       <div className="tooltip-title">Anno {String(label ?? "")}</div>
@@ -48,6 +49,20 @@ function tooltipQuote({
           <strong>{Number(p.value).toFixed(1).replace(".", ",")}%</strong>
         </div>
       ))}
+      {haFranchigia && (
+        <div
+          style={{
+            marginTop: 6,
+            maxWidth: 240,
+            fontSize: "0.7rem",
+            lineHeight: 1.35,
+            color: "var(--color-text-muted)",
+          }}
+        >
+          Franchigia: pratica chiusa e riconosciuta, senza indennizzo per costruzione
+          (assenza fino a 3 giorni). Resta dentro il totale.
+        </div>
+      )}
     </div>
   );
 }
@@ -80,15 +95,21 @@ export function SeriePratiche({ modalita, anni }: Props) {
           (modalita.itinere ? q("esitoItinere")[k] ?? 0 : 0);
         const pos = somma("P");
         const neg = somma("N");
-        const fase = somma("F");
-        const ist = somma("I");
-        const tot = pos + neg + fase + ist;
+        // Decodifica INAIL: F e' la franchigia legale (assenza fino a 3
+        // giorni, art. 54 D.Lgs. 81/2008), una pratica chiusa e riconosciuta
+        // senza indennizzo per costruzione. I e' l'istruttoria, cioe' una
+        // pratica ancora aperta. Prima questa funzione chiamava "istruttoria"
+        // la franchigia e non disegnava mai I.
+        const franchigia = somma("F");
+        const istruttoria = somma("I");
+        const tot = pos + neg + franchigia + istruttoria;
         const pct = (v: number) => (tot ? (v / tot) * 100 : 0);
         return {
           anno,
           Riconosciuti: +pct(pos).toFixed(1),
           Respinti: +pct(neg).toFixed(1),
-          "In istruttoria": +pct(fase).toFixed(1),
+          "Franchigia (≤ 3 giorni)": +pct(franchigia).toFixed(1),
+          "In istruttoria": +pct(istruttoria).toFixed(1),
           _Totale: tot,
         };
       }),
@@ -138,7 +159,23 @@ export function SeriePratiche({ modalita, anni }: Props) {
               <Tooltip content={tooltipQuote} />
               <Line type="monotone" dataKey="Riconosciuti" stroke={INK} strokeWidth={2} dot={{ r: 2 }} isAnimationActive={false} />
               <Line type="monotone" dataKey="Respinti" stroke={ACCENT} strokeWidth={2} dot={{ r: 2 }} isAnimationActive={false} />
-              <Line type="monotone" dataKey="In istruttoria" stroke="#9ab5be" strokeWidth={2} dot={{ r: 2 }} isAnimationActive={false} />
+              <Line
+                type="monotone"
+                dataKey="Franchigia (≤ 3 giorni)"
+                stroke={PALETTE[1]}
+                strokeWidth={2}
+                dot={{ r: 2 }}
+                isAnimationActive={false}
+              />
+              <Line
+                type="monotone"
+                dataKey="In istruttoria"
+                stroke={PALETTE[4]}
+                strokeWidth={1.6}
+                strokeDasharray="4 3"
+                dot={{ r: 2 }}
+                isAnimationActive={false}
+              />
               <Legend wrapperStyle={{ fontSize: "0.75rem", paddingTop: 6 }} />
             </LineChart>
           </ResponsiveContainer>
