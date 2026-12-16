@@ -2205,74 +2205,6 @@ main {
   text-decoration: none;
 }
 
-/* Risposta diretta in home: tre domande con la risposta gia' scritta.
-   Non sono card di navigazione mascherate: il testo e' il contenuto, e il
-   link serve ad approfondire. E' anche il blocco che un motore di risposta
-   cita per intero, quindi ogni riga deve reggersi da sola, senza il resto
-   della pagina. */
-.home-domande {
-  margin-bottom: var(--space-4);
-}
-
-.domande-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
-  border-top: 1px solid var(--color-divider);
-  margin-top: 18px;
-}
-
-.domanda {
-  display: grid;
-  gap: 8px;
-  align-content: start;
-  padding: 20px 22px 22px;
-  border-left: 1px solid var(--color-divider);
-  text-decoration: none;
-  color: inherit;
-  transition: background 0.15s ease;
-}
-
-.domanda:first-child {
-  border-left: 0;
-  padding-left: 0;
-}
-
-.domanda:hover {
-  background: var(--color-surface);
-}
-
-.domanda-q {
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  color: var(--color-text);
-}
-
-.domanda-a {
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--color-text-soft);
-  text-wrap: pretty;
-}
-
-@media (max-width: 900px) {
-  .domande-grid {
-    grid-template-columns: 1fr;
-  }
-  .domanda {
-    border-left: 0;
-    padding: 16px 0 18px;
-    border-top: 1px solid var(--color-divider);
-  }
-  .domanda:first-child {
-    border-top: 0;
-    padding-top: 4px;
-  }
-}
-
 /* Ranking regionale del pannello mappa */
 .region-content {
   display: grid;
@@ -5159,4 +5091,35 @@ details[open] > summary::before {
   .modal-backdrop {
     animation: none;
   }
+}
+
+/* Invito ai report in fondo alla home. Prende il posto delle tre domande
+   frequenti: stesso spazio, un decimo del contenuto. Riga e pulsante su una
+   linea sola da 900px in su, impilati sotto. Il pulsante è un link: si apre
+   in scheda, si copia, e Google lo segue. */
+.home-report {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  padding: var(--space-6);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.home-report-invito {
+  flex: 1 1 22rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+.home-report-pulsante {
+  flex: 0 0 auto;
 }

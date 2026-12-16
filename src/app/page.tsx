@@ -10,7 +10,6 @@ import { porte } from "@/lib/temi";
 import { datasetInfortuni } from "@/lib/structured-data";
 import { getTrendDati } from "@/lib/trend-home";
 import serieDecennale from "@/data/generated/inail-serie-decennale.json";
-import malattieEsiti from "@/data/generated/malattie-esiti.json";
 import {
   IconTemaAndamento,
   IconTemaMortali,
@@ -23,6 +22,14 @@ import {
 } from "@/components/home/home-icons";
 
 export const revalidate = 86_400;
+
+/* Testo del blocco che porta ai report, in attesa della versione definitiva
+   del CCO. Vive qui e in nessun altro posto: quando arriva il testo si
+   cambiano due stringhe in questa costante, non il markup. */
+const TESTI_REPORT = {
+  riga: "TESTO IN ATTESA DI CONFERMA: una riga che invita a consultare i report per approfondire il fenomeno infortunistico.",
+  pulsante: "TESTO IN ATTESA DI CONFERMA",
+};
 
 // Numeri della hero, calcolati dalla serie storica: la media giornaliera dei
 // morti e il minimo della serie. Nessuno dei due e' scritto a mano, cosi'
@@ -43,35 +50,6 @@ function giorniAnno(anno: number): number {
   return (anno % 4 === 0 && anno % 100 !== 0) || anno % 400 === 0 ? 366 : 365;
 }
 const decimaleGiorno = (ultimo.mortali / giorniAnno(ultimo.anno)).toFixed(1).replace(".", ",");
-
-// Le tre risposte brevi della home non si scrivono a mano: "in calo sul 2024"
-// resta vero finche' i dati non cambiano, e quando cambiano in silenzio il
-// testo mente. Qui tutto arriva dagli stessi dataset che alimentano le pagine.
-const annoPrecedente = serieStorica.find((s) => s.anno === ultimo.anno - 1);
-const variazioneMortali =
-  annoPrecedente && annoPrecedente.mortali > 0
-    ? Math.round(((ultimo.mortali - annoPrecedente.mortali) / annoPrecedente.mortali) * 1000) / 10
-    : null;
-const fraseMortali =
-  variazioneMortali === null
-    ? ""
-    : variazioneMortali > 0
-      ? `, in aumento del ${String(variazioneMortali).replace(".", ",")}% sul ${annoPrecedente?.anno}`
-      : variazioneMortali < 0
-        ? `, in calo del ${String(Math.abs(variazioneMortali)).replace(".", ",")}% sul ${annoPrecedente?.anno}`
-        : `, stabile sul ${annoPrecedente?.anno}`;
-
-// Denunce di malattia professionale e denunce in itinere dell'ultimo anno
-// consolidato: valori letti dai dataset, non cifre ricordate.
-const malattie = malattieEsiti as unknown as {
-  "2025"?: { denunce?: number };
-};
-const denunceMalattie = malattie["2025"]?.denunce;
-const denunceItinere = ultimo.itinere;
-const quotaItinere =
-  denunceItinere && ultimo.totale
-    ? Math.round((denunceItinere / ultimo.totale) * 1000) / 10
-    : null;
 
 function milleStr(n: number): string {
   // Separatore delle migliaia esplicito: dipendere dal locale del runtime
@@ -274,50 +252,17 @@ export default function HomePage() {
         ))}
       </nav>
 
-      {/* 5. Risposta diretta: le tre domande che arrivano piu' spesso, con la
-             risposta in una riga e il rimando al report. Non e' una sezione
-             di marketing: e' quello che un motore di risposta o un lettore
-             cerca in home, e prima non c'era. */}
-      <section className="home-domande" aria-labelledby="domande-frequenti">
-        <div className="home-section-head" style={{ marginTop: 0 }}>
-          <div>
-            <h2 id="domande-frequenti">Le domande che si fanno tutti</h2>
-            <p>Le risposte a cui tutti pensano, con i numeri e la fonte.</p>
-          </div>
-          <a href="/report">Tutti i report &rarr;</a>
-        </div>
-
-        <div className="domande-grid">
-          <a className="domanda" href="/report/lavori-piu-pericolosi-in-italia">
-            <span className="domanda-q">Quanti sono e dove accadono i morti sul lavoro?</span>
-            <span className="domanda-a">
-              {milleStr(ultimo.mortali)} casi nel {annoUltimo}
-              {fraseMortali}. Nei casi analizzati da Infor.MO costruzioni e
-              agricoltura sono i comparti con più vittime e la caduta
-              dall&apos;alto la prima causa.
-            </span>
-          </a>
-          <a className="domanda" href="/report/infortunio-in-itinere">
-            <span className="domanda-q">L&apos;infortunio in itinere è riconosciuto?</span>
-            <span className="domanda-a">
-              Sì, se avviene nel tragitto tra casa e lavoro con i requisiti
-              dell&apos;art. 12 del D.Lgs. 38/2000.
-              {denunceItinere
-                ? ` Sono ${milleStr(denunceItinere)} denunce nel ${annoUltimo}${
-                    quotaItinere !== null ? `, il ${String(quotaItinere).replace(".", ",")}% del totale` : ""
-                  }.`
-                : ""}
-            </span>
-          </a>
-          <a className="domanda" href="/report/malattie-professionali-piu-denunciate">
-            <span className="domanda-q">Le malattie professionali stanno crescendo?</span>
-            <span className="domanda-a">
-              {denunceMalattie ? `${milleStr(denunceMalattie)} denunce nel 2025, il valore più alto da 26 anni.` : ""}
-              Crescono le patologie del rachide e della spalla, calano
-              le ipoacusie.
-            </span>
-          </a>
-        </div>
+      {/* 5. I report. Prima qui c'erano tre domande frequenti con la risposta
+             in una riga: ma quella risposta la dà già il report, per esteso e
+             con la fonte. Un invito e un pulsante fanno lo stesso lavoro senza
+             duplicare il contenuto, e portano dove il lettore può verificare. */}
+      <section className="home-report" aria-labelledby="home-report-invito">
+        <h2 className="home-report-invito" id="home-report-invito">
+          {TESTI_REPORT.riga}
+        </h2>
+        <a className="button button-primary home-report-pulsante" href="/report">
+          {TESTI_REPORT.pulsante} <span aria-hidden="true">&rarr;</span>
+        </a>
       </section>
     </div>
   );
