@@ -52,28 +52,28 @@ test("Cronaca: cambiare filtro anima le voci; con movimento ridotto non parte nu
   expect(animazioniRidotte).toBe(0);
 });
 
-test("KPI con filtro: nessun errore di idratazione e il numero resta leggibile", async ({ page }) => {
+test("KPI: l'HTML del server e il primo render dicono lo stesso numero", async ({ page, request }) => {
   const errori: string[] = [];
   page.on("console", (msg) => {
     if (msg.type() === "error") errori.push(msg.text());
   });
   page.on("pageerror", (err) => errori.push(err.message));
 
-  // Il componente con il filtro modalità sta nella pagina Andamento: la
-  // striscia KPI della home è testo del server e non cambia con un filtro.
+  // Il requisito vero non è "il numero cambia": è che il server e il client
+  // producano lo stesso testo, altrimenti React butta via l'albero e torna
+  // l'errore #418. Confronto l'HTML servito con il DOM dopo l'idratazione.
+  const html = await (await request.get("/temi/andamento")).text();
+  const trovato = html.match(/class="metric"[^>]*>\s*(?:<span[^>]*>)?([\d.,]+)/);
+  expect(trovato, "numero del primo KPI non trovato nell'HTML del server").not.toBeNull();
+  const dalServer = trovato![1];
+
   await page.goto("/temi/andamento");
+  const primo = (await page.locator(".metric").first().innerText()).trim();
+  expect(primo).toBe(dalServer);
+
+  // Dopo il mount NumberFlow prende il posto del testo semplice: il numero
+  // resta leggibile e non compare nessun errore di idratazione.
   await page.waitForLoadState("networkidle");
-
-  const numero = page.locator(".metric").first();
-  await expect(numero).toContainText(/\d/);
-  const prima = (await numero.innerText()).trim();
-
-  // Il numero può essere già montato o montarsi un istante dopo: aspetto che
-  // cambi invece di fidarmi di una pausa fissa.
-  await page.getByRole("button", { name: /In itinere/ }).first().click();
-  await expect
-    .poll(async () => (await numero.innerText()).trim(), { timeout: 8000 })
-    .not.toBe(prima);
-
+  await expect(page.locator(".metric").first()).toContainText(/\d/);
   expect(errori.join(" ")).not.toMatch(/418|hydrat|Minified React error/i);
 });
