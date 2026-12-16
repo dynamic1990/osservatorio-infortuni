@@ -363,6 +363,18 @@ class TestDedupeEventi(unittest.TestCase):
         b = item("Bologna, esplosione nel cantiere: e' morto l'operaio di 40 anni", data="2026-10-24 09:00:00 +0000")
         self.assertFalse(etl.vittime_incompatibili(a, b))
 
+    def test_titolo_quasi_identico_unisce_senza_ancoraggi(self):
+        # Compromesso del 16/12: con Dice >= 0,70 due articoli dello stesso
+        # comune sono lo stesso evento anche senza nome o eta'. Il tetto
+        # resta sotto la guardia sulle dinamiche generiche.
+        a = item("Moimacco, imprenditore edile muore in azienda durante il turno",
+                 data="2026-10-24 08:00:00 +0000", fonte="Testata A")
+        b = item("Moimacco, imprenditore edile muore durante il turno in azienda",
+                 data="2026-10-24 09:00:00 +0000", fonte="Testata B")
+        self.assertGreaterEqual(etl.title_similarity(a["titolo"], b["titolo"]), 0.70)
+        self.assertTrue(etl.is_same_event(a, b))
+        self.assertEqual(len(etl.dedupe_eventi([a, b])), 1)
+
     def test_eventi_distinti_restano_distinti(self):
         items = [
             item("Operaio morto a Roma in un cantiere", data="2026-10-10 08:00:00 +0000"),

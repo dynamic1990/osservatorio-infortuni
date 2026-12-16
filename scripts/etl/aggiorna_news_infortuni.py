@@ -1432,8 +1432,12 @@ def is_same_event(a: dict, b: dict) -> bool:
             # identici (due incidenti diversi nello stesso paese).
             if (dyn_a | dyn_b) & DINAMICHE_GENERICHE:
                 return False
-            # Senza dinamica riconosciuta serve un titolo molto simile.
-            if title_similarity(a.get("titolo", ""), b.get("titolo", "")) >= 0.55:
+            # Compromesso deciso il 16/12: con un titolo quasi identico
+            # (Dice >= 0,70) due articoli dello stesso comune sono lo stesso
+            # evento anche senza nome o eta'. Resta sotto la guardia sulle
+            # dinamiche generiche, quindi due cadute o due schiacciamenti
+            # diversi nello stesso paese restano separati.
+            if title_similarity(a.get("titolo", ""), b.get("titolo", "")) >= 0.70:
                 return True
             return False
 
