@@ -45,7 +45,7 @@ const TEMI: Tema[] = [
     colore: "#1b5162",
     titolo: "Come cambiano gli infortuni",
     descrizione:
-      "Dodici anni di denunce e di casi mortali, con il tasso di incidenza calcolato sugli occupati. Serve a separare il fenomeno dall'andamento dell'occupazione: più denunce possono voler dire più lavoro, non più rischio.",
+      "Dal 2014 al 2025, denunce e casi mortali con il tasso di incidenza calcolato sugli occupati. Serve a separare il fenomeno dall'andamento dell'occupazione: più denunce possono voler dire più lavoro, non più rischio.",
     numeri: [
       { valore: mille(andamento.casi), etichetta: `denunce ${ANNO_CORRENTE}` },
       { valore: mille(andamento.mortali), etichetta: `casi mortali ${ANNO_CORRENTE}` },
@@ -127,7 +127,7 @@ export default function TemiPage() {
           <>
             Gli stessi dati,
             <br />
-            sei <em>domande</em>
+            le <em>domande</em> da cui partire
           </>
         }
         descrizione={`La home dà il quadro generale. Qui ogni tema apre una parte: andamento, territori, comparti, persone, conseguenze, confronto europeo. Ogni pagina parte dal confronto ${ANNO_CORRENTE} contro ${ANNO_PRECEDENTE} e dichiara i limiti del dato che mostra.`}

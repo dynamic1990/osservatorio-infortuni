@@ -54,6 +54,15 @@ export function HomeKpiStrip() {
   const dMortali = deltaPerc(nazUltimo.mortali, nazPrec.mortali);
   const dIndice = deltaPerc(nazUltimo.indice, nazPrec.indice);
 
+  // Il titolo della fascia dice la direzione dell'anno, ma solo se i dati la
+  // confermano: se in un anno le denunce scendono o i morti salgono, un titolo
+  // scritto a mano mentirebbe il giorno dopo. In quel caso resta la formula
+  // neutra, che non promette niente.
+  const titoloKpi =
+    dDenunce.dir === "su" && dMortali.dir === "giu"
+      ? `Il ${ultimo.anno}: più denunce, meno morti`
+      : `I numeri del ${ultimo.anno}`;
+
   // Incidenza per 1.000 occupati: la stessa scala usata nella mappa e nei
   // temi. Il "per 10.000" produceva 258,3, un numero che non si legge a colpo
   // d'occhio e che costringeva a un cambio di unità dentro la stessa pagina.
@@ -158,7 +167,7 @@ export function HomeKpiStrip() {
     <section className="numbers-panel" aria-labelledby="numeri-principali" id="numeri">
       <div className="section-heading">
         <h2 id="numeri-principali">
-          I numeri del {ultimo.anno}{" "}
+          {titoloKpi}{" "}
           <small>(ultimo anno consolidato)</small>
         </h2>
         <a href="/temi/andamento">Tutti i dati sull&apos;andamento &rarr;</a>
