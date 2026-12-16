@@ -10,6 +10,7 @@
 
 import mortali from "@/data/generated/informo-mortali-analisi.json";
 import gravi from "@/data/generated/informo-gravi-analisi.json";
+import { GRUPPI, gruppoStandard, menzioneAmbigua, type Gruppo } from "@/lib/informo-standard";
 
 interface Voce {
   nome: string;
@@ -56,40 +57,17 @@ export function vociDimensione(dimensione: string): Array<{ nome: string; mortal
     .sort((a, b) => b.mortali + b.gravi - (a.mortali + a.gravi));
 }
 
-const LEGGE = /^legge\s*-\s*(.*)$/i;
-
-/** Regola di raggruppamento dello standard citato: sei chiavi di lettura. */
-export function gruppoStandard(etichetta: string): string {
-  const n = etichetta.trim();
-  if (n === "Non indicato") return "Non indicato";
-  if (n.startsWith("Standard autoprodotto")) return "Standard autoprodotto";
-  if (n.startsWith("Norma di")) return "Norma di buona tecnica";
-  if (n === "Legge") return "Legge, articolo non specificato";
-  const legge = LEGGE.exec(n);
-  if (legge) {
-    const resto = legge[1].trim();
-    if (/^(81|2008)(\b|\/)/.test(resto) || /^d\.?\s*lgs\.?\s*81/i.test(resto)) return "D.Lgs. 81/2008";
-    return "Altra legge o regolamento";
-  }
-  return "Altra legge o regolamento";
-}
+export { gruppoStandard } from "@/lib/informo-standard";
 
 export interface GruppoStandard {
-  gruppo: string;
+  gruppo: Gruppo;
   mortali: number;
   gravi: number;
   etichette: number;
   esempi: string[];
 }
 
-const ORDINE_GRUPPI = [
-  "D.Lgs. 81/2008",
-  "Standard autoprodotto",
-  "Norma di buona tecnica",
-  "Legge, articolo non specificato",
-  "Altra legge o regolamento",
-  "Non indicato",
-];
+const ORDINE_GRUPPI: Gruppo[] = [...GRUPPI];
 
 /** Tabella etichetta grezza -> gruppo, aggregata sui due archivi. */
 export function gruppiStandard(): GruppoStandard[] {
@@ -134,5 +112,28 @@ export function fattoriPerCaso(): { mortali: number; gravi: number } {
   return {
     mortali: r(FATTORI_MORTALI, CASI_CON_FATTORI_MORTALI),
     gravi: r(FATTORI_GRAVI, CASI_CON_FATTORI_GRAVI),
+  };
+}
+
+/** Quante etichette citano "81" senza una forma riconducibile al Testo unico. */
+export function menzioniAmbigue(): { etichetteMortali: number; casiMortali: number; etichetteGravi: number; casiGravi: number } {
+  const conta = (origine: Map<string, number>) => {
+    let etichette = 0;
+    let casi = 0;
+    for (const [etichetta, quanti] of origine) {
+      if (menzioneAmbigua(etichetta)) {
+        etichette += 1;
+        casi += quanti;
+      }
+    }
+    return { etichette, casi };
+  };
+  const m = conta(somma(MORTALI, "perStandard"));
+  const g = conta(somma(GRAVI, "perStandard"));
+  return {
+    etichetteMortali: m.etichette,
+    casiMortali: m.casi,
+    etichetteGravi: g.etichette,
+    casiGravi: g.casi,
   };
 }

@@ -13,6 +13,7 @@ import {
   etichetteDistinte,
   fattoriPerCaso,
   gruppiStandard,
+  menzioniAmbigue,
   vociDimensione,
 } from "@/lib/informo-fattori";
 
@@ -37,6 +38,7 @@ const TIPO = vociDimensione("perTipo");
 const GRUPPI = gruppiStandard();
 const ETICHETTE = etichetteDistinte();
 const MEDIA = fattoriPerCaso();
+const AMBIGUE = menzioniAmbigue();
 
 const quota = (parte: number, intero: number) => (intero > 0 ? (parte / intero) * 100 : 0);
 const valore = (lista: Array<{ nome: string; mortali: number; gravi: number }>, nome: string, archivio: "mortali" | "gravi") =>
@@ -172,6 +174,12 @@ export default function InformoFattoriPage() {
         </section>
 
         <Section title="Le quattro domande della scheda">
+          <p style={{ margin: 0 }}>
+            Le quattro dimensioni sono quattro letture dello stesso insieme di fattori, non quattro
+            popolazioni: lo stesso fattore ha un ruolo, una modulazione, una casella di valutazione e uno
+            standard citato. Per questo le quote di ogni tabella si leggono sul totale dei fattori e non si
+            sommano tra loro.
+          </p>
           <Bozza>introduzione alle quattro dimensioni, in parole comuni.</Bozza>
           <table className="report-table">
             <caption>Le dimensioni che Infor.MO codifica per ogni fattore, spiegate senza gergo.</caption>
@@ -290,9 +298,12 @@ export default function InformoFattoriPage() {
           <table className="report-table">
             <caption>
               {ETICHETTE.mortali} etichette grezze nei mortali e {ETICHETTE.gravi} nei gravi, raggruppate in{" "}
-              {GRUPPI.length} chiavi di lettura. Regola dichiarata: &quot;Legge - 81...&quot; e &quot;Legge -
-              2008...&quot; sono lo stesso decreto scritto in due modi; &quot;Norma di...&quot; è una norma
-              tecnica; tutto il resto è un&apos;altra legge o regolamento.
+              {GRUPPI.length} gruppi con la regola scritta in src/lib/informo-standard.ts: maiuscole, punti e
+              spazi non contano; &quot;d.lgs&quot;, &quot;dlgs&quot;, &quot;dlg&quot;, &quot;d.lvo&quot; sono la
+              stessa sigla; qualunque menzione di 81/08 o 81/2008, anche scritta 81/o8, 81-2008 o con il solo
+              numero di articolo, va nel Testo unico. Restano fuori {AMBIGUE.etichetteMortali} etichette nei
+              mortali ({AMBIGUE.casiMortali} fattori) e {AMBIGUE.etichetteGravi} nei gravi ({AMBIGUE.casiGravi}),
+              che citano &quot;81&quot; in una forma non riconducibile e non vengono attribuite d&apos;ufficio.
             </caption>
             <thead>
               <tr>
