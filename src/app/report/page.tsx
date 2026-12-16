@@ -104,7 +104,7 @@ export default function ReportIndexPage() {
       />
       <PageHero
         eyebrow="Report · dati e contesto"
-        titolo="Report"
+        titolo="I report, una domanda per volta"
         lede="Un report per ogni domanda che arriva più spesso. Cinque minuti di lettura, i dati aggiornati e il link alla fonte accanto a ogni numero."
         meta={<span>{REPORT.length} report · ogni numero con la sua fonte</span>}
       />

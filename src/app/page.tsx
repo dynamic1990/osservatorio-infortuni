@@ -228,8 +228,8 @@ export default function HomePage() {
              orientare chi arriva senza sapere da dove cominciare. */}
       <div className="home-section-head">
         <div>
-          <h2>Esplora per temi</h2>
-          <p>Un percorso per domanda.</p>
+          <h2>Le domande, i percorsi</h2>
+          <p>Un percorso per ogni domanda.</p>
         </div>
         <a href="/temi">Vedi tutti i temi &rarr;</a>
       </div>

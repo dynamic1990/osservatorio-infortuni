@@ -105,9 +105,9 @@ export default function AndamentoTema() {
 
       <section className="tema-panel" id="serie-storica">
         <div className="tema-panel-head">
-          <h2>Serie storica, 2014-2025</h2>
+          <h2>Dal 2014 al 2025, e i morti non scendono</h2>
           <p>
-            Dodici anni di denunce e casi mortali accanto agli occupati ISTAT/Eurostat. Ogni barra è
+            Denunce e casi mortali accanto agli occupati ISTAT/Eurostat. Ogni barra è
             un anno: il picco COVID del 2020 e il consolidamento successivo si leggono lungo l&apos;asse,
             non in un numero aggregato.
           </p>
