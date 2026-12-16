@@ -4581,6 +4581,89 @@ details[open] > summary::before {
 }
 
 /* ------------------------------------------------------------------------
+   Aree toccabili e focus (dicembre 2026)
+   DESIGN.md dichiara 44px come area minima su touch e 2px di accento come
+   focus visibile. Il campo di ricerca dell'hero non aveva nessuno dei due:
+   l'input ha outline: none per non disegnare un secondo anello dentro la
+   cornice, e la cornice non cambiava stato. Qui l'anello va sul contenitore,
+   che e' l'elemento che l'utente vede come "campo".
+   Il pulsante dell'hero scendeva a 30px sotto i 560px (riga 3363): da tastiera
+   era invisibile e da dito era sotto soglia. 
+   ------------------------------------------------------------------------ */
+.hero-search:focus-within {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .nav-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .nav-more-btn,
+  .site-header .brand {
+    min-height: 44px;
+  }
+  .hero-search button {
+    width: 44px;
+    height: 44px;
+  }
+  .filter-select,
+  .filter-input {
+    min-height: 44px;
+  }
+}
+
+/* Feed della cronaca: il tag stava dentro il flusso del titolo e, sui titoli
+   lunghi, lo schiacciava fino a troncarlo ("Giani: 'Non possiamo rassegnarc...").
+   Ora il titolo ha una colonna sua e il tag una colonna fissa a destra: resta
+   allineato fra le voci e non tocca piu' il testo. Sotto i 640px il tag va a
+   capo, perche' a quella larghezza una colonna fissa lascerebbe al titolo
+   meno di 220px. */
+.cronaca-voce {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-divider);
+}
+
+.cronaca-riga-titolo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: start;
+  margin-bottom: 2px;
+}
+
+.cronaca-titolo {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cronaca-tag {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  justify-self: end;
+}
+
+@media (max-width: 640px) {
+  .cronaca-riga-titolo {
+    grid-template-columns: 1fr;
+  }
+  .cronaca-tag {
+    justify-self: start;
+  }
+}
+
+/* ------------------------------------------------------------------------
    Stampa (v3.2)
    I sei report sono documenti: chi li legge li stampa o li salva in PDF.
    A schermo servono nav, ricerca, bottoni e collegamenti alla ricerca
