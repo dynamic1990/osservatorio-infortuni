@@ -81,7 +81,7 @@ export default function VigilanzaPage() {
       {/* 3. Serie Storica: Controlli e Tasso di Irregolarità / Sospensioni */}
       <section className="doc-section" aria-label="Serie Storica Vigilanza" id="serie-vigilanza">
         <div className="doc-section-head">
-          <h2>Cinque anni di controlli</h2>
+          <h2>I controlli, anno per anno</h2>
           <p>
             L&apos;andamento dei controlli avviati sul territorio nazionale e del tasso di irregolarità, oppure
             l&apos;evoluzione dei provvedimenti di sospensione dell&apos;attività imprenditoriale con la quota legata

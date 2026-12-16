@@ -423,7 +423,7 @@ const GRAFICI: SearchEntry[] = [
   },
   {
     type: "grafico",
-    title: "Cinque anni di controlli",
+    title: "I controlli, anno per anno",
     description:
       "L'andamento quinquennale dell'attività di vigilanza: ispezioni, violazioni e sanzioni dal 2021 al 2025.",
     href: "/vigilanza#serie-vigilanza",

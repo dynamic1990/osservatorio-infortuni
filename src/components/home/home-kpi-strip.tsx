@@ -158,7 +158,7 @@ export function HomeKpiStrip() {
     <section className="numbers-panel" aria-labelledby="numeri-principali" id="numeri">
       <div className="section-heading">
         <h2 id="numeri-principali">
-          Il {ultimo.anno} in quattro numeri{" "}
+          I numeri del {ultimo.anno}{" "}
           <small>(ultimo anno consolidato)</small>
         </h2>
         <a href="/temi/andamento">Tutti i dati sull&apos;andamento &rarr;</a>
