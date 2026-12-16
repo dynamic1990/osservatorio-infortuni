@@ -34,9 +34,9 @@ export default function TerritoriTema() {
         eyebrow="Geografia"
         titolo={
           <>
-            Dove il rischio
+            Dove si denuncia
             <br />
-            è più <em>alto</em>
+            <em>di più</em>
           </>
         }
         descrizione="Lombardia, Veneto ed Emilia-Romagna hanno i numeri assoluti più grandi perché sono le regioni con più occupati. Per confrontarle serve il tasso: infortuni ogni 1.000 occupati, con il denominatore Eurostat dichiarato."

@@ -94,7 +94,7 @@ export default function AndamentoTema() {
 
       <section className="tema-panel" id="punto-di-partenza">
         <div className="tema-panel-head">
-          <h2>Il punto di partenza: {ANNO_CORRENTE} contro {ANNO_PRECEDENTE}</h2>
+          <h2>{ANNO_CORRENTE} contro {ANNO_PRECEDENTE}, a pari periodo</h2>
           <p>
             Dati provvisori del periodo gennaio-ottobre messi a confronto con lo stesso periodo
             dell&apos;anno prima: è l&apos;unico confronto che non risente dei mesi ancora mancanti.

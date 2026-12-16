@@ -55,7 +55,7 @@ const TEMI: Tema[] = [
     href: "/temi/territori",
     eyebrow: "Geografia",
     colore: "#2f6f9e",
-    titolo: "Dove il rischio è più alto",
+    titolo: "Dove si denuncia di più",
     descrizione:
       "Mappa e classifica regionale, macro-aree ISTAT, e i motivi per cui una graduatoria territoriale va letta con cautela. La quota di denunce senza settore attribuito cambia molto da regione a regione.",
     numeri: [

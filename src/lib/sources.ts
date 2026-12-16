@@ -30,7 +30,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
   "inail-infor-mo-mortali": {
     id: "inail-infor-mo-mortali",
     owner: "INAIL – Istituto Nazionale Assicurazione contro gli Infortuni sul Lavoro",
-    area: "Infortuni sul lavoro",
+    area: "Casi mortali analizzati (Infor.MO)",
     landingUrl: "https://www.inail.it/nsol-informo/",
     apiUrl: "https://www.inail.it/nsol-informo/filtra.do",
     format: "JSON (REST) + pagine HTML di dettaglio",
@@ -42,7 +42,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
   "inail-infortuni-mensile": {
     id: "inail-infortuni-mensile",
     owner: "INAIL – Istituto Nazionale Assicurazione contro gli Infortuni sul Lavoro",
-    area: "Infortuni sul lavoro",
+    area: "Denunce mensili per regione",
     landingUrl: "https://dati.inail.it/portale/it/dataset/infortuni-sul-lavoro/dati-con-cadenza-mensile.html",
     apiUrl: "https://dati.inail.it/opendata/downloads/daticoncadenzamensileinfortuni/zip/DatiConCadenzaMensileInfortuni<Regione>_csv.zip",
     format: "CSV in archivio ZIP (download diretto per regione)",
@@ -55,7 +55,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
   "inail-infortuni-semestrale": {
     id: "inail-infortuni-semestrale",
     owner: "INAIL",
-    area: "Infortuni sul lavoro",
+    area: "Denunce semestrali, esiti e giornate",
     landingUrl: "https://dati.inail.it/portale/it/dataset/infortuni-sul-lavoro/dati-con-cadenza-semestrale.html",
     apiUrl:
       "https://dati.inail.it/opendata/downloads/daticoncadenzasemestraleinfortuni/zip/DatiConCadenzaSemestraleInfortuni<Regione>_csv.zip",

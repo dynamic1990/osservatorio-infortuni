@@ -414,7 +414,7 @@ const GRAFICI: SearchEntry[] = [
   },
   {
     type: "grafico",
-    title: "L'attività di vigilanza in numeri",
+    title: "Quanto controlla l'INL e cosa trova",
     description:
       "La sintesi dell'attività di vigilanza INL: ispezioni, personale e indicatori principali.",
     href: "/vigilanza#vigilanza-in-numeri",
@@ -423,7 +423,7 @@ const GRAFICI: SearchEntry[] = [
   },
   {
     type: "grafico",
-    title: "Serie Storica quinquennio (2021 – 2025)",
+    title: "Cinque anni di controlli",
     description:
       "L'andamento quinquennale dell'attività di vigilanza: ispezioni, violazioni e sanzioni dal 2021 al 2025.",
     href: "/vigilanza#serie-vigilanza",
@@ -468,7 +468,7 @@ const GRAFICI: SearchEntry[] = [
   },
   {
     type: "grafico",
-    title: "Perché si sospende: le casistiche delle gravi violazioni SSL",
+    title: "Perché si sospende un'attività",
     description:
       "Le casistiche delle gravi violazioni di salute e sicurezza sul lavoro che portano alla sospensione.",
     href: "/vigilanza#casistiche-sospensioni",

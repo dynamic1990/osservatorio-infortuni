@@ -69,7 +69,7 @@ export default function VigilanzaPage() {
       {/* 2. KPI di Sintesi */}
       <section className="doc-section" aria-label="Sintesi Vigilanza INL" id="vigilanza-in-numeri">
         <div className="doc-section-head">
-          <h2>L&apos;attività di vigilanza in numeri</h2>
+          <h2>Quanto controlla l&apos;INL e cosa trova</h2>
           <p>
             Gli indicatori di sintesi dell&apos;ultimo anno disponibile (2025) e i confronti con il 2024.
             I dati coprono l&apos;attività complessiva di INL, INPS e INAIL.
@@ -81,7 +81,7 @@ export default function VigilanzaPage() {
       {/* 3. Serie Storica: Controlli e Tasso di Irregolarità / Sospensioni */}
       <section className="doc-section" aria-label="Serie Storica Vigilanza" id="serie-vigilanza">
         <div className="doc-section-head">
-          <h2>Serie Storica quinquennio (2021 – 2025)</h2>
+          <h2>Cinque anni di controlli</h2>
           <p>
             L&apos;andamento dei controlli avviati sul territorio nazionale e del tasso di irregolarità, oppure
             l&apos;evoluzione dei provvedimenti di sospensione dell&apos;attività imprenditoriale con la quota legata
@@ -144,7 +144,7 @@ export default function VigilanzaPage() {
       {/* 7. Casistiche SSL: perché si sospende */}
       <section className="doc-section" aria-label="Casistiche Sospensioni SSL" id="casistiche-sospensioni">
         <div className="doc-section-head">
-          <h2>Perché si sospende: le casistiche delle gravi violazioni SSL</h2>
+          <h2>Perché si sospende un&apos;attività</h2>
           <p>
             Le carenze che nel 2025 hanno fatto scattare la sospensione dell&apos;attività per gravi violazioni
             in materia di sicurezza: mancanza di DVR, protezioni verso il vuoto, POS, formazione.
