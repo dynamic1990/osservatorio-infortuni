@@ -52,20 +52,26 @@ test("Cronaca: cambiare filtro anima le voci; con movimento ridotto non parte nu
   expect(animazioniRidotte).toBe(0);
 });
 
-test("KPI della home: nessun errore di idratazione e il numero resta leggibile", async ({ page }) => {
+test("KPI con filtro: nessun errore di idratazione e il numero resta leggibile", async ({ page }) => {
   const errori: string[] = [];
   page.on("console", (msg) => {
     if (msg.type() === "error") errori.push(msg.text());
   });
   page.on("pageerror", (err) => errori.push(err.message));
 
-  await page.goto("/");
-  await expect(page.locator("main")).toBeVisible();
-  await page.waitForLoadState("networkidle");
-
-  // Il numero grande del primo KPI deve contenere una cifra, prima e dopo
-  // l'idratazione, e non deve esserci traccia di errore React.
+  // Il componente con il filtro modalità sta nella pagina Andamento: la
+  // striscia KPI della home è testo del server e non cambia con un filtro.
+  await page.goto("/temi/andamento");
   const numero = page.locator(".metric").first();
   await expect(numero).toContainText(/\d/);
+  const prima = (await numero.textContent())?.trim();
+
+  // Cambiare il filtro deve cambiare il numero senza rompere l'idratazione.
+  await page.getByRole("button", { name: /^Itinere$/ }).click();
+  await page.waitForTimeout(600);
+  await expect(page.locator(".metric").first()).toContainText(/\d/);
+  const dopo = (await page.locator(".metric").first().textContent())?.trim();
+  expect(dopo).not.toBe(prima);
+
   expect(errori.join(" ")).not.toMatch(/418|hydrat|Minified React error/i);
 });
