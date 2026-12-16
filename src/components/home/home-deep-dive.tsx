@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { IconChevronDown } from "@tabler/icons-react";
+import { IconChevronDown } from "@/components/ui/icone";
 
 // Blocco approfondimenti: raccoglie le analisi estese della dashboard.
 // La homepage resta composta come il concept (quattro sezioni); chi vuole

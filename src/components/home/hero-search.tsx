@@ -1,6 +1,6 @@
 "use client";
 
-import { IconSearch, IconArrowRight } from "@tabler/icons-react";
+import { IconSearch, IconArrowRight } from "@/components/ui/icone";
 
 // Campo di ricerca della hero.
 // Non esiste un secondo motore: il testo viaggia nell'evento che apre la

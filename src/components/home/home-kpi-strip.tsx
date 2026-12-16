@@ -1,15 +1,12 @@
 import { getInailView } from "@/lib/inail-infortuni";
 import { getIndiceIncidenza } from "@/lib/indice-incidenza";
 import { mille, decimale } from "./format-home";
-import { IconDenunce, IconMortali, IconIncidenza, IconGiornatePerse } from "./home-icons";
 import { NotaGrafico } from "../charts/nota-grafico";
 import giornatePerse from "@/data/generated/giornate-perse.json";
-import type { ReactNode } from "react";
 
 type Trend = { valore: string; nota: string; direzione: "su" | "giu" | "piatto" };
 
 interface Kpi {
-  icona: ReactNode;
   etichetta: string;
   valore: string;
   trend: Trend;
@@ -113,7 +110,6 @@ export function HomeKpiStrip() {
 
   const kpi: Kpi[] = [
     {
-      icona: <IconDenunce  />,
       etichetta: "Infortuni denunciati",
       valore: mille(ultimo.casi),
       trend: {
@@ -124,7 +120,6 @@ export function HomeKpiStrip() {
       fonte: "INAIL, open data",
     },
     {
-      icona: <IconMortali  />,
       etichetta: "Infortuni mortali",
       valore: mille(nazUltimo.mortali),
       trend: {
@@ -135,7 +130,6 @@ export function HomeKpiStrip() {
       fonte: "INAIL, open data",
     },
     {
-      icona: <IconIncidenza  />,
       etichetta: "Infortuni ogni 1.000 occupati",
       valore: ogniMille,
       trend: {
@@ -146,7 +140,6 @@ export function HomeKpiStrip() {
       fonte: "INAIL + ISTAT/Eurostat",
     },
     {
-      icona: <IconGiornatePerse  />,
       etichetta: "Giornate perse",
       // Milioni, non l'intero: "10.318.136" non sta nella colonna a nessun
       // corpo leggibile, e un numero che va a capo si legge come due numeri.
@@ -175,7 +168,6 @@ export function HomeKpiStrip() {
         {kpi.map((k) => (
           <article className="kpi-card" key={k.etichetta}>
             <div className="kpi-top">
-              <span className="kpi-icon">{k.icona}</span>
             </div>
             <strong>{k.valore}</strong>
             <span className="kpi-label">{k.etichetta}</span>

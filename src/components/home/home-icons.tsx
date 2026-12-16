@@ -1,8 +1,8 @@
-import { IconClipboardList, IconHeartbeat, IconGauge, IconUserPlus, IconChartLine, IconChartBar, IconDatabase, IconNews, IconHeartX, IconMapPin, IconUsers, IconWorld, IconScale, IconCrane, IconBandage, IconCalendarStats, IconRoute, IconHourglassHigh } from "@tabler/icons-react";
+import { IconClipboardList, IconGauge, IconUserPlus, IconChartLine, IconChartBar, IconDatabase, IconNews, IconMapPin, IconUsers, IconWorld, IconScale, IconCrane, IconBandage, IconCalendarStats, IconRoute, IconHourglassHigh, IconMortali as IconaMortali, IconTemaMortali as IconaTemaMortali } from "@/components/ui/icone";
 
-// Unica famiglia di icone: Tabler (tratto 1.6), geometria costante.
-// Scelta del 14 settembre, applicata qui: Lucide resta disponibile come
-// dipendenza transitiva ma non si usa piu' nei componenti.
+// Unica famiglia di icone: Phosphor, che il 16 dicembre ha sostituito Tabler
+// (l'adattatore sta in @/components/ui/icone). Il tratto si regola con il
+// peso: qui 1.6, che corrisponde a "regular".
 // Le icone accompagnano il testo, non lo decorano: stessa dimensione,
 // stesso spessore, colore del testo o dell'elemento che affiancano.
 
@@ -12,8 +12,10 @@ export const IconDenunce = ({ size = 22 }: { size?: number }) => (
   <IconClipboardList size={size} strokeWidth={STROKE} aria-hidden />
 );
 
+// "Mortali" non è un cuore che batte: è una persona in meno. Il simbolo
+// vive in @/components/ui/icone, dove il cambio è spiegato una volta sola.
 export const IconMortali = ({ size = 22 }: { size?: number }) => (
-  <IconHeartbeat size={size} strokeWidth={STROKE} aria-hidden />
+  <IconaMortali size={size} aria-hidden />
 );
 
 export const IconIncidenza = ({ size = 22 }: { size?: number }) => (
@@ -58,7 +60,7 @@ export const IconTemaAndamento = ({ size = 18 }: { size?: number }) => (
 );
 
 export const IconTemaMortali = ({ size = 18 }: { size?: number }) => (
-  <IconHeartX size={size} strokeWidth={STROKE} aria-hidden />
+  <IconaTemaMortali size={size} aria-hidden />
 );
 
 export const IconTemaSettori = ({ size = 18 }: { size?: number }) => (

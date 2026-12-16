@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
 import { briciole } from "@/lib/structured-data";
-import { IconExternalLink } from "@tabler/icons-react";
+import { IconExternalLink } from "@/components/ui/icone";
 import { listSources } from "@/lib/sources";
 import { getSourceStatus } from "@/lib/source-status";
 import { PageHero } from "@/components/ui/page-hero";

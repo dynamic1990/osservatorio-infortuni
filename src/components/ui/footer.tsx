@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { IconMail } from "@tabler/icons-react";
+import { IconMail } from "@/components/ui/icone";
 import { LinkedInIcon } from "./social-icons";
 
 const COLONNE: { titolo: string; link: { href: string; label: string }[] }[] = [

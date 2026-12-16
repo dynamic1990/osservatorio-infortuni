@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { IconArrowDown, IconArrowUp, IconChartBar, IconBook, IconCornerDownLeft, IconHome, IconBuildingBank, IconNews, IconSearch, IconX } from "@tabler/icons-react";
-import type { Icon } from "@tabler/icons-react";
+import { IconArrowDown, IconArrowUp, IconChartBar, IconBook, IconCornerDownLeft, IconHome, IconBuildingBank, IconNews, IconSearch, IconX } from "@/components/ui/icone";
+import type { Icon } from "@/components/ui/icone";
 import { useModale } from "@/components/ui/use-modale";
 import {
   SEARCH_INDEX,
