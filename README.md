@@ -25,8 +25,8 @@ Limiti noti: la cadenza mensile non pubblica novembre-dicembre dell'anno precede
 
 Limiti della cronaca (Radar):
 - **Lo stesso evento può comparire più volte.** Il raggruppamento unisce due articoli solo quando condividono un aggancio forte (nome, età, luogo o dinamica); se due testate raccontano lo stesso fatto con dettagli diversi, l'evento può restare in più voci. Il conteggio è un indicatore della cronaca, non un archivio statistico.
-- **Mazara del Vallo, due vittime contate come un evento.** Nello stesso cantiere due morti possono finire in una sola voce quando i titoli non permettono di distinguerli; il numero di eventi non coincide quindi con il numero di vittime.
-- **Cordoglio contro «è grave».** Un articolo di cordoglio e uno su un ferito grave nello stesso paese possono essere uniti come follow-up dello stesso fatto; il testo è identico a quello di una persona morta dopo un ferimento grave, quindi stringere la regola romperebbe anche casi veri.
+- **Eventi distinti nello stesso territorio.** Due fatti diversi nello stesso comune o nella stessa provincia possono finire in una sola voce se condividono un aggancio forte, per esempio un'impalcatura. Il caso visto a Mazara del Vallo: il gruppo del 40enne comprendeva anche un ferito di Licata e un grave di Lampedusa, tre fatti distinti ora separati. Un falso positivo con lo stesso esito resta possibile; il numero di eventi non coincide quindi con il numero di vittime.
+- **Cordoglio contro «è grave».** Nelle località fuori elenco un articolo di cordoglio e uno su un ferito grave nello stesso paese possono ancora essere uniti come follow-up dello stesso fatto; il testo è identico a quello di una persona morta dopo un ferimento grave, quindi stringere la regola romperebbe anche casi veri.
 
 ## Principi
 

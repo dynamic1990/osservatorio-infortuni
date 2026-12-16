@@ -17,7 +17,13 @@ const COPERTURA = (news as unknown as { copertura?: { giorni?: number; dal?: str
 const COVER = COPERTURA?.giorni ?? 0;
 const TOTALE = (news as unknown as { notizie: { regione?: string | null }[] }).notizie.length;
 const CON_LUOGO = (news as unknown as { notizie: { regione?: string | null }[] }).notizie.filter((n) => n.regione).length;
-const STATS = (news as unknown as { stats: { ultimi7: { totale: number } } }).stats;
+const STATS = (news as unknown as {
+  stats: {
+    ultimi7: { mortali: number; gravi: number; totale: number };
+    mese: { etichetta?: string; mortali: number; totale: number };
+  };
+}).stats;
+const MESE = STATS.mese.etichetta?.toLowerCase() ?? "dicembre";
 const dataBreve = (iso?: string) => (iso ? iso.split("-").reverse().join("/") : "—");
 
 export const metadata: Metadata = metaPagina({
@@ -59,7 +65,9 @@ export default function CronacaInfortuniPage() {
         <p>
           L&apos;archivio copre {COVER} giorni di cronaca, dal {dataBreve(COPERTURA?.dal)} al{" "}
           {dataBreve(COPERTURA?.al)}: {mille(TOTALE)} eventi gravi o mortali raccontati dalla stampa
-          italiana, con {mille(STATS.ultimi7.totale)} voci negli ultimi sette giorni. Il luogo è noto per{" "}
+          italiana, con {mille(STATS.ultimi7.totale)} voci negli ultimi sette giorni
+          ({mille(STATS.ultimi7.mortali)} mortali e {mille(STATS.ultimi7.gravi)} gravi). Nel mese di{" "}
+          {MESE} sono {mille(STATS.mese.totale)} eventi, di cui {mille(STATS.mese.mortali)} mortali. Il luogo è noto per{" "}
           {mille(CON_LUOGO)} eventi su {mille(TOTALE)}, perché viene letto dal titolo. Non sono dati INAIL:
           sono un indicatore congiunturale della cronaca, e un evento raccontato da più testate pesa una
           volta sola.
@@ -128,15 +136,17 @@ export default function CronacaInfortuniPage() {
             pesa una volta sola.
           </p>
           <p>
-            Lo stesso evento può comparire più volte: il raggruppamento unisce due articoli solo
-            quando condividono un aggancio forte (nome, età, luogo o dinamica). A Mazara del Vallo
-            due vittime dello stesso cantiere possono essere contate come un solo evento; il numero
-            di eventi non coincide quindi con il numero di vittime.
+            Lo stesso evento può comparire più volte, e due fatti diversi nello stesso territorio
+            possono finire in una sola voce quando condividono un aggancio forte, per esempio
+            un&apos;impalcatura: a Mazara del Vallo il gruppo del 40enne comprendeva anche un ferito
+            di Licata e un grave di Lampedusa. Nell&apos;archivio attuale sono separati, ma un falso
+            positivo con lo stesso esito resta possibile; il numero di eventi non coincide quindi
+            con il numero di vittime.
           </p>
           <p>
-            Un articolo di cordoglio e uno su un ferito grave («è grave») nello stesso paese possono
-            essere uniti come follow-up dello stesso fatto: il testo è identico a quello di una
-            persona morta dopo un ferimento grave.
+            Nelle località fuori elenco un articolo di cordoglio e uno su un ferito grave («è grave»)
+            nello stesso paese possono essere uniti come follow-up dello stesso fatto: il testo è
+            identico a quello di una persona morta dopo un ferimento grave.
           </p>
         </Approfondimento>
       </section>
