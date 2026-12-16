@@ -101,29 +101,48 @@ export function LimitiDatoSection() {
     return annoData.totale > 0 ? Number(((nd / annoData.totale) * 100).toFixed(1)) : 0;
   }, [annoData]);
 
+  // Rigetto sui casi DEFINITI (P+N+F), non sul totale delle denunce. Il
+  // totale comprende le pratiche ancora in istruttoria, che nel 2025 sono il
+  // 4,6% e nel 2024 l'1,9%: lasciarle al denominatore fa scendere il tasso
+  // senza che sia cambiato niente nel merito, e mette due definizioni diverse
+  // per lo stesso paese a due sezioni di distanza.
   const righeRigetto = useMemo(() => {
     return [...annoData.regioni]
-      .map((r) => ({
-        regione: r.regione,
-        nome: regioneName(r.regione),
-        tasso: r.tassoRigetto ?? 0,
-        franchigia: r.tassoFranchigia ?? 0,
-        negativi: r.esito?.N ?? 0,
-        franchigiaCasi: r.esito?.F ?? 0,
-        totale: r.totale,
-      }))
+      .map((r) => {
+        const pos = r.esito?.P ?? 0;
+        const neg = r.esito?.N ?? 0;
+        const fr = r.esito?.F ?? 0;
+        const definiti = pos + neg + fr;
+        return {
+          regione: r.regione,
+          nome: regioneName(r.regione),
+          tasso: definiti > 0 ? Number(((neg / definiti) * 100).toFixed(1)) : 0,
+          franchigia: definiti > 0 ? Number(((fr / definiti) * 100).toFixed(1)) : 0,
+          negativi: neg,
+          franchigiaCasi: fr,
+          totale: r.totale,
+          definiti,
+        };
+      })
       .sort((a, b) => b.tasso - a.tasso);
   }, [annoData]);
 
-  const rigettoNazionale = useMemo(() => {
+  const definitiNazionali = useMemo(() => {
+    const pos = annoData.regioni.reduce((acc, r) => acc + (r.esito?.P ?? 0), 0);
     const neg = annoData.regioni.reduce((acc, r) => acc + (r.esito?.N ?? 0), 0);
-    return annoData.totale > 0 ? Number(((neg / annoData.totale) * 100).toFixed(1)) : 0;
+    const fr = annoData.regioni.reduce((acc, r) => acc + (r.esito?.F ?? 0), 0);
+    return { pos, neg, fr, totale: pos + neg + fr };
   }, [annoData]);
 
+  const rigettoNazionale = useMemo(() => {
+    const { neg, totale } = definitiNazionali;
+    return totale > 0 ? Number(((neg / totale) * 100).toFixed(1)) : 0;
+  }, [definitiNazionali]);
+
   const franchigiaNazionale = useMemo(() => {
-    const fr = annoData.regioni.reduce((acc, r) => acc + (r.esito?.F ?? 0), 0);
-    return annoData.totale > 0 ? Number(((fr / annoData.totale) * 100).toFixed(1)) : 0;
-  }, [annoData]);
+    const { fr, totale } = definitiNazionali;
+    return totale > 0 ? Number(((fr / totale) * 100).toFixed(1)) : 0;
+  }, [definitiNazionali]);
 
   return (
     <div style={{ display: "grid", gap: "var(--space-5)" }}>
@@ -276,8 +295,9 @@ export function LimitiDatoSection() {
           Una denuncia su sette non arriva a un riconoscimento
         </h3>
         <p className="card-desc" style={{ marginBottom: "var(--space-3)" }}>
-          A livello nazionale il <strong>{num(rigettoNazionale)}%</strong> delle denunce del {anno} ha esito
-          negativo. Non è un tasso di frode: comprende i casi respinti per motivi tecnici e quelli chiusi
+          A livello nazionale il <strong>{num(rigettoNazionale)}%</strong> delle denunce definite del {anno} ha
+          esito negativo. Definite vuol dire con un esito: positivi, negativi e franchigia. Le pratiche ancora
+          aperte restano fuori, perché sono tempo e non merito. Non è un tasso di frode: comprende i casi respinti per motivi tecnici e quelli chiusi
           senza riconoscimento. Va tenuto presente prima di leggere qualunque classifica, perché il numero di
           denunce non coincide con il numero di infortuni riconosciuti.
         </p>
@@ -321,8 +341,9 @@ export function LimitiDatoSection() {
           ))}
         </div>
         <p className="source-note" style={{ marginTop: "var(--space-2)" }}>
-          Esito «negativo» (N) sul totale delle denunce della regione. La seconda cifra è il totale delle
-          denunce: una percentuale alta su poche denunce pesa meno di una percentuale media su centomila.
+          Esito «negativo» (N) sui casi definiti della regione (positivi + negativi + franchigia). La seconda
+          cifra è il totale delle denunce: una percentuale alta su poche denunce pesa meno di una percentuale
+          media su centomila.
           La franchigia (F) è esclusa da questo conteggio: è un caso riconosciuto, non un rigetto. Fonte
           della decodifica: INAIL Open Data, <em>DefinizioneAmministrativa.csv</em>.
         </p>
