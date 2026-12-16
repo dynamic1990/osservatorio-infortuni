@@ -67,7 +67,7 @@ test("KPI con filtro: nessun errore di idratazione e il numero resta leggibile",
   const prima = (await numero.textContent())?.trim();
 
   // Cambiare il filtro deve cambiare il numero senza rompere l'idratazione.
-  await page.getByRole("button", { name: /^Itinere$/ }).click();
+  await page.getByRole("button", { name: /In itinere/ }).click();
   await page.waitForTimeout(600);
   await expect(page.locator(".metric").first()).toContainText(/\d/);
   const dopo = (await page.locator(".metric").first().textContent())?.trim();
