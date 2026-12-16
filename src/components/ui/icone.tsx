@@ -50,7 +50,7 @@ import {
   Users,
   X,
 } from "@phosphor-icons/react/ssr";
-import type { Icon as IconaPhosphor, IconWeight } from "@phosphor-icons/react/ssr";
+import type { Icon as IconaPhosphor, IconWeight } from "@phosphor-icons/react/dist/lib/types";
 import type { ComponentType, CSSProperties } from "react";
 
 /* Un unico posto per le icone del sito, sopra Phosphor (MIT).
