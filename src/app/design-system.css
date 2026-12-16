@@ -4620,6 +4620,14 @@ details[open] > summary::before {
   main button:not([class]) {
     min-height: 44px;
   }
+  /* Indice di pagina e link del footer: sono navigazione, non prosa. I link
+     dentro una frase restano esclusi (criterio 2.5.8). */
+  .page-index a,
+  .footer-grid a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 /* Feed della cronaca: il tag stava dentro il flusso del titolo e, sui titoli
