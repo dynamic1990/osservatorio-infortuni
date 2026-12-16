@@ -78,7 +78,7 @@ export default function CompartiTema() {
 
       <section className="tema-panel" id="comparti-ateco">
         <div className="tema-panel-head">
-          <h2>Comparti produttivi e attività economiche</h2>
+          <h2>I comparti con più denunce</h2>
           <p>
             Sezioni ATECO dalla A alla U, ordinate per incidenza. Apri un settore per vedere il trend 2020-2025 e
             il dettaglio per divisione economica a due cifre.
@@ -89,7 +89,7 @@ export default function CompartiTema() {
 
       <section className="tema-panel">
         <div className="tema-panel-head">
-          <h2>Le cause dietro i numeri</h2>
+          <h2>Le cause più frequenti, per comparto</h2>
           <p>
             Il tasso dice dove accade, non perché. L&apos;archivio Infor.MO classifica i fattori
             causali dei casi mortali e gravi: qui si leggono per settore, con la dinamica

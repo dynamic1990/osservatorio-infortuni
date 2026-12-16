@@ -27,7 +27,7 @@ export const revalidate = 86_400;
    del CCO. Vive qui e in nessun altro posto: quando arriva il testo si
    cambiano due stringhe in questa costante, non il markup. */
 const TESTI_REPORT = {
-  riga: "Sei report per andare oltre il totale: cause, luoghi, malattie, itinere, vigilanza.",
+  riga: "I numeri dicono quanto. I report dicono dove, come e perché.",
   pulsante: "Leggi i report",
 };
 
@@ -215,7 +215,7 @@ export default function HomePage() {
         </article>
         <article className="panel" id="mappa-regioni">
           <div className="panel-heading">
-            <h2>Infortuni per regione</h2>
+            <h2>Dove si denuncia di più, regione per regione</h2>
             <span className="panel-heading-unit">per 1.000 occupati</span>
           </div>
           <HomeRegionPanel />
@@ -227,8 +227,8 @@ export default function HomePage() {
              orientare chi arriva senza sapere da dove cominciare. */}
       <div className="home-section-head">
         <div>
-          <h2>Esplora per temi</h2>
-          <p>Otto percorsi di lettura, uno per domanda.</p>
+          <h2>Sei domande, sei percorsi</h2>
+          <p>Un percorso per ogni domanda che arriva più spesso.</p>
         </div>
         <a href="/temi">Vedi tutti i temi &rarr;</a>
       </div>

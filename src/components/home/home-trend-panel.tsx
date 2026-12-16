@@ -81,6 +81,15 @@ export function HomeTrendPanel({ dati }: { dati: TrendDati }) {
   );
 
   const isAnnuale = periodo === "annuale";
+  // Gli anni del titolo vengono dalla serie, non da una costante scritta a
+  // mano: quando l'ETL aggiunge un anno il titolo lo dice invece di restare
+  // fermo all'ultimo che qualcuno si ricordava.
+  const annoInizio = annuale[0]?.anno;
+  const annoFine = annuale[annuale.length - 1]?.anno;
+  const titoloAnnuale =
+    annoInizio && annoFine
+      ? `Dal ${annoInizio} al ${annoFine}, anno per anno`
+      : "L'andamento degli infortuni";
   // L'incidenza esiste solo per la serie annuale consolidata: i mesi non
   // hanno un denominatore occupati mensile.
   const mostraMetrica = isAnnuale;
@@ -99,7 +108,7 @@ export function HomeTrendPanel({ dati }: { dati: TrendDati }) {
   return (
     <>
       <div className="panel-heading" style={{ marginBottom: 2 }}>
-        <h2>{isAnnuale ? "L'andamento degli infortuni" : "Denunce mese per mese"}</h2>
+        <h2>{isAnnuale ? titoloAnnuale : "Denunce mese per mese"}</h2>
         <div className="segmented" role="group" aria-label="Periodo del grafico">
           <button
             type="button"
