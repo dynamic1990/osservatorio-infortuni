@@ -62,16 +62,18 @@ test("KPI con filtro: nessun errore di idratazione e il numero resta leggibile",
   // Il componente con il filtro modalità sta nella pagina Andamento: la
   // striscia KPI della home è testo del server e non cambia con un filtro.
   await page.goto("/temi/andamento");
+  await page.waitForLoadState("networkidle");
+
   const numero = page.locator(".metric").first();
   await expect(numero).toContainText(/\d/);
-  const prima = (await numero.textContent())?.trim();
+  const prima = (await numero.innerText()).trim();
 
-  // Cambiare il filtro deve cambiare il numero senza rompere l'idratazione.
+  // Il numero può essere già montato o montarsi un istante dopo: aspetto che
+  // cambi invece di fidarmi di una pausa fissa.
   await page.getByRole("button", { name: /In itinere/ }).first().click();
-  await page.waitForTimeout(600);
-  await expect(page.locator(".metric").first()).toContainText(/\d/);
-  const dopo = (await page.locator(".metric").first().textContent())?.trim();
-  expect(dopo).not.toBe(prima);
+  await expect
+    .poll(async () => (await numero.innerText()).trim(), { timeout: 8000 })
+    .not.toBe(prima);
 
   expect(errori.join(" ")).not.toMatch(/418|hydrat|Minified React error/i);
 });
