@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { IconExternalLink, IconFilter } from "@tabler/icons-react";
 import newsRaw from "@/data/generated/news-infortuni.json";
 import { etichettaGiorno, formatData, formatDataCompleta } from "@/lib/format-date";
@@ -119,6 +120,7 @@ export function CronacaInfortuniClient() {
   const [ricerca, setRicerca] = useState<string>("");
   const [limite, setLimite] = useState<number>(40);
   const [popupFonti, setPopupFonti] = useState<Notizia | null>(null);
+  const [listaRef] = useAutoAnimate<HTMLDivElement>();
 
   // Le etichette "oggi"/"ieri" dipendono dall'orologio e non possono stare
   // nell'HTML statico: la pagina è ISR e resta la stessa fino a 24 ore, quindi
@@ -263,8 +265,10 @@ export function CronacaInfortuniClient() {
           />
         </div>
 
-        {/* Timeline */}
-        <div style={{ display: "grid", gap: "var(--space-2)" }}>
+        {/* Timeline: le voci entrano ed escono invece di saltare quando cambia
+            un filtro o si caricano le successive. AutoAnimate rispetta da sé
+            prefers-reduced-motion. */}
+        <div ref={listaRef} style={{ display: "grid", gap: "var(--space-2)" }}>
           {visibili.map((n, i) => {
             const badge = badgeFor(n.categoria);
             const numFonti = (n.fonti?.length ?? 0) + 1;

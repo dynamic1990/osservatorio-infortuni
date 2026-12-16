@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { NumeroAnimato } from "@/components/ui/numero-animato";
 import {
   ResponsiveContainer,
   BarChart,
@@ -167,7 +168,9 @@ export function HeroCongiunturaleKpi() {
         >
           <div className="metric-label">{modLabel} · dati YTD</div>
           <div style={{ display: "flex", alignItems: "baseline", gap: "var(--space-2)", marginTop: "var(--space-1)" }}>
-            <span className="metric" style={{ fontSize: "1.7rem" }}>{exactNumber(kpiMod.anno2026)}</span>
+            <span className="metric" style={{ fontSize: "1.7rem" }}>
+              <NumeroAnimato valore={kpiMod.anno2026} />
+            </span>
             <span style={{ fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>nel 2026</span>
           </div>
           <div style={{ fontSize: "0.875rem", marginTop: "var(--space-1)", color: "var(--color-text-soft)" }}>
@@ -196,7 +199,7 @@ export function HeroCongiunturaleKpi() {
           <div className="metric-label">Esiti mortali denunciati</div>
           <div style={{ display: "flex", alignItems: "baseline", gap: "var(--space-2)", marginTop: "var(--space-1)" }}>
             <span className="metric" style={{ fontSize: "1.7rem", color: "var(--color-accent)" }}>
-              {exactNumber(mortali.anno2026)}
+              <NumeroAnimato valore={mortali.anno2026} />
             </span>
             <span style={{ fontSize: "0.9375rem", color: "var(--color-text-soft)" }}>nel 2026</span>
           </div>
