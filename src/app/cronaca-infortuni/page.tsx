@@ -127,6 +127,17 @@ export default function CronacaInfortuniPage() {
             quando apri una voce vedi quante fonti l&apos;hanno ripresa, ma nel conteggio l&apos;evento
             pesa una volta sola.
           </p>
+          <p>
+            Lo stesso evento può comparire più volte: il raggruppamento unisce due articoli solo
+            quando condividono un aggancio forte (nome, età, luogo o dinamica). A Mazara del Vallo
+            due vittime dello stesso cantiere possono essere contate come un solo evento; il numero
+            di eventi non coincide quindi con il numero di vittime.
+          </p>
+          <p>
+            Un articolo di cordoglio e uno su un ferito grave («è grave») nello stesso paese possono
+            essere uniti come follow-up dello stesso fatto: il testo è identico a quello di una
+            persona morta dopo un ferimento grave.
+          </p>
         </Approfondimento>
       </section>
 

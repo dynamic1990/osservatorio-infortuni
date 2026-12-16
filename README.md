@@ -23,6 +23,11 @@ Copertura verificata al 2026-12-10 per la base INAIL e aggiornata nel registro d
 
 Limiti noti: la cadenza mensile non pubblica novembre-dicembre dell'anno precedente, quindi la serie congiunturale si ferma a ottobre per entrambi gli anni; ogni anno è letto alla propria rilevazione, a pari ritardo dalla fine del periodo. Le denunce non coincidono automaticamente con gli infortuni definiti e indennizzati. Ogni pagina dichiara il proprio perimetro, la data del dato e le discontinuità note.
 
+Limiti della cronaca (Radar):
+- **Lo stesso evento può comparire più volte.** Il raggruppamento unisce due articoli solo quando condividono un aggancio forte (nome, età, luogo o dinamica); se due testate raccontano lo stesso fatto con dettagli diversi, l'evento può restare in più voci. Il conteggio è un indicatore della cronaca, non un archivio statistico.
+- **Mazara del Vallo, due vittime contate come un evento.** Nello stesso cantiere due morti possono finire in una sola voce quando i titoli non permettono di distinguerli; il numero di eventi non coincide quindi con il numero di vittime.
+- **Cordoglio contro «è grave».** Un articolo di cordoglio e uno su un ferito grave nello stesso paese possono essere uniti come follow-up dello stesso fatto; il testo è identico a quello di una persona morta dopo un ferimento grave, quindi stringere la regola romperebbe anche casi veri.
+
 ## Principi
 
 Le regole valide in tutta l'app (nessun aggregato multi-anno, separazione lavoro/itinere, coerenza cromatica filtri-grafici) sono in **[docs/RULES.md](docs/RULES.md)**. Da leggere prima di aggiungere o modificare una pagina.
