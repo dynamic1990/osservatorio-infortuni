@@ -163,9 +163,9 @@ class TestDedupeEventi(unittest.TestCase):
     def test_tre_schede_stesso_infortunio(self):
         # Lo stesso fatto raccontato da tre testate: una riga, due fonti.
         items = [
-            item("Operaio di 49 anni muore travolto da una frana a Pollina", data="2026-11-18 12:00:00 +0000"),
-            item("Pollina, operaio 49enne muore in cava: travolto dal materiale", data="2026-11-18 14:00:00 +0000"),
-            item("Tragedia sul lavoro a Pollina, muore un operaio di 49 anni", data="2026-11-18 16:00:00 +0000"),
+            item("Operaio di 49 anni muore travolto da una frana a Pollina", data="2026-11-18 12:00:00 +0000", fonte="Testata A"),
+            item("Pollina, operaio 49enne muore in cava: travolto dal materiale", data="2026-11-18 14:00:00 +0000", fonte="Testata B"),
+            item("Tragedia sul lavoro a Pollina, muore un operaio di 49 anni", data="2026-11-18 16:00:00 +0000", fonte="Testata C"),
         ]
         out = etl.dedupe_eventi(items)
         self.assertEqual(len(out), 1)
@@ -175,11 +175,11 @@ class TestDedupeEventi(unittest.TestCase):
         # Regressione 2026-12-15: Pollina non e' in COMUNI_NOTI, quindi i
         # quattordici articoli sulla stessa cava restavano quattordici eventi.
         items = [
-            item("Tragedia sul lavoro a Pollina operaio muore travolto da una frana in una cava", data="2026-11-18 15:51:30 +0000"),
-            item("Operaio 49enne muore in cava a Pollina, travolto da un crollo di terra", data="2026-11-18 13:34:04 +0000"),
-            item("Tragedia a Pollina, morto operaio travolto da una frana in una cava", data="2026-11-18 13:17:53 +0000"),
-            item("Un morto sul lavoro a Pollina. L'operaio travolto dalla terra in una cava", data="2026-11-18 13:01:16 +0000"),
-            item("Operaio morto a Pollina, disposta autopsia, l'operaio caduto da un costone", data="2026-11-19 08:00:00 +0000"),
+            item("Tragedia sul lavoro a Pollina operaio muore travolto da una frana in una cava", data="2026-11-18 15:51:30 +0000", fonte="Testata A"),
+            item("Operaio 49enne muore in cava a Pollina, travolto da un crollo di terra", data="2026-11-18 13:34:04 +0000", fonte="Testata B"),
+            item("Tragedia a Pollina, morto operaio travolto da una frana in una cava", data="2026-11-18 13:17:53 +0000", fonte="Testata C"),
+            item("Un morto sul lavoro a Pollina. L'operaio travolto dalla terra in una cava", data="2026-11-18 13:01:16 +0000", fonte="Testata D"),
+            item("Operaio morto a Pollina, disposta autopsia, l'operaio caduto da un costone", data="2026-11-19 08:00:00 +0000", fonte="Testata E"),
         ]
         out = etl.dedupe_eventi(items)
         self.assertEqual(len(out), 1)
@@ -195,9 +195,9 @@ class TestDedupeEventi(unittest.TestCase):
 
     def test_gruppo_un_solo_capo(self):
         items = [
-            item("Caivano, Salvatore Calignano è morto dopo una caduta da un capannone", data="2026-10-10 08:00:00 +0000"),
-            item("Salvatore Calignano, morto sul lavoro a Caivano", data="2026-10-11 09:00:00 +0000"),
-            item("Operaio morto a Caivano, arrestato il datore di lavoro", data="2026-10-11 12:00:00 +0000"),
+            item("Caivano, Salvatore Calignano è morto dopo una caduta da un capannone", data="2026-10-10 08:00:00 +0000", fonte="Testata A"),
+            item("Salvatore Calignano, morto sul lavoro a Caivano", data="2026-10-11 09:00:00 +0000", fonte="Testata B"),
+            item("Operaio morto a Caivano, arrestato il datore di lavoro", data="2026-10-11 12:00:00 +0000", fonte="Testata C"),
         ]
         out = etl.dedupe_eventi(items)
         self.assertEqual(len(out), 1)
@@ -236,16 +236,23 @@ class TestDedupeEventi(unittest.TestCase):
         ]
         out = etl.dedupe_eventi(items)
         self.assertEqual(len(out), 1, [x["titolo"] for x in out])
-        self.assertEqual(len(out[0]["fonti"]), 11)
+        # 12 articoli, 10 testate distinte (VCO Azzurra TV compare tre volte):
+        # il capo e' una testata, le fonti sono le altre nove.
+        self.assertEqual(len(out[0]["fonti"]), 9)
+        testate = [f["fonte"] for f in out[0]["fonti"]] + [out[0]["fonte"]]
+        self.assertEqual(len(testate), len(set(testate)))
 
     def test_baveno_maiuscolo_non_perde_il_luogo(self):
-        # Il toponimo in maiuscolo e la forma "BAVENO - ..." devono valere
-        # come localita': prima sfuggivano e lo stesso fatto restava diviso.
+        # La forma di testata "BAVENO - ..." vale come localita'. Il solo
+        # maiuscolo dentro il titolo non basta: vale se il corpus usa lo
+        # stesso toponimo almeno un'altra volta (regola chiesta dall'Audit).
         a = item("INCIDENTE MORTALE SUL LAVORO A BAVENO", data="2026-10-24 09:15:10 +0000")
         b = item("BAVENO – Incidente mortale sul lavoro, deceduto un 48enne", data="2026-10-24 08:17:03 +0000")
-        self.assertEqual(etl.localita_non_nota(a), {"baveno"})
+        self.assertEqual(etl.localita_non_nota(a), set())
         self.assertEqual(etl.localita_non_nota(b), {"baveno"})
-        self.assertTrue(etl.is_same_event(a, b))
+        # Nel corpus i due titoli contano due occorrenze: il toponimo torna
+        # valido e l'evento resta uno.
+        self.assertEqual(len(etl.dedupe_eventi([a, b])), 1)
 
     def test_unione_transitiva_stesso_evento(self):
         # A e B non si somigliano, ma entrambi somigliano a C: con il solo
@@ -295,6 +302,66 @@ class TestDedupeEventi(unittest.TestCase):
         out = etl.dedupe_eventi([ponte, pollina, treviso])
         raggruppati = {x["titolo"]: len(x.get("fonti") or []) for x in out}
         self.assertEqual(len(out), 3, raggruppati)
+
+    def test_due_cadute_diverse_pollina_restano_distinte(self):
+        # Bloccante Audit 15/12: due fatti diversi nello stesso comune non in
+        # elenco si fondevano per la sola similarita' dei titoli. Stessa
+        # dinamica generica (caduta), 28 ore di distanza: due eventi.
+        a = item("Operaio cade da un'impalcatura a Pollina", data="2026-10-24 08:00:00 +0000", fonte="Testata A")
+        b = item("Cade dal tetto di una villetta a Pollina", data="2026-10-25 12:00:00 +0000", fonte="Testata B")
+        self.assertFalse(etl.is_same_event(a, b))
+        self.assertEqual(len(etl.dedupe_eventi([a, b])), 2)
+
+    def test_due_schiacciamenti_gottolengo_restano_distinti(self):
+        # Stessa dinamica generica (schiacciamento), stesso giorno, titoli
+        # quasi identici: due incidenti diversi nello stesso paese.
+        a = item("Operaio schiacciato da un macchinario a Gottolengo", data="2026-10-24 08:00:00 +0000", fonte="Testata A")
+        b = item("Schiacciato da un macchinario in azienda a Gottolengo", data="2026-10-24 18:00:00 +0000", fonte="Testata B")
+        self.assertFalse(etl.is_same_event(a, b))
+        self.assertEqual(len(etl.dedupe_eventi([a, b])), 2)
+
+    def test_maiuscolo_generico_non_e_un_toponimo(self):
+        # "in Manovra" non e' un luogo: prima univa Bergamo e Milano.
+        a = item("Operaio muore a Bergamo durante una manovra in azienda", data="2026-10-24 08:00:00 +0000")
+        b = item("Operaio muore a Milano durante una manovra in azienda", data="2026-10-24 09:00:00 +0000")
+        self.assertEqual(etl.localita_non_nota(a), set())
+        self.assertEqual(etl.localita_non_nota(b), set())
+        self.assertFalse(etl.is_same_event(a, b))
+
+    def test_parole_del_dominio_non_sono_luoghi(self):
+        # Token presi come toponimi sulle schede reali (verifica Audit).
+        titoli = [
+            "Operaio muore sulla Transpolesana",
+            "Operaio muore nel Naviglio",
+            "Operaio muore in Salento",
+            "Operaio muore in Regione",
+            "Operaio muore in Inail",
+            "Operaio muore a Samuele",
+        ]
+        for titolo in titoli:
+            with self.subTest(titolo=titolo):
+                self.assertEqual(etl.localita_non_nota(item(titolo)), set())
+
+    def test_una_testata_conta_una_volta(self):
+        # La stessa testata con tre articoli sullo stesso evento resta una
+        # fonte sola: il sito promette "N testate", non "N articoli".
+        items = [
+            item("Tragedia sul lavoro a Casarano: titolare muore schiacciato da un cancello", data="2026-10-24 09:00:00 +0000", fonte="Zazoom"),
+            item("Casarano, titolare di ditta edile muore schiacciato da un cancello", data="2026-10-24 10:00:00 +0000", fonte="Zazoom"),
+            item("Casarano, imprenditore edile schiacciato da un cancello: e' morto", data="2026-10-24 11:00:00 +0000", fonte="La Gazzetta"),
+        ]
+        out = etl.dedupe_eventi(items)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(len(out[0]["fonti"]), 1)
+        testate = [f["fonte"] for f in out[0]["fonti"]] + [out[0]["fonte"]]
+        self.assertEqual(sorted(testate), ["La Gazzetta", "Zazoom"])
+
+    def test_titolo_multi_vittima_non_e_incompatibile(self):
+        # Due operai morti insieme: due eta' nello stesso titolo non sono
+        # due vittime diverse da tenere separate.
+        a = item("Esplosione in cantiere a Bologna: morti due operai di 40 e 51 anni", data="2026-10-24 08:00:00 +0000")
+        b = item("Bologna, esplosione nel cantiere: e' morto l'operaio di 40 anni", data="2026-10-24 09:00:00 +0000")
+        self.assertFalse(etl.vittime_incompatibili(a, b))
 
     def test_eventi_distinti_restano_distinti(self):
         items = [
