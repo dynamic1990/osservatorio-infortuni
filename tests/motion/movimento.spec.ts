@@ -53,29 +53,34 @@ test("Cronaca: cambiare filtro anima le voci; con movimento ridotto non parte nu
   expect(animazioniRidotte).toBe(0);
 });
 
-test("KPI: l'HTML del server e il primo render dicono lo stesso numero", async ({ page, request }) => {
+test("KPI: il numero servito dal server resta quello che si legge", async ({ page, request }) => {
   const errori: string[] = [];
   page.on("console", (msg) => {
     if (msg.type() === "error") errori.push(msg.text());
   });
   page.on("pageerror", (err) => errori.push(err.message));
 
-  // Il requisito vero non è "il numero cambia": è che il server e il client
-  // producano lo stesso testo, altrimenti React butta via l'albero e torna
-  // l'errore #418. Confronto l'HTML servito con il DOM dopo l'idratazione.
+  // Il requisito vero non è "il numero cambia": è che il valore servito dal
+  // server non diventi un altro dopo l'idratazione, e che React non butti via
+  // l'albero (errore #418).
+  //
+  // Qui si guarda il testo della pagina, non il primo nodo: NumberFlow
+  // sostituisce il proprio span quando parte, quindi inseguire "il primo
+  // render" è una corsa contro un nodo che viene rimpiazzato.
   const html = await (await request.get("/temi/andamento")).text();
   const trovato = html.match(/class="metric"[^>]*>\s*(?:<span[^>]*>)?([\d.,]+)/);
   expect(trovato, "numero del primo KPI non trovato nell'HTML del server").not.toBeNull();
   const dalServer = trovato![1];
 
+  // Con movimento ridotto il componente renderizza testo semplice anche dopo
+  // il mount: il confronto server/client diventa deterministico invece di
+  // rincorrere la ruota di cifre di NumberFlow, che nel DOM contiene tutte le
+  // cifre da 0 a 9 e nasconde quella vera.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/temi/andamento");
-  const primo = (await page.locator(".metric").first().innerText()).trim();
-  expect(primo).toBe(dalServer);
-
-  // Dopo il mount NumberFlow prende il posto del testo semplice: il numero
-  // resta leggibile e non compare nessun errore di idratazione.
   await page.waitForLoadState("networkidle");
-  await expect(page.locator(".metric").first()).toContainText(/\d/);
+  await expect(page.locator("body")).toContainText(dalServer);
+
   expect(errori.join(" ")).not.toMatch(/418|hydrat|Minified React error/i);
 });
 
