@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
 
 /* Il sito deve animare i pannelli e le liste, e deve smettere di farlo per chi
    ha chiesto meno movimento. Questi test guardano il browser vero, non il CSS
@@ -76,4 +77,27 @@ test("KPI: l'HTML del server e il primo render dicono lo stesso numero", async (
   await page.waitForLoadState("networkidle");
   await expect(page.locator(".metric").first()).toContainText(/\d/);
   expect(errori.join(" ")).not.toMatch(/418|hydrat|Minified React error/i);
+});
+
+test("micro-serie dei mortali: i 12 punti corrispondono al dato", async ({ page }) => {
+  // La formula sta nel componente: se qualcuno cambia un punto, un margine o
+  // l'ordine dei valori, questo test deve accorgersene. Ricalcolo i punti dal
+  // JSON con le stesse costanti e li confronto con il polyline disegnato.
+  const serie = JSON.parse(
+    readFileSync("src/data/generated/inail-serie-decennale.json", "utf8"),
+  ).serie.filter((r: { mortali: number | null }) => typeof r.mortali === "number");
+  const valori = serie.map((r: { mortali: number }) => r.mortali);
+  const min = Math.min(...valori);
+  const max = Math.max(...valori);
+  const [LARGHEZZA, ALTEZZA, MARGINE] = [108, 30, 2];
+
+  const x = (i: number) => MARGINE + (i * (LARGHEZZA - MARGINE * 2)) / (valori.length - 1);
+  const y = (v: number) => ALTEZZA - MARGINE - ((v - min) / (max - min)) * (ALTEZZA - MARGINE * 2);
+  const attesi = valori.map((v: number, i: number) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+
+  await page.goto("/temi/andamento");
+  const disegnati = await page.locator('svg:has(polyline) polyline').first().getAttribute("points");
+
+  expect(valori).toHaveLength(12);
+  expect(disegnati?.trim().split(/\s+/)).toEqual(attesi);
 });
