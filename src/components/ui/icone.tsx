@@ -49,8 +49,8 @@ import {
   UserPlus,
   Users,
   X,
-} from "@phosphor-icons/react";
-import type { Icon as IconaPhosphor, IconWeight } from "@phosphor-icons/react";
+} from "@phosphor-icons/react/ssr";
+import type { Icon as IconaPhosphor, IconWeight } from "@phosphor-icons/react/ssr";
 import type { ComponentType, CSSProperties } from "react";
 
 /* Un unico posto per le icone del sito, sopra Phosphor (MIT).
@@ -64,6 +64,11 @@ import type { ComponentType, CSSProperties } from "react";
  *
  * Copertura verificata: 49 icone su 49 hanno un equivalente Phosphor
  * (elenco nelle 1512 icone dichiarate dal pacchetto 2.1.10).
+ *
+ * Import dal percorso /ssr del pacchetto: la variante client usa
+ * createContext, che nelle pagine statiche (per esempio /fonti) non esiste e
+ * faceva fallire la build. Le icone qui sono tutte decorative e ricevono
+ * dimensione e peso da prop esplicite, quindi il contesto non serve.
  *
  * Le icone sono decorative: chi le usa passa aria-hidden e il testo accanto
  * porta il significato. Mai un'icona da sola a dire cosa fa un comando. */
