@@ -229,7 +229,7 @@ export default function HomePage() {
       <div className="home-section-head">
         <div>
           <h2>Le domande, i percorsi</h2>
-          <p>Un percorso per ogni domanda.</p>
+          <p>Un percorso per ogni domanda che arriva più spesso.</p>
         </div>
         <a href="/temi">Vedi tutti i temi &rarr;</a>
       </div>
