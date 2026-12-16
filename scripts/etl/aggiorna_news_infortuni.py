@@ -1495,6 +1495,24 @@ def is_same_event(a: dict, b: dict) -> bool:
                 return True
             return False
 
+    # Due località esplicite diverse non sono lo stesso evento anche se il
+    # titolo cita la stessa destinazione (per esempio un trasferimento in
+    # ospedale): Licata e Lampedusa hanno entrambe "Palermo" nel titolo, ma
+    # sono due fatti distinti.
+    localita_a = localita_non_nota(a)
+    localita_b = localita_non_nota(b)
+    if localita_a and localita_b and not (localita_a & localita_b):
+        return False
+
+    # Un decesso e un ferimento sono eventi diversi anche quando il luogo è
+    # noto (stesso comune o stessa provincia) e condividono un ancoraggio
+    # come "impalcatura": la guardia valeva solo per le località fuori
+    # elenco. Caso reale: Licata (ferito), Lampedusa (grave) e Mazara del
+    # Vallo (morto) finivano nello stesso gruppo perché la provincia è
+    # Palermo.
+    if esito_incompatibile(a, b):
+        return False
+
     # La guardia sulle vittime viene prima delle chiavi forti: se i nomi o
     # le eta' dichiarate sono incompatibili, sono due persone diverse anche
     # quando condividono il paese e la dinamica.
@@ -1510,7 +1528,10 @@ def is_same_event(a: dict, b: dict) -> bool:
     # comune nello stesso giorno sono quasi certamente la stessa persona.
     if fa["eta"] & fb["eta"] and delta_days <= 3:
         places_match = bool(fa["places"] & fb["places"])
-        region_match = bool(fa["regione"] & fb["regione"])
+        # La regione da sola non basta se entrambi i titoli indicano luoghi
+        # specifici diversi: Palermo e Mazara hanno entrambe 40 anni e la
+        # Sicilia, ma sono due morti lontani tra loro.
+        region_match = bool(fa["regione"] & fb["regione"]) and not (fa["places"] and fb["places"])
         if places_match or region_match:
             return True
 

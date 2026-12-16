@@ -407,6 +407,56 @@ class TestDedupeEventi(unittest.TestCase):
                  data="2026-11-05 09:00:00 +0000", fonte="Testata B")
         self.assertTrue(etl.is_same_event(a, b))
 
+    def test_esito_incompatibile_separa_mazara_lampedusa_licata(self):
+        # Rilievo alto dell'Audit del 16/12: con luogo noto (provincia di
+        # Palermo) tre fatti distinti finivano nello stesso gruppo. Il
+        # decesso non deve unirsi a un ferimento solo per l'ancoraggio
+        # "impalcatura".
+        palermo = item(
+            "Incidente sul lavoro a Palermo, operaio 40enne cade da impalcatura e muore 23/01/2026",
+            data="2026-11-15 13:20:22 +0000",
+            fonte="L'eco del sud",
+        )
+        lampedusa = item(
+            "Lampedusa, precipita da un'impalcatura dell'aeroporto: operaio grave trasferito a Palermo",
+            data="2026-11-14 08:00:00 +0000",
+            fonte="Quotidiano di Palermo",
+        )
+        licata = item(
+            "Licata, grave infortunio sul lavoro in un’azienda: operaio perde parte di un dito, trasferito a Palermo per un intervento",
+            data="2026-11-18 07:45:40 +0000",
+            fonte="ScrivoLibero.it",
+        )
+        mazara = item(
+            "Mazara del Vallo, operaio di 40 anni muore in cantiere edile",
+            data="2026-11-12 16:43:05 +0000",
+            fonte="LiveSicilia",
+        )
+        self.assertTrue(etl.esito_incompatibile(palermo, lampedusa))
+        self.assertTrue(etl.esito_incompatibile(mazara, lampedusa))
+        self.assertTrue(etl.esito_incompatibile(mazara, licata))
+        for first, second in (
+            (palermo, lampedusa),
+            (palermo, licata),
+            (palermo, mazara),
+            (lampedusa, licata),
+            (mazara, lampedusa),
+            (mazara, licata),
+        ):
+            with self.subTest(prima=first["titolo"][:30], dopo=second["titolo"][:30]):
+                self.assertFalse(etl.is_same_event(first, second))
+        out = etl.dedupe_eventi([palermo, lampedusa, licata, mazara])
+        self.assertEqual(len(out), 4)
+
+    def test_stesso_esito_con_luogo_noto_si_unisce(self):
+        # La guardia sull'esito non deve rompere il caso vero: due articoli
+        # sullo stesso decesso nello stesso paese restano un evento.
+        a = item("Operaio muore cadendo da un'impalcatura a Palermo",
+                 data="2026-11-14 08:00:00 +0000", fonte="Testata A")
+        b = item("Palermo, cade da un'impalcatura: morto un operaio",
+                 data="2026-11-14 10:00:00 +0000", fonte="Testata B")
+        self.assertTrue(etl.is_same_event(a, b))
+
     def test_titolo_quasi_identico_unisce_senza_ancoraggi(self):
         # Compromesso del 16/12: con Dice >= 0,70 due articoli dello stesso
         # comune sono lo stesso evento anche senza nome o eta'. Il tetto
