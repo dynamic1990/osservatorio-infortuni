@@ -363,6 +363,23 @@ class TestDedupeEventi(unittest.TestCase):
         b = item("Bologna, esplosione nel cantiere: e' morto l'operaio di 40 anni", data="2026-10-24 09:00:00 +0000")
         self.assertFalse(etl.vittime_incompatibili(a, b))
 
+    def test_nome_contro_eta_stesso_evento_trecate(self):
+        # Dal 16/12: un articolo porta il nome della vittima, l'altro l'eta'
+        # della stessa persona. Pretendere un ancoraggio identico teneva
+        # separato "addio ad Antonio Fasciani" dal pezzo con il 57enne.
+        a = item(
+            "Trecate, è morto l’operaio schiacciato dalla gru: addio ad Antonio Fasciani",
+            data="2026-11-05 08:00:00 +0000",
+            fonte="Notizia Oggi",
+        )
+        b = item(
+            "Trecate, 57enne muore schiacciato dal braccio di una gru",
+            data="2026-11-04 15:28:00 +0000",
+            fonte="Corriere di Novara",
+        )
+        self.assertTrue(etl.is_same_event(a, b))
+        self.assertEqual(len(etl.dedupe_eventi([a, b])), 1)
+
     def test_titolo_quasi_identico_unisce_senza_ancoraggi(self):
         # Compromesso del 16/12: con Dice >= 0,70 due articoli dello stesso
         # comune sono lo stesso evento anche senza nome o eta'. Il tetto
