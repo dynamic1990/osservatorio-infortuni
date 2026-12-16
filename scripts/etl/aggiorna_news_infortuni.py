@@ -1032,6 +1032,48 @@ def luogo_specifico(item: dict) -> set[str]:
     return places - regioni
 
 
+# ---------------------------------------------------------------------------
+# Cache delle features per articolo
+# ---------------------------------------------------------------------------
+# `dedupe_eventi` confronta ogni articolo con ogni gruppo gia' formato:
+# O(n^2) chiamate a is_same_event, e ognuna ricalcolava da zero data, nome
+# della vittima, eta', luoghi, token, dinamiche e opere identificate. Su 1.111
+# voci erano 284 secondi su un core solo, il 60% del tempo del job, e il job
+# sforava il timeout di 420 s.
+#
+# Le features dipendono SOLO dall'articolo, quindi si calcolano una volta.
+# La cache tiene il riferimento all'articolo insieme alle sue features: cosi'
+# un id riusato non puo' restituire le features di un altro dizionario (il
+# riferimento impedisce la collezione), che e' l'unico modo in cui una cache
+# per id puo' mentire.
+_FEAT_CACHE: dict[int, tuple[dict, dict]] = {}
+
+
+def _feat(item: dict) -> dict:
+    chiave = id(item)
+    voce = _FEAT_CACHE.get(chiave)
+    if voce is not None and voce[0] is item:
+        return voce[1]
+
+    reg = event_places(item) & {normalize_place(r) for r in REGIONI_NOMI}
+    f = {
+        "dt": news_datetime(item),
+        "nomi": victim_names(item),
+        "eta": victim_age(item.get("titolo", "")),
+        "places": luogo_specifico(item),
+        "regione": reg,
+        "tokens": event_tokens(item),
+        "anchors": event_anchors(item),
+        "comune": extract_comune(item.get("titolo", "")),
+        "dyn": semantic_dinamica(item.get("titolo", "")),
+        "opere": opere_identificative(item.get("titolo", "")),
+        "followup": is_followup(item),
+        "report": item.get("tipo") == "report",
+    }
+    _FEAT_CACHE[chiave] = (item, f)
+    return f
+
+
 def is_same_event(a: dict, b: dict) -> bool:
     """Confronto prudente tra articoli sullo stesso evento.
 
@@ -1040,7 +1082,10 @@ def is_same_event(a: dict, b: dict) -> bool:
     modo tre titoli diversi sul crollo del muro di Bivona vengono accorpati,
     mentre due eventi generici nella stessa regione restano distinti.
     """
-    delta_days = abs((news_datetime(a) - news_datetime(b)).total_seconds()) / 86400
+    fa = _feat(a)
+    fb = _feat(b)
+
+    delta_days = abs((fa["dt"] - fb["dt"]).total_seconds()) / 86400
     if delta_days > 4:
         return False
 
@@ -1048,26 +1093,19 @@ def is_same_event(a: dict, b: dict) -> bool:
     # ("Emergenza sicurezza a Roma, +8,1%") NON è lo stesso evento di una
     # cronaca singola ("Esplosione in officina a Roma"). Mescolarli farebbe
     # sparire l'evento vero dal gruppo e gonfierebbe/azzera i KPI.
-    if (a.get("tipo") == "report") != (b.get("tipo") == "report"):
+    if fa["report"] != fb["report"]:
         return False
 
     # Chiave fortissima: stesso nome della vittima -> stesso evento
-    nomi_a = victim_names(a)
-    nomi_b = victim_names(b)
-    if nomi_a & nomi_b:
+    if fa["nomi"] & fb["nomi"]:
         return True
 
     # Chiave forte: stessa età dichiarata + stesso luogo (specifico o regione)
     # nella stessa finestra. Un "52enne" e un "operaio di 53 anni" nello stesso
     # comune nello stesso giorno sono quasi certamente la stessa persona.
-    età_a = victim_age(a.get("titolo", ""))
-    età_b = victim_age(b.get("titolo", ""))
-    if età_a & età_b and delta_days <= 3:
-        places_match = bool(luogo_specifico(a) & luogo_specifico(b))
-        region_match = bool(
-            (event_places(a) & {normalize_place(r) for r in REGIONI_NOMI})
-            & (event_places(b) & {normalize_place(r) for r in REGIONI_NOMI})
-        )
+    if fa["eta"] & fb["eta"] and delta_days <= 3:
+        places_match = bool(fa["places"] & fb["places"])
+        region_match = bool(fa["regione"] & fb["regione"])
         if places_match or region_match:
             return True
 
@@ -1075,23 +1113,17 @@ def is_same_event(a: dict, b: dict) -> bool:
     # di token evento (Dice >= 0.6) nella stessa finestra. Cattura "Muore
     # operaio schiacciato a Caivano" vs "Caivano, operaio schiacciato dal
     # muro: muore in ospedale" senza richiedere il nome della vittima.
-    places_a = luogo_specifico(a)
-    places_b = luogo_specifico(b)
-    same_place = bool(places_a & places_b)
+    same_place = bool(fa["places"] & fb["places"])
     if delta_days <= 3 and same_place:
         sim = title_similarity(a.get("titolo", ""), b.get("titolo", ""))
         if sim >= 0.6:
             return True
 
     # La sola regione condivisa (senza luogo specifico) è una prova debole.
-    region_a = event_places(a) & {normalize_place(r) for r in REGIONI_NOMI}
-    region_b = event_places(b) & {normalize_place(r) for r in REGIONI_NOMI}
-    same_region_only = bool(region_a & region_b) and not same_place
+    same_region_only = bool(fa["regione"] & fb["regione"]) and not same_place
 
-    tokens_a = event_tokens(a)
-    tokens_b = event_tokens(b)
-    common = tokens_a & tokens_b
-    anchors = event_anchors(a) & event_anchors(b)
+    common = fa["tokens"] & fb["tokens"]
+    anchors = fa["anchors"] & fb["anchors"]
 
     # Un nome, un'età o un dettaglio concreto condiviso è un forte indicatore.
     numbers = {t for t in common if t.isdigit()}
@@ -1119,15 +1151,15 @@ def is_same_event(a: dict, b: dict) -> bool:
     # Comune/provincia esplicito condiviso + stessa finestra di 3 giorni:
     # descrivono normalmente lo stesso fatto anche se le dinamiche nei titoli
     # sono rese in modo diverso ("morto a Caivano", "tragedia a Caivano").
-    comune_a = extract_comune(a.get("titolo", ""))
-    comune_b = extract_comune(b.get("titolo", ""))
+    comune_a = fa["comune"]
+    comune_b = fb["comune"]
     if comune_a and comune_b and comune_a == comune_b and delta_days <= 3:
         # Nelle grandi città il solo comune non basta: due eventi diversi
         # nello stesso giorno a Roma o Napoli condividono il capoluogo senza
         # essere lo stesso fatto. Serve un aggancio forte (anchor, età, o
         # dinamica rara) oltre al luogo.
         if normalize_place(comune_a) in METROPOLI:
-            dyn_rare = semantic_dinamica(a.get("titolo", "")) & semantic_dinamica(b.get("titolo", "")) & DINAMICHE_RARE
+            dyn_rare = fa["dyn"] & fb["dyn"] & DINAMICHE_RARE
             if anchors or numbers or dyn_rare:
                 return True
         else:
@@ -1138,9 +1170,7 @@ def is_same_event(a: dict, b: dict) -> bool:
     # certamente lo stesso evento anche con titoli molto diversi. Copre il
     # caso Fincantieri ("investito da una fiammata", "esplosione", "gravi
     # ustioni", "cantiere del porto") dove manca il nome della vittima.
-    dyn_a = semantic_dinamica(a.get("titolo", ""))
-    dyn_b = semantic_dinamica(b.get("titolo", ""))
-    if same_place and (dyn_a & dyn_b & DINAMICHE_RARE) and delta_days <= 6:
+    if same_place and (fa["dyn"] & fb["dyn"] & DINAMICHE_RARE) and delta_days <= 6:
         return True
 
     # Stesso cantiere grande opera (Tav, viadotto, metro, galleria) nello
@@ -1149,16 +1179,14 @@ def is_same_event(a: dict, b: dict) -> bool:
     # evento anche se i titoli raccontano la dinamica in modo diverso
     # ("muore nel cantiere dell'Alta Velocità" vs "cade un pilone nel
     # cantiere della Tav").
-    op_a = opere_identificative(a.get("titolo", ""))
-    op_b = opere_identificative(b.get("titolo", ""))
-    if same_place and (op_a & op_b) and delta_days <= 3:
+    if same_place and (fa["opere"] & fb["opere"]) and delta_days <= 3:
         return True
 
     # Follow-up sulla stessa provincia con un aggancio (nome, età o dinamica)
     if delta_days <= 2 and same_place:
-        if is_followup(a) != is_followup(b):
-            other = b if is_followup(a) else a
-            if event_anchors(other) or any(t.isdigit() for t in event_tokens(other)):
+        if fa["followup"] != fb["followup"]:
+            other = fb if fa["followup"] else fa
+            if other["anchors"] or any(t.isdigit() for t in other["tokens"]):
                 return True
 
     # Solo la regione condivisa: serve una combinazione forte (età identica
