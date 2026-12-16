@@ -196,7 +196,7 @@ export default function HomePage() {
 
           <div className="hero-actions">
             <a className="button button-primary" href="/temi">
-              Scegli un tema <span aria-hidden="true">&rarr;</span>
+              Esplora <span aria-hidden="true">&rarr;</span>
             </a>
             <a className="button button-ghost" href="/progetto">
               Il progetto
