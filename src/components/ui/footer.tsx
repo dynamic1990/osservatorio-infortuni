@@ -89,7 +89,20 @@ export function Footer() {
               >
                 {col.titolo}
               </div>
-              <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "var(--space-1)" }}>
+              <ul
+                  style={{
+                    listStyle: "none",
+                    margin: 0,
+                    padding: 0,
+                    display: "grid",
+                    // I link sono nomi di pagina: la distanza la dà la loro
+                    // altezza, non uno spazio vuoto in mezzo. Su mobile l'area
+                    // toccabile resta 44px (regola in design-system.css), qui
+                    // si stringe solo la riga di testo.
+                    gap: 0,
+                    lineHeight: 1.45,
+                  }}
+                >
                 {col.link.map((l) => (
                   <li key={l.href}>
                     <Link
@@ -98,7 +111,10 @@ export function Footer() {
                         color: "var(--color-text)",
                         textDecoration: "none",
                         fontSize: "0.875rem",
-                        fontWeight: 400,
+                        // Il nome della pagina è la cosa che si cerca nel
+                        // footer: in grassetto si trova prima.
+                        fontWeight: 600,
+                        padding: "1px 0",
                         transition: "color 0.15s ease",
                       }}
                       onMouseEnter={(e) => {
