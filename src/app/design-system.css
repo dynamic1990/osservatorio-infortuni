@@ -4623,9 +4623,17 @@ details[open] > summary::before {
   /* Indice di pagina e link del footer: sono navigazione, non prosa. I link
      dentro una frase restano esclusi (criterio 2.5.8). */
   .page-index a,
-  .footer-grid a {
+  footer a {
     display: flex;
     align-items: center;
+    min-height: 44px;
+  }
+  /* Il pulsante "Metodologia, formule e fonti" e il campo di ricerca: sono
+     controlli, non testo. */
+  .btn-info-header {
+    min-height: 44px;
+  }
+  .hero-search input {
     min-height: 44px;
   }
 }
