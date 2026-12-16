@@ -23,7 +23,8 @@
     "test:settimana": "python3 scripts/ci/validate-settimana.py",
     "audit:sources": "python3 scripts/audit/controlla_fonti.py",
     "etl:csv": "python3 scripts/etl/esporta_serie_csv.py",
-    "test:cifre": "python3 scripts/ci/check_numeri_pagine.py"
+    "test:cifre": "python3 scripts/ci/check_numeri_pagine.py",
+    "test:motion": "playwright test"
   },
   "dependencies": {
     "@svg-maps/italy": "^2.0.0",
@@ -34,7 +35,9 @@
     "react-dom": "19.2.8",
     "recharts": "3.10.1",
     "server-only": "^0.0.1",
-    "zod": "4.6.6"
+    "zod": "4.6.6",
+    "@formkit/auto-animate": "0.11.0",
+    "@number-flow/react": "0.6.2"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
@@ -42,6 +45,7 @@
     "@types/react-dom": "^19.2.0",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.5.1",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "@playwright/test": "1.66.0"
   }
 }
