@@ -238,6 +238,15 @@ const PAGINE: SearchEntry[] = [
 const REPORT: SearchEntry[] = [
   {
     type: "report",
+    title: "Come Infor.MO classifica i fattori di rischio",
+    description:
+      "Ruolo, modulazione, valutazione e standard citato nelle schede Infor.MO 2010-2024: 7.360 fattori nei casi mortali e 5.768 nei gravi, con i limiti della scheda.",
+    href: "/report/informo-come-classifica-i-fattori",
+    keywords: ["infor.mo", "fattori", "determinante", "modulatore", "valutazione dei rischi", "standard", "analisi delle cause"],
+    meta: "Dati e tendenze · 17 dicembre 2026",
+  },
+  {
+    type: "report",
     title: "Denunce di infortunio INAIL: quante vengono riconosciute",
     description:
       "600.640 denunce nel 2025: 64,4% riconosciuto, 14,5% respinto sui casi definiti, 4,6% in istruttoria. Cosa succede dopo una denuncia, per regione.",

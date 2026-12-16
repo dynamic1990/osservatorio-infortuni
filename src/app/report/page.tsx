@@ -14,6 +14,17 @@ export const metadata: Metadata = metaPagina({
 
 const REPORT: ReportItem[] = [
   {
+    href: "/report/informo-come-classifica-i-fattori",
+    name: "Report classificazione dei fattori",
+    title: "Come Infor.MO classifica i fattori di rischio",
+    date: "17 dicembre 2026",
+    isoDate: "2026-12-17",
+    description:
+      "Ruolo, modulazione, valutazione e standard citato nelle schede Infor.MO dei casi mortali e gravi (2010-2024): 7.360 e 5.768 fattori, e i limiti della scheda.",
+    tags: ["Analisi delle cause", "Infor.MO", "Fattori di rischio", "Valutazione dei rischi"],
+    area: "dati-tendenze",
+  },
+  {
     href: "/report/il-riconoscimento",
     name: "Report il riconoscimento",
     title: "Denunce di infortunio INAIL: quante vengono riconosciute",

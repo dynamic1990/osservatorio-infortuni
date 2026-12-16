@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/report/vigilanza-sul-lavoro",
     "/report/infortunio-in-itinere",
     "/report/il-riconoscimento",
+    "/report/informo-come-classifica-i-fattori",
     "/report/relazione-annuale-inail-2025",
     "/report/infortuni-1-semestre-2026",
     "/fonti",
