@@ -51,7 +51,7 @@ import {
   X,
 } from "@phosphor-icons/react";
 import type { Icon as IconaPhosphor, IconWeight } from "@phosphor-icons/react";
-import type { CSSProperties } from "react";
+import type { ComponentType, CSSProperties } from "react";
 
 /* Un unico posto per le icone del sito, sopra Phosphor (MIT).
  *
@@ -75,9 +75,13 @@ type PropsIcona = {
   className?: string;
   style?: CSSProperties;
   color?: string;
-  "aria-hidden"?: boolean;
+  "aria-hidden"?: boolean | "true" | "false";
   "aria-label"?: string;
 };
+
+/* Il tipo che i due componenti che memorizzano un'icona in una variabile si
+   aspettavano da Tabler (`import type { Icon }`). */
+export type Icon = ComponentType<PropsIcona>;
 
 /* 1,6 (il tratto storico del sito) sta su regular: è il peso con cui Phosphor
    disegna a 24px un tratto di circa 1,5px. Sopra 2 diventa bold, sotto 1,2
