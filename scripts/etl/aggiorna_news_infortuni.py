@@ -1290,13 +1290,40 @@ def evento_regioni(item: dict) -> set[str]:
     return set(_regioni_titolo(item.get("titolo", "")))
 
 
+ANCORE_OGGETTO = {
+    "muro", "parete", "soletta", "blocco", "cemento", "escavatore", "ponteggio",
+    "ponteggi", "tetto", "tetti", "bancale", "capannone", "macchinario",
+    "macchina", "trattore", "impalcatura", "gru", "terrapieno", "cantiere",
+}
+
+
+def RUOLI_VITTIMA(item: dict) -> set[str]:
+    """Ruoli della vittima citati nel titolo (operaio, muratore, titolare)."""
+    t = " " + re.sub(r"[’']", " ", normalize_place(item.get("titolo", ""))) + " "
+    return {r for r in RUOLI if f" {r} " in t}
+
+
+RUOLI = {
+    "operaio", "operai", "muratore", "muratori", "imprenditore", "imprenditrice",
+    "titolare", "titolari", "artigiano", "artigiani", "lavoratore", "lavoratori",
+    "dipendente", "manovale", "manovali", "carpentiere", "elettricista",
+    "contadino", "agricoltore", "camionista", "autista", "meccanico",
+    "magazziniere", "bracciante", "pescatore", "boscaiolo", "stuccatore",
+}
+
+
 def _identita_complementare(a: dict, b: dict) -> bool:
     """Un titolo da' il nome, l'altro l'eta' della stessa persona.
 
     Serve al caso Trecate: "addio ad Antonio Fasciani" ha il nome e nessuna
     eta', il pezzo della stessa giornata ha 57 anni e nessun nome. Pretendere
-    un ancoraggio identico li teneva separati.
+    un ancoraggio identico li teneva separati. Serve pero' un oggetto concreto
+    in comune: nome contro eta' da soli uniscono due fatti diversi nello
+    stesso paese (casi dell'Audit del 16/12).
     """
+    oggetti = (event_tokens(a) & event_tokens(b)) & ANCORE_OGGETTO
+    if not oggetti and not (RUOLI_VITTIMA(a) & RUOLI_VITTIMA(b)):
+        return False
     nomi_a = victim_names(a)
     nomi_b = victim_names(b)
     eta_a = victim_age(a.get("titolo", ""))
@@ -1370,14 +1397,6 @@ def is_same_event(a: dict, b: dict) -> bool:
                 return True
             if is_followup(a) != is_followup(b):
                 return True
-            # Identita' complementare: un articolo porta il nome, l'altro
-            # l'eta' della stessa persona. L'ancoraggio non e' condiviso, ma
-            # e' lo stesso fatto: Trecate, "addio ad Antonio Fasciani" contro
-            # "muore operaio 57enne". Entro 36 ore, stesso comune e nessun
-            # dato in contrasto (le eta' o i nomi discordi sono gia' stati
-            # scartati sopra da vittime_incompatibili).
-            if _identita_complementare(a, b):
-                return True
             # Dinamica rara condivisa (fuoco, elettrico, annegamento).
             if dyn_a & dyn_b & DINAMICHE_RARE:
                 return True
@@ -1388,6 +1407,15 @@ def is_same_event(a: dict, b: dict) -> bool:
             # ferimento: nella cronaca locale precede spesso il decesso.
             if esito_incompatibile(a, b):
                 return False
+            # Identita' complementare: un articolo porta il nome, l'altro
+            # l'eta' della stessa persona. L'ancoraggio non e' condiviso, ma
+            # e' lo stesso fatto: Trecate, "addio ad Antonio Fasciani" contro
+            # "57enne schiacciato dalla gru". Serve un oggetto concreto in
+            # comune: nome contro eta' da soli unirebbero due fatti diversi
+            # nello stesso paese (casi dell'Audit del 16/12: pressa contro
+            # escavatore, impalcatura contro tetto).
+            if _identita_complementare(a, b):
+                return True
             # Un oggetto concreto condiviso (cava, autocisterna, cancello,
             # cisterna) con titolo simile: e' un ancoraggio forte anche con
             # una dinamica generica. Gli anchor generici (muro, schiacciato)

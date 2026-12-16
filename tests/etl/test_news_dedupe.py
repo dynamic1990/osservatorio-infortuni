@@ -380,6 +380,33 @@ class TestDedupeEventi(unittest.TestCase):
         self.assertTrue(etl.is_same_event(a, b))
         self.assertEqual(len(etl.dedupe_eventi([a, b])), 1)
 
+    def test_nome_contro_eta_senza_oggetto_comune_non_unisce(self):
+        # Casi dell'Audit del 16/12: nome su un titolo ed eta' sull'altro non
+        # bastano se i due articoli parlano di oggetti diversi (o di un
+        # ferito contro un morto). Erano i falsi positivi della 0027.
+        a = item("Pollina, cade da un'impalcatura: muore Giuseppe Verdi",
+                 data="2026-10-24 08:00:00 +0000", fonte="Testata A")
+        b = item("Pollina, un 40enne cade dal tetto: ferito in ospedale",
+                 data="2026-10-25 12:00:00 +0000", fonte="Testata B")
+        self.assertFalse(etl.is_same_event(a, b))
+        self.assertEqual(len(etl.dedupe_eventi([a, b])), 2)
+
+        c = item("Gottolengo, schiacciato da una pressa: muore Giuseppe Verdi",
+                 data="2026-10-24 08:00:00 +0000", fonte="Testata A")
+        d = item("Gottolengo, un 51enne schiacciato da un escavatore",
+                 data="2026-10-24 18:00:00 +0000", fonte="Testata B")
+        self.assertFalse(etl.is_same_event(c, d))
+        self.assertEqual(len(etl.dedupe_eventi([c, d])), 2)
+
+    def test_nome_contro_eta_con_lo_stesso_ruolo_unisce(self):
+        # Rizzo, Mazara: due articoli sullo stesso operaio, uno con il nome e
+        # uno con l'eta', uniti dal ruolo comune.
+        a = item("È Leonardo Rizzo, padre di tre figli, l'operaio morto oggi nel cantiere edile a Mazara",
+                 data="2026-11-06 10:00:00 +0000", fonte="Testata A")
+        b = item("Operaio muore in un cantiere a Mazara del Vallo, malore fatale a 51 anni",
+                 data="2026-11-05 09:00:00 +0000", fonte="Testata B")
+        self.assertTrue(etl.is_same_event(a, b))
+
     def test_titolo_quasi_identico_unisce_senza_ancoraggi(self):
         # Compromesso del 16/12: con Dice >= 0,70 due articoli dello stesso
         # comune sono lo stesso evento anche senza nome o eta'. Il tetto
