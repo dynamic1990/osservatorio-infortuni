@@ -3,7 +3,7 @@ import { metaPagina } from "@/lib/seo";
 import { briciole } from "@/lib/structured-data";
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { IconArrowUpRight } from "@tabler/icons-react";
+import { IconArrowUpRight } from "@/components/ui/icone";
 import { ThemeHero } from "@/components/temi/theme-hero";
 import {
   andamento,

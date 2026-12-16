@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
+import { IconChevronLeft, IconChevronRight } from "@/components/ui/icone";
 import { SelettoreAnno } from "./selettore-anno";
 import { NotaGrafico } from "./nota-grafico";
 

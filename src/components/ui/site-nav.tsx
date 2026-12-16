@@ -19,7 +19,7 @@ import {
   IconUserSearch,
   IconSitemap,
   IconX,
-} from "@tabler/icons-react";
+} from "@/components/ui/icone";
 import { GitHubIcon } from "./social-icons";
 
 // Le voci sono raggruppate per la domanda a cui rispondono, non per reparto.

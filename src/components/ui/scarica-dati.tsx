@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { IconDownload } from "@tabler/icons-react";
+import { IconDownload } from "@/components/ui/icone";
 
 /**
  * Righe "Scarica i dati" per le pagine tematiche.

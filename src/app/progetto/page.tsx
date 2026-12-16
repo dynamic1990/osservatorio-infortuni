@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
 import { briciole } from "@/lib/structured-data";
 import Image from "next/image";
-import { IconExternalLink, IconMail } from "@tabler/icons-react";
+import { IconExternalLink, IconMail } from "@/components/ui/icone";
 import { LinkedInIcon } from "@/components/ui/social-icons";
 import { PageHero } from "@/components/ui/page-hero";
 

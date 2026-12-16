@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { IconArrowRight, IconScale, IconSearch, IconShieldCheck, IconTrendingUp, IconX } from "@tabler/icons-react";
-import type { Icon } from "@tabler/icons-react";
+import { IconArrowRight, IconScale, IconSearch, IconShieldCheck, IconTrendingUp, IconX } from "@/components/ui/icone";
+import type { Icon } from "@/components/ui/icone";
 
 type AreaId = "dati-tendenze" | "sicurezza-vigilanza" | "normativa-tutele";
 

@@ -4,7 +4,7 @@ import { InfoModalButton } from "@/components/ui/info-modal";
 import { HomeKpiStrip } from "@/components/home/home-kpi-strip";
 import { HomeTrendPanel } from "@/components/home/home-trend-panel";
 import { HomeRegionPanel } from "@/components/home/home-region-panel";
-import { IconArrowUpRight } from "@tabler/icons-react";
+import { IconArrowUpRight } from "@/components/ui/icone";
 import { HeroSearch } from "@/components/home/hero-search";
 import { porte } from "@/lib/temi";
 import { datasetInfortuni } from "@/lib/structured-data";

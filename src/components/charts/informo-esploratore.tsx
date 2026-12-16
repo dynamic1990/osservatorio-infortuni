@@ -2,7 +2,7 @@
 
 import { NotaGrafico } from "./nota-grafico";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { IconChevronDown, IconChevronLeft, IconChevronRight, IconChevronUp, IconRefresh } from "@tabler/icons-react";
+import { IconChevronDown, IconChevronLeft, IconChevronRight, IconChevronUp, IconRefresh } from "@/components/ui/icone";
 import { ANNI_INFORMO, ANNO_DEFAULT, type PerimetroInformo } from "@/lib/informo-casi";
 import { ACCENT } from "@/lib/palette";
 import { INFORM_GRAVI_COLOR } from "@/lib/informo-casi";

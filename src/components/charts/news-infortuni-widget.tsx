@@ -2,7 +2,7 @@
 
 import { NotaGrafico } from "./nota-grafico";
 import { useMemo, useState } from "react";
-import { IconExternalLink } from "@tabler/icons-react";
+import { IconExternalLink } from "@/components/ui/icone";
 import newsRaw from "@/data/generated/news-infortuni.json";
 
 interface Notizia {

@@ -15,7 +15,7 @@
 // Nessun "use client": non c'e' stato. Le icone Tabler sono SVG, si
 // renderizzano sul server come tutto il resto.
 
-import { IconChevronDown, IconInfoCircle } from "@tabler/icons-react";
+import { IconChevronDown, IconInfoCircle } from "@/components/ui/icone";
 
 interface Props {
   /** Testo del riepilogo: dice di cosa parla la nota, non "Leggi di più". */

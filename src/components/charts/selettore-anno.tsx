@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { IconChevronDown, IconCheck } from "@tabler/icons-react";
+import { IconChevronDown, IconCheck } from "@/components/ui/icone";
 
 // Selettore dell'anno: un menu, non una fila di pastiglie.
 // Con sei anni la fila di pillole occupa mezza riga e cresce a ogni vintage;

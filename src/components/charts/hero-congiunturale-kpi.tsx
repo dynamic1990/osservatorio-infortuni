@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { NumeroAnimato } from "@/components/ui/numero-animato";
+import { SparklineMortali } from "@/components/charts/sparkline-mortali";
 import {
   ResponsiveContainer,
   BarChart,
@@ -246,6 +247,7 @@ export function HeroCongiunturaleKpi() {
             </span>
             )
           </div>
+          <SparklineMortali />
           <div style={{ fontSize: "0.875rem", marginTop: "var(--space-1)", color: "var(--color-text-muted)" }}>
             {modLabel.toLowerCase()} · {mortali.anno2026} esiti sui giorni effettivi disponibili fino a fine {etichettaMeseFinale} 2026
           </div>

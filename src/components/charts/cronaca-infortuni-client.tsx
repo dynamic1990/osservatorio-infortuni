@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
-import { IconExternalLink, IconFilter } from "@tabler/icons-react";
+import { IconExternalLink, IconFilter } from "@/components/ui/icone";
 import newsRaw from "@/data/generated/news-infortuni.json";
 import { etichettaGiorno, formatData, formatDataCompleta } from "@/lib/format-date";
 

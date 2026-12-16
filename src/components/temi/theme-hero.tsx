@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { IconArrowLeft } from "@tabler/icons-react";
+import { IconArrowLeft } from "@/components/ui/icone";
 import { HeroSearch } from "@/components/home/hero-search";
 
 // Intestazione delle pagine tematiche.
