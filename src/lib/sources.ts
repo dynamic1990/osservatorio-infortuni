@@ -70,7 +70,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
   "inail-malattie-mensile": {
     id: "inail-malattie-mensile",
     owner: "INAIL – Istituto Nazionale Assicurazione contro gli Infortuni sul Lavoro",
-    area: "Malattie professionali",
+    area: "Denunce di malattia professionale per regione",
     landingUrl: "https://dati.inail.it/portale/it/dataset/malattie-professionali/dati-con-cadenza-mensile.html",
     apiUrl: "https://dati.inail.it/opendata/downloads/datimensilimalattieprofessionali/csv/DatiMensiliMalattieProfessionaliDataProt<Regione>.csv",
     format: "CSV (download diretto per regione)",
@@ -82,7 +82,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
   "inail-malattie-semestrale": {
     id: "inail-malattie-semestrale",
     owner: "INAIL",
-    area: "Malattie professionali",
+    area: "Decessi per malattia professionale",
     landingUrl: "https://dati.inail.it/portale/it/dataset/malattie-professionali/dati-con-cadenza-semestrale.html",
     apiUrl: "https://dati.inail.it/opendata/downloads/datisemestralimalattieprofessionali/csv/DatiSemestraliMalattieProfessionaliDataDec<Regione>.csv",
     format: "CSV (download diretto per regione)",

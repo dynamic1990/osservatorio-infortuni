@@ -160,8 +160,9 @@ export default function HomePage() {
             in Italia, <em>anno per anno</em>
           </h1>
           <p>
-            Denunce, casi mortali e tassi di incidenza calcolati sugli occupati, dal 2014
-            all&apos;ultimo anno consolidato. Ogni cifra dichiara fonte, periodo e limiti.
+            Denunce, casi mortali e tassi di incidenza calcolati sugli occupati:
+            l&apos;ultimo anno consolidato e i cinque precedenti, ogni cifra con fonte,
+            periodo e limiti. La serie dal 2014 al 2025 è in «Infortuni e trend».
           </p>
           {/* Autore: era nell'header prima del restyling. Su un sito il cui
               unico capitale e' la credibilita', la firma non e' vanita': e'
@@ -227,8 +228,8 @@ export default function HomePage() {
              orientare chi arriva senza sapere da dove cominciare. */}
       <div className="home-section-head">
         <div>
-          <h2>Sei domande, sei percorsi</h2>
-          <p>Un percorso per ogni domanda che arriva più spesso.</p>
+          <h2>Esplora per temi</h2>
+          <p>Un percorso per domanda.</p>
         </div>
         <a href="/temi">Vedi tutti i temi &rarr;</a>
       </div>
