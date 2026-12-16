@@ -1335,6 +1335,22 @@ def evento_regioni(item: dict) -> set[str]:
     return set(_regioni_titolo(item.get("titolo", "")))
 
 
+def _identita_complementare(a: dict, b: dict) -> bool:
+    """Un titolo da' il nome, l'altro l'eta' della stessa persona.
+
+    Serve al caso Trecate: "addio ad Antonio Fasciani" ha il nome e nessuna
+    eta', il pezzo della stessa giornata ha 57 anni e nessun nome. Pretendere
+    un ancoraggio identico li teneva separati.
+    """
+    nomi_a = victim_names(a)
+    nomi_b = victim_names(b)
+    eta_a = victim_age(a.get("titolo", ""))
+    eta_b = victim_age(b.get("titolo", ""))
+    return (bool(nomi_a) and not eta_a and eta_b and not nomi_b) or (
+        bool(nomi_b) and not eta_b and eta_a and not nomi_a
+    )
+
+
 def is_same_event(a: dict, b: dict) -> bool:
     """Confronto prudente tra articoli sullo stesso evento.
 
@@ -1401,6 +1417,14 @@ def is_same_event(a: dict, b: dict) -> bool:
             if fa["opere"] & fb["opere"]:
                 return True
             if fa["followup"] != fb["followup"]:
+                return True
+            # Identita' complementare: un articolo porta il nome, l'altro
+            # l'eta' della stessa persona. L'ancoraggio non e' condiviso, ma
+            # e' lo stesso fatto: Trecate, "addio ad Antonio Fasciani" contro
+            # "muore operaio 57enne". Entro 36 ore, stesso comune e nessun
+            # dato in contrasto (le eta' o i nomi discordi sono gia' stati
+            # scartati sopra da vittime_incompatibili).
+            if _identita_complementare(a, b):
                 return True
             # Dinamica rara condivisa (fuoco, elettrico, annegamento).
             if dyn_a & dyn_b & DINAMICHE_RARE:
