@@ -23,11 +23,16 @@ import concurrent.futures
 import html
 import json
 import re
+import sys
 import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+# Lo script si esegue da `scripts/etl`: il modulo di riparazione sta accanto.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ripara_encoding_informo import ripara_testo  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = ROOT / "data" / "etl_cache"
@@ -69,7 +74,13 @@ def http_get(url: str, timeout: float = 30.0, retries: int = 4) -> str:
 def clean_text(value) -> str | None:
     if value is None:
         return None
-    text = html.unescape(re.sub(r"<[^>]+>", " ", str(value)))
+    # L'API restituisce alcune voci già doppiamente codificate ("attivitÃ " con
+    # spazio unificatore al posto di "attività"). Va corretto PRIMA di
+    # comprimere gli spazi: il byte di continuazione 0xA0 arriva come U+00A0,
+    # e `re.sub(r"\s+")` lo trasforma in uno spazio normale, rendendo la
+    # sequenza non più ricostruibile byte per byte. Il 15 dicembre 2026 questo
+    # ha prodotto 465 stringhe corrotte in public/data/.
+    text = ripara_testo(html.unescape(re.sub(r"<[^>]+>", " ", str(value))))
     text = re.sub(r"\s+", " ", text).strip()
     return text or None
 

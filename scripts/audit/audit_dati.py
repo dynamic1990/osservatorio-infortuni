@@ -286,6 +286,37 @@ def audit_occupati() -> None:
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
+def audit_encoding() -> None:
+    """Nessun testo doppiamente codificato nei file pubblicati.
+
+    Il 15 dicembre 2026 otto file Infor.MO contenevano 465 stringhe del tipo
+    "attivitÃ  industriali" e "Altro (var. energia) â€¦": UTF-8 letto come
+    Latin-1 a monte. Il difetto è invisibile nei numeri e quindi non lo
+    prendeva nessun controllo esistente; da qui in poi blocca la CI.
+    """
+    marcatori = ("\u00c3", "\u00c2", "\u00e2\u20ac")
+
+    def conta(valore) -> int:
+        if isinstance(valore, str):
+            return 1 if any(m in valore for m in marcatori) else 0
+        if isinstance(valore, list):
+            return sum(conta(v) for v in valore)
+        if isinstance(valore, dict):
+            return sum(conta(v) for v in valore.values())
+        return 0
+
+    for percorso in sorted((ROOT / "public" / "data").glob("*.json")):
+        with open(percorso, encoding="utf-8") as f:
+            dati = json.load(f)
+        rotte = conta(dati)
+        nome = percorso.name
+        if rotte:
+            rep("Tutte", f"Encoding di {nome}", "FAIL",
+                f"{rotte} stringhe doppiamente codificate; esegui scripts/etl/ripara_encoding_informo.py")
+        else:
+            rep("Tutte", f"Encoding di {nome}", "OK", "nessun testo corrotto")
+
+
 def main() -> None:
     audit_serie_decennale()
     audit_congiunturale()
@@ -295,6 +326,7 @@ def main() -> None:
     audit_informo()
     audit_eurostat()
     audit_occupati()
+    audit_encoding()
 
     from datetime import date
     oggi = date.today().isoformat()

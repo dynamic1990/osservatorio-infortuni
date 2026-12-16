@@ -20,6 +20,9 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ripara_encoding_informo import ripara_testo  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / "src" / "data" / "generated"
 URL = "https://www.inail.it/nsol-informo/filtra.do"
@@ -52,7 +55,10 @@ def request_page(year: int, event_type: str, page: int, retries: int = 3) -> dic
 def clean(value):
     if value is None or value == "":
         return None
-    return value
+    # Alcune voci arrivano già doppiamente codificate dall'API (vedi
+    # scripts/etl/ripara_encoding_informo.py). Normalizzarle qui evita di
+    # propagare il difetto nei dataset generati.
+    return ripara_testo(value) if isinstance(value, str) else value
 
 
 def case_record(case: dict, year: int) -> dict:
