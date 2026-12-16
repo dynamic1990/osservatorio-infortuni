@@ -238,6 +238,15 @@ const PAGINE: SearchEntry[] = [
 const REPORT: SearchEntry[] = [
   {
     type: "report",
+    title: "Denunce di infortunio INAIL: quante vengono riconosciute",
+    description:
+      "600.640 denunce nel 2025: 64,4% riconosciuto, 14,5% respinto sui casi definiti, 4,6% in istruttoria. Cosa succede dopo una denuncia, per regione.",
+    href: "/report/il-riconoscimento",
+    keywords: ["riconoscimento", "rigetto", "respin", "franchigia", "istruttoria", "esito", "denunce"],
+    meta: "Dati e tendenze · 16 dicembre 2026",
+  },
+  {
+    type: "report",
     title: "Vigilanza sul lavoro in Italia: ispezioni, lavoro nero e violazioni (2021-2025)",
     description:
       "112.768 ispezioni definite nel 2025 e il 74% delle aziende irregolari: controlli INL, lavoratori in nero, sospensioni, violazioni sicurezza e patente a crediti.",

@@ -14,6 +14,17 @@ export const metadata: Metadata = metaPagina({
 
 const REPORT: ReportItem[] = [
   {
+    href: "/report/il-riconoscimento",
+    name: "Report il riconoscimento",
+    title: "Denunce di infortunio INAIL: quante vengono riconosciute",
+    date: "16 dicembre 2026",
+    isoDate: "2026-12-16",
+    description:
+      "600.640 denunce nel 2025: il 64,4% riconosciuto, il 14,5% respinto sui casi definiti e il 4,6% ancora in istruttoria. Cosa succede dopo una denuncia, regione per regione.",
+    tags: ["Riconoscimenti", "Rigetto", "Franchigia", "Istruttoria", "Esiti"],
+    area: "dati-tendenze",
+  },
+  {
     href: "/report/vigilanza-sul-lavoro",
     name: "Report vigilanza sul lavoro",
     title: "Vigilanza sul lavoro in Italia: ispezioni, lavoro nero e violazioni (2021-2025)",

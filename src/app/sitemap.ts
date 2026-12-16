@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/report/malattie-professionali-piu-denunciate",
     "/report/vigilanza-sul-lavoro",
     "/report/infortunio-in-itinere",
+    "/report/il-riconoscimento",
     "/report/relazione-annuale-inail-2025",
     "/report/infortuni-1-semestre-2026",
     "/fonti",
