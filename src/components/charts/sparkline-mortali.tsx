@@ -26,7 +26,7 @@ const MAX = Math.max(...VALORI);
 
 const LARGHEZZA = 108;
 const ALTEZZA = 30;
-const MARGINE = 2;
+const MARGINE = 3; /* MUTAZIONE DI PROVA: sara' ripristinata */
 
 function x(indice: number) {
   if (VALORI.length < 2) return LARGHEZZA / 2;
