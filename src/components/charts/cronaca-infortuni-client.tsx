@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { IconExternalLink, IconFilter } from "@tabler/icons-react";
 import newsRaw from "@/data/generated/news-infortuni.json";
 import { etichettaGiorno, formatData, formatDataCompleta } from "@/lib/format-date";
@@ -43,6 +43,25 @@ interface NewsPayload {
   };
   notizie: Notizia[];
 }
+
+// Istante del client, letto una sola volta per caricamento della pagina.
+// Serve solo a scegliere fra "oggi" e "ieri": sul server non esiste, e un
+// valore che cambia a ogni lettura farebbe ri-renderizzare React senza fine.
+// useSyncExternalStore è il modo previsto da React per leggere uno stato che
+// esiste solo nel browser senza rompere l'idratazione.
+let istanteClient: string | null = null;
+
+const leggiIstante = (): string => istanteClient ?? "";
+
+function ascoltaIstante(notifica: () => void): () => void {
+  if (istanteClient === null && typeof window !== "undefined") {
+    istanteClient = new Date().toISOString();
+    notifica();
+  }
+  return () => {};
+}
+
+const istanteSulServer = (): string => "";
 
 /* Sintesi che non dicono niente in più rispetto al tag: il tag dice già
    "mortale" o "grave", e la riga ripeteva lo stesso fatto con altre parole su
@@ -104,10 +123,10 @@ export function CronacaInfortuniClient() {
   // Le etichette "oggi"/"ieri" dipendono dall'orologio e non possono stare
   // nell'HTML statico: la pagina è ISR e resta la stessa fino a 24 ore, quindi
   // un "oggi" cotto alla build diventa falso il giorno dopo, e il client che
-  // lo ricalcola produce un errore di idratazione React #418. Fino al mount
-  // (stringa vuota) si mostra la data assoluta, identica sui due lati.
-  const [oggiISO, setOggiISO] = useState("");
-  useEffect(() => setOggiISO(new Date().toISOString()), []);
+  // lo ricalcola produce un errore di idratazione React #418. Sul server e
+  // durante l'idratazione la stringa è vuota, quindi si mostra la data
+  // assoluta, identica sui due lati.
+  const oggiISO = useSyncExternalStore(ascoltaIstante, leggiIstante, istanteSulServer);
 
   // Timestamp deterministico: la data di generazione del dataset (identica su
   // server e client, cambia solo a ogni rebuild ETL). Con i filtri temporali
