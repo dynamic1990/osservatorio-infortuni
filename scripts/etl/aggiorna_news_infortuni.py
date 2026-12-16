@@ -744,12 +744,33 @@ def event_anchors(item: dict) -> set[str]:
     return anchors
 
 
+def _titolo_senza_dettagli(item: dict) -> bool:
+    """Vero se il titolo non aggiunge nulla oltre al comune.
+
+    "INCIDENTE MORTALE SUL LAVORO A BAVENO" non dice eta', nome, dinamica ne'
+    oggetto: e' un titolo di testata che va agganciato all'unico evento del
+    giorno in quel comune. Un titolo con un dettaglio (tetto, macchinario,
+    eta') non e' generico e non gode di questa scorciatoia.
+    """
+    titolo = item.get("titolo", "")
+    if victim_age(titolo) or victim_names(item) or semantic_dinamica(titolo):
+        return False
+    if event_anchors(item) or opere_identificative(titolo):
+        return False
+    residui = event_tokens(item) - localita_non_nota(item) - event_places(item)
+    return not (residui - PAROLE_GENERICHE_TITOLO)
+
+
 def is_followup(item: dict) -> bool:
     titolo = item.get("titolo", "").lower()
     return any(marker in titolo for marker in FOLLOWUP_MARKERS)
 
 
 AGE_PATTERN = re.compile(r"\b(\d{1,3})\s*(?:anni|enne|enne)\b")
+# "due operai di 40 e 51 anni", "vittime di 40, 51 anni": la lista va letta
+# tutta, altrimenti il titolo sembra citare solo l'ultima eta' e due vittime
+# dello stesso fatto risultano due eventi diversi.
+AGE_LIST_PATTERN = re.compile(r"\b((?:\d{1,3}\s*(?:e|ed|,)\s*)+\d{1,3})\s*anni\b")
 
 def victim_age(titolo: str) -> set[int]:
     """Età della vittima quando il titolo la riporta ('operaio di 52 anni', '52enne').
@@ -766,6 +787,11 @@ def victim_age(titolo: str) -> set[int]:
             continue
         if 10 <= eta <= 110:
             out.add(eta)
+    for m in AGE_LIST_PATTERN.finditer(titolo):
+        for pezzo in re.findall(r"\d{1,3}", m.group(1)):
+            eta = int(pezzo)
+            if 10 <= eta <= 110:
+                out.add(eta)
     return out
 
 
@@ -934,6 +960,51 @@ def semantic_dinamica(titolo: str) -> set[str]:
 
 
 DINAMICHE_RARE = {"fuoco", "elettrico", "annegamento"}
+
+# Dinamiche troppo comuni per valere da sole come prova: due cadute o due
+# schiacciamenti nello stesso comune possono essere due fatti diversi.
+DINAMICHE_GENERICHE = {"caduta", "schiacciamento"}
+
+# Parole che un titolo generico usa senza aggiungere un dettaglio: servono
+# solo a riconoscere l'articolo "stub" che si aggancia all'evento del giorno.
+PAROLE_GENERICHE_TITOLO = {
+    "mortale", "mortali", "decesso", "tragedia", "dramma", "dolore",
+    "lutto", "cordoglio", "indagine", "indagini", "cause", "sequestro",
+    "cade", "cadono", "precipita", "precipitano", "investe", "colpisce",
+}
+
+# Ruolo della vittima e esito dell'incidente: due appigli che l'Audit ha
+# chiesto espliciti al posto della sola soglia di somiglianza 0,35. Nello
+# stesso comune fuori elenco due titoli possono somigliarsi per una parola
+# in comune, ma se uno parla di un morto e l'altro di un ferito sono due
+# fatti diversi; se il ruolo coincide (stesso imprenditore, stesso operaio)
+# e l'esito non si contraddice, sono lo stesso fatto.
+ESITI_DECESSO = (
+    "mort", "muor", "decedut", "uccis", "perde la vita", "vittima", "decesso",
+    "cordoglio",
+)
+ESITI_FERIMENTO = (
+    "ferit", "codice rosso", "ricover", "ustion", "prognosi",
+)
+
+
+def esito(item: dict) -> str | None:
+    """Esito dichiarato nel titolo: decesso, ferimento o nessuno dei due.
+
+    Il decesso vince sul ferimento: "ferito grave, poi morto" resta un
+    decesso. Serve a non unire un morto e un ferito dello stesso paese.
+    """
+    titolo = normalize_place(item.get("titolo", ""))
+    if any(k in titolo for k in ESITI_DECESSO):
+        return "decesso"
+    if any(k in titolo for k in ESITI_FERIMENTO):
+        return "ferimento"
+    return None
+
+
+def esito_incompatibile(a: dict, b: dict) -> bool:
+    ea, eb = esito(a), esito(b)
+    return bool(ea and eb and ea != eb)
 
 # ---------------------------------------------------------------------------
 # Grandi opere / cantieri unici (ancora di accorpamento)
@@ -1113,7 +1184,20 @@ NON_SONO_LUOGHI = {
     "sicurezza", "controlli", "funerali", "comune", "cittadino",
     "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
     "agosto", "settembre", "ottobre", "novembre", "dicembre",
+    # Parole non-luogo osservate nelle schede reali (verifica Audit 15/12):
+    # strade, testate, aziende, regioni storiche e nomi di persona che la
+    # forma maiuscola faceva passare per un comune.
+    "manovra", "regione", "inail", "city", "naviglio", "transpolesana",
+    "salento", "samuele", "asinara", "consorzio", "distretto",
+    "aggiornata", "sant",
 }
+
+
+# Token toponimo che ricorrono almeno due volte nel corpus delle schede.
+# Una parola tutta maiuscola introdotta da preposizione ("A BAVENO") non e'
+# un toponimo per il solo fatto di essere maiuscola: vale solo se il corpus
+# la usa come localita' almeno un'altra volta (regola chiesta dall'Audit).
+_LUOGHI_RICORRENTI: frozenset[str] = frozenset()
 
 
 @lru_cache(maxsize=8192)
@@ -1125,12 +1209,19 @@ def _localita_non_nota_titolo(titolo: str) -> frozenset[str]:
     titolo, quindi non dipende dall'ordine degli articoli.
     """
     note = set()
-    for pattern in (PREPOSIZIONE_LUOGO, TOPONIMO_A_INIZIO):
-        for m in pattern.finditer(titolo):
-            token = normalize_place(m.group(1))
-            if len(token) < 4 or token in NON_SONO_LUOGHI:
-                continue
-            note.add(token)
+    for m in PREPOSIZIONE_LUOGO.finditer(titolo):
+        grezzo = m.group(1)
+        token = normalize_place(grezzo)
+        if len(token) < 4 or token in NON_SONO_LUOGHI:
+            continue
+        if grezzo.isupper() and token not in _LUOGHI_RICORRENTI:
+            continue
+        note.add(token)
+    for m in TOPONIMO_A_INIZIO.finditer(titolo):
+        token = normalize_place(m.group(1))
+        if len(token) < 4 or token in NON_SONO_LUOGHI:
+            continue
+        note.add(token)
     if not note:
         return frozenset()
 
@@ -1169,6 +1260,10 @@ def vittime_incompatibili(a: dict, b: dict) -> bool:
     if nomi_a and nomi_b and not (nomi_a & nomi_b):
         return True
     eta_a, eta_b = victim_age(a.get("titolo", "")), victim_age(b.get("titolo", ""))
+    # Titoli con piu' vittime citano piu' eta' nello stesso fatto: non sono
+    # incompatibili, altrimenti due operai morti insieme risultano due eventi.
+    if len(eta_a) >= 2 or len(eta_b) >= 2:
+        return False
     if eta_a and eta_b and not (eta_a & eta_b):
         return True
     return False
@@ -1235,17 +1330,15 @@ def is_same_event(a: dict, b: dict) -> bool:
     # Localita' non in elenco ma ripetuta ("a Baveno", "a Pollina"): la
     # finestra e' stretta (36 ore) perche' il toponimo da solo non distingue
     # due fatti diversi nello stesso paese. Il toponimo non e' un luogo noto,
-    # quindi non entra in luogo_specifico. Il ramo riconosce anche le forme
-    # di testata ("BAVENO - Incidente mortale", "INCIDENTE MORTALE A BAVENO"),
-    # che prima sfuggivano e lasciavano lo stesso fatto in due gruppi.
+    # quindi non entra in luogo_specifico. Il ramo riconosce le forme di
+    # testata ("BAVENO - Incidente mortale") e la parola tutta maiuscola dopo
+    # preposizione solo se il corpus la usa come localita' almeno due volte:
+    # altrimenti "in Manovra" o "in Transpolesana" unirebbero fatti lontani.
     if localita_non_nota(a) & localita_non_nota(b) and delta_days <= 1.5:
         if not vittime_incompatibili(a, b):
             # Il solo toponimo non basta: nello stesso paese possono
             # convivere due fatti diversi. Se le dinamiche si contraddicono
-            # (caduta contro investimento) sono due eventi e restano separati
-            # anche quando una parola in comune supera la soglia. Altrimenti
-            # servono la stessa dinamica, un titolo simile, un aggancio forte
-            # (nome, eta') o un follow-up che riprende lo stesso fatto.
+            # (caduta contro investimento) sono due eventi e restano separati.
             dyn_a = semantic_dinamica(a.get("titolo", ""))
             dyn_b = semantic_dinamica(b.get("titolo", ""))
             if dyn_a and dyn_b and not (dyn_a & dyn_b):
@@ -1254,12 +1347,47 @@ def is_same_event(a: dict, b: dict) -> bool:
                 return True
             if victim_age(a.get("titolo", "")) & victim_age(b.get("titolo", "")):
                 return True
-            if (
-                event_anchors(a) & event_anchors(b)
-                or title_similarity(a.get("titolo", ""), b.get("titolo", "")) >= 0.35
-                or is_followup(a) != is_followup(b)
-            ):
+            # Ancoraggi forti chiesti dall'Audit: stessa opera/cantiere
+            # identificativo (Tav, viadotto, metropolitana) o follow-up
+            # esplicito (lutto, autopsia, funerali, indagini).
+            if opere_identificative(a.get("titolo", "")) & opere_identificative(b.get("titolo", "")):
                 return True
+            if is_followup(a) != is_followup(b):
+                return True
+            # Dinamica rara condivisa (fuoco, elettrico, annegamento).
+            if dyn_a & dyn_b & DINAMICHE_RARE:
+                return True
+            # Un morto e un ferito nello stesso paese sono due eventi diversi
+            # quando nessun nome o eta' li lega: e' il falso positivo che
+            # univa l'architetto morto a Paradiso con l'operaio ferito nello
+            # stesso cantiere. Un "gravissimo" senza "ferito" non conta come
+            # ferimento: nella cronaca locale precede spesso il decesso.
+            if esito_incompatibile(a, b):
+                return False
+            # Un oggetto concreto condiviso (cava, autocisterna, cancello,
+            # cisterna) con titolo simile: e' un ancoraggio forte anche con
+            # una dinamica generica. Gli anchor generici (muro, schiacciato)
+            # restano esclusi: quelli non distinguono due fatti.
+            comuni = event_tokens(a) & event_tokens(b)
+            comuni -= event_anchors(a) | event_anchors(b)
+            comuni -= localita_non_nota(a) | localita_non_nota(b)
+            comuni -= event_places(a) | event_places(b)
+            comuni -= PAROLE_GENERICHE_TITOLO
+            if comuni and title_similarity(a.get("titolo", ""), b.get("titolo", "")) >= 0.35:
+                return True
+            # Titolo senza dettagli (solo comune e parole generiche): si
+            # aggancia all'evento del giorno in quel comune.
+            if _titolo_senza_dettagli(a) or _titolo_senza_dettagli(b):
+                return True
+            # Caduta e schiacciamento sono dinamiche generiche: nello stesso
+            # comune non bastano ad accorpare, nemmeno con titoli quasi
+            # identici (due incidenti diversi nello stesso paese).
+            if (dyn_a | dyn_b) & DINAMICHE_GENERICHE:
+                return False
+            # Senza dinamica riconosciuta serve un titolo molto simile.
+            if title_similarity(a.get("titolo", ""), b.get("titolo", "")) >= 0.55:
+                return True
+            return False
 
     # La guardia sulle vittime viene prima delle chiavi forti: se i nomi o
     # le eta' dichiarate sono incompatibili, sono due persone diverse anche
@@ -1388,6 +1516,25 @@ def is_same_event(a: dict, b: dict) -> bool:
     return False
 
 
+def _luoghi_ricorrenti(items: list[dict]) -> frozenset[str]:
+    """Token localita' che compaiono in almeno due titoli del corpus.
+
+    Il maiuscolo da solo non distingue un comune da una parola generica
+    ("in Manovra"). L'Audit ha chiesto due occorrenze nel repo: un token
+    visto due volte come localita' e' affidabile, uno visto una volta no.
+    """
+    conteggi: dict[str, int] = {}
+    for item in items:
+        titolo = item.get("titolo", "")
+        for pattern in (PREPOSIZIONE_LUOGO, TOPONIMO_A_INIZIO):
+            for m in pattern.finditer(titolo):
+                token = normalize_place(m.group(1))
+                if len(token) < 4 or token in NON_SONO_LUOGHI:
+                    continue
+                conteggi[token] = conteggi.get(token, 0) + 1
+    return frozenset(t for t, n in conteggi.items() if n >= 2)
+
+
 def dedupe_eventi(items: list[dict]) -> list[dict]:
     """Riduce i diversi articoli dello stesso incidente a una sola voce.
 
@@ -1398,6 +1545,10 @@ def dedupe_eventi(items: list[dict]) -> list[dict]:
       espandibile delle testate che ne hanno parlato.
     Il contatore dei KPI resta quindi "eventi distinti", non notizie.
     """
+    global _LUOGHI_RICORRENTI
+    _LUOGHI_RICORRENTI = _luoghi_ricorrenti(items)
+    _localita_non_nota_titolo.cache_clear()
+
     ordinati = sorted(items, key=news_datetime, reverse=True)
     # Primo passo: stesso link, stesso articolo. Due titoli che differiscono
     # per una coda ("... Proclamato lo sciopero") non devono produrre due
@@ -1445,8 +1596,11 @@ def dedupe_eventi(items: list[dict]) -> list[dict]:
 
     def _vittime_compatibili(i: int, j: int) -> bool:
         eta_i, eta_j = eta_gruppo[i], eta_gruppo[j]
-        if eta_i and eta_j and not (eta_i & eta_j):
-            return False
+        # Gruppi con piu' eta' citate descrivono piu' vittime dello stesso
+        # fatto: l'eta' non e' piu' un discriminante.
+        if len(eta_i) < 2 and len(eta_j) < 2:
+            if eta_i and eta_j and not (eta_i & eta_j):
+                return False
         nomi_i, nomi_j = nomi_gruppo[i], nomi_gruppo[j]
         if nomi_i and nomi_j and not (nomi_i & nomi_j):
             return False
@@ -1489,17 +1643,27 @@ def dedupe_eventi(items: list[dict]) -> list[dict]:
         gid = f"evt-{abs(hash(capo['link'])):012x}"
         for m in g:
             m["eventGroupId"] = gid
-        capo["fonti"] = [
-            {
-                "titolo": m.get("titolo"),
-                "data": m.get("data"),
-                "fonte": m.get("fonte"),
-                "link": m.get("link"),
-                "score": m.get("workAccidentScore"),
-            }
-            for m in sorted(g, key=news_datetime, reverse=True)
-            if m is not capo
-        ]
+        # Una testata che segue lo stesso evento con piu' articoli resta una
+        # fonte sola: il sito promette "N testate", non "N articoli".
+        viste = {normalize_place(capo.get("fonte", ""))}
+        fonti = []
+        for m in sorted(g, key=news_datetime, reverse=True):
+            if m is capo:
+                continue
+            testata = normalize_place(m.get("fonte", ""))
+            if testata in viste:
+                continue
+            viste.add(testata)
+            fonti.append(
+                {
+                    "titolo": m.get("titolo"),
+                    "data": m.get("data"),
+                    "fonte": m.get("fonte"),
+                    "link": m.get("link"),
+                    "score": m.get("workAccidentScore"),
+                }
+            )
+        capo["fonti"] = fonti
         out.append(capo)
     return out
 
