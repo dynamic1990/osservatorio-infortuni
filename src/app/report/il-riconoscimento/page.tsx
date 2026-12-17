@@ -217,7 +217,8 @@ export default function RiconoscimentoPage() {
               ))}
             </figcaption>
           </figure>
-          <table className="report-table">
+          <div className="tabella-scroll">
+            <table className="report-table">
             <caption>
               Esito {ULTIMO.anno}. Quota sui definiti: la franchigia è dentro la base (P + N + F), le
               istruttorie no.
@@ -241,6 +242,7 @@ export default function RiconoscimentoPage() {
               ))}
             </tbody>
           </table>
+            </div>
           <p style={{ margin: 0 }}>
             Le due quote non sono un vezzo. Sul totale, ogni pratica aperta a fine anno abbassa la percentuale
             dei positivi; sui definiti, le aperte escono dal calcolo e resta il merito. Se il report usa una
@@ -273,7 +275,8 @@ export default function RiconoscimentoPage() {
             2025 con il 2024 sui definiti fa un confronto onesto; chi lo fa sul totale misura anche
             l&apos;arretrato.
           </p>
-          <table className="report-table">
+          <div className="tabella-scroll">
+            <table className="report-table">
             <caption>Serie consolidata 2021-2025. Rigetto e franchigia sui casi definiti.</caption>
             <thead>
               <tr>
@@ -296,6 +299,7 @@ export default function RiconoscimentoPage() {
               ))}
             </tbody>
           </table>
+            </div>
           <p className="source-note">Fonte: INAIL, serie consolidata 2021-2025.</p>
         </Section>
 
@@ -308,6 +312,7 @@ export default function RiconoscimentoPage() {
             un luogo di lavoro che testimoni l&apos;evento e la dinamica.
           </p>
           {MODALITA && (
+            <div className="tabella-scroll">
             <table className="report-table">
               <caption>{ULTIMO.anno}, per modalità. Quote sui casi definiti di ciascuna modalità.</caption>
               <thead>
@@ -334,6 +339,7 @@ export default function RiconoscimentoPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
           <p style={{ margin: 0 }}>
             Il numero dice quanto, non perché. La fonte non distingue i motivi del rigetto: non sappiamo se
@@ -357,7 +363,8 @@ export default function RiconoscimentoPage() {
             dato nazionale non è la media delle regioni: è ponderato sui casi definiti, e pesa di più dove le
             denunce sono più numerose.
           </p>
-          <table className="report-table">
+          <div className="tabella-scroll">
+            <table className="report-table">
             <caption>
               {ULTIMO.anno}, regioni ordinate per rigetto sui casi definiti, con franchigia e pratiche aperte
               accanto. Questa tabella viene dal dataset multidimensionale, seconda fonte rispetto al resto della
@@ -385,6 +392,7 @@ export default function RiconoscimentoPage() {
               ))}
             </tbody>
           </table>
+            </div>
           <p style={{ margin: 0 }}>
             Due cautele, prima che qualcuno ne faccia una classifica. Le regioni con poche denunce ballano di
             qualche punto: il Molise ne ha 1.801. La Valle d&apos;Aosta arriva a 1.444. E dove le pratiche

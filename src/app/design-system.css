@@ -4454,6 +4454,30 @@ details[open] > summary::before {
   border-bottom: 1px solid var(--color-text);
 }
 
+/* Tabelle larghe su schermo stretto: scorrono dentro il proprio riquadro,
+   la pagina no. Le intestazioni di .report-table sono in white-space: nowrap,
+   quindi una tabella a cinque colonne non puo' restringersi: senza questo
+   contenitore la colonna della griglia cresce sul contenuto e trascina con
+   se' anche i paragrafi. Misurato il 17 dicembre 2026 sui due report nuovi:
+   pagina da 601px su un telefono da 360, con titolo e testo larghi 589. */
+.tabella-scroll {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabella-scroll > .report-table {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .tabella-scroll {
+    padding-bottom: 6px;
+  }
+}
+
 /* Filtri di pagina: stessa geometria di .btn-pill (pietra, raggio 2, nessun
    bordo visibile a riposo). Prima ogni filtro aveva raggio 6 e bordo grigio,
    quindi la stessa funzione si presentava in due modi diversi nella stessa
