@@ -1058,17 +1058,29 @@ main {
   overflow: hidden;
   position: relative;
   color: var(--color-text);
-  display: flex;
-  align-items: center;
-  padding: 44px 4% 44px 5%;
+  /* Due colonne vere: il testo a sinistra, la card del numero a destra.
+     Prima era un flex con un solo figlio in flusso e la card in
+     position: absolute: niente riservava la sua colonna, quindi il testo
+     poteva arrivarci sotto. Il 17 dicembre 2026 il paragrafo del lede
+     finiva 40px dentro la card a 1440 (testo scuro su navy: illeggibile) e
+     86px a 768. Con la griglia la card ha una colonna sua e il testo non
+     puo' piu' occuparla. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 48%);
+  gap: 24px;
+  align-items: stretch;
+  padding: 44px 0 44px 5%;
   isolation: isolate;
 }
 
 .hero-copy {
   position: relative;
   z-index: 2;
-  width: 56%;
+  /* La larghezza la da' la colonna della griglia: un 56% in piu' qui
+     riaprirebbe lo spazio sopra la card. */
+  width: auto;
   max-width: 660px;
+  align-self: center;
 }
 
 .hero-title {
@@ -1134,12 +1146,14 @@ main {
 
 /* Fotografia: ritaglio a destra con bordo curvo, come nel mockup */
 .hero-visual {
-  position: absolute;
+  /* In flusso nella seconda colonna: la card riempie la riga e sborda nel
+     padding verticale della fascia, cosi' il fondo navy resta a tutta
+     altezza come prima. */
+  position: relative;
   z-index: 0;
-  right: 0;
-  top: 0;
-  width: 48%;
-  height: 100%;
+  width: auto;
+  height: calc(100% + 88px);
+  margin: -44px 0;
   overflow: hidden;
   /* La foto resta un rettangolo: sfuma solo il bordo sinistro verso il
      fondo carta. Un raggio pieno la trasformava in un ovale, che non e'
@@ -1424,11 +1438,25 @@ main {
 
 /* Responsive hero */
 @media (max-width: 900px) {
+  /* Sotto i 900px la card non ci sta accanto al testo senza schiacciarlo:
+     va sotto, a tutta larghezza. Prima restava assoluta a destra e il testo
+     le passava sopra di 62px a 768. */
   .hero {
     min-height: 330px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 44px 0 0;
   }
   .hero-copy {
-    width: 65%;
+    width: auto;
+    max-width: 100%;
+    padding: 0 5%;
+  }
+  .hero-visual {
+    width: 100%;
+    height: auto;
+    min-height: 240px;
+    margin: 24px 0 0;
   }
 }
 
@@ -1449,6 +1477,7 @@ main {
   .hero-copy {
     width: 100%;
     max-width: 100%;
+    padding: 0;
     order: 1;
   }
 
@@ -4006,15 +4035,6 @@ code {
   color: var(--color-text-soft);
   font-size: 0.875rem;
   line-height: 1.55;
-}
-
-.report-gruppo-conteggio {
-  font-family: var(--font-numeric);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  white-space: nowrap;
 }
 
 /* Card di un report nell'indice.
