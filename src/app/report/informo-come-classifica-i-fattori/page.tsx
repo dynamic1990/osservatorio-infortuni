@@ -166,7 +166,8 @@ export default function InformoFattoriPage() {
             standard citato. Per questo le quote di ogni tabella si leggono sul totale dei fattori e non si
             sommano tra loro.
           </p>
-          <table className="report-table">
+          <div className="tabella-scroll">
+            <table className="report-table">
             <caption>Le dimensioni che Infor.MO codifica per ogni fattore, spiegate senza gergo.</caption>
             <thead>
               <tr>
@@ -198,10 +199,12 @@ export default function InformoFattoriPage() {
               </tr>
             </tbody>
           </table>
+            </div>
         </Section>
 
         <Section title="Che ruolo ha avuto il fattore">
-          <table className="report-table">
+          <div className="tabella-scroll">
+            <table className="report-table">
             <caption>
               {PERIODO}. Conteggi dei fattori, non delle schede: un caso può avere più fattori.
             </caption>
@@ -237,6 +240,7 @@ export default function InformoFattoriPage() {
               ))}
             </tbody>
           </table>
+            </div>
           <p style={{ margin: 0 }}>
             Le due righe non sono due classifiche. &quot;Non modulato&quot; coincide con &quot;determinante&quot;
             quasi esattamente: 5.830 contro 5.830 nei casi mortali e 5.003 contro 5.000 nei gravi, dove restano
@@ -249,7 +253,8 @@ export default function InformoFattoriPage() {
             Le quattro caselle dicono se la scheda ha tenuto conto di quel fattore, non se in azienda esisteva un
             documento di valutazione dei rischi.
           </p>
-          <table className="report-table">
+          <div className="tabella-scroll">
+            <table className="report-table">
             <caption>{PERIODO}. Quota sul totale dei fattori codificati in ciascun archivio.</caption>
             <thead>
               <tr>
@@ -272,6 +277,7 @@ export default function InformoFattoriPage() {
               ))}
             </tbody>
           </table>
+            </div>
           <p style={{ margin: 0 }}>
             La tabella si ferma qui, e il report con lei. Il numero che molti cercano, quanti documenti di
             valutazione dei rischi mancassero, non si ricava da questi dati: &quot;fattore non valutato&quot; è
@@ -284,7 +290,8 @@ export default function InformoFattoriPage() {
             Le etichette sono scritte a mano: senza raggrupparle si misura come vengono compilate le schede,
             non quali norme vengono citate.
           </p>
-          <table className="report-table">
+          <div className="tabella-scroll">
+            <table className="report-table">
             <caption>
               {ETICHETTE.mortali} etichette grezze nei mortali e {ETICHETTE.gravi} nei gravi, raggruppate in{" "}
               {GRUPPI.length} gruppi con la regola scritta in src/lib/informo-standard.ts: maiuscole, punti e
@@ -317,6 +324,7 @@ export default function InformoFattoriPage() {
               ))}
             </tbody>
           </table>
+            </div>
           <p style={{ margin: 0 }}>
             Dopo il raggruppamento resta una lettura sola: quasi metà dei fattori cita il Testo unico, un terzo
             non indica niente. Il confronto tra singoli articoli non è utilizzabile come classifica, perché la
@@ -325,7 +333,8 @@ export default function InformoFattoriPage() {
         </Section>
 
         <Section title="Che tipo di fattore è">
-          <table className="report-table">
+          <div className="tabella-scroll">
+            <table className="report-table">
             <caption>{PERIODO}. Quota sul totale dei fattori codificati.</caption>
             <thead>
               <tr>
@@ -348,6 +357,7 @@ export default function InformoFattoriPage() {
               ))}
             </tbody>
           </table>
+            </div>
         </Section>
 
         <Section title="Cosa non dice">
