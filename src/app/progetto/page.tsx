@@ -5,6 +5,11 @@ import Image from "next/image";
 import { IconExternalLink, IconMail } from "@/components/ui/icone";
 import { LinkedInIcon } from "@/components/ui/social-icons";
 import { PageHero } from "@/components/ui/page-hero";
+import { milioniIt } from "@/lib/format";
+import { calcolaRecordElaborati } from "@/lib/kpi";
+import { getInailMeta } from "@/lib/inail-infortuni";
+import { InailSnapshotMetaSchema } from "@/lib/data/inail-meta-contract";
+import mensileMetaJson from "@/data/generated/inail-infortuni-mensile.meta.json";
 
 export const metadata: Metadata = metaPagina({
   percorso: "/progetto",
@@ -14,11 +19,21 @@ export const metadata: Metadata = metaPagina({
   tipo: "website",
 });
 
+// I record trattati non si scrivono a mano: escono dai meta degli ETL, che
+// li contano riga per riga. Il contratto zod li valida a build time, quindi
+// se un meta cambia forma la build si ferma invece di pubblicare un numero
+// vecchio. Prima qui c'era "~3,5 mln" scritto a mano, senza modo di
+// controllarlo.
+const RECORD = calcolaRecordElaborati(
+  getInailMeta().coverage.record,
+  InailSnapshotMetaSchema.parse(mensileMetaJson).coverage.record,
+);
+
 const CONTATORI = [
   {
-    valore: "~3,5 mln",
+    valore: milioniIt(RECORD.totale),
     label: "dati trattati",
-    sub: "record INAIL elaborati (serie 2021-2025 + congiuntura)",
+    sub: `record INAIL letti e aggregati: ${milioniIt(RECORD.consolidati)} consolidati 2021-2025, ${milioniIt(RECORD.mensili)} mensili 2025-2026`,
   },
   {
     valore: "6",
