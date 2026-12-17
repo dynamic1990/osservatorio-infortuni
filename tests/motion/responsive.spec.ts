@@ -58,6 +58,25 @@ type Misura = {
 
 const misure: Misura[] = [];
 
+/* Dopo un cambio di larghezza i grafici Recharts rimisurano il loro
+   contenitore con un frame di ritardo: misurando subito si legge ancora la
+   larghezza precedente e la pagina sembra sforare (1336px su 1280, visto in
+   CI il 17 dicembre 2026). Si aspetta che scrollWidth resti fermo per due
+   controlli consecutivi, al massimo due secondi. */
+async function assesta(page: import("@playwright/test").Page, larghezza: number) {
+  await page.waitForFunction(
+    (w) => Math.abs(document.documentElement.clientWidth - w) <= 20,
+    larghezza,
+  );
+  let precedente = -1;
+  for (let i = 0; i < 20; i++) {
+    const ora = await page.evaluate(() => document.documentElement.scrollWidth);
+    if (ora === precedente) return;
+    precedente = ora;
+    await page.waitForTimeout(100);
+  }
+}
+
 for (const percorso of PAGINE) {
   test(`${percorso}: nessuno scorrimento orizzontale e prosa a tutta colonna`, async ({ page }) => {
     await page.setViewportSize({ width: LARGHEZZE[0], height: 900 });
@@ -66,7 +85,7 @@ for (const percorso of PAGINE) {
 
     for (const larghezza of LARGHEZZE) {
       await page.setViewportSize({ width: larghezza, height: 900 });
-      await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => r(null))));
+      await assesta(page, larghezza);
 
       const esito = await page.evaluate((selettore) => {
         const de = document.documentElement;
