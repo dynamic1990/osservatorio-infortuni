@@ -231,9 +231,6 @@ export default function ReportExplorer({ reports, latestDate }: ReportExplorerPr
                   <h2 id={`area-title-${a}`}>{meta.label}</h2>
                   <p>{meta.description}</p>
                 </div>
-                <span className="report-gruppo-conteggio">
-                  {areaItems.length} {areaItems.length === 1 ? "report" : "report"}
-                </span>
               </div>
 
               <div>

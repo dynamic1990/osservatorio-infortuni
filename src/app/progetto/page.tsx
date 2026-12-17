@@ -23,7 +23,7 @@ const CONTATORI = [
   {
     valore: "6",
     label: "agenti AI al lavoro",
-    sub: "orchestratore + 5 specializzati: product, data, design, comunicazione, supervisione",
+    sub: "uno coordina, cinque con un compito ciascuno: cosa costruire, dati, pagine, testi, controllo dei numeri",
   },
   {
     valore: "10",
@@ -141,10 +141,11 @@ export default function ProgettoPage() {
         </div>
         <div className="prose">
         <p>
-          Il sito è costruito con agenti AI coordinati da OpenClaw. Un agente orchestratore tiene
-          insieme il lavoro, altri seguono le pipeline dei dati, la qualità analitica, l&apos;interfaccia
-          e la comunicazione. Nessun numero arriva in pagina senza passare da un controllo
-          automatico sugli snapshot pubblicati.
+          Il sito è costruito con agenti AI. Uno coordina il lavoro e tiene insieme le parti; gli
+          altri cinque hanno un compito ciascuno: decidere cosa costruire e con quale priorità,
+          seguire i dati e la loro qualità, curare le pagine e come si leggono, scrivere i testi,
+          controllare che ogni numero corrisponda alla fonte. Nessun numero arriva in pagina senza
+          passare da un controllo automatico sui dati pubblicati.
         </p>
         </div>
       </section>
