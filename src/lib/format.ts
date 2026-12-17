@@ -7,6 +7,24 @@ export function compactNumber(value?: number | string | null): string {
   return num.toLocaleString("it-IT", { useGrouping: "always" });
 }
 
+/**
+ * Milioni in stile redazionale: 4068773 -> "4,07 mln".
+ *
+ * Il sito scrive i milioni cosi' ("10,32 mln giornate perse"), non con la "M"
+ * di compactNumber. Sotto il milione restituisce il numero esatto: meglio una
+ * cifra leggibile che un arrotondamento che nasconde il valore.
+ */
+export function milioniIt(value?: number | string | null, cifre = 2): string {
+  if (value === undefined || value === null || value === "") return "0";
+  const num = Number(value);
+  if (isNaN(num)) return "0";
+  if (Math.abs(num) < 1_000_000) return num.toLocaleString("it-IT", { useGrouping: "always" });
+  return `${(num / 1_000_000).toLocaleString("it-IT", {
+    minimumFractionDigits: cifre,
+    maximumFractionDigits: cifre,
+  })} mln`;
+}
+
 export function exactNumber(value?: number | string | null): string {
   if (value === undefined || value === null || value === "") return "0";
   const num = Number(value);

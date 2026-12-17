@@ -241,12 +241,63 @@ def check_gravita_quadratura() -> None:
         ok += 1
 
 
+def check_contatore_progetto() -> None:
+    """Il contatore "dati trattati" di /progetto deve uscire dai dati.
+
+    Il 17 dicembre 2026 la pagina dichiarava "~3,5 mln record INAIL elaborati"
+    scritto a mano: nessun dataset lo produceva, quindi nessuno poteva
+    controllarlo, e il numero non tornava con i meta degli ETL (3.052.546
+    consolidati + 1.016.227 mensili = 4.068.773). Ora il valore si calcola dai
+    due meta a build time. Questa guardia tiene la pagina agganciata ai dati:
+    se qualcuno rimette una cifra a mano, il controllo fallisce.
+    """
+    global ok
+    pagina = PAGINE / "progetto" / "page.tsx"
+    sorgente = pagina.read_text(encoding="utf-8")
+
+    # La serie consolidata arriva da getInailMeta(), che la legge dal suo meta
+    # con il contratto zod; la congiuntura mensile si legge qui in pagina.
+    libreria = (ROOT / "src" / "lib" / "inail-infortuni.ts").read_text(encoding="utf-8")
+    if "inail-infortuni-serie.meta.json" not in libreria:
+        fail("progetto: la serie consolidata non viene piu' dal meta")
+        return
+    if "getInailMeta" not in sorgente:
+        fail("progetto: il contatore non legge la serie consolidata da getInailMeta()")
+        return
+    if "inail-infortuni-mensile.meta.json" not in sorgente:
+        fail("progetto: il contatore non legge il meta della congiuntura mensile")
+        return
+    if "calcolaRecordElaborati" not in sorgente:
+        fail("progetto: il contatore non passa da calcolaRecordElaborati")
+        return
+
+    # Una cifra in milioni scritta nel sorgente e' il difetto che questa
+    # guardia esiste per impedire: il valore deve venire da milioniIt().
+    # I commenti si tolgono prima: il commento che racconta il vecchio
+    # "~3,5 mln" non e' una cifra pubblicata.
+    codice = re.sub(r"/\*.*?\*/", "", sorgente, flags=re.S)
+    codice = re.sub(r"^\s*//.*$", "", codice, flags=re.M)
+    letterali = re.findall(r"[~≈]?\d+[.,]\d+\s*mln", codice)
+    if letterali:
+        fail(f"progetto: cifra in milioni scritta a mano nel sorgente: {letterali}")
+        return
+
+    serie = json.loads((ROOT / "src" / "data" / "generated" / "inail-infortuni-serie.meta.json").read_text(encoding="utf-8"))
+    mensile = json.loads((ROOT / "src" / "data" / "generated" / "inail-infortuni-mensile.meta.json").read_text(encoding="utf-8"))
+    totale = serie["coverage"]["record"] + mensile["coverage"]["record"]
+    if totale <= 0:
+        fail("progetto: i meta non portano record, il contatore resterebbe a zero")
+        return
+    ok += 1
+
+
 def main() -> int:
     check_malattie_tabella()
     check_quote_prosa()
     check_risposte_brevi()
     check_percentuali_derivate()
     check_gravita_quadratura()
+    check_contatore_progetto()
     print(f"OK={ok} FAIL={len(errori)}")
     for e in errori:
         print(f"  [FAIL] {e}")

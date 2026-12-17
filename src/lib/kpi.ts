@@ -25,3 +25,23 @@ export function calcolaQuotaVeicoloItinere(
   const conMezzoItinere = mezzoItinere?.["CON_MEZZO"] ?? 0;
   return conMezzo > 0 ? Number(((conMezzoItinere / conMezzo) * 100).toFixed(1)) : null;
 }
+
+/**
+ * Record INAIL letti e aggregati dal progetto.
+ *
+ * Sono due dataset diversi e si sommano cosi' come gli ETL li contano:
+ * la serie consolidata 2021-2025 (cadenza semestrale) e la congiuntura
+ * mensile 2025-2026. Il 2025 compare in entrambi, letto a due vintage
+ * diversi: la somma e' quindi "righe lette", non "casi distinti". Per
+ * questo la pagina lo dice con quelle parole.
+ *
+ * Prima era "~3,5 mln" scritto a mano in src/app/progetto/page.tsx: nessun
+ * dato lo produceva, quindi nessuno poteva controllarlo.
+ */
+export function calcolaRecordElaborati(consolidati: number, mensili: number): {
+  consolidati: number;
+  mensili: number;
+  totale: number;
+} {
+  return { consolidati, mensili, totale: consolidati + mensili };
+}
