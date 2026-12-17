@@ -139,6 +139,73 @@ test.afterAll(() => {
   console.log("pagina\tlarghezza\tscroll/client\tblocchi stretti\n" + righe.join("\n"));
 });
 
+/* Fascia alta della home: il testo non deve mai finire sotto la card del
+   numero. Il difetto vero, misurato il 17 dicembre 2026: a 1440 il paragrafo
+   del lede entrava 40px dentro la card "3,3 morti sul lavoro al giorno", a
+   1280 36px, a 1024 16px piu' 27px dei pulsanti, a 768 62px piu' il titolo e
+   la firma. Il testo e' scuro, il fondo della card e' navy: quei pixel erano
+   illeggibili. La card era position: absolute e niente riservava la sua
+   colonna. Ora la fascia e' una griglia a due colonne e sotto i 900px la
+   card va sotto il testo.
+   La guardia misura i rettangoli veri del testo (Range, non il box del
+   paragrafo: il box puo' essere largo anche quando le parole finiscono
+   prima) contro il rettangolo della card. */
+test("home: il testo della fascia alta non tocca la card del numero", async ({ page }) => {
+  await page.setViewportSize({ width: LARGHEZZE[0], height: 900 });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+
+  for (const larghezza of LARGHEZZE) {
+    await page.setViewportSize({ width: larghezza, height: 900 });
+    await assesta(page, larghezza);
+
+    const esito = await page.evaluate(() => {
+      const card = document.querySelector(".hero-umber");
+      if (!card) return { manca: true as const };
+      const cr = card.getBoundingClientRect();
+      const pezzi = [
+        ["titolo", ".hero-title"],
+        ["testo", ".hero-copy p"],
+        ["firma", ".hero-byline"],
+        ["azioni", ".hero-actions"],
+        ["occhiello", ".hero-copy .eyebrow"],
+      ];
+      const sovrapposti: { nome: string; px: string }[] = [];
+
+      for (const [nome, sel] of pezzi) {
+        const el = document.querySelector(sel);
+        if (!el) continue;
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const rects = Array.from(range.getClientRects());
+        if (rects.length === 0) continue;
+        const box = rects.reduce(
+          (a, r) => ({
+            left: Math.min(a.left, r.left),
+            right: Math.max(a.right, r.right),
+            top: Math.min(a.top, r.top),
+            bottom: Math.max(a.bottom, r.bottom),
+          }),
+          { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity },
+        );
+        const w = Math.min(box.right, cr.right) - Math.max(box.left, cr.left);
+        const h = Math.min(box.bottom, cr.bottom) - Math.max(box.top, cr.top);
+        if (w > 1 && h > 1) sovrapposti.push({ nome, px: `${Math.round(w)}x${Math.round(h)}` });
+      }
+
+      return { manca: false as const, sovrapposti };
+    });
+
+    expect(esito.manca, "la card .hero-umber non c'e' piu' nella home").toBe(false);
+    if (esito.manca) continue;
+
+    expect(
+      esito.sovrapposti,
+      `home a ${larghezza}px: testo sopra la card del numero`,
+    ).toEqual([]);
+  }
+});
+
 test("le tabelle scorrono dentro il loro riquadro, non oltre il bordo", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/report/il-riconoscimento");
