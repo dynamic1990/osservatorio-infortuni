@@ -1104,7 +1104,6 @@ main {
 .hero-copy p {
   font-size: 0.95rem;
   line-height: 1.6;
-  max-width: 520px;
   color: var(--color-text-soft);
   margin: 0 0 22px;
 }
@@ -1981,7 +1980,6 @@ main {
   font-size: 0.8125rem;
   line-height: 1.55;
   color: var(--color-text-soft);
-  max-width: min(112ch, 1120px);
 }
 
 /* Legenda dei grafici Recharts.
@@ -2497,7 +2495,6 @@ main {
   font-size: 0.9375rem;
   line-height: 1.62;
   color: var(--color-text-soft);
-  max-width: min(112ch, 1120px);
   margin: 0;
 }
 
@@ -2509,7 +2506,6 @@ main {
   margin: 0 0 var(--space-2);
   font-size: var(--text-sm);
   color: var(--color-text-soft);
-  max-width: 70ch;
 }
 
 .cronaca-legenda {
@@ -2520,7 +2516,6 @@ main {
   gap: 8px;
   font-size: var(--text-base);
   color: var(--color-text);
-  max-width: 78ch;
 }
 
 .cronaca-legenda li {
@@ -2568,7 +2563,6 @@ main {
   font-size: var(--text-base);
   line-height: 1.6;
   color: var(--color-text-soft);
-  max-width: 78ch;
 }
 
 @media (max-width: 560px) {
@@ -2691,7 +2685,6 @@ main {
 
 .approfondimento-corpo {
   padding: var(--space-2) 0 var(--space-3);
-  max-width: 92ch;
   font-size: var(--text-base);
   line-height: 1.62;
   color: var(--color-text-soft);
@@ -2972,7 +2965,6 @@ main {
    prima di scorrere. Non e' una sintesi promozionale: ogni numero ha il suo
    confronto. */
 .risposta-breve {
-  max-width: 76ch;
   margin: 26px 0 0;
   padding: 0 0 0 20px;
   border-left: 2px solid var(--color-accent);
@@ -3031,7 +3023,6 @@ main {
   line-height: 1.62;
   color: var(--color-text-soft);
   margin: 0;
-  max-width: min(110ch, 1100px);
 }
 
 @media (max-width: 640px) {
@@ -3513,7 +3504,6 @@ main {
   font-size: 0.8125rem;
   line-height: 1.65;
   color: var(--color-text-soft);
-  max-width: 78ch;
 }
 
 .nota-grafico-testo p {
@@ -3588,7 +3578,6 @@ main {
   line-height: 1.62;
   color: var(--color-text-soft);
   margin: 0;
-  max-width: min(112ch, 1120px);
 }
 
 .page-hero-meta {
@@ -3726,7 +3715,6 @@ main {
   line-height: 1.62;
   color: var(--color-text-soft);
   margin: 0;
-  max-width: 84ch;
 }
 
 /* Prosa lunga (report, progetto): misura di lettura.
@@ -3751,7 +3739,6 @@ main {
    su un desktop e' ancora leggibile. Sotto i 1200px di viewport il limite
    non si applica e il testo usa tutto lo spazio disponibile. */
 .prose {
-  max-width: min(115ch, 1160px);
 }
 
 /* Due grafici affiancati al posto di uno a tutta larghezza.
@@ -4019,7 +4006,6 @@ code {
   color: var(--color-text-soft);
   font-size: 0.875rem;
   line-height: 1.55;
-  max-width: 70ch;
 }
 
 .report-gruppo-conteggio {
@@ -4086,7 +4072,6 @@ code {
   font-size: 0.9375rem;
   line-height: 1.62;
   color: var(--color-text-soft);
-  max-width: 78ch;
   text-wrap: pretty;
 }
 
@@ -4478,6 +4463,37 @@ details[open] > summary::before {
   }
 }
 
+/* Misura del testo corrente: la colonna di contenuto, tutta.
+   Fino al 17 dicembre 2026 ogni blocco di prosa aveva un tetto suo, in ch o
+   in px: il lede a 1120, le descrizioni dei report a 78ch (800px), le note
+   dei grafici a 78ch (694), la riga della fascia report in home a 46rem
+   (736), il sottotitolo dei grafici a 1120. Su un contenuto di 1312px a
+   1440 di viewport il testo si fermava prima e lasciava 192-784px di bianco
+   a destra, mentre i paragrafi di corpo sotto riempivano la colonna: la
+   pagina sembrava rotta, non composta.
+   Ora la prosa usa la colonna del suo contenitore e il tetto e' uno solo,
+   quello del contenitore. I titoli restano corti (24-42ch) perche' un titolo
+   lungo non e' un problema di misura ma di gerarchia. */
+.chart-sub,
+.theme-desc,
+.page-hero .lede,
+.cronaca-limite,
+.cronaca-legenda,
+.cronaca-legenda-intro,
+.nota-grafico-testo,
+.report-card-desc,
+.report-gruppo-titolo p,
+.home-report-riga,
+.doc-section-head p,
+.tema-panel-head p,
+.approfondimento-corpo,
+.risposta-breve,
+.prose,
+.author-body p,
+.hero-copy p {
+  max-width: 100%;
+}
+
 /* Filtri di pagina: stessa geometria di .btn-pill (pietra, raggio 2, nessun
    bordo visibile a riposo). Prima ogni filtro aveva raggio 6 e bordo grigio,
    quindi la stessa funzione si presentava in due modi diversi nella stessa
@@ -4835,7 +4851,6 @@ details[open] > summary::before {
   line-height: 1.65;
   color: var(--color-text-soft);
   margin: 0;
-  max-width: 68ch;
 }
 
 .author-body .eyebrow {
@@ -5135,8 +5150,12 @@ details[open] > summary::before {
 }
 
 .home-report-riga {
+  /* La fascia report e' un flex column con align-items: flex-start, cosi' i
+     pulsanti restano larghi quanto il loro testo. Il paragrafo invece deve
+     occupare la fascia: senza align-self si stringeva sul contenuto (480px
+     su 1264) e lasciava due terzi di bianco. */
+  align-self: stretch;
   margin: 0;
-  max-width: 46rem;
   font-size: 1.0625rem;
   line-height: 1.5;
   color: var(--color-text);
