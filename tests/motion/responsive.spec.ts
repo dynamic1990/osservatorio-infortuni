@@ -324,6 +324,8 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
         };
       });
       return {
+        rischiTag: Array.from(document.querySelectorAll(".scheda-card-rischio")).map((el) => el.textContent?.trim()),
+        righe: Array.from(document.querySelectorAll(".scheda-card-riga")).map((el) => el.textContent?.trim()),
         colonne: getComputedStyle(gruppi).gridTemplateColumns.split(" ").filter(Boolean).length,
         gridWidth: gr.width,
         cardCount: cards.length,
@@ -342,18 +344,23 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
 
     expect(esito.colonne, `colonne hub a ${larghezza}px`).toBe(larghezza <= 760 ? 1 : 2);
     expect(esito.cardCount).toBe(2);
-    expect(esito.gruppi).toEqual(["Caduta dall'alto", "Elettrico"]);
+    expect(esito.gruppi).toEqual(["Rischio caduta dall'alto", "Rischio Elettrico"]);
     expect(esito.filtro).toBe(true);
     expect(esito.chips).toEqual([
       { label: "Tutti", count: "2", pressed: "true" },
-      { label: "Caduta dall'alto", count: "1", pressed: "false" },
-      { label: "Elettrico", count: "1", pressed: "false" },
+      { label: "Rischio caduta dall'alto", count: "1", pressed: "false" },
+      { label: "Rischio Elettrico", count: "1", pressed: "false" },
     ]);
     expect(esito.ledeWrap).not.toBe("balance");
     if (larghezza === 1440) expect(esito.ledeWidth).toBeCloseTo(912, 0);
     expect(esito.cards.map((c) => c.title)).toEqual([
       "Sale su cisterne al posto del ponteggio: cade da cinque metri",
       "Spela un cavo su una linea creduta staccata: scarica fatale",
+    ]);
+    expect(esito.rischiTag).toEqual(["Rischio caduta dall'alto", "Rischio Elettrico"]);
+    expect(esito.righe).toEqual([
+      "Infortunio mortale, dicembre 2024 · Costruzioni · Rischio caduta dall'alto",
+      "Infortunio mortale · Luglio 2024 · Giardino privato · Rischio Elettrico",
     ]);
     expect(esito.cards.map((c) => c.alt)).toEqual([
       "Operaio con casco giallo su due cisterne IBC impilate posa un pannello bianco nel controsoffitto di un deposito.",
@@ -544,15 +551,15 @@ test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricar
 
   const chip = (testo: string) => page.locator(".schede-filtro-btn").filter({ hasText: testo });
   const tutti = chip("Tutti");
-  const caduta = chip("Caduta dall'alto");
-  const elettrico = chip("Elettrico");
+  const caduta = chip("Rischio caduta dall'alto");
+  const elettrico = chip("Rischio Elettrico");
 
   await expect(page.locator(".schede-filtro-btn")).toHaveCount(3);
   await expect(tutti).toHaveAttribute("aria-pressed", "true");
   await expect(caduta).toHaveAttribute("aria-pressed", "false");
   await expect(elettrico).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator(".scheda-card")).toHaveCount(2);
-  await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Caduta dall'alto", "Elettrico"]);
+  await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Rischio caduta dall'alto", "Rischio Elettrico"]);
 
   await page.evaluate(() => {
     (window as unknown as { __senzaRicarica?: boolean }).__senzaRicarica = true;
@@ -567,7 +574,7 @@ test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricar
   const segno = await caduta.evaluate((el) => getComputedStyle(el, "::before").content);
   expect(segno).not.toBe("none");
   await expect(page.locator(".scheda-card")).toHaveCount(1);
-  await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Caduta dall'alto"]);
+  await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Rischio caduta dall'alto"]);
   await expect(page.locator(".scheda-card-title")).toHaveText(
     "Sale su cisterne al posto del ponteggio: cade da cinque metri",
   );
@@ -576,21 +583,21 @@ test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricar
   await expect(elettrico).toHaveAttribute("aria-pressed", "true");
   expect(new URL(page.url()).searchParams.get("rischio")).toBe("rischio-elettrico");
   await expect(page.locator(".scheda-card")).toHaveCount(1);
-  await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Elettrico"]);
+  await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Rischio Elettrico"]);
   await expect(page.locator(".scheda-card-title")).toHaveText(
     "Spela un cavo su una linea creduta staccata: scarica fatale",
   );
   await expect(tutti).toHaveAttribute("aria-pressed", "false");
 
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(chip("Elettrico")).toHaveAttribute("aria-pressed", "true");
+  await expect(chip("Rischio Elettrico")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".scheda-card")).toHaveCount(1);
 
   await chip("Tutti").click();
   await expect(chip("Tutti")).toHaveAttribute("aria-pressed", "true");
   expect(new URL(page.url()).searchParams.get("rischio")).toBeNull();
   await expect(page.locator(".scheda-card")).toHaveCount(2);
-  await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Caduta dall'alto", "Elettrico"]);
+  await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Rischio caduta dall'alto", "Rischio Elettrico"]);
 
   await page.goto("/raccontare-per-non-ripetere?rischio=spazi-confinati", {
     waitUntil: "domcontentloaded",
