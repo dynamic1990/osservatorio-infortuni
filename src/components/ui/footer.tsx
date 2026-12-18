@@ -20,6 +20,7 @@ const COLONNE: { titolo: string; link: { href: string; label: string }[] }[] = [
   {
     titolo: "Strumenti",
     link: [
+      { href: "/raccontare-per-non-ripetere", label: "Raccontare per non ripetere" },
       { href: "/bandi-e-finanziamenti", label: "Bandi e finanziamenti" },
       { href: "/calcolatore-costo-infortunio", label: "Costo dell'infortunio" },
       { href: "/report", label: "Report" },

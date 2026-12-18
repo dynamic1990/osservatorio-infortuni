@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   IconBook,
+  IconClipboardList,
   IconCoin,
   IconCompass,
   IconFirstAidKit,
@@ -37,6 +38,7 @@ const VOCI = [
   { href: "/analisi-delle-cause", label: "Analisi delle cause", short: "Cause", icon: IconSitemap, group: "Esplora" },
   { href: "/malattie-professionali", label: "Malattie professionali", short: "Malattie", icon: IconFirstAidKit, group: "Esplora" },
   { href: "/vigilanza", label: "Vigilanza", icon: IconUserSearch, group: "Esplora" },
+  { href: "/raccontare-per-non-ripetere", label: "Raccontare per non ripetere", icon: IconClipboardList, group: "Strumenti" },
   { href: "/report", label: "Report", icon: IconFileText, group: "Strumenti" },
   { href: "/calcolatore-costo-infortunio", label: "Costo dell'infortunio", icon: IconCoin, group: "Strumenti" },
   { href: "/bandi-e-finanziamenti", label: "Bandi e finanziamenti", icon: IconBuildingBank, group: "Strumenti" },

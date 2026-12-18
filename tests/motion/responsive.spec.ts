@@ -8,13 +8,11 @@ import { test, expect } from "@playwright/test";
       pagina a 601px su un telefono da 360. Ora ogni tabella sta in
       .tabella-scroll e scorre dentro il proprio riquadro.
 
-   2. Prosa che si stringe prima del contenitore. Fino al 17 dicembre 2026
-      ogni blocco di prosa aveva un tetto suo, in ch o in px: il lede a 1120,
-      le descrizioni dei report a 78ch (800px), le note dei grafici a 78ch
-      (694), la riga della fascia report in home a 46rem (736). Su una colonna
-      di 1312px il testo lasciava 192-784px di bianco a destra mentre i
-      paragrafi di corpo riempivano: la pagina sembrava rotta. Ora la prosa
-      usa la colonna del suo contenitore.
+   2. Prosa che si stringe prima della misura leggibile. Fino al 17 dicembre
+      2026 ogni blocco aveva un tetto suo; poi `text-wrap: balance` sui
+      paragrafi accorciava i righi per bilanciarli. Ora la prosa usa la
+      colonna del contenitore fino a --prose-measure (57rem, 912px) e va a
+      capo solo quando arriva a quella misura.
 
    Le due guardie girano a otto larghezze, da 1440 a 360, su tutte le pagine
    che hanno testo introduttivo. */
@@ -35,16 +33,18 @@ const PAGINE = [
   "/malattie-professionali",
   "/vigilanza",
   "/report",
+  "/raccontare-per-non-ripetere",
+  "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne",
   "/report/il-riconoscimento",
   "/report/informo-come-classifica-i-fattori",
 ];
 
-/* Blocchi di prosa che devono occupare la colonna del loro contenitore.
-   I titoli non sono in elenco: un titolo corto e' una scelta di gerarchia,
-   non un testo che si stringe. */
+/* Blocchi di prosa: devono occupare la colonna del contenitore fino alla
+   misura leggibile --prose-measure. I titoli non sono in elenco: un titolo
+   corto e' una scelta di gerarchia, non un testo che si stringe. */
 const PROSA =
   ".lede, .theme-desc, .chart-sub, .cronaca-limite, .cronaca-legenda-intro, " +
-  ".nota-grafico-testo, .report-card-desc, .home-report-riga, " +
+  ".nota-grafico-testo, .report-card-desc, " +
   ".doc-section-head p, .tema-panel-head p, .prose, .risposta-breve, " +
   ".approfondimento-corpo, .hero-copy p, .answer-box p";
 
@@ -53,7 +53,8 @@ type Misura = {
   larghezza: number;
   scrollWidth: number;
   clientWidth: number;
-  stretti: { sel: string; w: number; cont: number }[];
+  stretti: { sel: string; w: number; atteso: number; cont: number }[];
+  bilanciati: string[];
 };
 
 const misure: Misura[] = [];
@@ -78,7 +79,7 @@ async function assesta(page: import("@playwright/test").Page, larghezza: number)
 }
 
 for (const percorso of PAGINE) {
-  test(`${percorso}: nessuno scorrimento orizzontale e prosa a tutta colonna`, async ({ page }) => {
+  test(`${percorso}: nessuno scorrimento orizzontale e prosa larga fino alla misura`, async ({ page }) => {
     await page.setViewportSize({ width: LARGHEZZE[0], height: 900 });
     await page.goto(percorso);
     await page.waitForLoadState("networkidle");
@@ -89,13 +90,21 @@ for (const percorso of PAGINE) {
 
       const esito = await page.evaluate((selettore) => {
         const de = document.documentElement;
-        const stretti: { sel: string; w: number; cont: number }[] = [];
+        const stretti: { sel: string; w: number; atteso: number; cont: number }[] = [];
+        const bilanciati: string[] = [];
+        const stileRadice = getComputedStyle(de);
+        const rem = parseFloat(stileRadice.fontSize) || 16;
+        const misuraRem = parseFloat(stileRadice.getPropertyValue("--prose-measure")) || 57;
+        const misura = misuraRem * rem;
 
         for (const el of Array.from(document.querySelectorAll(selettore))) {
           const testo = (el.textContent ?? "").trim();
           if (testo.length < 90) continue;
           const r = el.getBoundingClientRect();
           if (r.width === 0) continue;
+          if (getComputedStyle(el).textWrap === "balance") {
+            bilanciati.push(el.tagName.toLowerCase() + (el.className ? "." + String(el.className).trim().split(/\s+/).join(".") : ""));
+          }
           const padre = el.parentElement;
           if (!padre) continue;
           const pr = padre.getBoundingClientRect();
@@ -103,16 +112,18 @@ for (const percorso of PAGINE) {
           const cont =
             pr.width - parseFloat(pst.paddingLeft) - parseFloat(pst.paddingRight);
           if (cont < 200) continue;
-          if (cont - r.width > 2) {
+          const atteso = Math.min(cont, misura);
+          if (atteso - r.width > 2) {
             stretti.push({
               sel: el.tagName.toLowerCase() + (el.className ? "." + String(el.className).trim().split(/\s+/).join(".") : ""),
               w: Math.round(r.width),
+              atteso: Math.round(atteso),
               cont: Math.round(cont),
             });
           }
         }
 
-        return { scrollWidth: de.scrollWidth, clientWidth: de.clientWidth, stretti };
+        return { scrollWidth: de.scrollWidth, clientWidth: de.clientWidth, stretti, bilanciati };
       }, PROSA);
 
       misure.push({ percorso, larghezza, ...esito });
@@ -124,7 +135,12 @@ for (const percorso of PAGINE) {
 
       expect(
         esito.stretti,
-        `${percorso} a ${larghezza}px: testo piu' stretto del contenitore`,
+        `${percorso} a ${larghezza}px: testo piu' stretto della misura leggibile`,
+      ).toEqual([]);
+
+      expect(
+        esito.bilanciati,
+        `${percorso} a ${larghezza}px: paragrafo con text-wrap: balance`,
       ).toEqual([]);
     }
   });
@@ -204,6 +220,253 @@ test("home: il testo della fascia alta non tocca la card del numero", async ({ p
       `home a ${larghezza}px: testo sopra la card del numero`,
     ).toEqual([]);
   }
+});
+
+test("home: hero allineata alla shell e card strumenti scure con contrasto AA", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+
+  for (const larghezza of [1440, 768, 375]) {
+    await page.setViewportSize({ width: larghezza, height: 900 });
+    await assesta(page, larghezza);
+
+    const esito = await page.evaluate(() => {
+      const r = (selettore: string) =>
+        document.querySelector(selettore)!.getBoundingClientRect();
+      const heroCopy = r(".hero-copy");
+      const heroVisual = r(".hero-visual");
+      const tools = r(".home-tools");
+      const tema = document.querySelector(".shortcut");
+      const cards = Array.from(document.querySelectorAll(".tool-card"));
+
+      const rgb = (valore: string): [number, number, number] => {
+        const m = valore.match(/\d+(?:\.\d+)?/g)?.map(Number) ?? [0, 0, 0];
+        return [m[0], m[1], m[2]];
+      };
+      const luminanza = ([r, g, b]: [number, number, number]) => {
+        const f = (c: number) => {
+          const x = c / 255;
+          return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      const contrasto = (a: string, b: string) => {
+        const l1 = luminanza(rgb(a));
+        const l2 = luminanza(rgb(b));
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      };
+
+      return {
+        diffSinistra: Math.abs(heroCopy.left - tools.left),
+        diffDestra: Math.abs(heroVisual.right - tools.right),
+        temaBg: tema ? getComputedStyle(tema).backgroundColor : "",
+        card: cards.map((card) => {
+          const cs = getComputedStyle(card);
+          const titolo = card.querySelector(".tool-card-title")!;
+          const desc = card.querySelector(".tool-card-desc")!;
+          const icona = card.querySelector(".tool-card-icon")!;
+          const ics = getComputedStyle(icona);
+          const icsChild = icona.querySelector("svg") ? getComputedStyle(icona.querySelector("svg")!) : ics;
+          return {
+            bg: cs.backgroundColor,
+            bgLuminanza: luminanza(rgb(cs.backgroundColor)),
+            titolo: contrasto(getComputedStyle(titolo).color, cs.backgroundColor),
+            desc: contrasto(getComputedStyle(desc).color, cs.backgroundColor),
+            icona: contrasto(icsChild.color, ics.backgroundColor),
+          };
+        }),
+      };
+    });
+
+    expect(esito.diffSinistra, `hero non allineata a sinistra a ${larghezza}px`).toBeLessThanOrEqual(1.5);
+    expect(esito.diffDestra, `pannello hero non allineato a destra a ${larghezza}px`).toBeLessThanOrEqual(1.5);
+    expect(esito.card.length).toBe(4);
+    for (const c of esito.card) {
+      expect(c.bg).not.toBe(esito.temaBg);
+      expect(c.bgLuminanza).toBeLessThan(0.06);
+      expect(c.titolo).toBeGreaterThanOrEqual(4.5);
+      expect(c.desc).toBeGreaterThanOrEqual(4.5);
+      expect(c.icona).toBeGreaterThanOrEqual(3);
+    }
+  }
+});
+
+test("hub: griglia a due colonne su desktop, una su mobile, copertina 3:2", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/raccontare-per-non-ripetere");
+  await page.waitForLoadState("networkidle");
+
+  for (const larghezza of [1440, 768, 375]) {
+    await page.setViewportSize({ width: larghezza, height: 900 });
+    await assesta(page, larghezza);
+
+    const esito = await page.evaluate(() => {
+      const griglia = document.querySelector(".schede-lista")!;
+      const card = document.querySelector(".scheda-card")!;
+      const cover = document.querySelector(".scheda-card-cover")!;
+      const img = document.querySelector(".scheda-card-cover-img") as HTMLImageElement | null;
+      const cta = document.querySelector(".scheda-card-cta")!.getBoundingClientRect();
+      const gr = griglia.getBoundingClientRect();
+      const cr = card.getBoundingClientRect();
+      const coverRect = cover.getBoundingClientRect();
+      const lede = document.querySelector(".page-hero .lede")!;
+      return {
+        colonne: getComputedStyle(griglia).gridTemplateColumns.split(" ").filter(Boolean).length,
+        cardWidth: cr.width,
+        gridWidth: gr.width,
+        cardCount: document.querySelectorAll(".scheda-card").length,
+        gruppi: Array.from(document.querySelectorAll(".schede-gruppo-titolo")).map((el) => el.textContent?.trim()),
+        filtro: Boolean(document.querySelector(".schede-filtro")),
+        chips: Array.from(document.querySelectorAll(".schede-filtro-btn")).map((el) => ({
+          label: el.querySelector("span")?.textContent?.trim(),
+          count: el.querySelector(".schede-filtro-conteggio")?.textContent?.trim(),
+          pressed: el.getAttribute("aria-pressed"),
+        })),
+        ledeWrap: getComputedStyle(lede).textWrap,
+        ledeWidth: lede.getBoundingClientRect().width,
+        title: document.querySelector(".scheda-card-title")?.textContent?.trim(),
+        coverRatio: coverRect.width / coverRect.height,
+        imgOk: Boolean(img && img.complete && img.naturalWidth > 0),
+        naturalWidth: img?.naturalWidth ?? 0,
+        alt: img?.alt ?? "",
+        ctaHeight: cta.height,
+      };
+    });
+
+    expect(esito.colonne, `colonne hub a ${larghezza}px`).toBe(larghezza <= 760 ? 1 : 2);
+    if (larghezza > 760) {
+      expect(esito.cardWidth).toBeLessThan(esito.gridWidth * 0.55);
+    } else {
+      expect(esito.cardWidth).toBeCloseTo(esito.gridWidth, 0);
+    }
+    expect(esito.cardCount).toBe(1);
+    expect(esito.gruppi).toEqual(["Caduta dall'alto"]);
+    expect(esito.filtro).toBe(true);
+    expect(esito.chips).toEqual([
+      { label: "Tutti", count: "1", pressed: "true" },
+      { label: "Caduta dall'alto", count: "1", pressed: "false" },
+    ]);
+    expect(esito.ledeWrap).not.toBe("balance");
+    if (larghezza === 1440) expect(esito.ledeWidth).toBeCloseTo(912, 0);
+    expect(esito.title).toBe("Sale su cisterne al posto del ponteggio: cade da cinque metri");
+    expect(esito.coverRatio).toBeGreaterThan(1.45);
+    expect(esito.coverRatio).toBeLessThan(1.55);
+    expect(esito.imgOk).toBe(true);
+    expect(esito.naturalWidth).toBeGreaterThanOrEqual(300);
+    expect(esito.alt).toBe(
+      "Operaio con casco giallo su due cisterne IBC impilate posa un pannello bianco nel controsoffitto di un deposito.",
+    );
+    expect(esito.ctaHeight).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test("dettaglio: schema dinamica dopo Cosa è successo, prima de La sequenza, a tutta colonna", async ({ page }) => {
+  const alt =
+    "Schema numerato in quattro passaggi. 1) Il lavoratore sale su due cisterne impilate per raggiungere il soffitto, a circa 5 metri. 2) Sta posando un pannello di copertura del soffitto in un locale deposito. 3) Perde l'equilibrio e cade a terra. 4) Mancava un ponteggio o un trabattello idoneo per lavorare in quota in condizioni di sicurezza; il ponteggio è disegnato tratteggiato in rosso.";
+  const didascalia =
+    "La dinamica in quattro passaggi: due cisterne come appoggio a circa cinque metri, il pannello posato, la caduta, il ponteggio che mancava.";
+
+  for (const larghezza of [1440, 375]) {
+    await page.setViewportSize({ width: larghezza, height: 900 });
+    await page.goto("/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne", {
+      waitUntil: "domcontentloaded",
+    });
+    await page.waitForFunction(() => {
+      const img = document.querySelector(".scheda-schema-img") as HTMLImageElement | null;
+      return Boolean(img && img.complete && img.naturalWidth > 0);
+    });
+    await assesta(page, larghezza);
+
+    const esito = await page.evaluate(() => {
+      const figure = document.querySelector(".scheda-schema")!;
+      const img = figure.querySelector("img") as HTMLImageElement;
+      const didascaliaEl = figure.querySelector("figcaption span")!;
+      const zoom = figure.querySelector(".scheda-schema-zoom") as HTMLAnchorElement;
+      const story = document.querySelector(".scheda-foglio .story")!;
+      const sequence = document.querySelector(".scheda-foglio .sequence")!;
+      const parentEl = figure.parentElement!;
+      const parent =
+        getComputedStyle(parentEl).display === "contents"
+          ? document.querySelector(".scheda-foglio")!
+          : parentEl;
+      const ps = getComputedStyle(parent);
+      const pr = parent.getBoundingClientRect();
+      const contenuto = pr.width - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight);
+      const fr = figure.getBoundingClientRect();
+      const ir = img.getBoundingClientRect();
+      const zr = zoom.getBoundingClientRect();
+      const ordine = [story, figure, sequence].every((el, i, arr) =>
+        i === 0 ? true : Boolean(arr[i - 1].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
+      );
+      return {
+        ordine,
+        imgOk: img.complete && img.naturalWidth > 0,
+        naturalWidth: img.naturalWidth,
+        ratio: ir.width / ir.height,
+        alt: img.alt,
+        didascalia: didascaliaEl.textContent?.trim(),
+        figureWidth: fr.width,
+        contenuto,
+        imgRight: ir.right,
+        viewport: document.documentElement.clientWidth,
+        zoomHref: zoom.getAttribute("href"),
+        zoomTarget: zoom.getAttribute("target"),
+        zoomHeight: zr.height,
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+
+    expect(esito.ordine, `ordine schema a ${larghezza}px`).toBe(true);
+    expect(esito.imgOk, `schema caricato a ${larghezza}px`).toBe(true);
+    expect(esito.naturalWidth).toBe(1536);
+    expect(esito.ratio).toBeGreaterThan(1.45);
+    expect(esito.ratio).toBeLessThan(1.55);
+    expect(esito.alt).toBe(alt);
+    expect(esito.didascalia).toBe(didascalia);
+    expect(Math.abs(esito.figureWidth - esito.contenuto)).toBeLessThan(2);
+    expect(esito.imgRight).toBeLessThanOrEqual(esito.viewport + 1);
+    expect(esito.zoomHref).toBe("/raccontare-per-non-ripetere/schema-dinamica-19121.webp");
+    expect(esito.zoomTarget).toBe("_blank");
+    expect(esito.overflow).toBe(0);
+    if (larghezza === 375) expect(esito.zoomHeight).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricare", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/raccontare-per-non-ripetere");
+  await page.waitForLoadState("networkidle");
+
+  const chip = (testo: string) => page.locator(".schede-filtro-btn").filter({ hasText: testo });
+  const tutti = chip("Tutti");
+  const caduta = chip("Caduta dall'alto");
+
+  await expect(page.locator(".schede-filtro-btn")).toHaveCount(2);
+  await expect(tutti).toHaveAttribute("aria-pressed", "true");
+  await expect(caduta).toHaveAttribute("aria-pressed", "false");
+
+  await page.evaluate(() => {
+    (window as unknown as { __senzaRicarica?: boolean }).__senzaRicarica = true;
+  });
+  await caduta.click();
+  await expect(caduta).toHaveAttribute("aria-pressed", "true");
+  await expect(tutti).toHaveAttribute("aria-pressed", "false");
+  expect(new URL(page.url()).searchParams.get("rischio")).toBe("caduta-dall-alto");
+  expect(
+    await page.evaluate(() => (window as unknown as { __senzaRicarica?: boolean }).__senzaRicarica),
+  ).toBe(true);
+  const segno = await caduta.evaluate((el) => getComputedStyle(el, "::before").content);
+  expect(segno).not.toBe("none");
+  await expect(page.locator(".scheda-card")).toHaveCount(1);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(chip("Caduta dall'alto")).toHaveAttribute("aria-pressed", "true");
+
+  await chip("Tutti").click();
+  await expect(chip("Tutti")).toHaveAttribute("aria-pressed", "true");
+  expect(new URL(page.url()).searchParams.get("rischio")).toBeNull();
+  await expect(page.locator(".scheda-card")).toHaveCount(1);
 });
 
 test("le tabelle scorrono dentro il loro riquadro, non oltre il bordo", async ({ page }) => {

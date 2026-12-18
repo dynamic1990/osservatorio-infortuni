@@ -109,6 +109,10 @@
 
   /* Griglia: contenitore 1312px in viewport 1440, 64px di margine */
   --container-max: 1312px;
+  /* Misura di lettura: 57rem (912px) riempie la griglia senza righe
+     oltre le ~140 battute a 15px. Sotto quella larghezza il testo usa
+     tutto lo spazio del contenitore. */
+  --prose-measure: 57rem;
 }
 
 /* Regole globali di usabilità e responsive */
@@ -1069,7 +1073,7 @@ main {
   grid-template-columns: minmax(0, 1fr) minmax(0, 48%);
   gap: 24px;
   align-items: stretch;
-  padding: 44px 0 44px 5%;
+  padding: 44px 0;
   isolation: isolate;
 }
 
@@ -1450,7 +1454,7 @@ main {
   .hero-copy {
     width: auto;
     max-width: 100%;
-    padding: 0 5%;
+    padding: 0;
   }
   .hero-visual {
     width: 100%;
@@ -1469,7 +1473,7 @@ main {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    padding: 26px 20px 0;
+    padding: 26px 0 0;
     border-radius: var(--radius-sm);
     gap: 0;
   }
@@ -1549,9 +1553,9 @@ main {
   .hero-visual {
     position: relative;
     order: 2;
-    width: calc(100% + 40px);
+    width: 100%;
     height: 230px;
-    margin: 0 -20px;
+    margin: 18px 0 0;
     clip-path: none;
     border-radius: 0 0 16px 16px;
   }
@@ -1586,7 +1590,7 @@ main {
 /* Schermi molto stretti: 360px e inferiori */
 @media (max-width: 380px) {
   .hero {
-    padding: 22px 16px 0;
+    padding: 22px 0 0;
   }
   .hero-title {
     font-size: 25px;
@@ -1595,8 +1599,8 @@ main {
     font-size: 12.5px;
   }
   .hero-visual {
-    width: calc(100% + 32px);
-    margin: 0 -16px;
+    width: 100%;
+    margin: 16px 0 0;
     height: 210px;
   }
 }
@@ -3015,7 +3019,6 @@ main {
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--color-text);
-  text-wrap: pretty;
 }
 
 .risposta-breve strong {
@@ -3758,17 +3761,9 @@ main {
    mentre il titolo della sezione restava a 40px, e i due bordi non
    combaciavano piu'. Il margine in eccesso sta a destra, dove non compete
    con niente. */
-/* Misura: quasi piena larghezza, non una colonna.
-   Ho provato tre volte a tenere una misura "da libro" (72ch, poi 86ch, poi
-   880px) e ogni volta il risultato a schermo era lo stesso: una colonna
-   larga due terzi della pagina con il resto vuoto. Il motivo e' che queste
-   pagine non sono articoli: hanno titoli, filtri e grafici larghi quanto il
-   guscio, e un testo che si ferma prima sembra non appartenere a loro.
-   Il limite resta, ma alto: 1160px tiene la riga sotto le 115 battute, che
-   su un desktop e' ancora leggibile. Sotto i 1200px di viewport il limite
-   non si applica e il testo usa tutto lo spazio disponibile. */
-.prose {
-}
+/* Misura di lettura unica per la prosa: --prose-measure (57rem, 912px)
+   definita nei token. Fino a 912px il testo occupa tutta la colonna,
+   oltre si ferma a una misura leggibile e allineata a sinistra. */
 
 /* Due grafici affiancati al posto di uno a tutta larghezza.
    Con sei anni su 1200px ogni barra era larga 150px: si legge il numero,
@@ -3851,29 +3846,12 @@ main {
 }
 
 /* --- Rimandi a capo ----------------------------------------------------
-   Qui c'era `text-wrap: pretty` su tutto il testo di lettura. Misurato sul
-   sito reale: zero differenze rispetto al wrap normale. `pretty` agisce
-   solo quando l'ultimo rigo e' orfano, e su paragrafi da 4-5 righe il
-   browser non ha margine per spostare abbastanza parole, quindi lascia
-   tutto com'era. Intanto introduceva un difetto peggiore: per evitare
-   l'orfano finale accorciava anche i righi intermedi, e in alcuni
-   paragrafi si apriva un buco a meta' colonna.
-
-   `balance` invece funziona: distribuisce il testo in righi di lunghezza
-   simile. Va usato pero' solo sul testo corto, dove il browser puo'
-   davvero riequilibrare (limite suo: 6 righi, poi smette). Sui paragrafi
-   lunghi il risultato sarebbe identico al wrap normale, ma con il rischio
-   di righi troppo corti. Quindi: balance su lede, sommari e didascalie;
-   wrap normale sui paragrafi di corpo. */
-.page-hero .lede,
-.theme-desc,
-.chart-sub,
-.risposta-breve p,
-.answer-box p,
-.brief li,
-.doc-section-head p {
-  text-wrap: balance;
-}
+   Causa del wrap precoce segnalato il 18 dicembre 2026: `text-wrap: balance`
+   su lede, descrizioni e sommari. Sui paragrafi da 2-3 righe il browser
+   accorcia tutte le righe per renderle quasi uguali, lasciando mezzo
+   schermo vuoto a destra; `pretty` faceva lo stesso sui righi intermedi.
+   Ora i paragrafi usano il wrap normale e la misura unica --prose-measure.
+   `balance` resta solo sui titoli, dove serve davvero. */
 
 /* Eccezioni: dati, etichette, didascalie corte. Un importo o un codice
    spezzato a meta' e' peggio di una riga orfana. */
@@ -3914,16 +3892,6 @@ code {
   text-wrap: balance;
 }
 
-/* Paragrafi brevi (2-5 righi): qui `pretty` non basta, perche' evita solo
-   la parola singola e lascia comunque un ultimo rigo pieno al 15-20%.
-   `balance` distribuisce i righi in modo uniforme. Il browser lo applica
-   solo fino a 6 righi, poi lo ignora: nessun effetto sui testi lunghi. */
-.answer-box p,
-.brief li,
-.report-meta p,
-.page-kpi-note {
-  text-wrap: balance;
-}
 
 .prose p {
   margin: 0 0 14px;
@@ -4092,7 +4060,6 @@ code {
   font-size: 0.9375rem;
   line-height: 1.62;
   color: var(--color-text-soft);
-  text-wrap: pretty;
 }
 
 .report-card-foot {
@@ -4483,17 +4450,13 @@ details[open] > summary::before {
   }
 }
 
-/* Misura del testo corrente: la colonna di contenuto, tutta.
-   Fino al 17 dicembre 2026 ogni blocco di prosa aveva un tetto suo, in ch o
-   in px: il lede a 1120, le descrizioni dei report a 78ch (800px), le note
-   dei grafici a 78ch (694), la riga della fascia report in home a 46rem
-   (736), il sottotitolo dei grafici a 1120. Su un contenuto di 1312px a
-   1440 di viewport il testo si fermava prima e lasciava 192-784px di bianco
-   a destra, mentre i paragrafi di corpo sotto riempivano la colonna: la
-   pagina sembrava rotta, non composta.
-   Ora la prosa usa la colonna del suo contenitore e il tetto e' uno solo,
-   quello del contenitore. I titoli restano corti (24-42ch) perche' un titolo
-   lungo non e' un problema di misura ma di gerarchia. */
+/* Misura del testo corrente: una sola regola per tutta la prosa.
+   Non `max-width: 100%` sulle singole classi (che con `text-wrap: balance`
+   accorciava comunque i righi) e non una colonna da libro: il testo usa
+   tutta la griglia fino a --prose-measure (912px), poi si ferma a una
+   misura leggibile. Sotto 912px di contenitore il limite non si applica.
+   I titoli restano corti (24-42ch) perche' un titolo lungo non e' un
+   problema di misura ma di gerarchia. */
 .chart-sub,
 .theme-desc,
 .page-hero .lede,
@@ -4503,15 +4466,19 @@ details[open] > summary::before {
 .nota-grafico-testo,
 .report-card-desc,
 .report-gruppo-titolo p,
-.home-report-riga,
 .doc-section-head p,
 .tema-panel-head p,
 .approfondimento-corpo,
 .risposta-breve,
+.answer-box,
+.answer-box p,
+.brief,
+.report-meta p,
 .prose,
 .author-body p,
 .hero-copy p {
-  max-width: 100%;
+  max-width: min(100%, var(--prose-measure));
+  text-wrap: wrap;
 }
 
 /* Filtri di pagina: stessa geometria di .btn-pill (pietra, raggio 2, nessun
@@ -5152,32 +5119,491 @@ details[open] > summary::before {
   }
 }
 
-/* Invito ai report in fondo alla home. Prende il posto delle tre domande
-   frequenti, che ora stanno in cima a /report: stessa posizione, un invito
-   invece di tre risposte. Riga e pulsante impilati e allineati a sinistra:
-   il testo e' una frase, non un titolo, quindi non ha un H2. Il pulsante e'
-   un link: si apre in scheda, si copia, e Google lo segue. */
-.home-report {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-3);
+/* Strumenti in home: quattro card per le cose che si usano (schede,
+   report, calcolatore, bandi). Superficie scura distinta dalle card temi
+   bianche: è la stessa famiglia del pannello navy della hero, con accenti
+   rossi e teal e testo chiaro. */
+.home-tools {
   margin-top: var(--space-8);
-  padding: var(--space-6);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
 }
 
-.home-report-riga {
-  /* La fascia report e' un flex column con align-items: flex-start, cosi' i
-     pulsanti restano larghi quanto il loro testo. Il paragrafo invece deve
-     occupare la fascia: senza align-self si stringeva sul contenuto (480px
-     su 1264) e lasciava due terzi di bianco. */
-  align-self: stretch;
-  margin: 0;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  color: var(--color-text);
-  text-wrap: pretty;
+.home-tools .home-section-head {
+  margin-top: 0;
+  margin-bottom: 14px;
 }
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 26px;
+}
+
+@media (max-width: 1000px) {
+  .tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tool-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px 16px 14px;
+  background: var(--color-deep);
+  border: 1px solid var(--color-navy-panel);
+  border-radius: var(--radius-md);
+  color: #ffffff;
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+}
+
+.tool-card:hover {
+  background: var(--color-navy-card);
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.tool-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.tool-card.is-featured {
+  background: var(--color-navy-card);
+  box-shadow: inset 0 2px 0 var(--color-accent);
+}
+
+.tool-card.is-featured:hover {
+  background: var(--color-navy-panel);
+}
+
+.tool-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-navy-teal);
+  color: var(--color-ink-pale);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tool-card:hover .tool-card-icon {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.tool-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tool-card-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.tool-card-desc {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-ink-pale);
+}
+
+.tool-card-arrow {
+  margin-top: auto;
+  align-self: flex-end;
+  display: inline-flex;
+  color: var(--color-ink-subtle);
+  transition: color 0.15s ease;
+}
+
+.tool-card:hover .tool-card-arrow {
+  color: var(--color-accent-line);
+}
+
+/* Hub Raccontare per non ripetere: card in stile catalogo, due per riga su
+   desktop e una sotto i 760px. La griglia resta a due colonne anche con una
+   sola scheda: la card occupa una cella, non tutta la riga. Il filtro per
+   rischio è sempre visibile quando c'è almeno una scheda; mostra solo le
+   categorie che hanno contenuti, con il conteggio. */
+.schede-gruppo + .schede-gruppo {
+  margin-top: var(--space-10);
+}
+
+.schede-gruppo-titolo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.schede-gruppo-titolo::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-divider);
+}
+
+.schede-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 var(--space-6);
+}
+
+.schede-filtro-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-full);
+  background: var(--color-raised);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.schede-filtro-btn:hover {
+  border-color: var(--color-accent-line);
+}
+
+.schede-filtro-btn[aria-pressed="true"] {
+  background: var(--color-deep);
+  border-color: var(--color-deep);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.schede-filtro-btn[aria-pressed="true"]::before {
+  content: "✓";
+  font-size: 0.85em;
+  line-height: 1;
+}
+
+.schede-filtro-conteggio {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  color: var(--color-text-soft);
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.schede-filtro-btn[aria-pressed="true"] .schede-filtro-conteggio {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.schede-filtro-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.schede-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.scheda-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  background: var(--color-raised);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.scheda-card:hover {
+  border-color: var(--color-accent-line);
+  box-shadow: var(--shadow-sm);
+}
+
+.scheda-card:focus-within {
+  border-color: var(--color-accent);
+}
+
+.scheda-card-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.scheda-card-cover-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scheda-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+  padding: 20px 24px 24px;
+}
+
+.scheda-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.scheda-card-rischio {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.scheda-card-stato-badge {
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning);
+  background: var(--color-warning-soft);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+}
+
+.scheda-card-stato-nota {
+  margin: -4px 0 0;
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.scheda-card-eyebrow {
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.scheda-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.2;
+}
+
+.scheda-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.scheda-card-title a:hover {
+  color: var(--color-accent);
+}
+
+.scheda-card-title a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.scheda-card-riga {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.scheda-card-apertura {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text-soft);
+}
+
+.scheda-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.scheda-card-cta {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.scheda-card-cta:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .schede-lista {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 560px) {
+  .scheda-card-body {
+    padding: 16px;
+  }
+
+  .scheda-card-title {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .scheda-card-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .scheda-card-actions .button {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* Dettaglio scheda: testata minima con ritorno, stato e PDF; poi il foglio
+   A4 reso in HTML/TSX (scheda.css). */
+.scheda-pagina {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.scheda-intestazione {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.scheda-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.scheda-back:hover {
+  color: var(--color-accent);
+}
+
+.scheda-azioni {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.scheda-stato {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.scheda-stato-badge {
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning);
+  background: var(--color-warning-soft);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+}
+
+.scheda-stato-nota {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.scheda-anteprima {
+  display: flex;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 32px);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+}
+
+@media (max-width: 860px) {
+  .scheda-anteprima {
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .scheda-stato {
+    align-items: flex-start;
+  }
+
+  .scheda-intestazione {
+    align-items: flex-start;
+  }
+}
+
+

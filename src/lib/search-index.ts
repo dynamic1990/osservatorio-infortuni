@@ -168,6 +168,26 @@ const PAGINE: SearchEntry[] = [
   },
   {
     type: "pagina",
+    title: "Raccontare per non ripetere",
+    description:
+      "Schede Infor.MO per la formazione: un caso, la dinamica, i fattori determinanti, come si evita, cinque controlli e una domanda per la discussione.",
+    href: "/raccontare-per-non-ripetere",
+    keywords: [
+      "raccontare per non ripetere",
+      "schede",
+      "formazione",
+      "infor.mo",
+      "infortuni mortali",
+      "prevenzione",
+      "rsp",
+      "rspp",
+      "preposti",
+      "casi",
+      "caduta dall'alto",
+    ],
+  },
+  {
+    type: "pagina",
     title: "Costo dell'infortunio",
     description:
       "Stima orientativa dei costi di un infortunio sul lavoro con metodologia e parametri ufficiali INAIL, componenti di costo attivabili e precompilazione per settore e regione.",

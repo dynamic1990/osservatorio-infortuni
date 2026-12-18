@@ -1,0 +1,892 @@
+/* Scheda A4 approvata (caso Infor.MO 19121).
+   Tutte le regole sono limitate a .scheda-foglio per non entrare nel
+   design system del sito. In stampa il foglio è A4 su due pagine, con lo
+   schema dinamico intero nella prima. Su schermi piccoli il foglio diventa
+   una colonna leggibile, senza overflow. */
+
+@page {
+  size: A4;
+  margin: 8.5mm 10mm;
+}
+
+.scheda-foglio {
+  --gutter: 4mm;
+  --rhythm: 3.05mm;
+  --ink: #1b3139;
+  --deep: #0b2026;
+  --teal: #1b5162;
+  --teal-soft: #edf4f6;
+  --muted: #5a6f77;
+  --paper: #ffffff;
+  --card: #ffffff;
+  --accent: #d61600;
+  --accent-strong: #a81400;
+  --accent-soft: #fdeeea;
+  --line: #dce0e2;
+  width: 210mm;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10mm;
+  color: var(--ink);
+  font-family: "DejaVu Sans", "Liberation Sans", sans-serif;
+  /* Il sito ha line-height 1.55 sul body: il foglio deve ripartire dal
+     ritmo del prototipo, altrimenti le etichette respirano troppo e la
+     pagina A4 sfora. */
+  line-height: normal;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.scheda-foglio * {
+  box-sizing: border-box;
+}
+
+/* Il sito ha classi omonime (.hero, .footer, .brand, .tag, .label) e stili
+   globali che non devono entrare nella scheda approvata. Il reset riporta
+   gli elementi interni alle regole del browser; il foglio poi le ridefinisce
+   una per una. Specificità doppia: vince sulle classi globali, perde sulle
+   regole della scheda che vengono dopo. */
+.scheda-foglio.scheda-foglio :where(div, h1, h2, h3, h4, p, span, b, strong, footer) {
+  all: revert;
+  box-sizing: border-box;
+}
+
+.scheda-foglio .scheda-foglio-pagina {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 8.5mm 10mm;
+  background: var(--paper);
+  box-shadow: 0 18px 48px rgba(11, 32, 38, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: var(--rhythm);
+  position: relative;
+}
+
+
+.scheda-foglio .topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 0.6mm solid var(--ink);
+  padding-bottom: 1.5mm;
+}
+
+.scheda-foglio .logo {
+  height: 10.6mm;
+  width: auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.scheda-foglio .top-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.7mm;
+}
+
+.scheda-foglio .top-meta .eyebrow {
+  margin: 0;
+}
+
+.scheda-foglio .eyebrow {
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.scheda-foglio .eyebrow .dot {
+  display: inline-block;
+  width: 2.2mm;
+  height: 2.2mm;
+  background: var(--accent);
+  margin-right: 2mm;
+  vertical-align: 0.1mm;
+}
+
+.scheda-foglio .top-right {
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scheda-foglio .top-right strong {
+  color: var(--accent);
+}
+
+.scheda-foglio.scheda-foglio h1 {
+  font-family: "DejaVu Serif", Georgia, serif;
+  font-size: 21.8pt;
+  line-height: 1.06;
+  margin: 0;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  max-width: 190mm;
+  color: var(--deep);
+}
+
+.scheda-foglio .subtitle {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  font-size: 8.2pt;
+  color: var(--muted);
+  margin: 0;
+}
+
+.scheda-foglio .tag {
+  background: var(--deep);
+  color: #fff;
+  font-size: 7.2pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.9mm 2.2mm;
+  text-transform: uppercase;
+}
+
+.scheda-foglio .tag.accent {
+  background: var(--accent);
+  color: #fff;
+}
+
+.scheda-foglio .worker {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter);
+  font-size: 7.6pt;
+  color: var(--ink);
+  border-left: 0.7mm solid var(--teal);
+  padding: 0.3mm 0 0.3mm 2.6mm;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.scheda-foglio .worker span {
+  white-space: nowrap;
+}
+
+.scheda-foglio .worker span + span {
+  position: relative;
+}
+
+.scheda-foglio .worker span + span::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--gutter) / -2);
+  top: 0.2mm;
+  bottom: 0.2mm;
+  width: 0.25mm;
+  background: var(--line);
+}
+
+.scheda-foglio .story {
+  background: var(--accent-soft);
+  border-left: 1.3mm solid var(--accent);
+  padding: 2.8mm 3.2mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.scheda-foglio .label {
+  font-size: 6.7pt;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.4mm;
+}
+
+.scheda-foglio .story p {
+  font-size: 9.1pt;
+  line-height: 1.44;
+  margin: 0;
+}
+
+.scheda-foglio .scheda-schema {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.scheda-foglio .scheda-schema-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.3mm solid var(--line);
+}
+
+.scheda-foglio .scheda-schema figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+  margin: 1.4mm 0 0 0;
+  padding: 0;
+  font-size: 7.4pt;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.scheda-foglio .scheda-schema-zoom {
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.4mm;
+  white-space: nowrap;
+}
+
+.scheda-foglio .sequence {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.scheda-foglio .steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8mm;
+  flex: 1;
+  margin-top: 0.2mm;
+}
+
+.scheda-foglio .step {
+  display: flex;
+  align-items: center;
+  gap: 2.3mm;
+  background: var(--card);
+  border: 0.3mm solid var(--line);
+  padding: 1.9mm 2.2mm;
+}
+
+.scheda-foglio .step .num {
+  width: 6.1mm;
+  height: 6.1mm;
+  flex: 0 0 6.1mm;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 8pt;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scheda-foglio .step p {
+  margin: 0;
+  font-size: 8.2pt;
+  line-height: 1.28;
+}
+
+.scheda-foglio .step.danger {
+  border-color: #f1c7c2;
+  background: var(--accent-soft);
+}
+
+.scheda-foglio .step.danger .num {
+  background: var(--deep);
+}
+
+.scheda-foglio .middle {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+  margin: 0;
+}
+
+.scheda-foglio .middle .viz,
+.scheda-foglio .middle .factors {
+  grid-column: span 6;
+}
+
+.scheda-foglio .viz {
+  background: var(--card);
+  border: 0.3mm solid var(--line);
+  border-top: 0.9mm solid var(--teal);
+  padding: 2.8mm 3.2mm 1.8mm 3.2mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.scheda-foglio .viz svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.scheda-foglio .viz .caption {
+  font-size: 6pt;
+  color: var(--muted);
+  text-align: right;
+  margin-top: 0.4mm;
+  white-space: nowrap;
+}
+
+.scheda-foglio .factors {
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+
+.scheda-foglio .factor {
+  background: var(--deep);
+  color: #fff;
+  padding: 2.8mm 3.2mm;
+  display: flex;
+  gap: 2.6mm;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.scheda-foglio .factor .fnum {
+  font-family: "DejaVu Serif", Georgia, serif;
+  font-size: 16pt;
+  line-height: 1;
+  color: #ffb8ae;
+  font-weight: 700;
+}
+
+.scheda-foglio .factor h3 {
+  font-size: 9.1pt;
+  line-height: 1.24;
+  margin: 0 0 0.8mm 0;
+  font-weight: 700;
+}
+
+.scheda-foglio .factor p {
+  font-size: 8pt;
+  line-height: 1.38;
+  margin: 0;
+  color: #d6e3e7;
+}
+
+.scheda-foglio .factor .badge {
+  display: inline-block;
+  font-size: 5.8pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: white;
+  padding: 0.3mm 1.2mm;
+  margin-left: 1mm;
+  vertical-align: 0.2mm;
+}
+
+.scheda-foglio .prevention {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+}
+
+.scheda-foglio .prevention .prev-col {
+  grid-column: span 6;
+}
+
+.scheda-foglio .prev-col {
+  background: var(--card);
+  border: 0.3mm solid var(--line);
+  padding: 2.8mm 3.2mm;
+}
+
+.scheda-foglio .prev-col.tech {
+  border-top: 0.9mm solid var(--accent);
+}
+
+.scheda-foglio .prev-col.org {
+  border-top: 0.9mm solid var(--teal);
+}
+
+.scheda-foglio .prev-col h3 {
+  font-size: 8.7pt;
+  margin: 0 0 1.2mm 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 1.5mm;
+}
+
+.scheda-foglio .prev-col.tech h3 {
+  color: var(--accent-strong);
+}
+
+.scheda-foglio .prev-col.org h3 {
+  color: var(--teal);
+}
+
+.scheda-foglio .prev-col h3 span {
+  display: inline-block;
+  width: 2.2mm;
+  height: 2.2mm;
+  background: var(--accent);
+}
+
+.scheda-foglio .prev-col.org h3 span {
+  background: var(--teal);
+}
+
+.scheda-foglio .prev-col p {
+  margin: 0 0 1.5mm 0;
+  font-size: 8.05pt;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.scheda-foglio .prev-col p:last-child {
+  margin-bottom: 0;
+}
+
+.scheda-foglio .prev-col p b {
+  font-weight: 700;
+  color: var(--deep);
+}
+
+.scheda-foglio .checks {
+  background: var(--teal-soft);
+  border-top: 0.9mm solid var(--teal);
+  border-bottom: 0.3mm solid var(--line);
+  padding: 2.8mm 0;
+}
+
+.scheda-foglio .checks .label {
+  color: var(--teal);
+}
+
+.scheda-foglio .checks-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1.5mm;
+  padding: 0;
+}
+
+.scheda-foglio .checks-head p {
+  margin: 0;
+  font-size: 6.5pt;
+  color: var(--muted);
+}
+
+.scheda-foglio .check-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: var(--gutter);
+  padding: 0;
+}
+
+.scheda-foglio .check {
+  border-left: 0.6mm solid var(--accent);
+  padding-left: 1.9mm;
+}
+
+.scheda-foglio .check .cnum {
+  font-size: 6.2pt;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.scheda-foglio .check p {
+  margin: 0.6mm 0 0 0;
+  font-size: 7.65pt;
+  line-height: 1.33;
+  color: var(--ink);
+}
+
+.scheda-foglio .question {
+  background: var(--accent);
+  color: #fff;
+  padding: 2.8mm 3.2mm;
+  display: flex;
+  align-items: center;
+  gap: 3.2mm;
+}
+
+.scheda-foglio .question .qmark {
+  font-family: "DejaVu Serif", Georgia, serif;
+  font-size: 21pt;
+  line-height: 0.8;
+  color: #ffd2cc;
+  font-weight: 700;
+}
+
+.scheda-foglio .question .qlabel {
+  font-size: 6.2pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 0.5mm;
+}
+
+.scheda-foglio .question p {
+  margin: 0;
+  font-family: "DejaVu Serif", Georgia, serif;
+  font-size: 10.8pt;
+  line-height: 1.25;
+}
+
+.scheda-foglio .footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gutter);
+  border-top: 0.3mm solid var(--line);
+  padding-top: 1.4mm;
+  margin-top: 0;
+}
+
+.scheda-foglio .footer .method {
+  font-size: 6.25pt;
+  line-height: 1.32;
+  color: var(--muted);
+  max-width: 140mm;
+}
+
+.scheda-foglio .footer .brand {
+  font-size: 6.25pt;
+  line-height: 1.32;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.scheda-foglio .footer .brand b {
+  color: var(--teal);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Schermo stretto: il foglio smette di essere una pagina fissa e diventa
+   una scheda leggibile in una colonna. La stampa non è toccata da questo
+   blocco e resta fedele all'A4 approvato. */
+@media screen and (max-width: 860px) {
+  .scheda-foglio {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 18px 16px;
+    gap: 14px;
+    overflow: visible;
+    background: var(--paper);
+    box-shadow: none;
+  }
+
+  .scheda-foglio .scheda-foglio-pagina {
+    display: contents;
+  }
+
+  .scheda-foglio .topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom-width: 2px;
+  }
+
+  .scheda-foglio .logo {
+    height: 30px;
+    max-width: 70%;
+  }
+
+  .scheda-foglio .top-meta {
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .scheda-foglio .eyebrow,
+  .scheda-foglio .top-right {
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+
+  .scheda-foglio .eyebrow .dot {
+    width: 8px;
+    height: 8px;
+    margin-right: 7px;
+  }
+
+  .scheda-foglio.scheda-foglio h1 {
+    font-size: 1.8rem;
+    line-height: 1.12;
+    max-width: none;
+  }
+
+  .scheda-foglio .subtitle {
+    flex-wrap: wrap;
+    gap: 7px 10px;
+    font-size: 0.8125rem;
+  }
+
+  .scheda-foglio .tag {
+    font-size: 0.6875rem;
+    padding: 3px 7px;
+  }
+
+  .scheda-foglio .worker {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 0.8125rem;
+    border-left: 3px solid var(--teal);
+    padding: 2px 0 2px 10px;
+  }
+
+  .scheda-foglio .worker span {
+    white-space: normal;
+  }
+
+  .scheda-foglio .worker span + span::before {
+    display: none;
+  }
+
+  .scheda-foglio .middle,
+  .scheda-foglio .prevention {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+
+  .scheda-foglio .middle .viz,
+  .scheda-foglio .middle .factors,
+  .scheda-foglio .prevention .prev-col {
+    grid-column: 1 / -1;
+  }
+
+  .scheda-foglio .story,
+  .scheda-foglio .viz,
+  .scheda-foglio .prev-col {
+    padding: 14px;
+  }
+
+  .scheda-foglio .label {
+    font-size: 0.6875rem;
+    margin-bottom: 6px;
+  }
+
+  .scheda-foglio .story p {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .scheda-foglio .scheda-schema-img {
+    border-width: 1px;
+  }
+
+  .scheda-foglio .scheda-schema figcaption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+
+  .scheda-foglio .scheda-schema-zoom {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.8125rem;
+  }
+
+  .scheda-foglio .steps {
+    gap: 8px;
+  }
+
+  .scheda-foglio .step {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .scheda-foglio .step .num {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+    font-size: 0.8125rem;
+  }
+
+  .scheda-foglio .step p {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .scheda-foglio .middle .viz {
+    border-top-width: 3px;
+  }
+
+  .scheda-foglio .viz .caption {
+    white-space: normal;
+    text-align: left;
+    font-size: 0.6875rem;
+    margin-top: 6px;
+  }
+
+  .scheda-foglio .factor {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .scheda-foglio .factor .fnum {
+    font-size: 1.25rem;
+  }
+
+  .scheda-foglio .factor h3 {
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  .scheda-foglio .factor p {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .scheda-foglio .factor .badge {
+    font-size: 0.625rem;
+    padding: 2px 5px;
+  }
+
+  .scheda-foglio .prev-col p {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .scheda-foglio .checks {
+    padding: 14px;
+  }
+
+  .scheda-foglio .checks-head {
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .scheda-foglio .check-grid {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+  }
+
+  .scheda-foglio .check {
+    padding-left: 10px;
+  }
+
+  .scheda-foglio .check p {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .scheda-foglio .question {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .scheda-foglio .question .qmark {
+    font-size: 1.5rem;
+  }
+
+  .scheda-foglio .question p {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .scheda-foglio .footer {
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  .scheda-foglio .footer .method {
+    max-width: none;
+    font-size: 0.6875rem;
+  }
+
+  .scheda-foglio .footer .brand {
+    text-align: left;
+    white-space: normal;
+    font-size: 0.6875rem;
+  }
+}
+
+/* Stampa: solo il foglio A4, senza testata, piè di pagina, pulsanti o
+   contenitori del sito. Il layout torna esattamente a quello del PDF. */
+@media print {
+  body:has(.scheda-pagina) > *:not(main) {
+    display: none !important;
+  }
+
+  body:has(.scheda-pagina) > main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body:has(.scheda-pagina) .scheda-pagina {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body:has(.scheda-pagina) .scheda-intestazione {
+    display: none !important;
+  }
+
+  body:has(.scheda-pagina) .scheda-anteprima {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .scheda-foglio {
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .scheda-foglio .scheda-foglio-pagina {
+    display: flex !important;
+    width: auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    flex-direction: column;
+    gap: var(--rhythm);
+  }
+
+  .scheda-foglio .scheda-foglio-pagina + .scheda-foglio-pagina {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .scheda-foglio .scheda-schema {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .scheda-foglio .scheda-schema-zoom {
+    display: none !important;
+  }
+}

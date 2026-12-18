@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { metaPagina } from "@/lib/seo";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { HomeKpiStrip } from "@/components/home/home-kpi-strip";
 import { HomeTrendPanel } from "@/components/home/home-trend-panel";
 import { HomeRegionPanel } from "@/components/home/home-region-panel";
-import { IconArrowUpRight } from "@/components/ui/icone";
+import {
+  IconArrowUpRight,
+  IconBuildingBank,
+  IconClipboardList,
+  IconCoin,
+  IconFileText,
+} from "@/components/ui/icone";
+import { TESTI_STRUMENTI } from "@/lib/testi-strumenti";
 import { HeroSearch } from "@/components/home/hero-search";
 import { porte } from "@/lib/temi";
 import { datasetInfortuni } from "@/lib/structured-data";
@@ -23,13 +31,12 @@ import {
 
 export const revalidate = 86_400;
 
-/* Testo del blocco che porta ai report, in attesa della versione definitiva
-   del CCO. Vive qui e in nessun altro posto: quando arriva il testo si
-   cambiano due stringhe in questa costante, non il markup. */
-const TESTI_REPORT = {
-  riga: "I numeri dicono quanto. I report dicono dove, come e perché.",
-  pulsante: "Leggi i report",
-};
+const ICONE_STRUMENTI = {
+  schede: IconClipboardList,
+  report: IconFileText,
+  costo: IconCoin,
+  bandi: IconBuildingBank,
+} as const;
 
 // Numeri della hero, calcolati dalla serie storica: la media giornaliera dei
 // morti e il minimo della serie. Nessuno dei due e' scritto a mano, cosi'
@@ -253,15 +260,39 @@ export default function HomePage() {
         ))}
       </nav>
 
-      {/* 5. I report. Le tre domande frequenti che stavano qui sono salite in
-             cima a /report, dove il lettore che vuole approfondire arriva: in
-             home restava una risposta di una riga che il report dà meglio. Un
-             invito e un pulsante portano dove il contenuto c'è per intero. */}
-      <section className="home-report" aria-label="Report">
-        <p className="home-report-riga">{TESTI_REPORT.riga}</p>
-        <a className="button button-primary" href="/report">
-          {TESTI_REPORT.pulsante} <span aria-hidden="true">&rarr;</span>
-        </a>
+      {/* 5. Strumenti: tutti gli strumenti in un colpo d'occhio. La fascia
+             vecchia aveva solo il pulsante Report; ora le card assorbono
+             anche quel richiamo e mostrano il catalogo completo. */}
+      <section className="home-tools" aria-labelledby="home-tools-title">
+        <div className="home-section-head">
+          <div>
+            <h2 id="home-tools-title">{TESTI_STRUMENTI.home.titolo}</h2>
+            <p>{TESTI_STRUMENTI.home.intro}</p>
+          </div>
+        </div>
+        <div className="tool-grid">
+          {TESTI_STRUMENTI.home.cards.map((card) => {
+            const Icona = ICONE_STRUMENTI[card.icona];
+            return (
+              <Link
+                key={card.id}
+                href={card.href}
+                className={`tool-card${card.evidenza ? " is-featured" : ""}`}
+              >
+                <span className="tool-card-icon" aria-hidden="true">
+                  <Icona size={18} strokeWidth={1.9} />
+                </span>
+                <span className="tool-card-body">
+                  <span className="tool-card-title">{card.titolo}</span>
+                  <span className="tool-card-desc">{card.descrizione}</span>
+                </span>
+                <span className="tool-card-arrow" aria-hidden="true">
+                  <IconArrowUpRight size={16} strokeWidth={2.2} />
+                </span>
+              </Link>
+            );
+          })}
+        </div>
       </section>
     </div>
   );
