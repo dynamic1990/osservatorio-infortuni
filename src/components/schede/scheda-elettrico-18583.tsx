@@ -3,85 +3,6 @@ import { SchedaArticolo, type ContenutoScheda } from "./scheda-articolo";
 
 const SCHEMA_SRC = "/raccontare-per-non-ripetere/schema-dinamica-18583.webp";
 
-function VizElettrico() {
-  return (
-    <div className="viz-elettrico">
-      <svg
-        viewBox="0 0 440 124"
-        xmlns="http://www.w3.org/2000/svg"
-        role="img"
-        aria-label="Schema del punto di lavoro: linea a 220 Vac danneggiata dagli scavi, elettrovalvole a 26 V, sezionamento incompleto, verifica mancata, differenziale assente"
-      >
-        <rect x="10" y="66" width="420" height="46" fill="#edf4f6" />
-        <line x1="10" y1="66" x2="430" y2="66" stroke="#0b2026" strokeWidth="1.5" />
-
-        <g fill="none" stroke="#d61600" strokeWidth="1.4" strokeDasharray="4 3">
-          <rect x="350" y="18" width="52" height="38" rx="2" />
-          <rect x="367" y="34" width="18" height="15" rx="2" />
-          <path d="M371 34 v-5 a5 5 0 0 1 10 0 v5" />
-          <circle cx="320" cy="31" r="11" />
-          <line x1="312" y1="39" x2="328" y2="23" />
-        </g>
-
-        <g stroke="#0b2026" strokeWidth="2.6" strokeLinecap="round">
-          <line x1="16" y1="84" x2="148" y2="84" />
-          <line x1="166" y1="84" x2="198" y2="84" />
-        </g>
-        <g stroke="#d61600" strokeWidth="1.2">
-          <line x1="148" y1="78" x2="156" y2="90" />
-          <line x1="156" y1="78" x2="164" y2="90" />
-        </g>
-        <line x1="16" y1="96" x2="194" y2="96" stroke="#1b5162" strokeWidth="1.5" />
-        <line x1="194" y1="96" x2="226" y2="90" stroke="#1b5162" strokeWidth="1.5" />
-
-        <rect x="22" y="72" width="46" height="13" rx="2" fill="#0b2026" />
-        <text x="45" y="81" textAnchor="middle" fontFamily="DejaVu Sans" fontSize="7.4" fontWeight="700" fill="#ffffff">
-          220 Vac
-        </text>
-        <rect x="74" y="100" width="30" height="12" rx="2" fill="#1b5162" />
-        <text x="89" y="108.4" textAnchor="middle" fontFamily="DejaVu Sans" fontSize="7.4" fontWeight="700" fill="#ffffff">
-          26 V
-        </text>
-
-        <rect x="186" y="58" width="68" height="48" fill="#ffffff" stroke="#0b2026" strokeWidth="1.2" />
-        <path d="M196 84 l10 6 l10 -6 M220 80 l10 6 l10 -6" stroke="#1b5162" strokeWidth="1.1" fill="none" />
-        <rect x="188" y="66" width="70" height="2" fill="#d9ebf0" opacity="0.7" />
-
-        <g>
-          <path d="M246 68 L242 48 L256 48 L254 68 Z" fill="#1b5162" />
-          <circle cx="249" cy="42" r="6" fill="#1b5162" />
-          <path d="M243 39 a6 6 0 0 1 12 0 z" fill="#f2c230" />
-          <path d="M243 52 L226 64 L229 68 L246 58 Z" fill="#1b5162" />
-        </g>
-        <circle cx="226" cy="88" r="2.2" fill="#d61600" />
-      </svg>
-
-      <div className="viz-elettrico-voci">
-        <div className="viz-voce">
-          <span className="viz-chip">220 Vac</span>
-          <span>linea danneggiata dagli scavi</span>
-        </div>
-        <div className="viz-voce">
-          <span className="viz-chip teal">26 V</span>
-          <span>elettrovalvole, bassissima tensione, non pericolose</span>
-        </div>
-        <div className="viz-voce">
-          <span className="viz-chip danger">Sezionamento incompleto</span>
-          <span>non tutte le sorgenti disattivate</span>
-        </div>
-        <div className="viz-voce">
-          <span className="viz-chip danger">Verifica mancata</span>
-          <span>linea non accertata fuori tensione</span>
-        </div>
-        <div className="viz-voce">
-          <span className="viz-chip modulatore">Differenziale assente</span>
-          <span>modulatore migliorativo, non causa</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 const CONTENUTO_02: ContenutoScheda = {
   numero: TESTI_STRUMENTI.schede.scheda02.numero,
   titolo: TESTI_STRUMENTI.schede.scheda02.cardTitolo,
@@ -123,9 +44,6 @@ const CONTENUTO_02: ContenutoScheda = {
       pericolo: true,
     },
   ],
-  viz: <VizElettrico />,
-  vizCaption:
-    "Schema semplificato, non in scala · nessun riferimento all'impresa o al luogo",
   fattori: [
     {
       titolo: "Il preposto non aveva disattivato tutte le sorgenti",

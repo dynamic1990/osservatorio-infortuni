@@ -1,5 +1,4 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
 
 export interface PassoSequenza {
   testo: string;
@@ -33,8 +32,6 @@ export interface ContenutoScheda {
     zoom: string;
   };
   sequenza: PassoSequenza[];
-  viz: ReactNode;
-  vizCaption: string;
   fattori: FattoreScheda[];
   tecniche: VocePrevenzione[];
   organizzazione: VocePrevenzione[];
@@ -50,7 +47,7 @@ export function SchedaArticolo({ contenuto }: { contenuto: ContenutoScheda }) {
 
   return (
     <article className="scheda-foglio" aria-labelledby={idTitolo}>
-      <div className="scheda-foglio-pagina scheda-foglio-pagina-1">
+      <div className="scheda-foglio-pagina">
         <div className="topbar">
           <Image
             className="logo"
@@ -83,57 +80,50 @@ export function SchedaArticolo({ contenuto }: { contenuto: ContenutoScheda }) {
           ))}
         </div>
 
-        <div className="story">
-          <div>
-            <div className="label">Cosa è successo</div>
-            {contenuto.storia.map((paragrafo) => (
-              <p key={paragrafo}>{paragrafo}</p>
-            ))}
+        <div className="hero">
+          <div className="story">
+            <div>
+              <div className="label">Cosa è successo</div>
+              {contenuto.storia.map((paragrafo) => (
+                <p key={paragrafo}>{paragrafo}</p>
+              ))}
+            </div>
           </div>
-        </div>
-
-        <figure className="scheda-schema">
-          <Image
-            src={contenuto.schema.src}
-            alt={contenuto.schema.alt}
-            width={1536}
-            height={1024}
-            unoptimized
-            className="scheda-schema-img"
-          />
-          <figcaption>
-            <span>{contenuto.schema.didascalia}</span>
-            <a
-              className="scheda-schema-zoom"
-              href={contenuto.schema.src}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {contenuto.schema.zoom}
-            </a>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div className="scheda-foglio-pagina scheda-foglio-pagina-2">
-        <div className="sequence">
-          <div className="label">La sequenza</div>
-          <div className="steps">
-            {contenuto.sequenza.map((passo, indice) => (
-              <div className={passo.pericolo ? "step danger" : "step"} key={passo.testo}>
-                <div className="num">{indice + 1}</div>
-                <p>{passo.testo}</p>
-              </div>
-            ))}
+          <div className="sequence">
+            <div className="label">La sequenza</div>
+            <div className="steps">
+              {contenuto.sequenza.map((passo, indice) => (
+                <div className={passo.pericolo ? "step danger" : "step"} key={passo.testo}>
+                  <div className="num">{indice + 1}</div>
+                  <p>{passo.testo}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
         <div className="middle">
-          <div className="viz">
-            <div className="label">Il punto di lavoro</div>
-            {contenuto.viz}
-            <div className="caption">{contenuto.vizCaption}</div>
-          </div>
+          <figure className="scheda-schema">
+            <Image
+              src={contenuto.schema.src}
+              alt={contenuto.schema.alt}
+              width={1536}
+              height={1024}
+              unoptimized
+              className="scheda-schema-img"
+            />
+            <figcaption>
+              <span>{contenuto.schema.didascalia}</span>
+              <a
+                className="scheda-schema-zoom"
+                href={contenuto.schema.src}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {contenuto.schema.zoom}
+              </a>
+            </figcaption>
+          </figure>
 
           <div className="factors">
             <div className="label">Perché è successo</div>
