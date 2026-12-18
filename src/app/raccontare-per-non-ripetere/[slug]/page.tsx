@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ComponentType } from "react";
 import { briciole } from "@/lib/structured-data";
 import { metaPagina } from "@/lib/seo";
 import { IconArrowLeft, IconDownload } from "@/components/ui/icone";
 import { Scheda19121 } from "@/components/schede/scheda-ritorno-19121";
+import { Scheda18583 } from "@/components/schede/scheda-elettrico-18583";
 import { getScheda, SCHEDE } from "@/data/schede";
 import { TESTI_STRUMENTI } from "@/lib/testi-strumenti";
+
+const COMPONENTI: Record<string, ComponentType> = {
+  "pannelli-al-soffitto-cisterne": Scheda19121,
+  "scarica-elettrica-linea-creduta-staccata": Scheda18583,
+};
 
 export const dynamicParams = false;
 
@@ -38,6 +45,8 @@ export default async function SchedaPage({
   const { slug } = await params;
   const scheda = getScheda(slug);
   if (!scheda) notFound();
+  const Articolo = COMPONENTI[scheda.slug];
+  if (!Articolo) notFound();
 
   return (
     <div
@@ -85,7 +94,7 @@ export default async function SchedaPage({
       </div>
 
       <div className="scheda-anteprima">
-        <Scheda19121 />
+        <Articolo />
       </div>
     </div>
   );

@@ -86,5 +86,21 @@ export const TESTI_STRUMENTI = {
         "La dinamica in quattro passaggi: due cisterne come appoggio a circa cinque metri, il pannello posato, la caduta, il ponteggio che mancava.",
       schemaZoom: "Apri lo schema a dimensione intera",
     },
+    scheda02: {
+      numero: "02",
+      cardTitolo:
+        "Spela un cavo su una linea creduta staccata: scarica fatale",
+      cardRiga:
+        "Infortunio mortale · Luglio 2024 · Impianti elettrici · Rischio elettrico",
+      apertura:
+        "Ripristina l'impianto di irrigazione credendo la linea staccata: la scarica è fatale.",
+      copertinaAlt:
+        "Operaio con casco in un giardino spela un cavo in uno scavo; il sezionatore bloccato mancante è tratteggiato in rosso.",
+      schemaAlt:
+        "Schema in quattro passaggi: scavi danneggiano due linee, una a 220 Vac e una a bassissima tensione; l'operaio collega a 26 V le elettrovalvole e ritiene staccati i cavi restanti; spelando un cavo riceve la scarica; un sezionatore tratteggiato in rosso indica le misure mancanti: sezionamento incompleto, verifica mancata, differenziale assente.",
+      schemaDidascalia:
+        "La dinamica in quattro passaggi: due linee danneggiate, i cavi creduti fuori tensione, la scarica mentre spela, la messa in sicurezza che mancava.",
+      schemaZoom: "Apri lo schema a dimensione intera",
+    },
   },
 } as const;

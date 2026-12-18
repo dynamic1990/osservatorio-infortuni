@@ -85,7 +85,8 @@ export function SchedeHub() {
         </div>
       ) : null}
 
-      {gruppiVisibili.map((gruppo) => (
+      <div className="schede-gruppi">
+        {gruppiVisibili.map((gruppo) => (
         <section
           className="schede-gruppo"
           key={gruppo.rischio}
@@ -143,7 +144,8 @@ export function SchedeHub() {
             ))}
           </div>
         </section>
-      ))}
+        ))}
+      </div>
     </section>
   );
 }

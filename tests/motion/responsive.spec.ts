@@ -35,6 +35,7 @@ const PAGINE = [
   "/report",
   "/raccontare-per-non-ripetere",
   "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne",
+  "/raccontare-per-non-ripetere/scarica-elettrica-linea-creduta-staccata",
   "/report/il-riconoscimento",
   "/report/informo-come-classifica-i-fattori",
 ];
@@ -292,7 +293,7 @@ test("home: hero allineata alla shell e card strumenti scure con contrasto AA", 
   }
 });
 
-test("hub: griglia a due colonne su desktop, una su mobile, copertina 3:2", async ({ page }) => {
+test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e copertine 3:2", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/raccontare-per-non-ripetere");
   await page.waitForLoadState("networkidle");
@@ -302,20 +303,31 @@ test("hub: griglia a due colonne su desktop, una su mobile, copertina 3:2", asyn
     await assesta(page, larghezza);
 
     const esito = await page.evaluate(() => {
-      const griglia = document.querySelector(".schede-lista")!;
-      const card = document.querySelector(".scheda-card")!;
-      const cover = document.querySelector(".scheda-card-cover")!;
-      const img = document.querySelector(".scheda-card-cover-img") as HTMLImageElement | null;
-      const cta = document.querySelector(".scheda-card-cta")!.getBoundingClientRect();
-      const gr = griglia.getBoundingClientRect();
-      const cr = card.getBoundingClientRect();
-      const coverRect = cover.getBoundingClientRect();
+      const gruppi = document.querySelector(".schede-gruppi")!;
+      const gr = gruppi.getBoundingClientRect();
       const lede = document.querySelector(".page-hero .lede")!;
+      const cards = Array.from(document.querySelectorAll(".scheda-card")).map((card) => {
+        const cover = card.querySelector(".scheda-card-cover")!;
+        const img = card.querySelector(".scheda-card-cover-img") as HTMLImageElement | null;
+        const cta = card.querySelector(".scheda-card-cta")!.getBoundingClientRect();
+        const cr = card.getBoundingClientRect();
+        const cov = cover.getBoundingClientRect();
+        return {
+          width: cr.width,
+          top: cr.top,
+          title: card.querySelector(".scheda-card-title")?.textContent?.trim(),
+          coverRatio: cov.width / cov.height,
+          imgOk: Boolean(img && img.complete && img.naturalWidth > 0),
+          naturalWidth: img?.naturalWidth ?? 0,
+          alt: img?.alt ?? "",
+          ctaHeight: cta.height,
+        };
+      });
       return {
-        colonne: getComputedStyle(griglia).gridTemplateColumns.split(" ").filter(Boolean).length,
-        cardWidth: cr.width,
+        colonne: getComputedStyle(gruppi).gridTemplateColumns.split(" ").filter(Boolean).length,
         gridWidth: gr.width,
-        cardCount: document.querySelectorAll(".scheda-card").length,
+        cardCount: cards.length,
+        cards,
         gruppi: Array.from(document.querySelectorAll(".schede-gruppo-titolo")).map((el) => el.textContent?.trim()),
         filtro: Boolean(document.querySelector(".schede-filtro")),
         chips: Array.from(document.querySelectorAll(".schede-filtro-btn")).map((el) => ({
@@ -325,112 +337,210 @@ test("hub: griglia a due colonne su desktop, una su mobile, copertina 3:2", asyn
         })),
         ledeWrap: getComputedStyle(lede).textWrap,
         ledeWidth: lede.getBoundingClientRect().width,
-        title: document.querySelector(".scheda-card-title")?.textContent?.trim(),
-        coverRatio: coverRect.width / coverRect.height,
-        imgOk: Boolean(img && img.complete && img.naturalWidth > 0),
-        naturalWidth: img?.naturalWidth ?? 0,
-        alt: img?.alt ?? "",
-        ctaHeight: cta.height,
       };
     });
 
     expect(esito.colonne, `colonne hub a ${larghezza}px`).toBe(larghezza <= 760 ? 1 : 2);
-    if (larghezza > 760) {
-      expect(esito.cardWidth).toBeLessThan(esito.gridWidth * 0.55);
-    } else {
-      expect(esito.cardWidth).toBeCloseTo(esito.gridWidth, 0);
-    }
-    expect(esito.cardCount).toBe(1);
-    expect(esito.gruppi).toEqual(["Caduta dall'alto"]);
+    expect(esito.cardCount).toBe(2);
+    expect(esito.gruppi).toEqual(["Caduta dall'alto", "Elettrico"]);
     expect(esito.filtro).toBe(true);
     expect(esito.chips).toEqual([
-      { label: "Tutti", count: "1", pressed: "true" },
+      { label: "Tutti", count: "2", pressed: "true" },
       { label: "Caduta dall'alto", count: "1", pressed: "false" },
+      { label: "Elettrico", count: "1", pressed: "false" },
     ]);
     expect(esito.ledeWrap).not.toBe("balance");
     if (larghezza === 1440) expect(esito.ledeWidth).toBeCloseTo(912, 0);
-    expect(esito.title).toBe("Sale su cisterne al posto del ponteggio: cade da cinque metri");
-    expect(esito.coverRatio).toBeGreaterThan(1.45);
-    expect(esito.coverRatio).toBeLessThan(1.55);
-    expect(esito.imgOk).toBe(true);
-    expect(esito.naturalWidth).toBeGreaterThanOrEqual(300);
-    expect(esito.alt).toBe(
+    expect(esito.cards.map((c) => c.title)).toEqual([
+      "Sale su cisterne al posto del ponteggio: cade da cinque metri",
+      "Spela un cavo su una linea creduta staccata: scarica fatale",
+    ]);
+    expect(esito.cards.map((c) => c.alt)).toEqual([
       "Operaio con casco giallo su due cisterne IBC impilate posa un pannello bianco nel controsoffitto di un deposito.",
-    );
-    expect(esito.ctaHeight).toBeGreaterThanOrEqual(44);
+      "Operaio con casco in un giardino spela un cavo in uno scavo; il sezionatore bloccato mancante è tratteggiato in rosso.",
+    ]);
+    for (const card of esito.cards) {
+      expect(card.coverRatio).toBeGreaterThan(1.45);
+      expect(card.coverRatio).toBeLessThan(1.55);
+      expect(card.imgOk).toBe(true);
+      expect(card.naturalWidth).toBeGreaterThanOrEqual(300);
+      expect(card.ctaHeight).toBeGreaterThanOrEqual(44);
+    }
+    if (larghezza > 760) {
+      expect(Math.abs(esito.cards[0].width - esito.cards[1].width)).toBeLessThan(1);
+      expect(Math.abs(esito.cards[0].top - esito.cards[1].top)).toBeLessThan(2);
+      expect(esito.cards[0].width).toBeLessThan(esito.gridWidth * 0.55);
+    } else {
+      for (const card of esito.cards) {
+        expect(card.width).toBeCloseTo(esito.gridWidth, 0);
+      }
+      expect(esito.cards[1].top).toBeGreaterThan(esito.cards[0].top);
+    }
   }
 });
 
+const SCHEDE_DETTAGLIO = [
+  {
+    slug: "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne",
+    file: "/raccontare-per-non-ripetere/schema-dinamica-19121.webp",
+    larghezzaImg: 1536,
+    alt: "Schema numerato in quattro passaggi. 1) Il lavoratore sale su due cisterne impilate per raggiungere il soffitto, a circa 5 metri. 2) Sta posando un pannello di copertura del soffitto in un locale deposito. 3) Perde l'equilibrio e cade a terra. 4) Mancava un ponteggio o un trabattello idoneo per lavorare in quota in condizioni di sicurezza; il ponteggio è disegnato tratteggiato in rosso.",
+    didascalia:
+      "La dinamica in quattro passaggi: due cisterne come appoggio a circa cinque metri, il pannello posato, la caduta, il ponteggio che mancava.",
+  },
+  {
+    slug: "/raccontare-per-non-ripetere/scarica-elettrica-linea-creduta-staccata",
+    file: "/raccontare-per-non-ripetere/schema-dinamica-18583.webp",
+    larghezzaImg: 1200,
+    alt: "Schema in quattro passaggi: scavi danneggiano due linee, una a 220 Vac e una a bassissima tensione; l'operaio collega a 26 V le elettrovalvole e ritiene staccati i cavi restanti; spelando un cavo riceve la scarica; un sezionatore tratteggiato in rosso indica le misure mancanti: sezionamento incompleto, verifica mancata, differenziale assente.",
+    didascalia:
+      "La dinamica in quattro passaggi: due linee danneggiate, i cavi creduti fuori tensione, la scarica mentre spela, la messa in sicurezza che mancava.",
+  },
+];
+
 test("dettaglio: schema dinamica dopo Cosa è successo, prima de La sequenza, a tutta colonna", async ({ page }) => {
-  const alt =
-    "Schema numerato in quattro passaggi. 1) Il lavoratore sale su due cisterne impilate per raggiungere il soffitto, a circa 5 metri. 2) Sta posando un pannello di copertura del soffitto in un locale deposito. 3) Perde l'equilibrio e cade a terra. 4) Mancava un ponteggio o un trabattello idoneo per lavorare in quota in condizioni di sicurezza; il ponteggio è disegnato tratteggiato in rosso.";
-  const didascalia =
-    "La dinamica in quattro passaggi: due cisterne come appoggio a circa cinque metri, il pannello posato, la caduta, il ponteggio che mancava.";
+  test.setTimeout(60000);
+  for (const scheda of SCHEDE_DETTAGLIO) {
+    for (const larghezza of [1440, 375]) {
+      await page.setViewportSize({ width: larghezza, height: 900 });
+      await page.goto(scheda.slug, { waitUntil: "domcontentloaded" });
+      await page.waitForFunction(() => {
+        const img = document.querySelector(".scheda-schema-img") as HTMLImageElement | null;
+        return Boolean(img && img.complete && img.naturalWidth > 0);
+      });
+      await assesta(page, larghezza);
 
-  for (const larghezza of [1440, 375]) {
-    await page.setViewportSize({ width: larghezza, height: 900 });
-    await page.goto("/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne", {
-      waitUntil: "domcontentloaded",
-    });
-    await page.waitForFunction(() => {
-      const img = document.querySelector(".scheda-schema-img") as HTMLImageElement | null;
-      return Boolean(img && img.complete && img.naturalWidth > 0);
-    });
-    await assesta(page, larghezza);
+      const esito = await page.evaluate(() => {
+        const figure = document.querySelector(".scheda-schema")!;
+        const img = figure.querySelector("img") as HTMLImageElement;
+        const didascaliaEl = figure.querySelector("figcaption span")!;
+        const zoom = figure.querySelector(".scheda-schema-zoom") as HTMLAnchorElement;
+        const story = document.querySelector(".scheda-foglio .story")!;
+        const sequence = document.querySelector(".scheda-foglio .sequence")!;
+        const parentEl = figure.parentElement!;
+        const parent =
+          getComputedStyle(parentEl).display === "contents"
+            ? document.querySelector(".scheda-foglio")!
+            : parentEl;
+        const ps = getComputedStyle(parent);
+        const pr = parent.getBoundingClientRect();
+        const contenuto = pr.width - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight);
+        const fr = figure.getBoundingClientRect();
+        const ir = img.getBoundingClientRect();
+        const zr = zoom.getBoundingClientRect();
+        const ordine = [story, figure, sequence].every((el, i, arr) =>
+          i === 0 ? true : Boolean(arr[i - 1].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
+        );
+        return {
+          ordine,
+          imgOk: img.complete && img.naturalWidth > 0,
+          naturalWidth: img.naturalWidth,
+          ratio: ir.width / ir.height,
+          alt: img.alt,
+          didascalia: didascaliaEl.textContent?.trim(),
+          figureWidth: fr.width,
+          contenuto,
+          imgRight: ir.right,
+          viewport: document.documentElement.clientWidth,
+          zoomHref: zoom.getAttribute("href"),
+          zoomTarget: zoom.getAttribute("target"),
+          zoomHeight: zr.height,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
 
-    const esito = await page.evaluate(() => {
-      const figure = document.querySelector(".scheda-schema")!;
-      const img = figure.querySelector("img") as HTMLImageElement;
-      const didascaliaEl = figure.querySelector("figcaption span")!;
-      const zoom = figure.querySelector(".scheda-schema-zoom") as HTMLAnchorElement;
-      const story = document.querySelector(".scheda-foglio .story")!;
-      const sequence = document.querySelector(".scheda-foglio .sequence")!;
-      const parentEl = figure.parentElement!;
-      const parent =
-        getComputedStyle(parentEl).display === "contents"
-          ? document.querySelector(".scheda-foglio")!
-          : parentEl;
-      const ps = getComputedStyle(parent);
-      const pr = parent.getBoundingClientRect();
-      const contenuto = pr.width - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight);
-      const fr = figure.getBoundingClientRect();
-      const ir = img.getBoundingClientRect();
-      const zr = zoom.getBoundingClientRect();
-      const ordine = [story, figure, sequence].every((el, i, arr) =>
-        i === 0 ? true : Boolean(arr[i - 1].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
-      );
-      return {
-        ordine,
-        imgOk: img.complete && img.naturalWidth > 0,
-        naturalWidth: img.naturalWidth,
-        ratio: ir.width / ir.height,
-        alt: img.alt,
-        didascalia: didascaliaEl.textContent?.trim(),
-        figureWidth: fr.width,
-        contenuto,
-        imgRight: ir.right,
-        viewport: document.documentElement.clientWidth,
-        zoomHref: zoom.getAttribute("href"),
-        zoomTarget: zoom.getAttribute("target"),
-        zoomHeight: zr.height,
-        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      };
-    });
-
-    expect(esito.ordine, `ordine schema a ${larghezza}px`).toBe(true);
-    expect(esito.imgOk, `schema caricato a ${larghezza}px`).toBe(true);
-    expect(esito.naturalWidth).toBe(1536);
-    expect(esito.ratio).toBeGreaterThan(1.45);
-    expect(esito.ratio).toBeLessThan(1.55);
-    expect(esito.alt).toBe(alt);
-    expect(esito.didascalia).toBe(didascalia);
-    expect(Math.abs(esito.figureWidth - esito.contenuto)).toBeLessThan(2);
-    expect(esito.imgRight).toBeLessThanOrEqual(esito.viewport + 1);
-    expect(esito.zoomHref).toBe("/raccontare-per-non-ripetere/schema-dinamica-19121.webp");
-    expect(esito.zoomTarget).toBe("_blank");
-    expect(esito.overflow).toBe(0);
-    if (larghezza === 375) expect(esito.zoomHeight).toBeGreaterThanOrEqual(44);
+      expect(esito.ordine, `ordine schema ${scheda.slug} a ${larghezza}px`).toBe(true);
+      expect(esito.imgOk, `schema caricato ${scheda.slug} a ${larghezza}px`).toBe(true);
+      expect(esito.naturalWidth).toBe(scheda.larghezzaImg);
+      expect(esito.ratio).toBeGreaterThan(1.45);
+      expect(esito.ratio).toBeLessThan(1.55);
+      expect(esito.alt).toBe(scheda.alt);
+      expect(esito.didascalia).toBe(scheda.didascalia);
+      expect(Math.abs(esito.figureWidth - esito.contenuto)).toBeLessThan(2);
+      expect(esito.imgRight).toBeLessThanOrEqual(esito.viewport + 1);
+      expect(esito.zoomHref).toBe(scheda.file);
+      expect(esito.zoomTarget).toBe("_blank");
+      expect(esito.overflow).toBe(0);
+      if (larghezza === 375) expect(esito.zoomHeight).toBeGreaterThanOrEqual(44);
+    }
   }
+});
+
+test("dettaglio 02: testi, punto di lavoro, fattori, controlli e nota di metodo", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/raccontare-per-non-ripetere/scarica-elettrica-linea-creduta-staccata", {
+    waitUntil: "domcontentloaded",
+  });
+  await page.waitForFunction(() => {
+    const img = document.querySelector(".scheda-schema-img") as HTMLImageElement | null;
+    return Boolean(img && img.complete && img.naturalWidth > 0);
+  });
+  await assesta(page, 1440);
+
+  const esito = await page.evaluate(() => {
+    const testo = (sel: string) => document.querySelector(sel)?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+    return {
+      h1: testo(".scheda-foglio h1"),
+      worker: Array.from(document.querySelectorAll(".scheda-foglio .worker span")).map((el) => el.textContent?.trim()),
+      storyParagraphs: document.querySelectorAll(".scheda-foglio .story p").length,
+      vizChips: Array.from(document.querySelectorAll(".viz-voce .viz-chip")).map((el) => el.textContent?.trim()),
+      vizDescrizioni: Array.from(document.querySelectorAll(".viz-voce > span:last-child")).map((el) => el.textContent?.trim()),
+      fattoriBadge: Array.from(document.querySelectorAll(".factor .badge")).map((el) => el.textContent?.trim()),
+      fattoreModulatore: Boolean(document.querySelector(".factor .badge.modulatore")),
+      fattoriCount: document.querySelectorAll(".factor").length,
+      controlliTitolo: testo(".checks .checks-head .label"),
+      controlliCount: document.querySelectorAll(".check").length,
+      primoControllo: testo(".check p"),
+      domanda: testo(".question p"),
+      metodo: testo(".footer .method"),
+      badgePrototipo: Boolean(document.querySelector(".scheda-stato-badge")),
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    };
+  });
+
+  expect(esito.h1).toBe("Spela un cavo su una linea creduta staccata: scarica fatale");
+  expect(esito.worker).toEqual([
+    "Un lavoratore",
+    "Artigiano installatore di impianti elettrici",
+    "Dipendente a tempo indeterminato",
+    "Da 1 a 3 anni di anzianità",
+  ]);
+  expect(esito.storyParagraphs).toBe(2);
+  expect(esito.vizChips).toEqual([
+    "220 Vac",
+    "26 V",
+    "Sezionamento incompleto",
+    "Verifica mancata",
+    "Differenziale assente",
+  ]);
+  expect(esito.vizDescrizioni).toEqual([
+    "linea danneggiata dagli scavi",
+    "elettrovalvole, bassissima tensione, non pericolose",
+    "non tutte le sorgenti disattivate",
+    "linea non accertata fuori tensione",
+    "modulatore migliorativo, non causa",
+  ]);
+  expect(esito.fattoriCount).toBe(3);
+  expect(esito.fattoriBadge).toEqual([
+    "Determinante",
+    "Determinante",
+    "Modulatore migliorativo, non causa",
+  ]);
+  expect(esito.fattoreModulatore).toBe(true);
+  expect(esito.controlliTitolo).toBe("Cinque controlli prima di lavorare");
+  expect(esito.controlliCount).toBe(5);
+  expect(esito.primoControllo).toBe(
+    "Tutte le sorgenti sono sezionate, o solo quella che qualcuno mi ha detto?",
+  );
+  expect(esito.domanda).toBe(
+    "Perché è sembrato normale toccare un cavo sulla parola di un collega?",
+  );
+  expect(esito.metodo).toContain("scheda 18583, luglio 2024");
+  expect(esito.metodo).toContain(
+    "Fattori e modulatore sono riportati con la qualificazione data da INAIL.",
+  );
+  expect(esito.badgePrototipo).toBe(false);
+  expect(esito.overflow).toBe(0);
 });
 
 test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricare", async ({ page }) => {
@@ -441,10 +551,14 @@ test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricar
   const chip = (testo: string) => page.locator(".schede-filtro-btn").filter({ hasText: testo });
   const tutti = chip("Tutti");
   const caduta = chip("Caduta dall'alto");
+  const elettrico = chip("Elettrico");
 
-  await expect(page.locator(".schede-filtro-btn")).toHaveCount(2);
+  await expect(page.locator(".schede-filtro-btn")).toHaveCount(3);
   await expect(tutti).toHaveAttribute("aria-pressed", "true");
   await expect(caduta).toHaveAttribute("aria-pressed", "false");
+  await expect(elettrico).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".scheda-card")).toHaveCount(2);
+  await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Caduta dall'alto", "Elettrico"]);
 
   await page.evaluate(() => {
     (window as unknown as { __senzaRicarica?: boolean }).__senzaRicarica = true;
@@ -459,14 +573,37 @@ test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricar
   const segno = await caduta.evaluate((el) => getComputedStyle(el, "::before").content);
   expect(segno).not.toBe("none");
   await expect(page.locator(".scheda-card")).toHaveCount(1);
+  await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Caduta dall'alto"]);
+  await expect(page.locator(".scheda-card-title")).toHaveText(
+    "Sale su cisterne al posto del ponteggio: cade da cinque metri",
+  );
+
+  await elettrico.click();
+  await expect(elettrico).toHaveAttribute("aria-pressed", "true");
+  expect(new URL(page.url()).searchParams.get("rischio")).toBe("rischio-elettrico");
+  await expect(page.locator(".scheda-card")).toHaveCount(1);
+  await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Elettrico"]);
+  await expect(page.locator(".scheda-card-title")).toHaveText(
+    "Spela un cavo su una linea creduta staccata: scarica fatale",
+  );
+  await expect(tutti).toHaveAttribute("aria-pressed", "false");
 
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(chip("Caduta dall'alto")).toHaveAttribute("aria-pressed", "true");
+  await expect(chip("Elettrico")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".scheda-card")).toHaveCount(1);
 
   await chip("Tutti").click();
   await expect(chip("Tutti")).toHaveAttribute("aria-pressed", "true");
   expect(new URL(page.url()).searchParams.get("rischio")).toBeNull();
-  await expect(page.locator(".scheda-card")).toHaveCount(1);
+  await expect(page.locator(".scheda-card")).toHaveCount(2);
+  await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Caduta dall'alto", "Elettrico"]);
+
+  await page.goto("/raccontare-per-non-ripetere?rischio=spazi-confinati", {
+    waitUntil: "domcontentloaded",
+  });
+  await expect(page.locator(".scheda-card")).toHaveCount(2);
+  await expect(chip("Tutti")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".schede-filtro-btn")).toHaveCount(3);
 });
 
 test("le tabelle scorrono dentro il loro riquadro, non oltre il bordo", async ({ page }) => {

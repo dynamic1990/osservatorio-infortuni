@@ -184,6 +184,8 @@ const PAGINE: SearchEntry[] = [
       "preposti",
       "casi",
       "caduta dall'alto",
+      "rischio elettrico",
+      "folgorazione",
     ],
   },
   {

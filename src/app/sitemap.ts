@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calcolatore-costo-infortunio",
     "/raccontare-per-non-ripetere",
     "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne",
+    "/raccontare-per-non-ripetere/scarica-elettrica-linea-creduta-staccata",
     "/report",
     "/report/lavori-piu-pericolosi-in-italia",
     "/report/malattie-professionali-piu-denunciate",

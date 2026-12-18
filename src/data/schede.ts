@@ -32,7 +32,8 @@ export interface GruppoRischio {
 
 // Per aggiungere una scheda: nuovo elemento qui, pagina in /raccontare-per-non-ripetere/[slug]
 // e componente della scheda. L'hub legge questo array e raggruppa per rischio.
-// La copertina è l'illustrazione definitiva 3:2 (1200x800, WebP) scelta da Damiano.
+// Le copertine sono 3:2 (1200x800, WebP): la 01 è definitiva, la 02 usa un
+// segnaposto neutro in attesa dell'illustrazione scelta da Damiano.
 export const SCHEDE: Scheda[] = [
   {
     slug: "pannelli-al-soffitto-cisterne",
@@ -47,6 +48,22 @@ export const SCHEDE: Scheda[] = [
     copertina: "/raccontare-per-non-ripetere/covers/19121-caduta-dall-alto.webp",
     copertinaAlt: TESTI_STRUMENTI.schede.scheda01.copertinaAlt,
     pdf: "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne.pdf",
+    pdfLabel: TESTI_STRUMENTI.schede.dettaglio.pdf,
+    prototipo: false,
+  },
+  {
+    slug: "scarica-elettrica-linea-creduta-staccata",
+    numero: TESTI_STRUMENTI.schede.scheda02.numero,
+    titolo: TESTI_STRUMENTI.schede.scheda02.cardTitolo,
+    riga: TESTI_STRUMENTI.schede.scheda02.cardRiga,
+    apertura: TESTI_STRUMENTI.schede.scheda02.apertura,
+    tipo: "Infortunio mortale",
+    meseAnno: "Luglio 2024",
+    attivita: "Impianti elettrici",
+    rischio: "rischio-elettrico",
+    copertina: "/raccontare-per-non-ripetere/covers/18583-elettrico.webp",
+    copertinaAlt: TESTI_STRUMENTI.schede.scheda02.copertinaAlt,
+    pdf: "/raccontare-per-non-ripetere/scarica-elettrica-linea-creduta-staccata.pdf",
     pdfLabel: TESTI_STRUMENTI.schede.dettaglio.pdf,
     prototipo: false,
   },
