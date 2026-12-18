@@ -46,7 +46,7 @@ export function SchedaArticolo({ contenuto }: { contenuto: ContenutoScheda }) {
   const idTitolo = `scheda-${contenuto.numero}-titolo`;
 
   return (
-    <article className="scheda-foglio" aria-labelledby={idTitolo}>
+    <article className={`scheda-foglio scheda-foglio--${contenuto.numero}`} aria-labelledby={idTitolo}>
       <div className="scheda-foglio-pagina">
         <div className="topbar">
           <Image

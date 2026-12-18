@@ -5243,8 +5243,15 @@ details[open] > summary::before {
    sola scheda: la card occupa una cella, non tutta la riga. Il filtro per
    rischio è sempre visibile quando c'è almeno una scheda; mostra solo le
    categorie che hanno contenuti, con il conteggio. */
+.schede-gruppi {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-items: start;
+}
+
 .schede-gruppo + .schede-gruppo {
-  margin-top: var(--space-10);
+  margin-top: 0;
 }
 
 .schede-gruppo-titolo {
@@ -5334,7 +5341,7 @@ details[open] > summary::before {
 
 .schede-lista {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   align-items: stretch;
 }
@@ -5493,6 +5500,11 @@ details[open] > summary::before {
 }
 
 @media (max-width: 760px) {
+  .schede-gruppi {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
   .schede-lista {
     grid-template-columns: 1fr;
     gap: var(--space-5);
