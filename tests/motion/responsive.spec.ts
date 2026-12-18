@@ -8,13 +8,11 @@ import { test, expect } from "@playwright/test";
       pagina a 601px su un telefono da 360. Ora ogni tabella sta in
       .tabella-scroll e scorre dentro il proprio riquadro.
 
-   2. Prosa che si stringe prima del contenitore. Fino al 17 dicembre 2026
-      ogni blocco di prosa aveva un tetto suo, in ch o in px: il lede a 1120,
-      le descrizioni dei report a 78ch (800px), le note dei grafici a 78ch
-      (694), la riga della fascia report in home a 46rem (736). Su una colonna
-      di 1312px il testo lasciava 192-784px di bianco a destra mentre i
-      paragrafi di corpo riempivano: la pagina sembrava rotta. Ora la prosa
-      usa la colonna del suo contenitore.
+   2. Prosa che si stringe prima della misura leggibile. Fino al 17 dicembre
+      2026 ogni blocco aveva un tetto suo; poi `text-wrap: balance` sui
+      paragrafi accorciava i righi per bilanciarli. Ora la prosa usa la
+      colonna del contenitore fino a --prose-measure (57rem, 912px) e va a
+      capo solo quando arriva a quella misura.
 
    Le due guardie girano a otto larghezze, da 1440 a 360, su tutte le pagine
    che hanno testo introduttivo. */
@@ -41,9 +39,9 @@ const PAGINE = [
   "/report/informo-come-classifica-i-fattori",
 ];
 
-/* Blocchi di prosa che devono occupare la colonna del loro contenitore.
-   I titoli non sono in elenco: un titolo corto e' una scelta di gerarchia,
-   non un testo che si stringe. */
+/* Blocchi di prosa: devono occupare la colonna del contenitore fino alla
+   misura leggibile --prose-measure. I titoli non sono in elenco: un titolo
+   corto e' una scelta di gerarchia, non un testo che si stringe. */
 const PROSA =
   ".lede, .theme-desc, .chart-sub, .cronaca-limite, .cronaca-legenda-intro, " +
   ".nota-grafico-testo, .report-card-desc, " +
@@ -55,7 +53,8 @@ type Misura = {
   larghezza: number;
   scrollWidth: number;
   clientWidth: number;
-  stretti: { sel: string; w: number; cont: number }[];
+  stretti: { sel: string; w: number; atteso: number; cont: number }[];
+  bilanciati: string[];
 };
 
 const misure: Misura[] = [];
@@ -80,7 +79,7 @@ async function assesta(page: import("@playwright/test").Page, larghezza: number)
 }
 
 for (const percorso of PAGINE) {
-  test(`${percorso}: nessuno scorrimento orizzontale e prosa a tutta colonna`, async ({ page }) => {
+  test(`${percorso}: nessuno scorrimento orizzontale e prosa larga fino alla misura`, async ({ page }) => {
     await page.setViewportSize({ width: LARGHEZZE[0], height: 900 });
     await page.goto(percorso);
     await page.waitForLoadState("networkidle");
@@ -91,13 +90,21 @@ for (const percorso of PAGINE) {
 
       const esito = await page.evaluate((selettore) => {
         const de = document.documentElement;
-        const stretti: { sel: string; w: number; cont: number }[] = [];
+        const stretti: { sel: string; w: number; atteso: number; cont: number }[] = [];
+        const bilanciati: string[] = [];
+        const stileRadice = getComputedStyle(de);
+        const rem = parseFloat(stileRadice.fontSize) || 16;
+        const misuraRem = parseFloat(stileRadice.getPropertyValue("--prose-measure")) || 57;
+        const misura = misuraRem * rem;
 
         for (const el of Array.from(document.querySelectorAll(selettore))) {
           const testo = (el.textContent ?? "").trim();
           if (testo.length < 90) continue;
           const r = el.getBoundingClientRect();
           if (r.width === 0) continue;
+          if (getComputedStyle(el).textWrap === "balance") {
+            bilanciati.push(el.tagName.toLowerCase() + (el.className ? "." + String(el.className).trim().split(/\s+/).join(".") : ""));
+          }
           const padre = el.parentElement;
           if (!padre) continue;
           const pr = padre.getBoundingClientRect();
@@ -105,16 +112,18 @@ for (const percorso of PAGINE) {
           const cont =
             pr.width - parseFloat(pst.paddingLeft) - parseFloat(pst.paddingRight);
           if (cont < 200) continue;
-          if (cont - r.width > 2) {
+          const atteso = Math.min(cont, misura);
+          if (atteso - r.width > 2) {
             stretti.push({
               sel: el.tagName.toLowerCase() + (el.className ? "." + String(el.className).trim().split(/\s+/).join(".") : ""),
               w: Math.round(r.width),
+              atteso: Math.round(atteso),
               cont: Math.round(cont),
             });
           }
         }
 
-        return { scrollWidth: de.scrollWidth, clientWidth: de.clientWidth, stretti };
+        return { scrollWidth: de.scrollWidth, clientWidth: de.clientWidth, stretti, bilanciati };
       }, PROSA);
 
       misure.push({ percorso, larghezza, ...esito });
@@ -126,7 +135,12 @@ for (const percorso of PAGINE) {
 
       expect(
         esito.stretti,
-        `${percorso} a ${larghezza}px: testo piu' stretto del contenitore`,
+        `${percorso} a ${larghezza}px: testo piu' stretto della misura leggibile`,
+      ).toEqual([]);
+
+      expect(
+        esito.bilanciati,
+        `${percorso} a ${larghezza}px: paragrafo con text-wrap: balance`,
       ).toEqual([]);
     }
   });
@@ -296,6 +310,7 @@ test("hub: griglia a due colonne su desktop, una su mobile, copertina 3:2", asyn
       const gr = griglia.getBoundingClientRect();
       const cr = card.getBoundingClientRect();
       const coverRect = cover.getBoundingClientRect();
+      const lede = document.querySelector(".page-hero .lede")!;
       return {
         colonne: getComputedStyle(griglia).gridTemplateColumns.split(" ").filter(Boolean).length,
         cardWidth: cr.width,
@@ -303,6 +318,14 @@ test("hub: griglia a due colonne su desktop, una su mobile, copertina 3:2", asyn
         cardCount: document.querySelectorAll(".scheda-card").length,
         gruppi: Array.from(document.querySelectorAll(".schede-gruppo-titolo")).map((el) => el.textContent?.trim()),
         filtro: Boolean(document.querySelector(".schede-filtro")),
+        chips: Array.from(document.querySelectorAll(".schede-filtro-btn")).map((el) => ({
+          label: el.querySelector("span")?.textContent?.trim(),
+          count: el.querySelector(".schede-filtro-conteggio")?.textContent?.trim(),
+          pressed: el.getAttribute("aria-pressed"),
+        })),
+        ledeWrap: getComputedStyle(lede).textWrap,
+        ledeWidth: lede.getBoundingClientRect().width,
+        title: document.querySelector(".scheda-card-title")?.textContent?.trim(),
         coverRatio: coverRect.width / coverRect.height,
         imgOk: Boolean(img && img.complete && img.naturalWidth > 0),
         alt: img?.alt ?? "",
@@ -318,13 +341,56 @@ test("hub: griglia a due colonne su desktop, una su mobile, copertina 3:2", asyn
     }
     expect(esito.cardCount).toBe(1);
     expect(esito.gruppi).toEqual(["Caduta dall'alto"]);
-    expect(esito.filtro).toBe(false);
+    expect(esito.filtro).toBe(true);
+    expect(esito.chips).toEqual([
+      { label: "Tutti", count: "1", pressed: "true" },
+      { label: "Caduta dall'alto", count: "1", pressed: "false" },
+    ]);
+    expect(esito.ledeWrap).not.toBe("balance");
+    if (larghezza === 1440) expect(esito.ledeWidth).toBeCloseTo(912, 0);
+    expect(esito.title).toBe("Sale su cisterne al posto del ponteggio: cade da cinque metri");
     expect(esito.coverRatio).toBeGreaterThan(1.45);
     expect(esito.coverRatio).toBeLessThan(1.55);
     expect(esito.imgOk).toBe(true);
     expect(esito.alt.length).toBeGreaterThan(20);
     expect(esito.ctaHeight).toBeGreaterThanOrEqual(44);
   }
+});
+
+test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricare", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/raccontare-per-non-ripetere");
+  await page.waitForLoadState("networkidle");
+
+  const chip = (testo: string) => page.locator(".schede-filtro-btn").filter({ hasText: testo });
+  const tutti = chip("Tutti");
+  const caduta = chip("Caduta dall'alto");
+
+  await expect(page.locator(".schede-filtro-btn")).toHaveCount(2);
+  await expect(tutti).toHaveAttribute("aria-pressed", "true");
+  await expect(caduta).toHaveAttribute("aria-pressed", "false");
+
+  await page.evaluate(() => {
+    (window as unknown as { __senzaRicarica?: boolean }).__senzaRicarica = true;
+  });
+  await caduta.click();
+  await expect(caduta).toHaveAttribute("aria-pressed", "true");
+  await expect(tutti).toHaveAttribute("aria-pressed", "false");
+  expect(new URL(page.url()).searchParams.get("rischio")).toBe("caduta-dall-alto");
+  expect(
+    await page.evaluate(() => (window as unknown as { __senzaRicarica?: boolean }).__senzaRicarica),
+  ).toBe(true);
+  const segno = await caduta.evaluate((el) => getComputedStyle(el, "::before").content);
+  expect(segno).not.toBe("none");
+  await expect(page.locator(".scheda-card")).toHaveCount(1);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(chip("Caduta dall'alto")).toHaveAttribute("aria-pressed", "true");
+
+  await chip("Tutti").click();
+  await expect(chip("Tutti")).toHaveAttribute("aria-pressed", "true");
+  expect(new URL(page.url()).searchParams.get("rischio")).toBeNull();
+  await expect(page.locator(".scheda-card")).toHaveCount(1);
 });
 
 test("le tabelle scorrono dentro il loro riquadro, non oltre il bordo", async ({ page }) => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { IconArrowRight } from "@/components/ui/icone";
@@ -8,18 +8,54 @@ import { gruppiSchede, type RischioScheda } from "@/data/schede";
 import { TESTI_STRUMENTI } from "@/lib/testi-strumenti";
 
 const GRUPPI = gruppiSchede();
-const MOSTRA_FILTRO = GRUPPI.length > 1;
+const TOTALE = GRUPPI.reduce((totale, gruppo) => totale + gruppo.schede.length, 0);
 type Filtro = RischioScheda | "tutte";
+const EVENTO_FILTRO = "schede-filtro-cambio";
+
+function filtroDaUrl(): Filtro {
+  const rischio = new URLSearchParams(window.location.search).get("rischio");
+  if (!rischio) return "tutte";
+  return GRUPPI.some((gruppo) => gruppo.rischio === rischio)
+    ? (rischio as RischioScheda)
+    : "tutte";
+}
+
+function sottoscriviFiltro(callback: () => void) {
+  window.addEventListener("popstate", callback);
+  window.addEventListener(EVENTO_FILTRO, callback);
+  return () => {
+    window.removeEventListener("popstate", callback);
+    window.removeEventListener(EVENTO_FILTRO, callback);
+  };
+}
+
+function filtroServer(): Filtro {
+  return "tutte";
+}
 
 export function SchedeHub() {
-  const [filtro, setFiltro] = useState<Filtro>("tutte");
+  const filtro = useSyncExternalStore(sottoscriviFiltro, filtroDaUrl, filtroServer);
+
+  function scegliFiltro(nuovo: Filtro) {
+    const params = new URLSearchParams(window.location.search);
+    if (nuovo === "tutte") {
+      params.delete("rischio");
+    } else {
+      params.set("rischio", nuovo);
+    }
+    const query = params.toString();
+    const url = `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`;
+    window.history.replaceState(null, "", url);
+    window.dispatchEvent(new Event(EVENTO_FILTRO));
+  }
+
   const gruppiVisibili = GRUPPI.filter(
     (gruppo) => filtro === "tutte" || gruppo.rischio === filtro,
   );
 
   return (
     <section aria-label="Schede disponibili">
-      {MOSTRA_FILTRO ? (
+      {TOTALE > 0 ? (
         <div
           className="schede-filtro"
           role="group"
@@ -29,9 +65,10 @@ export function SchedeHub() {
             type="button"
             className="schede-filtro-btn"
             aria-pressed={filtro === "tutte"}
-            onClick={() => setFiltro("tutte")}
+            onClick={() => scegliFiltro("tutte")}
           >
-            {TESTI_STRUMENTI.schede.hub.filtroTutte}
+            <span>{TESTI_STRUMENTI.schede.hub.filtroTutte}</span>
+            <span className="schede-filtro-conteggio">{TOTALE}</span>
           </button>
           {GRUPPI.map((gruppo) => (
             <button
@@ -39,9 +76,10 @@ export function SchedeHub() {
               className="schede-filtro-btn"
               key={gruppo.rischio}
               aria-pressed={filtro === gruppo.rischio}
-              onClick={() => setFiltro(gruppo.rischio)}
+              onClick={() => scegliFiltro(gruppo.rischio)}
             >
-              {gruppo.etichetta}
+              <span>{gruppo.etichetta}</span>
+              <span className="schede-filtro-conteggio">{gruppo.schede.length}</span>
             </button>
           ))}
         </div>

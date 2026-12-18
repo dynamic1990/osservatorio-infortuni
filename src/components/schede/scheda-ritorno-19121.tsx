@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { TESTI_STRUMENTI } from "@/lib/testi-strumenti";
 
 // Scheda 01 approvata (Infor.MO 19121). Testo, dati e nota di metodo sono
 // quelli del prototipo verificato: qui cambia solo il contenitore HTML/TSX.
@@ -26,7 +27,7 @@ export function Scheda19121() {
       </div>
 
       <h1 id="scheda-01-titolo">
-        Pannelli al soffitto, cisterne al posto del ponteggio: la caduta si poteva evitare
+        {TESTI_STRUMENTI.schede.scheda01.cardTitolo}
       </h1>
       <div className="subtitle">
         <span className="tag accent">Infortunio mortale</span>
