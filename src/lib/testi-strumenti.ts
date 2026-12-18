@@ -91,11 +91,11 @@ export const TESTI_STRUMENTI = {
       cardTitolo:
         "Spela un cavo su una linea creduta staccata: scarica fatale",
       cardRiga:
-        "Infortunio mortale · Luglio 2024 · Impianti elettrici · Rischio elettrico",
+        "Infortunio mortale · Luglio 2024 · Giardino privato · Rischio elettrico",
       apertura:
         "Ripristina l'impianto di irrigazione credendo la linea staccata: la scarica è fatale.",
       copertinaAlt:
-        "Operaio con casco giallo e tuta teal, visto di spalle, in un giardino con siepi e una casa; a destra spazio carta.",
+        "Operaio di spalle con casco giallo e tuta teal in un giardino privato accanto a una casa, tra siepi e prato.",
       schemaAlt:
         "Schema in quattro passaggi: scavi danneggiano due linee, una a 220 Vac e una a bassissima tensione; l'operaio collega a 26 V le elettrovalvole e ritiene staccati i cavi restanti; spelando un cavo riceve la scarica; un sezionatore tratteggiato in rosso indica le misure mancanti: sezionamento incompleto, verifica mancata, differenziale assente.",
       schemaDidascalia:
