@@ -584,6 +584,120 @@
 /* Schermo stretto: il foglio smette di essere una pagina fissa e diventa
    una scheda leggibile in una colonna. La stampa non è toccata da questo
    blocco e resta fedele all'A4 approvato. */
+/* Scheda 02: più blocchi (due paragrafi, 3 fattori, 4+3 voci) ma stessa
+   griglia e stessa A4: spazi e corpi leggermente più compatti, mai sotto i 7,2pt. */
+.scheda-foglio--02 .scheda-foglio-pagina {
+  gap: 1.6mm;
+}
+
+.scheda-foglio--02 .subtitle {
+  font-size: 7.6pt;
+  gap: 1.8mm;
+}
+
+.scheda-foglio--02 .story {
+  padding: 1.5mm 2.1mm;
+}
+
+.scheda-foglio--02 .story p {
+  font-size: 8.5pt;
+  line-height: 1.3;
+}
+
+.scheda-foglio--02 .story p + p {
+  margin-top: 0.8mm;
+}
+
+.scheda-foglio--02 .steps {
+  gap: 1mm;
+}
+
+.scheda-foglio--02 .step {
+  padding: 1.2mm 1.7mm;
+}
+
+.scheda-foglio--02 .step p {
+  font-size: 7.8pt;
+  line-height: 1.24;
+}
+
+.scheda-foglio--02 .middle .scheda-schema {
+  padding: 1mm 2mm 0.8mm;
+}
+
+.scheda-foglio--02 .middle .scheda-schema figcaption {
+  font-size: 5.9pt;
+  line-height: 1.18;
+  margin-top: 0.7mm;
+}
+
+.scheda-foglio--02 .factors {
+  gap: 1mm;
+}
+
+.scheda-foglio--02 .factor {
+  padding: 1.1mm 2.1mm;
+  gap: 1.8mm;
+}
+
+.scheda-foglio--02 .factor .fnum {
+  font-size: 13pt;
+}
+
+.scheda-foglio--02 .factor h3 {
+  font-size: 8.2pt;
+  line-height: 1.16;
+  margin-bottom: 0.5mm;
+}
+
+.scheda-foglio--02 .factor p {
+  font-size: 7.4pt;
+  line-height: 1.25;
+}
+
+.scheda-foglio--02 .factor .badge {
+  font-size: 5.2pt;
+  padding: 0.25mm 1mm;
+}
+
+.scheda-foglio--02 .prev-col {
+  padding: 1.3mm 2.1mm;
+}
+
+.scheda-foglio--02 .prev-col h3 {
+  font-size: 8.2pt;
+  margin-bottom: 0.9mm;
+}
+
+.scheda-foglio--02 .prev-col p {
+  font-size: 7.5pt;
+  line-height: 1.24;
+  margin-bottom: 0.75mm;
+}
+
+.scheda-foglio--02 .checks {
+  padding: 1.2mm 0;
+}
+
+.scheda-foglio--02 .check p {
+  font-size: 7.2pt;
+  line-height: 1.26;
+}
+
+.scheda-foglio--02 .question {
+  padding: 1.5mm 2.5mm;
+}
+
+.scheda-foglio--02 .question p {
+  font-size: 10pt;
+}
+
+.scheda-foglio--02 .footer .method,
+.scheda-foglio--02 .footer .brand {
+  font-size: 5.9pt;
+  line-height: 1.26;
+}
+
 @media screen and (max-width: 860px) {
   .scheda-foglio {
     width: 100%;
@@ -901,5 +1015,9 @@
 
   .scheda-foglio .scheda-schema-zoom {
     display: none !important;
+  }
+
+  .scheda-foglio.scheda-foglio--02 .scheda-foglio-pagina {
+    gap: 1.6mm;
   }
 }
