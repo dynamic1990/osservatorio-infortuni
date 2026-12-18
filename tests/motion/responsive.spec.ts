@@ -391,7 +391,7 @@ const SCHEDE_DETTAGLIO = [
   {
     slug: "/raccontare-per-non-ripetere/scarica-elettrica-linea-creduta-staccata",
     file: "/raccontare-per-non-ripetere/schema-dinamica-18583.webp",
-    larghezzaImg: 1200,
+    larghezzaImg: 1536,
     alt: "Schema in quattro passaggi: scavi danneggiano due linee, una a 220 Vac e una a bassissima tensione; l'operaio collega a 26 V le elettrovalvole e ritiene staccati i cavi restanti; spelando un cavo riceve la scarica; un sezionatore tratteggiato in rosso indica le misure mancanti: sezionamento incompleto, verifica mancata, differenziale assente.",
     didascalia:
       "La dinamica in quattro passaggi: due linee danneggiate, i cavi creduti fuori tensione, la scarica mentre spela, la messa in sicurezza che mancava.",
