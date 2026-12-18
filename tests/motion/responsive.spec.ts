@@ -328,6 +328,7 @@ test("hub: griglia a due colonne su desktop, una su mobile, copertina 3:2", asyn
         title: document.querySelector(".scheda-card-title")?.textContent?.trim(),
         coverRatio: coverRect.width / coverRect.height,
         imgOk: Boolean(img && img.complete && img.naturalWidth > 0),
+        naturalWidth: img?.naturalWidth ?? 0,
         alt: img?.alt ?? "",
         ctaHeight: cta.height,
       };
@@ -352,8 +353,83 @@ test("hub: griglia a due colonne su desktop, una su mobile, copertina 3:2", asyn
     expect(esito.coverRatio).toBeGreaterThan(1.45);
     expect(esito.coverRatio).toBeLessThan(1.55);
     expect(esito.imgOk).toBe(true);
-    expect(esito.alt.length).toBeGreaterThan(20);
+    expect(esito.naturalWidth).toBeGreaterThanOrEqual(300);
+    expect(esito.alt).toBe(
+      "Operaio con casco giallo su due cisterne IBC impilate posa un pannello bianco nel controsoffitto di un deposito.",
+    );
     expect(esito.ctaHeight).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test("dettaglio: schema dinamica dopo Cosa è successo, prima de La sequenza, a tutta colonna", async ({ page }) => {
+  const alt =
+    "Schema numerato in quattro passaggi. 1) Il lavoratore sale su due cisterne impilate per raggiungere il soffitto, a circa 5 metri. 2) Sta posando un pannello di copertura del soffitto in un locale deposito. 3) Perde l'equilibrio e cade a terra. 4) Mancava un ponteggio o un trabattello idoneo per lavorare in quota in condizioni di sicurezza; il ponteggio è disegnato tratteggiato in rosso.";
+  const didascalia =
+    "La dinamica in quattro passaggi: due cisterne come appoggio a circa cinque metri, il pannello posato, la caduta, il ponteggio che mancava.";
+
+  for (const larghezza of [1440, 375]) {
+    await page.setViewportSize({ width: larghezza, height: 900 });
+    await page.goto("/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne", {
+      waitUntil: "domcontentloaded",
+    });
+    await page.waitForFunction(() => {
+      const img = document.querySelector(".scheda-schema-img") as HTMLImageElement | null;
+      return Boolean(img && img.complete && img.naturalWidth > 0);
+    });
+    await assesta(page, larghezza);
+
+    const esito = await page.evaluate(() => {
+      const figure = document.querySelector(".scheda-schema")!;
+      const img = figure.querySelector("img") as HTMLImageElement;
+      const didascaliaEl = figure.querySelector("figcaption span")!;
+      const zoom = figure.querySelector(".scheda-schema-zoom") as HTMLAnchorElement;
+      const story = document.querySelector(".scheda-foglio .story")!;
+      const sequence = document.querySelector(".scheda-foglio .sequence")!;
+      const parentEl = figure.parentElement!;
+      const parent =
+        getComputedStyle(parentEl).display === "contents"
+          ? document.querySelector(".scheda-foglio")!
+          : parentEl;
+      const ps = getComputedStyle(parent);
+      const pr = parent.getBoundingClientRect();
+      const contenuto = pr.width - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight);
+      const fr = figure.getBoundingClientRect();
+      const ir = img.getBoundingClientRect();
+      const zr = zoom.getBoundingClientRect();
+      const ordine = [story, figure, sequence].every((el, i, arr) =>
+        i === 0 ? true : Boolean(arr[i - 1].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
+      );
+      return {
+        ordine,
+        imgOk: img.complete && img.naturalWidth > 0,
+        naturalWidth: img.naturalWidth,
+        ratio: ir.width / ir.height,
+        alt: img.alt,
+        didascalia: didascaliaEl.textContent?.trim(),
+        figureWidth: fr.width,
+        contenuto,
+        imgRight: ir.right,
+        viewport: document.documentElement.clientWidth,
+        zoomHref: zoom.getAttribute("href"),
+        zoomTarget: zoom.getAttribute("target"),
+        zoomHeight: zr.height,
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+
+    expect(esito.ordine, `ordine schema a ${larghezza}px`).toBe(true);
+    expect(esito.imgOk, `schema caricato a ${larghezza}px`).toBe(true);
+    expect(esito.naturalWidth).toBe(1536);
+    expect(esito.ratio).toBeGreaterThan(1.45);
+    expect(esito.ratio).toBeLessThan(1.55);
+    expect(esito.alt).toBe(alt);
+    expect(esito.didascalia).toBe(didascalia);
+    expect(Math.abs(esito.figureWidth - esito.contenuto)).toBeLessThan(2);
+    expect(esito.imgRight).toBeLessThanOrEqual(esito.viewport + 1);
+    expect(esito.zoomHref).toBe("/raccontare-per-non-ripetere/schema-dinamica-19121.webp");
+    expect(esito.zoomTarget).toBe("_blank");
+    expect(esito.overflow).toBe(0);
+    if (larghezza === 375) expect(esito.zoomHeight).toBeGreaterThanOrEqual(44);
   }
 });
 

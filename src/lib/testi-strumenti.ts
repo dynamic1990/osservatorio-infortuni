@@ -79,7 +79,12 @@ export const TESTI_STRUMENTI = {
       apertura:
         "Cinque metri fino al soffitto di un deposito, cisterne impilate al posto del ponteggio.",
       copertinaAlt:
-        "Sagoma con casco sale su cisterne impilate verso il soffitto; il ponteggio mancante è una traccia tratteggiata rossa.",
+        "Operaio con casco giallo su due cisterne IBC impilate posa un pannello bianco nel controsoffitto di un deposito.",
+      schemaAlt:
+        "Schema numerato in quattro passaggi. 1) Il lavoratore sale su due cisterne impilate per raggiungere il soffitto, a circa 5 metri. 2) Sta posando un pannello di copertura del soffitto in un locale deposito. 3) Perde l'equilibrio e cade a terra. 4) Mancava un ponteggio o un trabattello idoneo per lavorare in quota in condizioni di sicurezza; il ponteggio è disegnato tratteggiato in rosso.",
+      schemaDidascalia:
+        "La dinamica in quattro passaggi: due cisterne come appoggio a circa cinque metri, il pannello posato, la caduta, il ponteggio che mancava.",
+      schemaZoom: "Apri lo schema a dimensione intera",
     },
   },
 } as const;

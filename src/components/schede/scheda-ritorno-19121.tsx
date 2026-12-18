@@ -1,12 +1,15 @@
 import Image from "next/image";
 import { TESTI_STRUMENTI } from "@/lib/testi-strumenti";
 
+const SCHEMA_SRC = "/raccontare-per-non-ripetere/schema-dinamica-19121.webp";
+
 // Scheda 01 approvata (Infor.MO 19121). Testo, dati e nota di metodo sono
 // quelli del prototipo verificato: qui cambia solo il contenitore HTML/TSX.
 export function Scheda19121() {
   return (
     <article className="scheda-foglio" aria-labelledby="scheda-01-titolo">
-      <div className="topbar">
+      <div className="scheda-foglio-pagina scheda-foglio-pagina-1">
+        <div className="topbar">
         <Image
           className="logo"
           src="/raccontare-per-non-ripetere/logo-osservatorio-infortuni.png"
@@ -21,7 +24,7 @@ export function Scheda19121() {
             Raccontare per non ripetere · Infortuni mortali
           </div>
           <div className="top-right">
-            <strong>Scheda 01 / prototipo</strong>
+            <strong>Scheda {TESTI_STRUMENTI.schede.scheda01.numero}</strong>
           </div>
         </div>
       </div>
@@ -41,7 +44,6 @@ export function Scheda19121() {
         <span>Oltre 3 anni di anzianità</span>
       </div>
 
-      <div className="hero">
         <div className="story">
           <div>
             <div className="label">Cosa è successo</div>
@@ -55,6 +57,31 @@ export function Scheda19121() {
             </p>
           </div>
         </div>
+
+        <figure className="scheda-schema">
+          <Image
+            src={SCHEMA_SRC}
+            alt={TESTI_STRUMENTI.schede.scheda01.schemaAlt}
+            width={1536}
+            height={1024}
+            unoptimized
+            className="scheda-schema-img"
+          />
+          <figcaption>
+            <span>{TESTI_STRUMENTI.schede.scheda01.schemaDidascalia}</span>
+            <a
+              className="scheda-schema-zoom"
+              href={SCHEMA_SRC}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {TESTI_STRUMENTI.schede.scheda01.schemaZoom}
+            </a>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div className="scheda-foglio-pagina scheda-foglio-pagina-2">
         <div className="sequence">
           <div className="label">La sequenza</div>
           <div className="steps">
@@ -76,9 +103,8 @@ export function Scheda19121() {
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="middle">
+        <div className="middle">
         <div className="viz">
           <div className="label">Il punto di lavoro</div>
           <svg
@@ -274,7 +300,7 @@ export function Scheda19121() {
           <b>Nota di metodo.</b> Fonte: INAIL, Infor.MO, scheda 19121, dicembre 2024. Dinamica
           sintetizzata e anonimizzata: nessun riferimento ad aziende, persone o luoghi. La
           ricostruzione è di INAIL e non una sentenza. Infor.MO classifica casi selezionati dopo
-          l&apos;evento e non dice quanto questi fatti siano frequenti. Prototipo non pubblicato.
+          l&apos;evento e non dice quanto questi fatti siano frequenti.
         </div>
         <div className="brand">
           <b>Osservatorio Infortuni</b>
@@ -283,6 +309,7 @@ export function Scheda19121() {
           <br />
           Raccontare per non ripetere · 01
         </div>
+      </div>
       </div>
     </article>
   );

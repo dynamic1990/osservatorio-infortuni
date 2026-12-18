@@ -1,11 +1,12 @@
 /* Scheda A4 approvata (caso Infor.MO 19121).
    Tutte le regole sono limitate a .scheda-foglio per non entrare nel
-   design system del sito. In stampa il foglio è esattamente A4, 1 pagina.
-   Su schermi piccoli il foglio diventa una colonna leggibile, senza overflow. */
+   design system del sito. In stampa il foglio è A4 su due pagine, con lo
+   schema dinamico intero nella prima. Su schermi piccoli il foglio diventa
+   una colonna leggibile, senza overflow. */
 
 @page {
   size: A4;
-  margin: 0;
+  margin: 8.5mm 10mm;
 }
 
 .scheda-foglio {
@@ -23,14 +24,14 @@
   --accent-soft: #fdeeea;
   --line: #dce0e2;
   width: 210mm;
-  height: 297mm;
-  padding: 8.5mm 10mm;
-  background: var(--paper);
-  overflow: hidden;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--rhythm);
+  gap: 10mm;
   color: var(--ink);
   font-family: "DejaVu Sans", "Liberation Sans", sans-serif;
   /* Il sito ha line-height 1.55 sul body: il foglio deve ripartire dal
@@ -39,7 +40,6 @@
   line-height: normal;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
-  box-shadow: 0 18px 48px rgba(11, 32, 38, 0.18);
 }
 
 .scheda-foglio * {
@@ -55,6 +55,19 @@
   all: revert;
   box-sizing: border-box;
 }
+
+.scheda-foglio .scheda-foglio-pagina {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 8.5mm 10mm;
+  background: var(--paper);
+  box-shadow: 0 18px 48px rgba(11, 32, 38, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: var(--rhythm);
+  position: relative;
+}
+
 
 .scheda-foglio .topbar {
   display: flex;
@@ -177,21 +190,6 @@
   background: var(--line);
 }
 
-.scheda-foglio .hero {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  column-gap: var(--gutter);
-  margin: 0;
-}
-
-.scheda-foglio .hero .story {
-  grid-column: span 7;
-}
-
-.scheda-foglio .hero .sequence {
-  grid-column: span 5;
-}
-
 .scheda-foglio .story {
   background: var(--accent-soft);
   border-left: 1.3mm solid var(--accent);
@@ -214,6 +212,42 @@
   font-size: 9.1pt;
   line-height: 1.44;
   margin: 0;
+}
+
+.scheda-foglio .scheda-schema {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.scheda-foglio .scheda-schema-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.3mm solid var(--line);
+}
+
+.scheda-foglio .scheda-schema figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+  margin: 1.4mm 0 0 0;
+  padding: 0;
+  font-size: 7.4pt;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.scheda-foglio .scheda-schema-zoom {
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.4mm;
+  white-space: nowrap;
 }
 
 .scheda-foglio .sequence {
@@ -548,7 +582,12 @@
     padding: 18px 16px;
     gap: 14px;
     overflow: visible;
+    background: var(--paper);
     box-shadow: none;
+  }
+
+  .scheda-foglio .scheda-foglio-pagina {
+    display: contents;
   }
 
   .scheda-foglio .topbar {
@@ -613,15 +652,12 @@
     display: none;
   }
 
-  .scheda-foglio .hero,
   .scheda-foglio .middle,
   .scheda-foglio .prevention {
     grid-template-columns: 1fr;
     row-gap: 12px;
   }
 
-  .scheda-foglio .hero .story,
-  .scheda-foglio .hero .sequence,
   .scheda-foglio .middle .viz,
   .scheda-foglio .middle .factors,
   .scheda-foglio .prevention .prev-col {
@@ -642,6 +678,26 @@
   .scheda-foglio .story p {
     font-size: 0.9375rem;
     line-height: 1.55;
+  }
+
+  .scheda-foglio .scheda-schema-img {
+    border-width: 1px;
+  }
+
+  .scheda-foglio .scheda-schema figcaption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+
+  .scheda-foglio .scheda-schema-zoom {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.8125rem;
   }
 
   .scheda-foglio .steps {
@@ -795,12 +851,42 @@
   }
 
   .scheda-foglio {
-    width: 210mm !important;
-    height: 297mm !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
     margin: 0 !important;
+    background: #fff !important;
     box-shadow: none !important;
-    overflow: hidden !important;
-    page-break-after: avoid;
-    break-after: avoid;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .scheda-foglio .scheda-foglio-pagina {
+    display: flex !important;
+    width: auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    flex-direction: column;
+    gap: var(--rhythm);
+  }
+
+  .scheda-foglio .scheda-foglio-pagina + .scheda-foglio-pagina {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .scheda-foglio .scheda-schema {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .scheda-foglio .scheda-schema-zoom {
+    display: none !important;
   }
 }

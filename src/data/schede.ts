@@ -32,8 +32,7 @@ export interface GruppoRischio {
 
 // Per aggiungere una scheda: nuovo elemento qui, pagina in /raccontare-per-non-ripetere/[slug]
 // e componente della scheda. L'hub legge questo array e raggruppa per rischio.
-// La copertina e' un segnaposto neutro 3:2 (1200x800) in attesa dell'immagine
-// definitiva; quando arriva si sostituisce il file allo stesso percorso.
+// La copertina è l'illustrazione definitiva 3:2 (1200x800, WebP) scelta da Damiano.
 export const SCHEDE: Scheda[] = [
   {
     slug: "pannelli-al-soffitto-cisterne",
@@ -49,7 +48,7 @@ export const SCHEDE: Scheda[] = [
     copertinaAlt: TESTI_STRUMENTI.schede.scheda01.copertinaAlt,
     pdf: "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne.pdf",
     pdfLabel: TESTI_STRUMENTI.schede.dettaglio.pdf,
-    prototipo: true,
+    prototipo: false,
   },
 ];
 
