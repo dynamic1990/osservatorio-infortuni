@@ -357,7 +357,7 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
     ]);
     expect(esito.cards.map((c) => c.alt)).toEqual([
       "Operaio con casco giallo su due cisterne IBC impilate posa un pannello bianco nel controsoffitto di un deposito.",
-      "Operaio con casco giallo e tuta teal, visto di spalle, in un giardino con siepi e una casa; a destra spazio carta.",
+      "Operaio di spalle con casco giallo e tuta teal in un giardino privato accanto a una casa, tra siepi e prato.",
     ]);
     for (const card of esito.cards) {
       expect(card.coverRatio).toBeGreaterThan(1.45);
