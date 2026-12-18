@@ -91,7 +91,7 @@ export const TESTI_STRUMENTI = {
       cardTitolo:
         "Spela un cavo su una linea creduta staccata: scarica fatale",
       cardRiga:
-        "Infortunio mortale · Luglio 2024 · Impianti elettrici · Rischio elettrico",
+        "Infortunio mortale · Luglio 2024 · Giardino privato · Rischio elettrico",
       apertura:
         "Ripristina l'impianto di irrigazione credendo la linea staccata: la scarica è fatale.",
       copertinaAlt:
