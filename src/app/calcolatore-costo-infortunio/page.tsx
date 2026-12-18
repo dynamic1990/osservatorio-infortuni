@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
 import { briciole } from "@/lib/structured-data";
 import { CalcolatoreCosto } from "@/components/calcolatore-costo";
+import { ANNO_PRECOMPILAZIONE } from "@/lib/multidimensionale";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { PageHero } from "@/components/ui/page-hero";
 
@@ -79,7 +80,7 @@ export default function CalcolatorePage() {
         <section className="modal-section">
           <h3 className="modal-section-title">4. Fonti e limiti</h3>
           <p className="modal-text">
-            Fonti: INAIL, <em>Il costo dei danni da lavoro per l&apos;azienda Italia</em> (Consulenza statistico attuariale, 2026, dati 2023); dataset multidimensionale INAIL (anno 2024) per la precompilazione di durata media, casi e incidenza per settore e regione. Il calcolatore non produce una tariffa ufficiale e non determina responsabilità, sanzioni o rimborsi: ogni caso va valutato con legale, consulente del lavoro e medico legale.
+            Fonti: INAIL, <em>Il costo dei danni da lavoro per l&apos;azienda Italia</em> (Consulenza statistico attuariale, 2026, dati 2023); dataset multidimensionale INAIL (anno {ANNO_PRECOMPILAZIONE}) per la precompilazione di durata media, casi e incidenza per settore e regione. Il calcolatore non produce una tariffa ufficiale e non determina responsabilità, sanzioni o rimborsi: ogni caso va valutato con legale, consulente del lavoro e medico legale.
           </p>
         </section>
         </InfoModalButton>
@@ -132,6 +133,6 @@ export default function CalcolatorePage() {
       <p>Il risultato è una stima orientativa, non una tariffa ufficiale: modifica i valori precompilati per adattarli alla tua azienda. Le componenti per immagine, eventi gravi e sanzioni sono prudenziali e non rappresentano importi dovuti.</p>
     </section>
 
-    <p className="source-note">Fonte metodologica: INAIL, <em>Il costo dei danni da lavoro per l&apos;azienda Italia</em> (2026, dati 2023). Precompilazione: dataset INAIL 2024. Per valutazioni contabili o giuridiche, verificare il caso con i professionisti competenti.</p>
+    <p className="source-note">Fonte metodologica: INAIL, <em>Il costo dei danni da lavoro per l&apos;azienda Italia</em> (2026, dati 2023). Precompilazione: dataset INAIL {ANNO_PRECOMPILAZIONE}. Per valutazioni contabili o giuridiche, verificare il caso con i professionisti competenti.</p>
   </div>;
 }
