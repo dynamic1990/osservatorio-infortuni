@@ -50,8 +50,8 @@ export const TESTI_STRUMENTI = {
   schede: {
     nomeSezione: "Raccontare per non ripetere",
     rischi: {
-      "caduta-dall-alto": "Caduta dall'alto",
-      "rischio-elettrico": "Elettrico",
+      "caduta-dall-alto": "Rischio caduta dall'alto",
+      "rischio-elettrico": "Rischio Elettrico",
       schiacciamento: "Schiacciamento",
       "spazi-confinati": "Spazi confinati",
       altro: "Altro",
@@ -75,7 +75,7 @@ export const TESTI_STRUMENTI = {
       cardTitolo:
         "Sale su cisterne al posto del ponteggio: cade da cinque metri",
       cardRiga:
-        "Infortunio mortale, dicembre 2024 · Costruzioni · Caduta dall'alto",
+        "Infortunio mortale, dicembre 2024 · Costruzioni · Rischio caduta dall'alto",
       apertura:
         "Cinque metri fino al soffitto di un deposito, cisterne impilate al posto del ponteggio.",
       copertinaAlt:
@@ -91,7 +91,7 @@ export const TESTI_STRUMENTI = {
       cardTitolo:
         "Spela un cavo su una linea creduta staccata: scarica fatale",
       cardRiga:
-        "Infortunio mortale · Luglio 2024 · Giardino privato · Rischio elettrico",
+        "Infortunio mortale · Luglio 2024 · Giardino privato · Rischio Elettrico",
       apertura:
         "Ripristina l'impianto di irrigazione credendo la linea staccata: la scarica è fatale.",
       copertinaAlt:
