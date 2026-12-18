@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans, DM_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import "./design-system.css";
+import "./raccontare-per-non-ripetere/scheda.css";
 import { SiteNav } from "@/components/ui/site-nav";
 import { Footer } from "@/components/ui/footer";
 import { BackToTop } from "@/components/ui/back-to-top";

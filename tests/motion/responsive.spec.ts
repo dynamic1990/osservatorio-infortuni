@@ -35,6 +35,8 @@ const PAGINE = [
   "/malattie-professionali",
   "/vigilanza",
   "/report",
+  "/raccontare-per-non-ripetere",
+  "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne",
   "/report/il-riconoscimento",
   "/report/informo-come-classifica-i-fattori",
 ];
@@ -44,7 +46,7 @@ const PAGINE = [
    non un testo che si stringe. */
 const PROSA =
   ".lede, .theme-desc, .chart-sub, .cronaca-limite, .cronaca-legenda-intro, " +
-  ".nota-grafico-testo, .report-card-desc, .home-report-riga, " +
+  ".nota-grafico-testo, .report-card-desc, " +
   ".doc-section-head p, .tema-panel-head p, .prose, .risposta-breve, " +
   ".approfondimento-corpo, .hero-copy p, .answer-box p";
 

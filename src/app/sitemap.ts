@@ -24,6 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/vigilanza",
     "/bandi-e-finanziamenti",
     "/calcolatore-costo-infortunio",
+    "/raccontare-per-non-ripetere",
+    "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne",
     "/report",
     "/report/lavori-piu-pericolosi-in-italia",
     "/report/malattie-professionali-piu-denunciate",
