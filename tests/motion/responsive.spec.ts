@@ -208,6 +208,125 @@ test("home: il testo della fascia alta non tocca la card del numero", async ({ p
   }
 });
 
+test("home: hero allineata alla shell e card strumenti scure con contrasto AA", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+
+  for (const larghezza of [1440, 768, 375]) {
+    await page.setViewportSize({ width: larghezza, height: 900 });
+    await assesta(page, larghezza);
+
+    const esito = await page.evaluate(() => {
+      const r = (selettore: string) =>
+        document.querySelector(selettore)!.getBoundingClientRect();
+      const heroCopy = r(".hero-copy");
+      const heroVisual = r(".hero-visual");
+      const tools = r(".home-tools");
+      const tema = document.querySelector(".shortcut");
+      const cards = Array.from(document.querySelectorAll(".tool-card"));
+
+      const rgb = (valore: string): [number, number, number] => {
+        const m = valore.match(/\d+(?:\.\d+)?/g)?.map(Number) ?? [0, 0, 0];
+        return [m[0], m[1], m[2]];
+      };
+      const luminanza = ([r, g, b]: [number, number, number]) => {
+        const f = (c: number) => {
+          const x = c / 255;
+          return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      const contrasto = (a: string, b: string) => {
+        const l1 = luminanza(rgb(a));
+        const l2 = luminanza(rgb(b));
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      };
+
+      return {
+        diffSinistra: Math.abs(heroCopy.left - tools.left),
+        diffDestra: Math.abs(heroVisual.right - tools.right),
+        temaBg: tema ? getComputedStyle(tema).backgroundColor : "",
+        card: cards.map((card) => {
+          const cs = getComputedStyle(card);
+          const titolo = card.querySelector(".tool-card-title")!;
+          const desc = card.querySelector(".tool-card-desc")!;
+          const icona = card.querySelector(".tool-card-icon")!;
+          const ics = getComputedStyle(icona);
+          const icsChild = icona.querySelector("svg") ? getComputedStyle(icona.querySelector("svg")!) : ics;
+          return {
+            bg: cs.backgroundColor,
+            bgLuminanza: luminanza(rgb(cs.backgroundColor)),
+            titolo: contrasto(getComputedStyle(titolo).color, cs.backgroundColor),
+            desc: contrasto(getComputedStyle(desc).color, cs.backgroundColor),
+            icona: contrasto(icsChild.color, ics.backgroundColor),
+          };
+        }),
+      };
+    });
+
+    expect(esito.diffSinistra, `hero non allineata a sinistra a ${larghezza}px`).toBeLessThanOrEqual(1.5);
+    expect(esito.diffDestra, `pannello hero non allineato a destra a ${larghezza}px`).toBeLessThanOrEqual(1.5);
+    expect(esito.card.length).toBe(4);
+    for (const c of esito.card) {
+      expect(c.bg).not.toBe(esito.temaBg);
+      expect(c.bgLuminanza).toBeLessThan(0.06);
+      expect(c.titolo).toBeGreaterThanOrEqual(4.5);
+      expect(c.desc).toBeGreaterThanOrEqual(4.5);
+      expect(c.icona).toBeGreaterThanOrEqual(3);
+    }
+  }
+});
+
+test("hub: griglia a due colonne su desktop, una su mobile, copertina 3:2", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/raccontare-per-non-ripetere");
+  await page.waitForLoadState("networkidle");
+
+  for (const larghezza of [1440, 768, 375]) {
+    await page.setViewportSize({ width: larghezza, height: 900 });
+    await assesta(page, larghezza);
+
+    const esito = await page.evaluate(() => {
+      const griglia = document.querySelector(".schede-lista")!;
+      const card = document.querySelector(".scheda-card")!;
+      const cover = document.querySelector(".scheda-card-cover")!;
+      const img = document.querySelector(".scheda-card-cover-img") as HTMLImageElement | null;
+      const cta = document.querySelector(".scheda-card-cta")!.getBoundingClientRect();
+      const gr = griglia.getBoundingClientRect();
+      const cr = card.getBoundingClientRect();
+      const coverRect = cover.getBoundingClientRect();
+      return {
+        colonne: getComputedStyle(griglia).gridTemplateColumns.split(" ").filter(Boolean).length,
+        cardWidth: cr.width,
+        gridWidth: gr.width,
+        cardCount: document.querySelectorAll(".scheda-card").length,
+        gruppi: Array.from(document.querySelectorAll(".schede-gruppo-titolo")).map((el) => el.textContent?.trim()),
+        filtro: Boolean(document.querySelector(".schede-filtro")),
+        coverRatio: coverRect.width / coverRect.height,
+        imgOk: Boolean(img && img.complete && img.naturalWidth > 0),
+        alt: img?.alt ?? "",
+        ctaHeight: cta.height,
+      };
+    });
+
+    expect(esito.colonne, `colonne hub a ${larghezza}px`).toBe(larghezza <= 760 ? 1 : 2);
+    if (larghezza > 760) {
+      expect(esito.cardWidth).toBeLessThan(esito.gridWidth * 0.55);
+    } else {
+      expect(esito.cardWidth).toBeCloseTo(esito.gridWidth, 0);
+    }
+    expect(esito.cardCount).toBe(1);
+    expect(esito.gruppi).toEqual(["Caduta dall'alto"]);
+    expect(esito.filtro).toBe(false);
+    expect(esito.coverRatio).toBeGreaterThan(1.45);
+    expect(esito.coverRatio).toBeLessThan(1.55);
+    expect(esito.imgOk).toBe(true);
+    expect(esito.alt.length).toBeGreaterThan(20);
+    expect(esito.ctaHeight).toBeGreaterThanOrEqual(44);
+  }
+});
+
 test("le tabelle scorrono dentro il loro riquadro, non oltre il bordo", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/report/il-riconoscimento");
