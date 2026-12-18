@@ -361,7 +361,7 @@ test("hub: griglia a due colonne su desktop, una su mobile, copertina 3:2", asyn
   }
 });
 
-test("dettaglio: schema dinamica dopo Cosa è successo, prima de La sequenza, a tutta colonna", async ({ page }) => {
+test("dettaglio: schema al posto di Il punto di lavoro, dopo La sequenza, in una pagina A4", async ({ page }) => {
   const alt =
     "Schema numerato in quattro passaggi. 1) Il lavoratore sale su due cisterne impilate per raggiungere il soffitto, a circa 5 metri. 2) Sta posando un pannello di copertura del soffitto in un locale deposito. 3) Perde l'equilibrio e cade a terra. 4) Mancava un ponteggio o un trabattello idoneo per lavorare in quota in condizioni di sicurezza; il ponteggio è disegnato tratteggiato in rosso.";
   const didascalia =
@@ -379,24 +379,20 @@ test("dettaglio: schema dinamica dopo Cosa è successo, prima de La sequenza, a 
     await assesta(page, larghezza);
 
     const esito = await page.evaluate(() => {
-      const figure = document.querySelector(".scheda-schema")!;
+      const figure = document.querySelector(".scheda-foglio .middle .scheda-schema")!;
       const img = figure.querySelector("img") as HTMLImageElement;
       const didascaliaEl = figure.querySelector("figcaption span")!;
       const zoom = figure.querySelector(".scheda-schema-zoom") as HTMLAnchorElement;
       const story = document.querySelector(".scheda-foglio .story")!;
       const sequence = document.querySelector(".scheda-foglio .sequence")!;
-      const parentEl = figure.parentElement!;
-      const parent =
-        getComputedStyle(parentEl).display === "contents"
-          ? document.querySelector(".scheda-foglio")!
-          : parentEl;
-      const ps = getComputedStyle(parent);
-      const pr = parent.getBoundingClientRect();
-      const contenuto = pr.width - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight);
+      const factors = document.querySelector(".scheda-foglio .factors")!;
+      const middle = document.querySelector(".scheda-foglio .middle")!;
+      const middleRect = middle.getBoundingClientRect();
       const fr = figure.getBoundingClientRect();
       const ir = img.getBoundingClientRect();
       const zr = zoom.getBoundingClientRect();
-      const ordine = [story, figure, sequence].every((el, i, arr) =>
+      const pagina = document.querySelector(".scheda-foglio-pagina") as HTMLElement;
+      const ordine = [story, sequence, figure, factors].every((el, i, arr) =>
         i === 0 ? true : Boolean(arr[i - 1].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
       );
       return {
@@ -406,13 +402,16 @@ test("dettaglio: schema dinamica dopo Cosa è successo, prima de La sequenza, a 
         ratio: ir.width / ir.height,
         alt: img.alt,
         didascalia: didascaliaEl.textContent?.trim(),
+        figuraCount: document.querySelectorAll(".scheda-foglio .scheda-schema").length,
+        vizCount: document.querySelectorAll(".scheda-foglio .viz").length,
         figureWidth: fr.width,
-        contenuto,
+        middleWidth: middleRect.width,
         imgRight: ir.right,
         viewport: document.documentElement.clientWidth,
         zoomHref: zoom.getAttribute("href"),
         zoomTarget: zoom.getAttribute("target"),
         zoomHeight: zr.height,
+        paginaAltezza: pagina.getBoundingClientRect().height,
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       };
     });
@@ -424,12 +423,21 @@ test("dettaglio: schema dinamica dopo Cosa è successo, prima de La sequenza, a 
     expect(esito.ratio).toBeLessThan(1.55);
     expect(esito.alt).toBe(alt);
     expect(esito.didascalia).toBe(didascalia);
-    expect(Math.abs(esito.figureWidth - esito.contenuto)).toBeLessThan(2);
+    expect(esito.figuraCount).toBe(1);
+    expect(esito.vizCount).toBe(0);
     expect(esito.imgRight).toBeLessThanOrEqual(esito.viewport + 1);
     expect(esito.zoomHref).toBe("/raccontare-per-non-ripetere/schema-dinamica-19121.webp");
     expect(esito.zoomTarget).toBe("_blank");
     expect(esito.overflow).toBe(0);
-    if (larghezza === 375) expect(esito.zoomHeight).toBeGreaterThanOrEqual(44);
+    if (larghezza === 1440) {
+      expect(esito.middleWidth).toBeGreaterThan(600);
+      expect(esito.figureWidth).toBeLessThan(esito.middleWidth * 0.55);
+      expect(esito.paginaAltezza).toBeLessThanOrEqual(1124);
+      expect(esito.paginaAltezza).toBeGreaterThan(1118);
+    } else {
+      expect(Math.abs(esito.figureWidth - esito.middleWidth)).toBeLessThan(2);
+      expect(esito.zoomHeight).toBeGreaterThanOrEqual(44);
+    }
   }
 });
 
