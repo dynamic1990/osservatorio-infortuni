@@ -198,6 +198,11 @@ export interface CongiunturaleDataset {
 import multidimRaw from "@/data/generated/inail-multidimensionale.json";
 import congiunturaleRaw from "@/data/generated/inail-congiunturale-pari-perimetro.json";
 
+export const ANNO_PRECOMPILAZIONE = multidimRaw.anniDisponibili.reduce(
+  (piuRecente, anno) => (anno > piuRecente ? anno : piuRecente),
+  multidimRaw.anniDisponibili[0],
+);
+
 export function getMultidimensionaleData(): MultidimensionaleDataset {
   return multidimRaw as unknown as MultidimensionaleDataset;
 }
