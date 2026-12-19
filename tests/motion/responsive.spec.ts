@@ -664,6 +664,7 @@ test("fonti: cadenze, date e voci INAIL allineate ai dati pubblicati", async ({ 
     const infortuniSemestrali = perArea("Denunce semestrali, esiti e giornate");
     expect(infortuniSemestrali?.campi.Cadenza).toBe("Semestrale");
     expect(infortuniSemestrali?.campi["Periodo pubblicato"]).toBe("2021–2025, tutte le regioni (20/20)");
+    expect(infortuniSemestrali?.campi.Copertura).toContain("rilevazione 30/04/2026");
     expect(infortuniSemestrali?.campi.Freschezza).toContain("rilevazione 30/04/2026");
 
     const inforMo = perArea("Casi mortali analizzati (Infor.MO)");
