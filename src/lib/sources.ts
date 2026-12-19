@@ -62,7 +62,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
       "https://dati.inail.it/opendata/downloads/daticoncadenzasemestraleinfortuni/zip/DatiConCadenzaSemestraleInfortuni<Regione>_csv.zip",
     format: "CSV (20 archivi regionali)",
     coverage:
-      "Livello record, tutte le province e le 20 regioni, 2021-2025: come il mensile + definizione amministrativa, esito mortale, indennizzo",
+      "Livello record, tutte le province e le 20 regioni, 2021-2025: come il mensile + definizione amministrativa, esito mortale, indennizzo; rilevazione 30/04/2026",
     frequency: "Semestrale",
     status: "active",
     notes:
