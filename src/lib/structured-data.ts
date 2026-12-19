@@ -23,6 +23,10 @@ const annoMinimo = (
 
 const SITO = "https://www.osservatorioinfortuni.it";
 
+// Licenza dei dati: i metadati INAIL e il registro fonti dichiarano
+// "Italian Open Data License v2.0"; il link e' quello pubblicato da INAIL.
+const LICENZA_DATI = "https://www.dati.gov.it/content/italian-open-data-license-v20";
+
 /**
  * Entita' autore, una sola per tutto il sito.
  *
@@ -130,7 +134,7 @@ export function datasetInfortuni() {
     spatialCoverage: { "@type": "Place", name: "Italia" },
     inLanguage: "it-IT",
     isAccessibleForFree: true,
-    license: "https://www.gnu.org/licenses/agpl-3.0.html",
+    license: LICENZA_DATI,
     creator: AUTORE,
     author: AUTORE_REF,
     publisher: { "@type": "Organization", name: "Osservatorio Infortuni", url: SITO },
@@ -162,6 +166,7 @@ export function datasetTerritori() {
     spatialCoverage: { "@type": "Place", name: "Italia" },
     inLanguage: "it-IT",
     isAccessibleForFree: true,
+    license: LICENZA_DATI,
     creator: AUTORE,
     author: AUTORE_REF,
     publisher: { "@type": "Organization", name: "Osservatorio Infortuni", url: SITO },
@@ -190,6 +195,7 @@ export function datasetComparti() {
     spatialCoverage: { "@type": "Place", name: "Italia" },
     inLanguage: "it-IT",
     isAccessibleForFree: true,
+    license: LICENZA_DATI,
     creator: AUTORE,
     author: AUTORE_REF,
     publisher: { "@type": "Organization", name: "Osservatorio Infortuni", url: SITO },
