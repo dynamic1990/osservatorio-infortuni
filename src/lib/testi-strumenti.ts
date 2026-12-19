@@ -60,7 +60,10 @@ export const TESTI_STRUMENTI = {
     hub: {
       occhiello: "Infor.MO · Formazione e prevenzione",
       titolo: "Raccontare per non ripetere",
-      intro: `Ogni ${CADENZA_SCHEDE} una scheda di una pagina prende un caso dell'archivio Infor.MO dell'INAIL e lo racconta senza nomi, senza luoghi e senza colpe. Serve a formatori, RSPP e preposti che vogliono portare in aula o in reparto un esempio vero. Dentro trovi la dinamica, i fattori che INAIL indica come determinanti, come si evita, cinque controlli da fare prima e una domanda per la discussione.`,
+      intro:
+        "I casi dell'archivio INAIL Infor.MO diventano schede brevi che raccontano gli infortuni per evitare che si ripetano. Ogni scheda ricostruisce cosa è successo senza nomi, senza luoghi e senza colpe. Trovi i fattori che INAIL indica come determinanti, le misure per evitare l'infortunio, i controlli da fare prima e una domanda per la formazione. Serve a formatori, RSPP e preposti che vogliono portare in aula o in reparto un esempio vero.",
+      metaDescrizione:
+        "Schede brevi dai casi dell'archivio INAIL Infor.MO: cosa è successo, perché, come si evita, i controlli da fare prima. Per formatori, RSPP e preposti.",
       ctaDettaglio: "Apri la scheda",
       filtroEtichetta: "Filtra per rischio",
       filtroTutte: "Tutti",

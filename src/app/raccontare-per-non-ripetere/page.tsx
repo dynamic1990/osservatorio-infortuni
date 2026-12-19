@@ -8,7 +8,7 @@ import { TESTI_STRUMENTI } from "@/lib/testi-strumenti";
 export const metadata: Metadata = metaPagina({
   percorso: "/raccontare-per-non-ripetere",
   titolo: TESTI_STRUMENTI.schede.hub.titolo,
-  descrizione: TESTI_STRUMENTI.schede.hub.intro,
+  descrizione: TESTI_STRUMENTI.schede.hub.metaDescrizione,
   tipo: "website",
 });
 
