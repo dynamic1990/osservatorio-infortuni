@@ -18,9 +18,9 @@ Perché i CSV e non l'API REST:
   2026-09: stessi conteggi al record).
 
 Vintage del dato: ogni file contiene una rilevazione per anno di
-accadimento. Al 2026-11-11 la finestra è 2025-01..2026-09, con 2025 letto
-alla rilevazione 30/09/2025 e 2026 alla rilevazione 30/09/2026. I mesi di
-ottobre-dicembre 2025 non sono pubblicati in questa cadenza.
+accadimento. Al 2026-12-10 la finestra è 2025-01..2026-10, con 2025 letto
+alla rilevazione 31/10/2025 e 2026 alla rilevazione 31/10/2026. I mesi di
+novembre-dicembre non sono pubblicati in questa cadenza.
 
 Produce:
 
@@ -416,8 +416,8 @@ def main() -> int:
         "coverage": coverage,
         "limits": [
             "Copertura completa: tutte le 20 regioni, lette dai CSV mensili regionali.",
-            "I mesi di ottobre-dicembre 2025 non sono pubblicati nella cadenza mensile: la serie si ferma a settembre per entrambi gli anni.",
-            "Ogni anno ha una rilevazione diversa (2025 al 30/09/2025, 2026 al 30/09/2026): il confronto è a pari ritardo dalla fine del periodo, non su dati definitivi.",
+            "I mesi di novembre-dicembre non sono pubblicati nella cadenza mensile: la serie si ferma a ottobre per entrambi gli anni.",
+            "Ogni anno ha una rilevazione diversa (2025 al 31/10/2025, 2026 al 31/10/2026): il confronto è a pari ritardo dalla fine del periodo, non su dati definitivi.",
             "Le denunce sono provvisorie e vengono integrate e riclassificate nel tempo. Gli esiti mortali risultano invece stabili tra rilevazioni (verificato 2026-11-11: Q3 2025 vale 190 sia a un anno di distanza sia oggi).",
             "La definizione amministrativa (positivo/negativo) non è disponibile nella cadenza mensile: arriva dalla cadenza semestrale.",
             "La finestra API REST INAIL resta più stretta (16-17 regioni, nomi senza trattino): l'ETL non la usa.",

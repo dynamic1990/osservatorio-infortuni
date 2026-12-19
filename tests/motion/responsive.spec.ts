@@ -32,6 +32,7 @@ const PAGINE = [
   "/analisi-delle-cause",
   "/malattie-professionali",
   "/vigilanza",
+  "/fonti",
   "/report",
   "/raccontare-per-non-ripetere",
   "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne",
@@ -605,6 +606,69 @@ test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricar
   await expect(page.locator(".scheda-card")).toHaveCount(2);
   await expect(chip("Tutti")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".schede-filtro-btn")).toHaveCount(3);
+});
+
+test("fonti: cadenze, date e voci INAIL allineate ai dati pubblicati", async ({ page }) => {
+  const fonti = async () => {
+    await page.goto("/fonti", { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.querySelectorAll("section.doc-section dl").length > 0);
+    return page.evaluate(() => {
+      const sezioni = Array.from(document.querySelectorAll("section.doc-section"))
+        .map((section) => {
+          const area = section.querySelector("h2")?.textContent?.trim() ?? "";
+          const campi: Record<string, string> = {};
+          for (const voce of Array.from(section.querySelectorAll("dl > div"))) {
+            const dt = voce.querySelector("dt")?.textContent?.trim() ?? "";
+            const dd = voce.querySelector("dd")?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+            if (dt) campi[dt] = dd;
+          }
+          return { area, campi };
+        })
+        .filter((s) => Object.keys(s.campi).length > 0);
+      return {
+        sezioni,
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+  };
+
+  for (const larghezza of [1440, 375]) {
+    await page.setViewportSize({ width: larghezza, height: 900 });
+    const esito = await fonti();
+    expect(esito.overflow).toBe(0);
+    expect(esito.sezioni.length).toBe(11);
+
+    const perArea = (testo: string) =>
+      esito.sezioni.find((s) => s.area === testo);
+
+    const malattieMensili = perArea("Denunce di malattia professionale per regione");
+    expect(malattieMensili?.campi.Cadenza).toBe("Mensile");
+    expect(malattieMensili?.campi["Periodo pubblicato"]).toBe("Gennaio–ottobre 2025 e 2026");
+    expect(malattieMensili?.campi.Freschezza).toContain("vintage 31/10/2026");
+
+    const malattieDecessi = perArea("Decessi per malattia professionale");
+    expect(malattieDecessi?.campi.Cadenza).toBe("Semestrale");
+    expect(malattieDecessi?.campi["Periodo pubblicato"]).toBe("Decessi 2021–2025, rilevazione 30/04/2026");
+    expect(malattieDecessi?.campi.Freschezza).toContain("rilevazione 30/04/2026");
+
+    const malattieEsiti = perArea("Esiti delle malattie professionali");
+    expect(malattieEsiti?.campi.Cadenza).toBe("Semestrale");
+    expect(malattieEsiti?.campi.Copertura).toContain("rilevazione 30/04/2026");
+    expect(malattieEsiti?.campi["Periodo pubblicato"]).toBe("Esiti 2021–2025, rilevazione 30/04/2026");
+
+    const infortuniMensili = perArea("Denunce mensili per regione");
+    expect(infortuniMensili?.campi.Cadenza).toBe("Mensile");
+    expect(infortuniMensili?.campi["Periodo pubblicato"]).toBe("Gennaio–ottobre 2025 e 2026, tutte le 20 regioni");
+    expect(infortuniMensili?.campi.Freschezza).toContain("vintage 31/10/2026");
+
+    const infortuniSemestrali = perArea("Denunce semestrali, esiti e giornate");
+    expect(infortuniSemestrali?.campi.Cadenza).toBe("Semestrale");
+    expect(infortuniSemestrali?.campi["Periodo pubblicato"]).toBe("2021–2025, tutte le regioni (20/20)");
+    expect(infortuniSemestrali?.campi.Freschezza).toContain("rilevazione 30/04/2026");
+
+    const inforMo = perArea("Casi mortali analizzati (Infor.MO)");
+    expect(inforMo?.campi["Periodo pubblicato"]).toBe("Archivio Informo 2010–2024, casi con scheda di analisi");
+  }
 });
 
 test("le tabelle scorrono dentro il loro riquadro, non oltre il bordo", async ({ page }) => {
