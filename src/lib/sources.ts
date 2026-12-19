@@ -6,6 +6,7 @@ export type SourceId =
   | "inail-infortuni-semestrale"
   | "inail-malattie-mensile"
   | "inail-malattie-semestrale"
+  | "inail-malattie-esiti"
   | "inail-serie-storica"
   | "eurostat-esaw"
   | "google-news-rss"
@@ -75,7 +76,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     apiUrl: "https://dati.inail.it/opendata/downloads/datimensilimalattieprofessionali/csv/DatiMensiliMalattieProfessionaliDataProt<Regione>.csv",
     format: "CSV (download diretto per regione)",
     coverage: "Denunce protocollate per regione; copertura gen-ott 2025 e gen-ott 2026 (vintage 31/10/2026)",
-    frequency: "Semestrale",
+    frequency: "Mensile",
     status: "active",
     notes: "La regione è la sede INAIL di protocollazione, non il luogo di lavoro. Il dataset è letto dai CSV regionali per tutte e 20 le regioni.",
   },
@@ -86,10 +87,21 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     landingUrl: "https://dati.inail.it/portale/it/dataset/malattie-professionali/dati-con-cadenza-semestrale.html",
     apiUrl: "https://dati.inail.it/opendata/downloads/datisemestralimalattieprofessionali/csv/DatiSemestraliMalattieProfessionaliDataDec<Regione>.csv",
     format: "CSV (download diretto per regione)",
-    coverage: "Decessi per malattia professionale riconosciuta (DataDec), per anno di morte 2021-2025",
+    coverage: "Decessi per malattia professionale riconosciuta (DataDec), per anno di morte 2021-2025; rilevazione 30/04/2026",
     frequency: "Semestrale",
     status: "active",
     notes: "Dataset DataDec (decisione): decessi con età, genere e indicatore silicosi/asbestosi. Usato per la sezione decessi della pagina Malattie Professionali.",
+  },
+  "inail-malattie-esiti": {
+    id: "inail-malattie-esiti",
+    owner: "INAIL – Istituto Nazionale Assicurazione contro gli Infortuni sul Lavoro",
+    area: "Esiti delle malattie professionali",
+    landingUrl: "https://dati.inail.it/portale/it/dataset/malattie-professionali/dati-con-cadenza-semestrale.html",
+    apiUrl: "https://dati.inail.it/opendata/downloads/datisemestralimalattieprofessionali/csv/DatiSemestraliMalattieProfessionaliDataProt<Regione>.csv",
+    format: "CSV (download diretto per regione)",
+    coverage: "Pratiche per anno di protocollo 2021-2025, distinte tra riconosciute, rigettate e in istruttoria; rilevazione 30/04/2026",
+    frequency: "Semestrale",
+    status: "active",
   },
   "inail-serie-storica": {
     id: "inail-serie-storica",

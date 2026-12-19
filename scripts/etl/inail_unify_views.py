@@ -120,7 +120,7 @@ def main() -> int:
             "casi": sum(v for v in serie_annuale.values()),
             "mortali": viste_mortali,
             "casiPerAnno": {str(a): serie_annuale[a] for a in sorted(serie_annuale)},
-            "notaPeriodo": "Serie annuale consolidata 2021-2025 (cadenza semestrale, tutte le 20 regioni). I dati mensili 2025-2026 sono congiunturali e coprono gennaio-settembre su tutte le 20 regioni, con una rilevazione per anno (30/09/2025 e 30/09/2026).",
+            "notaPeriodo": "Serie annuale consolidata 2021-2025 (cadenza semestrale, tutte le 20 regioni). I dati mensili 2025-2026 sono congiunturali e coprono gennaio-ottobre su tutte le 20 regioni, con una rilevazione per anno (31/10/2025 e 31/10/2026).",
         },
         "serieAnnuale": [{"anno": a, "casi": serie_annuale[a]} for a in sorted(serie_annuale)],
         "serieAnnualeRegioni": [
@@ -166,7 +166,7 @@ def main() -> int:
         },
         "limits": [
             "Serie annuale consolidata da cadenza semestrale: copre 5 anni interi (2021-2025), rilevazione 30/04/2026.",
-            "I dati mensili 2025-2026 (congiunturali) sono in un artefatto separato e coprono gennaio-settembre su tutte le 20 regioni.",
+            "I dati mensili 2025-2026 (congiunturali) sono in un artefatto separato e coprono gennaio-ottobre su tutte le 20 regioni.",
             "La definizione amministrativa e l'indennizzo sono disponibili solo nella cadenza semestrale.",
             "Le denunce sono provvisorie e vengono integrate e riclassificate nel tempo.",
             "Le province sono 107 nella serie consolidata e 110 nella congiuntura mensile: la differenza non è un errore ma il riordino amministrativo della Sardegna, che nella serie storica compare con i codici 090, 091, 092, 095 e 111 e nei dati 2025-2026 con i nuovi codici 112-119. La corrispondenza ufficiale e i livelli di confronto sono in province-sardegna-mappatura.json: per una serie storica usare le aree, non il singolo codice.",
