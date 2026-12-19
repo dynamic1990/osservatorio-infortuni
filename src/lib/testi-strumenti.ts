@@ -13,7 +13,8 @@ export const TESTI_STRUMENTI = {
       {
         id: "raccontare",
         titolo: "Raccontare per non ripetere",
-        descrizione: `Un caso Infor.MO a ${CADENZA_SCHEDE}: dinamica, come si evita, cinque controlli.`,
+        descrizione:
+          "I casi dell'archivio INAIL Infor.MO diventano schede brevi: cosa è successo, perché, come si evita che si ripetano.",
         href: "/raccontare-per-non-ripetere",
         icona: "schede",
         evidenza: true,
