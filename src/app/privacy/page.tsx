@@ -83,8 +83,10 @@ export default function PrivacyPage() {
           persona. Il contatore download delle schede non usa cookie e conserva solo numeri
           interi aggregati. Il trattamento temporaneo dell&apos;indirizzo IP per limitare
           gli abusi si basa sul legittimo interesse alla sicurezza del sito (art. 6, par. 1,
-          lett. f, GDPR) e non entra nel contatore. I dati di Google sono conservati per 14
-          mesi. I dati aggregati di Vercel sono conservati secondo le condizioni del
+          lett. f, GDPR) e non entra nel contatore. I dati di Google sono conservati
+          secondo la durata configurata nella proprietà (per impostazione predefinita 14
+          mesi per gli eventi). I dati aggregati di Vercel sono conservati secondo le
+          condizioni del
           fornitore. Il contatore delle schede è conservato per la durata del progetto o 24
           mesi.
         </p>
