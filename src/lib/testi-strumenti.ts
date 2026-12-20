@@ -68,7 +68,9 @@ export const TESTI_STRUMENTI = {
       filtroEtichetta: "Filtra per rischio",
       filtroTutte: "Tutti",
       downloadServiti: "Download serviti",
-      downloadNota: "conteggio aggregato dei file PDF serviti dal sito, non persone distinte",
+      ordinaPer: "Ordina per",
+      ordinaPiuScaricate: "Più scaricate",
+      ordinaMenoScaricate: "Meno scaricate",
     },
     dettaglio: {
       ritorno: "Torna a Raccontare per non ripetere",

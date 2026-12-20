@@ -312,9 +312,17 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
         const cover = card.querySelector(".scheda-card-cover")!;
         const img = card.querySelector(".scheda-card-cover-img") as HTMLImageElement | null;
         const cta = card.querySelector(".scheda-card-cta")!.getBoundingClientRect();
+        const azioni = card.querySelector(".scheda-card-actions")!.getBoundingClientRect();
+        const titolo = card.querySelector(".scheda-card-title")!.getBoundingClientRect();
+        const apertura = card.querySelector(".scheda-card-apertura")!.getBoundingClientRect();
         const cr = card.getBoundingClientRect();
         const cov = cover.getBoundingClientRect();
         return {
+          height: cr.height,
+          titleHeight: titolo.height,
+          aperturaHeight: apertura.height,
+          ctaTop: cta.top,
+          actionsBottomGap: cr.bottom - azioni.bottom,
           width: cr.width,
           top: cr.top,
           title: card.querySelector(".scheda-card-title")?.textContent?.trim(),
@@ -387,9 +395,18 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
       expect(card.naturalWidth).toBeGreaterThanOrEqual(300);
       expect(card.ctaHeight).toBeGreaterThanOrEqual(44);
     }
+    const altezze = esito.cards.map((c) => c.height);
+    const altezzeTitolo = esito.cards.map((c) => c.titleHeight);
+    const altezzeApertura = esito.cards.map((c) => c.aperturaHeight);
+    expect(Math.max(...altezze) - Math.min(...altezze), `altezze card a ${larghezza}px`).toBeLessThanOrEqual(1);
+    expect(Math.max(...altezzeTitolo) - Math.min(...altezzeTitolo), `altezze titolo a ${larghezza}px`).toBeLessThanOrEqual(1);
+    expect(Math.max(...altezzeApertura) - Math.min(...altezzeApertura), `altezze apertura a ${larghezza}px`).toBeLessThanOrEqual(1);
+    const marginiFooter = esito.cards.map((c) => c.actionsBottomGap);
+    expect(Math.max(...marginiFooter) - Math.min(...marginiFooter), `footer allineato in basso a ${larghezza}px`).toBeLessThanOrEqual(1.5);
     if (larghezza > 760) {
       expect(Math.abs(esito.cards[0].width - esito.cards[1].width)).toBeLessThan(1);
       expect(Math.abs(esito.cards[0].top - esito.cards[1].top)).toBeLessThan(2);
+      expect(Math.abs(esito.cards[0].ctaTop - esito.cards[1].ctaTop), `bottoni allineati a ${larghezza}px`).toBeLessThanOrEqual(1.5);
       expect(esito.cards[0].width).toBeLessThan(esito.gridWidth * 0.55);
       expect(Math.abs(esito.cards[2].width - esito.cards[0].width)).toBeLessThan(1);
       expect(esito.cards[2].top).toBeGreaterThan(esito.cards[0].top);

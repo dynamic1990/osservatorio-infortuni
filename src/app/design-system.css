@@ -5247,7 +5247,13 @@ details[open] > summary::before {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-6);
-  align-items: start;
+  align-items: stretch;
+}
+
+.schede-gruppo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .schede-gruppo + .schede-gruppo {
@@ -5272,12 +5278,57 @@ details[open] > summary::before {
   background: var(--color-divider);
 }
 
+.schede-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 0 0 var(--space-6);
+}
+
 .schede-filtro {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin: 0 0 var(--space-6);
+  margin: 0;
+}
+
+.schede-ordina {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.schede-ordina-etichetta {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+.schede-ordina-select {
+  min-height: 44px;
+  padding: 8px 36px 8px 14px;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-full);
+  background: var(--color-raised);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.schede-ordina-select:hover {
+  border-color: var(--color-accent-line);
+}
+
+.schede-ordina-select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .schede-filtro-btn {
@@ -5344,11 +5395,16 @@ details[open] > summary::before {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   align-items: stretch;
+  flex: 1;
 }
 
 .scheda-card {
+  --righe-titolo: 2;
+  --righe-riga: 1;
+  --righe-apertura: 2;
   display: flex;
   flex-direction: column;
+  height: 100%;
   min-width: 0;
   border: 1px solid var(--color-divider);
   border-radius: var(--radius-lg);
@@ -5444,6 +5500,7 @@ details[open] > summary::before {
 
 .scheda-card-title {
   margin: 0;
+  min-height: calc(var(--righe-titolo) * 1.2em);
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2vw, 1.7rem);
   line-height: 1.2;
@@ -5466,45 +5523,27 @@ details[open] > summary::before {
 
 .scheda-card-riga {
   margin: 0;
+  min-height: calc(var(--righe-riga) * 1.45em);
   font-size: var(--text-sm);
+  line-height: 1.45;
   color: var(--color-text-muted);
 }
 
 .scheda-card-apertura {
   margin: 0;
+  min-height: calc(var(--righe-apertura) * 1.6em);
   font-size: 1rem;
   line-height: 1.6;
   color: var(--color-text-soft);
 }
 
 .scheda-card-download {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 8px;
   margin: 0;
   padding-top: 8px;
   border-top: 1px solid var(--color-divider);
   font-size: var(--text-sm);
+  font-weight: 400;
   color: var(--color-text-muted);
-}
-
-.scheda-card-download-etichetta {
-  font-weight: 600;
-  color: var(--color-text-soft);
-}
-
-.scheda-card-download-numero {
-  font-family: var(--font-numeric);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.scheda-card-download-nota {
-  flex-basis: 100%;
-  font-size: var(--text-xs);
-  line-height: 1.4;
 }
 
 .scheda-card-actions {
@@ -5529,6 +5568,19 @@ details[open] > summary::before {
   outline-offset: 3px;
 }
 
+@media (max-width: 1199px) {
+  .scheda-card {
+    --righe-riga: 2;
+  }
+}
+
+@media (max-width: 900px) and (min-width: 761px) {
+  .scheda-card {
+    --righe-titolo: 3;
+    --righe-apertura: 3;
+  }
+}
+
 @media (max-width: 760px) {
   .schede-gruppi {
     grid-template-columns: 1fr;
@@ -5538,6 +5590,30 @@ details[open] > summary::before {
   .schede-lista {
     grid-template-columns: 1fr;
     gap: var(--space-5);
+  }
+
+  .scheda-card {
+    --righe-titolo: 2;
+    --righe-riga: 2;
+    --righe-apertura: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .scheda-card {
+    --righe-titolo: 3;
+  }
+}
+
+@media (max-width: 374px) {
+  .scheda-card {
+    --righe-apertura: 3;
+  }
+}
+
+@media (max-width: 340px) {
+  .scheda-card {
+    --righe-riga: 3;
   }
 }
 
