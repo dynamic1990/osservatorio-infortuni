@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/raccontare-per-non-ripetere",
     "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne",
     "/raccontare-per-non-ripetere/scarica-elettrica-linea-creduta-staccata",
+    "/raccontare-per-non-ripetere/pulizia-macchinario-carro-mobile",
     "/report",
     "/report/lavori-piu-pericolosi-in-italia",
     "/report/malattie-professionali-piu-denunciate",
@@ -68,11 +69,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/report/infortuni-1-semestre-2026": () => lastmodDaFile("src/data/generated/inail-congiunturale-pari-perimetro.json"),
     // Raccontare per non ripetere: date degli ultimi merge che hanno
     // aggiornato contenuto o meta delle pagine (PR #39 hub; PR #37 schede).
-    "/raccontare-per-non-ripetere": () => new Date("2026-12-19T15:53:26.000Z"),
+    "/raccontare-per-non-ripetere": () => new Date("2026-12-20T12:00:00.000Z"),
     "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne": () =>
       new Date("2026-12-18T21:42:42.000Z"),
     "/raccontare-per-non-ripetere/scarica-elettrica-linea-creduta-staccata": () =>
       new Date("2026-12-18T21:42:42.000Z"),
+    "/raccontare-per-non-ripetere/pulizia-macchinario-carro-mobile": () =>
+      new Date("2026-12-20T12:00:00.000Z"),
   };
   return routes.map((route) => ({
     url: `${baseUrl}${route}`,

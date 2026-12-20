@@ -348,6 +348,13 @@
   gap: 1.5mm;
 }
 
+.scheda-foglio .factors-intro {
+  font-size: 6.5pt;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0 0 0.5mm 0;
+}
+
 .scheda-foglio .factor {
   background: var(--deep);
   color: #fff;
@@ -698,6 +705,274 @@
   line-height: 1.26;
 }
 
+/* Scheda 03: stesso foglio A4 delle 01/02, con i corpi e i respiri del
+   prototipo approvato per il caso 19449 (tre paragrafi, due fattori con
+   introduzione, 4+4 voci di prevenzione, cinque controlli). */
+.scheda-foglio--03 {
+  --gutter: 3.8mm;
+  --rhythm: 1.65mm;
+}
+
+.scheda-foglio--03 .scheda-foglio-pagina {
+  padding: 7.5mm;
+  gap: 1.65mm;
+  justify-content: space-between;
+}
+
+.scheda-foglio--03 .topbar {
+  border-bottom-width: 0.55mm;
+  padding-bottom: 1mm;
+}
+
+.scheda-foglio--03 .logo {
+  height: 9.8mm;
+}
+
+.scheda-foglio--03 .top-meta {
+  gap: 0.6mm;
+}
+
+.scheda-foglio--03 .eyebrow {
+  font-size: 6.6pt;
+  letter-spacing: 0.125em;
+}
+
+.scheda-foglio--03 .eyebrow .dot {
+  width: 2.05mm;
+  height: 2.05mm;
+  margin-right: 1.7mm;
+}
+
+.scheda-foglio--03 .top-right {
+  font-size: 6.6pt;
+  letter-spacing: 0.115em;
+}
+
+.scheda-foglio--03.scheda-foglio h1 {
+  font-size: 20pt;
+  line-height: 1.04;
+  max-width: 195mm;
+}
+
+.scheda-foglio--03 .subtitle {
+  gap: 2mm;
+  font-size: 7.5pt;
+}
+
+.scheda-foglio--03 .tag {
+  font-size: 6.6pt;
+  padding: 0.7mm 1.85mm;
+  white-space: nowrap;
+}
+
+.scheda-foglio--03 .worker {
+  gap: 3.1mm;
+  font-size: 6.85pt;
+  border-left-width: 0.62mm;
+  padding: 0.2mm 0 0.2mm 2.2mm;
+  line-height: 1.2;
+}
+
+.scheda-foglio--03 .story {
+  border-left-width: 1.2mm;
+  padding: 1.9mm 2.4mm;
+}
+
+.scheda-foglio--03 .label {
+  font-size: 6.15pt;
+  letter-spacing: 0.125em;
+  margin-bottom: 1mm;
+}
+
+.scheda-foglio--03 .story p {
+  font-size: 8.15pt;
+  line-height: 1.33;
+}
+
+.scheda-foglio--03 .story p + p {
+  margin-top: 0.95mm;
+}
+
+.scheda-foglio--03 .steps {
+  gap: 1mm;
+  margin-top: 0;
+}
+
+.scheda-foglio--03 .step {
+  gap: 1.55mm;
+  padding: 1.05mm 1.5mm;
+  border-width: 0.28mm;
+}
+
+.scheda-foglio--03 .step .num {
+  width: 4.8mm;
+  height: 4.8mm;
+  flex-basis: 4.8mm;
+  font-size: 6.9pt;
+}
+
+.scheda-foglio--03 .step p {
+  font-size: 6.95pt;
+  line-height: 1.2;
+}
+
+.scheda-foglio--03 .middle .scheda-schema {
+  padding: 1.8mm 2.2mm 1.2mm;
+  border-width: 0.28mm;
+  border-top-width: 0.8mm;
+}
+
+.scheda-foglio--03 .scheda-schema-img {
+  border-width: 0.28mm;
+}
+
+.scheda-foglio--03 .scheda-schema figcaption {
+  gap: 0.3mm 1.5mm;
+  margin-top: 0.8mm;
+  font-size: 5.85pt;
+  line-height: 1.26;
+}
+
+.scheda-foglio--03 .scheda-schema-zoom {
+  font-size: 5.85pt;
+}
+
+.scheda-foglio--03 .factors {
+  gap: 1.15mm;
+}
+
+.scheda-foglio--03 .factors .label {
+  margin-bottom: 0.35mm;
+}
+
+.scheda-foglio--03 .factor {
+  padding: 1.75mm 2.15mm;
+  gap: 1.8mm;
+  border: 0;
+}
+
+.scheda-foglio--03 .factor .fnum {
+  font-size: 12.5pt;
+}
+
+.scheda-foglio--03 .factor h3 {
+  font-size: 7.6pt;
+  line-height: 1.17;
+  margin-bottom: 0.5mm;
+}
+
+.scheda-foglio--03 .factor p {
+  font-size: 6.95pt;
+  line-height: 1.25;
+}
+
+.scheda-foglio--03 .factor .badge {
+  font-size: 4.85pt;
+  letter-spacing: 0.06em;
+  padding: 0.22mm 0.95mm;
+  margin-left: 0.7mm;
+}
+
+.scheda-foglio--03 .prev-col {
+  padding: 1.8mm 2.2mm;
+  border-width: 0.28mm;
+}
+
+.scheda-foglio--03 .prev-col.tech {
+  border-top-width: 0.8mm;
+}
+
+.scheda-foglio--03 .prev-col.org {
+  border-top-width: 0.8mm;
+}
+
+.scheda-foglio--03 .prev-col h3 {
+  font-size: 7.6pt;
+  margin-bottom: 0.85mm;
+  letter-spacing: 0.07em;
+  gap: 1.2mm;
+}
+
+.scheda-foglio--03 .prev-col h3 span {
+  width: 2mm;
+  height: 2mm;
+}
+
+.scheda-foglio--03 .prev-col p {
+  font-size: 6.95pt;
+  line-height: 1.25;
+  margin-bottom: 0.85mm;
+}
+
+.scheda-foglio--03 .checks {
+  padding: 1.8mm 2.2mm;
+  border-top-width: 0.8mm;
+  border-bottom-width: 0.28mm;
+}
+
+.scheda-foglio--03 .checks-head {
+  margin-bottom: 0.95mm;
+}
+
+.scheda-foglio--03 .checks-head p {
+  font-size: 5.85pt;
+}
+
+.scheda-foglio--03 .check-grid {
+  column-gap: 3.2mm;
+}
+
+.scheda-foglio--03 .check {
+  border-left-width: 0.52mm;
+  padding-left: 1.55mm;
+}
+
+.scheda-foglio--03 .check .cnum {
+  font-size: 5.65pt;
+}
+
+.scheda-foglio--03 .check p {
+  margin-top: 0.35mm;
+  font-size: 6.65pt;
+  line-height: 1.23;
+}
+
+.scheda-foglio--03 .question {
+  padding: 1.8mm 2.5mm;
+  gap: 2.5mm;
+}
+
+.scheda-foglio--03 .question .qmark {
+  font-size: 16pt;
+}
+
+.scheda-foglio--03 .question .qlabel {
+  font-size: 5.65pt;
+  letter-spacing: 0.115em;
+  margin-bottom: 0.35mm;
+}
+
+.scheda-foglio--03 .question p {
+  font-size: 8.4pt;
+  line-height: 1.2;
+}
+
+.scheda-foglio--03 .footer {
+  padding-top: 0.9mm;
+  border-top-width: 0.28mm;
+}
+
+.scheda-foglio--03 .footer .method {
+  font-size: 5.6pt;
+  line-height: 1.24;
+  max-width: 152mm;
+}
+
+.scheda-foglio--03 .footer .brand {
+  font-size: 5.6pt;
+  line-height: 1.24;
+}
+
 @media screen and (max-width: 860px) {
   .scheda-foglio {
     width: 100%;
@@ -878,6 +1153,12 @@
     line-height: 1.5;
   }
 
+  .scheda-foglio .factors-intro {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+
   .scheda-foglio .factor .badge {
     font-size: 0.625rem;
     padding: 2px 5px;
@@ -1019,5 +1300,9 @@
 
   .scheda-foglio.scheda-foglio--02 .scheda-foglio-pagina {
     gap: 1.6mm;
+  }
+
+  .scheda-foglio.scheda-foglio--03 .scheda-foglio-pagina {
+    gap: 1.65mm;
   }
 }

@@ -53,7 +53,7 @@ export const TESTI_STRUMENTI = {
     rischi: {
       "caduta-dall-alto": "Rischio caduta dall'alto",
       "rischio-elettrico": "Rischio Elettrico",
-      schiacciamento: "Schiacciamento",
+      schiacciamento: "Rischio schiacciamento",
       "spazi-confinati": "Spazi confinati",
       altro: "Altro",
     },
@@ -104,6 +104,22 @@ export const TESTI_STRUMENTI = {
         "Schema in quattro passaggi: scavi danneggiano due linee, una a 220 Vac e una a bassissima tensione; l'operaio collega a 26 V le elettrovalvole e ritiene staccati i cavi restanti; spelando un cavo riceve la scarica; un sezionatore tratteggiato in rosso indica le misure mancanti: sezionamento incompleto, verifica mancata, differenziale assente.",
       schemaDidascalia:
         "La dinamica in quattro passaggi: due linee danneggiate, i cavi creduti fuori tensione, la scarica mentre spela, la messa in sicurezza che mancava.",
+      schemaZoom: "Apri lo schema a dimensione intera",
+    },
+    scheda03: {
+      numero: "03",
+      cardTitolo:
+        "Pulisce il macchinario in funzione: il carro mobile lo schiaccia",
+      cardRiga:
+        "Infortunio mortale · Maggio 2024 · Lavorazione del legno · Rischio schiacciamento",
+      apertura:
+        "A fine turno pulisce il macchinario in funzione: il carro lo schiaccia alla colonna.",
+      copertinaAlt:
+        "Operaio di spalle con casco giallo e tuta teal in un'officina che lavora il legno, vicino a un macchinario automatico.",
+      schemaAlt:
+        "Schema in quattro passaggi: a fine turno l'addetto si appresta a pulire con la pistola ad aria compressa un macchinario automatico; mentre la macchina lavora in modalità automatica entra nella zona segregata da un varco ricavato nella recinzione; il carro mobile su binari lo schiaccia contro la colonna portante; un tratteggio rosso indica segregazione inadeguata e installazione/vigilanza, i due fattori determinanti di pari peso.",
+      schemaDidascalia:
+        "Quattro passaggi: la pulizia di fine turno con pistola ad aria compressa, l'ingresso dal varco mentre la macchina lavora in modalità automatica, il carro mobile su binari che lo schiaccia contro la colonna portante, i due fattori determinanti: segregazione inadeguata e installazione/vigilanza.",
       schemaZoom: "Apri lo schema a dimensione intera",
     },
   },

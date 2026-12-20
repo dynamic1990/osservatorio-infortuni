@@ -7,7 +7,7 @@ export interface PassoSequenza {
 
 export interface FattoreScheda {
   titolo: string;
-  badge: string;
+  badge?: string;
   tono?: "determinante" | "modulatore";
   testo: string;
 }
@@ -32,6 +32,7 @@ export interface ContenutoScheda {
     zoom: string;
   };
   sequenza: PassoSequenza[];
+  fattoriIntro?: string;
   fattori: FattoreScheda[];
   tecniche: VocePrevenzione[];
   organizzazione: VocePrevenzione[];
@@ -127,19 +128,24 @@ export function SchedaArticolo({ contenuto }: { contenuto: ContenutoScheda }) {
 
           <div className="factors">
             <div className="label">Perché è successo</div>
+            {contenuto.fattoriIntro ? (
+              <p className="factors-intro">{contenuto.fattoriIntro}</p>
+            ) : null}
             {contenuto.fattori.map((fattore, indice) => (
               <div className="factor" key={fattore.titolo}>
                 <div className="fnum">{indice + 1}</div>
                 <div>
                   <h3>
                     {fattore.titolo}{" "}
-                    <span
-                      className={
-                        fattore.tono === "modulatore" ? "badge modulatore" : "badge"
-                      }
-                    >
-                      {fattore.badge}
-                    </span>
+                    {fattore.badge ? (
+                      <span
+                        className={
+                          fattore.tono === "modulatore" ? "badge modulatore" : "badge"
+                        }
+                      >
+                        {fattore.badge}
+                      </span>
+                    ) : null}
                   </h3>
                   <p>{fattore.testo}</p>
                 </div>

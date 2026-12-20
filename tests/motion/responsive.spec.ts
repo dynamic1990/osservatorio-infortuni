@@ -37,6 +37,7 @@ const PAGINE = [
   "/raccontare-per-non-ripetere",
   "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne",
   "/raccontare-per-non-ripetere/scarica-elettrica-linea-creduta-staccata",
+  "/raccontare-per-non-ripetere/pulizia-macchinario-carro-mobile",
   "/report/il-riconoscimento",
   "/report/informo-come-classifica-i-fattori",
 ];
@@ -344,28 +345,40 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
     });
 
     expect(esito.colonne, `colonne hub a ${larghezza}px`).toBe(larghezza <= 760 ? 1 : 2);
-    expect(esito.cardCount).toBe(2);
-    expect(esito.gruppi).toEqual(["Rischio caduta dall'alto", "Rischio Elettrico"]);
+    expect(esito.cardCount).toBe(3);
+    expect(esito.gruppi).toEqual([
+      "Rischio caduta dall'alto",
+      "Rischio Elettrico",
+      "Rischio schiacciamento",
+    ]);
     expect(esito.filtro).toBe(true);
     expect(esito.chips).toEqual([
-      { label: "Tutti", count: "2", pressed: "true" },
+      { label: "Tutti", count: "3", pressed: "true" },
       { label: "Rischio caduta dall'alto", count: "1", pressed: "false" },
       { label: "Rischio Elettrico", count: "1", pressed: "false" },
+      { label: "Rischio schiacciamento", count: "1", pressed: "false" },
     ]);
     expect(esito.ledeWrap).not.toBe("balance");
     if (larghezza === 1440) expect(esito.ledeWidth).toBeCloseTo(912, 0);
     expect(esito.cards.map((c) => c.title)).toEqual([
       "Sale su cisterne al posto del ponteggio: cade da cinque metri",
       "Spela un cavo su una linea creduta staccata: scarica fatale",
+      "Pulisce il macchinario in funzione: il carro mobile lo schiaccia",
     ]);
-    expect(esito.rischiTag).toEqual(["Rischio caduta dall'alto", "Rischio Elettrico"]);
+    expect(esito.rischiTag).toEqual([
+      "Rischio caduta dall'alto",
+      "Rischio Elettrico",
+      "Rischio schiacciamento",
+    ]);
     expect(esito.righe).toEqual([
       "Infortunio mortale, dicembre 2024 · Costruzioni · Rischio caduta dall'alto",
       "Infortunio mortale · Luglio 2024 · Giardino privato · Rischio Elettrico",
+      "Infortunio mortale · Maggio 2024 · Lavorazione del legno · Rischio schiacciamento",
     ]);
     expect(esito.cards.map((c) => c.alt)).toEqual([
       "Operaio con casco giallo su due cisterne IBC impilate posa un pannello bianco nel controsoffitto di un deposito.",
       "Operaio di spalle con casco giallo e tuta teal in un giardino privato accanto a una casa, tra siepi e prato.",
+      "Operaio di spalle con casco giallo e tuta teal in un'officina che lavora il legno, vicino a un macchinario automatico.",
     ]);
     for (const card of esito.cards) {
       expect(card.coverRatio).toBeGreaterThan(1.45);
@@ -378,11 +391,14 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
       expect(Math.abs(esito.cards[0].width - esito.cards[1].width)).toBeLessThan(1);
       expect(Math.abs(esito.cards[0].top - esito.cards[1].top)).toBeLessThan(2);
       expect(esito.cards[0].width).toBeLessThan(esito.gridWidth * 0.55);
+      expect(Math.abs(esito.cards[2].width - esito.cards[0].width)).toBeLessThan(1);
+      expect(esito.cards[2].top).toBeGreaterThan(esito.cards[0].top);
     } else {
       for (const card of esito.cards) {
         expect(card.width).toBeCloseTo(esito.gridWidth, 0);
       }
       expect(esito.cards[1].top).toBeGreaterThan(esito.cards[0].top);
+      expect(esito.cards[2].top).toBeGreaterThan(esito.cards[1].top);
     }
   }
 });
@@ -401,6 +417,13 @@ const SCHEDE_DETTAGLIO = [
     alt: "Schema in quattro passaggi: scavi danneggiano due linee, una a 220 Vac e una a bassissima tensione; l'operaio collega a 26 V le elettrovalvole e ritiene staccati i cavi restanti; spelando un cavo riceve la scarica; un sezionatore tratteggiato in rosso indica le misure mancanti: sezionamento incompleto, verifica mancata, differenziale assente.",
     didascalia:
       "La dinamica in quattro passaggi: due linee danneggiate, i cavi creduti fuori tensione, la scarica mentre spela, la messa in sicurezza che mancava.",
+  },
+  {
+    slug: "/raccontare-per-non-ripetere/pulizia-macchinario-carro-mobile",
+    file: "/raccontare-per-non-ripetere/schema-dinamica-19449.webp",
+    alt: "Schema in quattro passaggi: a fine turno l'addetto si appresta a pulire con la pistola ad aria compressa un macchinario automatico; mentre la macchina lavora in modalità automatica entra nella zona segregata da un varco ricavato nella recinzione; il carro mobile su binari lo schiaccia contro la colonna portante; un tratteggio rosso indica segregazione inadeguata e installazione/vigilanza, i due fattori determinanti di pari peso.",
+    didascalia:
+      "Quattro passaggi: la pulizia di fine turno con pistola ad aria compressa, l'ingresso dal varco mentre la macchina lavora in modalità automatica, il carro mobile su binari che lo schiaccia contro la colonna portante, i due fattori determinanti: segregazione inadeguata e installazione/vigilanza.",
   },
 ];
 
@@ -545,6 +568,79 @@ test("dettaglio 02: testi, fattori, controlli e nota di metodo", async ({ page }
   expect(esito.overflow).toBe(0);
 });
 
+test("dettaglio 03: testi, fattori, controlli e nota di metodo", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/raccontare-per-non-ripetere/pulizia-macchinario-carro-mobile", {
+    waitUntil: "domcontentloaded",
+  });
+  await page.waitForFunction(() => {
+    const img = document.querySelector(".scheda-schema-img") as HTMLImageElement | null;
+    return Boolean(img && img.complete && img.naturalWidth > 0);
+  });
+  await assesta(page, 1440);
+
+  const esito = await page.evaluate(() => {
+    const testo = (sel: string) => document.querySelector(sel)?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+    return {
+      h1: testo(".scheda-foglio h1"),
+      worker: Array.from(document.querySelectorAll(".scheda-foglio .worker span")).map((el) => el.textContent?.trim()),
+      storyParagraphs: document.querySelectorAll(".scheda-foglio .story p").length,
+      figuraCount: document.querySelectorAll(".scheda-foglio .scheda-schema").length,
+      vizCount: document.querySelectorAll(".scheda-foglio .viz").length,
+      fattoriIntro: testo(".factors-intro"),
+      fattoriTitoli: Array.from(document.querySelectorAll(".factor h3")).map((el) => el.textContent?.replace(/\s+/g, " ").trim()),
+      fattoriBadge: Array.from(document.querySelectorAll(".factor .badge")).map((el) => el.textContent?.trim()),
+      fattoriCount: document.querySelectorAll(".factor").length,
+      controlliTitolo: testo(".checks .checks-head .label"),
+      controlliCount: document.querySelectorAll(".check").length,
+      primoControllo: testo(".check p"),
+      domanda: testo(".question p"),
+      metodo: testo(".footer .method"),
+      pdfHref: document.querySelector(".scheda-azioni a[download]")?.getAttribute("href"),
+      badgePrototipo: Boolean(document.querySelector(".scheda-stato-badge")),
+      doppioPuntoLavoro: /Il punto di lavoro/i.test(document.body.textContent ?? ""),
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    };
+  });
+
+  expect(esito.h1).toBe("Pulisce il macchinario in funzione: il carro mobile lo schiaccia");
+  expect(esito.worker).toEqual([
+    "Un lavoratore",
+    "Addetto alla pulizia di un macchinario automatico",
+    "Dipendente a tempo determinato",
+    "Oltre 3 anni di anzianità",
+  ]);
+  expect(esito.storyParagraphs).toBe(3);
+  expect(esito.figuraCount).toBe(1);
+  expect(esito.vizCount).toBe(0);
+  expect(esito.fattoriCount).toBe(2);
+  expect(esito.fattoriBadge).toEqual(["Determinante"]);
+  expect(esito.fattoriIntro).toBe(
+    "INAIL indica due fattori determinanti, senza modulatori. Vanno letti insieme: la macchina e l'organizzazione pesano allo stesso modo.",
+  );
+  expect(esito.fattoriTitoli[1]).toBe(
+    "Installazione dell'impianto e vigilanza: un unico fattore determinante",
+  );
+  expect(esito.controlliTitolo).toBe("Cinque controlli prima di lavorare");
+  expect(esito.controlliCount).toBe(5);
+  expect(esito.primoControllo).toBe(
+    "La macchina è ferma e in sicurezza prima di iniziare la pulizia?",
+  );
+  expect(esito.domanda).toBe(
+    "Se la macchina era protetta da griglie e interblocchi, perché entrare dal varco mentre lavorava sembrava normale?",
+  );
+  expect(esito.metodo).toContain("scheda 19449, maggio 2024");
+  expect(esito.metodo).toContain(
+    "Il catalogo classifica la mansione come «Altre mansioni»",
+  );
+  expect(esito.pdfHref).toBe(
+    "/raccontare-per-non-ripetere/pulizia-macchinario-carro-mobile.pdf",
+  );
+  expect(esito.badgePrototipo).toBe(false);
+  expect(esito.doppioPuntoLavoro).toBe(false);
+  expect(esito.overflow).toBe(0);
+});
+
 test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricare", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/raccontare-per-non-ripetere");
@@ -554,13 +650,19 @@ test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricar
   const tutti = chip("Tutti");
   const caduta = chip("Rischio caduta dall'alto");
   const elettrico = chip("Rischio Elettrico");
+  const schiacciamento = chip("Rischio schiacciamento");
 
-  await expect(page.locator(".schede-filtro-btn")).toHaveCount(3);
+  await expect(page.locator(".schede-filtro-btn")).toHaveCount(4);
   await expect(tutti).toHaveAttribute("aria-pressed", "true");
   await expect(caduta).toHaveAttribute("aria-pressed", "false");
   await expect(elettrico).toHaveAttribute("aria-pressed", "false");
-  await expect(page.locator(".scheda-card")).toHaveCount(2);
-  await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Rischio caduta dall'alto", "Rischio Elettrico"]);
+  await expect(schiacciamento).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".scheda-card")).toHaveCount(3);
+  await expect(page.locator(".schede-gruppo-titolo")).toHaveText([
+    "Rischio caduta dall'alto",
+    "Rischio Elettrico",
+    "Rischio schiacciamento",
+  ]);
 
   await page.evaluate(() => {
     (window as unknown as { __senzaRicarica?: boolean }).__senzaRicarica = true;
@@ -590,22 +692,35 @@ test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricar
   );
   await expect(tutti).toHaveAttribute("aria-pressed", "false");
 
+  await schiacciamento.click();
+  await expect(schiacciamento).toHaveAttribute("aria-pressed", "true");
+  expect(new URL(page.url()).searchParams.get("rischio")).toBe("schiacciamento");
+  await expect(page.locator(".scheda-card")).toHaveCount(1);
+  await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Rischio schiacciamento"]);
+  await expect(page.locator(".scheda-card-title")).toHaveText(
+    "Pulisce il macchinario in funzione: il carro mobile lo schiaccia",
+  );
+
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(chip("Rischio Elettrico")).toHaveAttribute("aria-pressed", "true");
+  await expect(chip("Rischio schiacciamento")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".scheda-card")).toHaveCount(1);
 
   await chip("Tutti").click();
   await expect(chip("Tutti")).toHaveAttribute("aria-pressed", "true");
   expect(new URL(page.url()).searchParams.get("rischio")).toBeNull();
-  await expect(page.locator(".scheda-card")).toHaveCount(2);
-  await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Rischio caduta dall'alto", "Rischio Elettrico"]);
+  await expect(page.locator(".scheda-card")).toHaveCount(3);
+  await expect(page.locator(".schede-gruppo-titolo")).toHaveText([
+    "Rischio caduta dall'alto",
+    "Rischio Elettrico",
+    "Rischio schiacciamento",
+  ]);
 
   await page.goto("/raccontare-per-non-ripetere?rischio=spazi-confinati", {
     waitUntil: "domcontentloaded",
   });
-  await expect(page.locator(".scheda-card")).toHaveCount(2);
+  await expect(page.locator(".scheda-card")).toHaveCount(3);
   await expect(chip("Tutti")).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".schede-filtro-btn")).toHaveCount(3);
+  await expect(page.locator(".schede-filtro-btn")).toHaveCount(4);
 });
 
 test("fonti: cadenze, date e voci INAIL allineate ai dati pubblicati", async ({ page }) => {
