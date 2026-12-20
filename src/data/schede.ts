@@ -32,8 +32,7 @@ export interface GruppoRischio {
 
 // Per aggiungere una scheda: nuovo elemento qui, pagina in /raccontare-per-non-ripetere/[slug]
 // e componente della scheda. L'hub legge questo array e raggruppa per rischio.
-// Le copertine sono 3:2 (1200x800, WebP): la 01 è definitiva, la 02 usa un
-// segnaposto neutro in attesa dell'illustrazione scelta da Damiano.
+// Le copertine sono 3:2 (1200x800, WebP).
 export const SCHEDE: Scheda[] = [
   {
     slug: "pannelli-al-soffitto-cisterne",
@@ -64,6 +63,22 @@ export const SCHEDE: Scheda[] = [
     copertina: "/raccontare-per-non-ripetere/covers/18583-elettrico.webp",
     copertinaAlt: TESTI_STRUMENTI.schede.scheda02.copertinaAlt,
     pdf: "/raccontare-per-non-ripetere/scarica-elettrica-linea-creduta-staccata.pdf",
+    pdfLabel: TESTI_STRUMENTI.schede.dettaglio.pdf,
+    prototipo: false,
+  },
+  {
+    slug: "pulizia-macchinario-carro-mobile",
+    numero: TESTI_STRUMENTI.schede.scheda03.numero,
+    titolo: TESTI_STRUMENTI.schede.scheda03.cardTitolo,
+    riga: TESTI_STRUMENTI.schede.scheda03.cardRiga,
+    apertura: TESTI_STRUMENTI.schede.scheda03.apertura,
+    tipo: "Infortunio mortale",
+    meseAnno: "Maggio 2024",
+    attivita: "Lavorazione del legno",
+    rischio: "schiacciamento",
+    copertina: "/raccontare-per-non-ripetere/covers/19449-schiacciamento.webp",
+    copertinaAlt: TESTI_STRUMENTI.schede.scheda03.copertinaAlt,
+    pdf: "/raccontare-per-non-ripetere/pulizia-macchinario-carro-mobile.pdf",
     pdfLabel: TESTI_STRUMENTI.schede.dettaglio.pdf,
     prototipo: false,
   },

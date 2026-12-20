@@ -186,6 +186,9 @@ const PAGINE: SearchEntry[] = [
       "caduta dall'alto",
       "rischio elettrico",
       "folgorazione",
+      "rischio schiacciamento",
+      "macchinario",
+      "carro mobile",
     ],
   },
   {
