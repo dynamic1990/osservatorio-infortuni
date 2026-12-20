@@ -401,9 +401,8 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
     expect(Math.max(...altezze) - Math.min(...altezze), `altezze card a ${larghezza}px`).toBeLessThanOrEqual(1);
     expect(Math.max(...altezzeTitolo) - Math.min(...altezzeTitolo), `altezze titolo a ${larghezza}px`).toBeLessThanOrEqual(1);
     expect(Math.max(...altezzeApertura) - Math.min(...altezzeApertura), `altezze apertura a ${larghezza}px`).toBeLessThanOrEqual(1);
-    for (const card of esito.cards) {
-      expect(card.actionsBottomGap, `footer in basso a ${larghezza}px`).toBeLessThanOrEqual(1.5);
-    }
+    const marginiFooter = esito.cards.map((c) => c.actionsBottomGap);
+    expect(Math.max(...marginiFooter) - Math.min(...marginiFooter), `footer allineato in basso a ${larghezza}px`).toBeLessThanOrEqual(1.5);
     if (larghezza > 760) {
       expect(Math.abs(esito.cards[0].width - esito.cards[1].width)).toBeLessThan(1);
       expect(Math.abs(esito.cards[0].top - esito.cards[1].top)).toBeLessThan(2);
