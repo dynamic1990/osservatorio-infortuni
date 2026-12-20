@@ -67,6 +67,8 @@ export const TESTI_STRUMENTI = {
       ctaDettaglio: "Apri la scheda",
       filtroEtichetta: "Filtra per rischio",
       filtroTutte: "Tutti",
+      downloadServiti: "Download serviti",
+      downloadNota: "conteggio aggregato dei file PDF serviti dal sito, non persone distinte",
     },
     dettaglio: {
       ritorno: "Torna a Raccontare per non ripetere",

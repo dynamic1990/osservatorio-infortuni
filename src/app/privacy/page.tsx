@@ -23,7 +23,7 @@ export default function PrivacyPage() {
         lede="Questo sito usa Google Analytics solo se accetti. Prima della scelta non parte nessuna richiesta verso Google. Vercel Analytics resta attivo senza cookie. Qui trovi cosa viene raccolto, per quanto tempo e come cambiare idea."
         meta={
           <>
-            <span>Ultimo aggiornamento: 15 dicembre 2026</span>
+            <span>Ultimo aggiornamento: 20 dicembre 2026</span>
             <span>Informativa breve, non consulenza legale</span>
           </>
         }
@@ -39,8 +39,8 @@ export default function PrivacyPage() {
 
         <h2>Quali dati raccogliamo</h2>
         <p>
-          Il sito non ha account, non chiede dati personali e non vende dati. Le uniche
-          misure di visita sono due:
+          Il sito non ha account, non chiede dati personali e non vende dati. Le misure
+          tecniche sono tre:
         </p>
         <ul>
           <li>
@@ -53,6 +53,17 @@ export default function PrivacyPage() {
             <strong>Vercel Analytics</strong>, senza cookie e senza identificativo
             persistente. Conta le visite in forma aggregata (pagina, referrer, paese,
             dispositivo) e non ricostruisce il percorso di una persona.
+          </li>
+          <li>
+            <strong>Contatore download delle schede</strong>. Per ogni scheda in PDF il
+            sito conserva un solo numero intero dei file serviti, in Upstash Redis nella
+            regione UE. Non registra chi scarica, non usa cookie né identificativi e non
+            è collegato a Google Analytics: indica i file serviti, non le persone
+            distinte. Per limitare gli abusi il server può trattare l&apos;indirizzo IP
+            solo in modo temporaneo, senza salvarlo nel contatore; il trattamento si basa
+            sul legittimo interesse alla sicurezza del sito (art. 6, par. 1, lett. f,
+            GDPR). I log tecnici del server, tenuti da Vercel, restano come per qualsiasi
+            sito.
           </li>
         </ul>
 
@@ -68,10 +79,14 @@ export default function PrivacyPage() {
         <p>
           Google Analytics si basa sul tuo consenso, che puoi revocare in qualsiasi momento
           senza conseguenze sulla navigazione. Vercel Analytics è cookieless e serve a
-          contare le visite in forma aggregata, senza ricostruire il percorso di una persona. I dati
-          di Google sono conservati secondo la durata configurata nella proprietà (per
-          impostazione predefinita 14 mesi per gli eventi); i cookie durano circa due anni.
-          I dati aggregati di Vercel sono conservati secondo le condizioni del fornitore.
+          contare le visite in forma aggregata, senza ricostruire il percorso di una
+          persona. Il contatore download delle schede non usa cookie e conserva solo numeri
+          interi aggregati. Il trattamento temporaneo dell&apos;indirizzo IP per limitare
+          gli abusi si basa sul legittimo interesse alla sicurezza del sito (art. 6, par. 1,
+          lett. f, GDPR) e non entra nel contatore. I dati di Google sono conservati per 14
+          mesi. I dati aggregati di Vercel sono conservati secondo le condizioni del
+          fornitore. Il contatore delle schede è conservato per la durata del progetto o 24
+          mesi.
         </p>
 
         <h2>Destinatari e trasferimenti</h2>
@@ -79,7 +94,10 @@ export default function PrivacyPage() {
           I dati di misurazione sono trattati da Google Ireland Ltd e Google LLC (Stati
           Uniti) e da Vercel Inc. (Stati Uniti), come fornitori tecnici. Il trasferimento
           avviene con le garanzie previste dai loro contratti (clausole contrattuali
-          standard). Non comunichiamo i dati a nessun altro, salvo obbligo di legge.
+          standard). Il contatore download delle schede è trattato da Upstash, fornitore
+          tecnico con accordo sul trattamento dei dati e clausole contrattuali standard;
+          il contatore è ospitato nella regione UE. Non comunichiamo i dati a nessun
+          altro, salvo obbligo di legge.
         </p>
 
         <h2>I tuoi diritti</h2>

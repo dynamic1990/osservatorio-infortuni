@@ -5477,6 +5477,36 @@ details[open] > summary::before {
   color: var(--color-text-soft);
 }
 
+.scheda-card-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-divider);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.scheda-card-download-etichetta {
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+.scheda-card-download-numero {
+  font-family: var(--font-numeric);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.scheda-card-download-nota {
+  flex-basis: 100%;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
 .scheda-card-actions {
   display: flex;
   flex-wrap: wrap;
