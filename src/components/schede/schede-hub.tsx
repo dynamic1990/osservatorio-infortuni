@@ -1,12 +1,17 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { IconArrowRight } from "@/components/ui/icone";
 import { gruppiSchede, type RischioScheda } from "@/data/schede";
 import { TESTI_STRUMENTI } from "@/lib/testi-strumenti";
 import { exactNumber } from "@/lib/format";
+import {
+  conteggiDisponibili,
+  ordinaGruppiPerDownload,
+  type OrdinamentoDownload,
+} from "@/lib/ordinamento-schede";
 
 const GRUPPI = gruppiSchede();
 const TOTALE = GRUPPI.reduce((totale, gruppo) => totale + gruppo.schede.length, 0);
@@ -36,6 +41,9 @@ function filtroServer(): Filtro {
 
 export function SchedeHub({ downloads }: { downloads?: Record<string, number> }) {
   const filtro = useSyncExternalStore(sottoscriviFiltro, filtroDaUrl, filtroServer);
+  const [ordinamento, setOrdinamento] = useState<OrdinamentoDownload>("discendente");
+  const mostraOrdina = conteggiDisponibili(downloads);
+  const ordineAttivo: OrdinamentoDownload = mostraOrdina ? ordinamento : "predefinito";
 
   function scegliFiltro(nuovo: Filtro) {
     const params = new URLSearchParams(window.location.search);
@@ -50,41 +58,61 @@ export function SchedeHub({ downloads }: { downloads?: Record<string, number> })
     window.dispatchEvent(new Event(EVENTO_FILTRO));
   }
 
-  const gruppiVisibili = GRUPPI.filter(
-    (gruppo) => filtro === "tutte" || gruppo.rischio === filtro,
+  const gruppiVisibili = ordinaGruppiPerDownload(
+    GRUPPI.filter((gruppo) => filtro === "tutte" || gruppo.rischio === filtro),
+    downloads,
+    ordineAttivo,
   );
 
   return (
     <section aria-label="Schede disponibili">
-      {TOTALE > 0 ? (
-        <div
-          className="schede-filtro"
-          role="group"
-          aria-label={TESTI_STRUMENTI.schede.hub.filtroEtichetta}
-        >
-          <button
-            type="button"
-            className="schede-filtro-btn"
-            aria-pressed={filtro === "tutte"}
-            onClick={() => scegliFiltro("tutte")}
+      <div className="schede-toolbar">
+        {TOTALE > 0 ? (
+          <div
+            className="schede-filtro"
+            role="group"
+            aria-label={TESTI_STRUMENTI.schede.hub.filtroEtichetta}
           >
-            <span>{TESTI_STRUMENTI.schede.hub.filtroTutte}</span>
-            <span className="schede-filtro-conteggio">{TOTALE}</span>
-          </button>
-          {GRUPPI.map((gruppo) => (
             <button
               type="button"
               className="schede-filtro-btn"
-              key={gruppo.rischio}
-              aria-pressed={filtro === gruppo.rischio}
-              onClick={() => scegliFiltro(gruppo.rischio)}
+              aria-pressed={filtro === "tutte"}
+              onClick={() => scegliFiltro("tutte")}
             >
-              <span>{gruppo.etichetta}</span>
-              <span className="schede-filtro-conteggio">{gruppo.schede.length}</span>
+              <span>{TESTI_STRUMENTI.schede.hub.filtroTutte}</span>
+              <span className="schede-filtro-conteggio">{TOTALE}</span>
             </button>
-          ))}
-        </div>
-      ) : null}
+            {GRUPPI.map((gruppo) => (
+              <button
+                type="button"
+                className="schede-filtro-btn"
+                key={gruppo.rischio}
+                aria-pressed={filtro === gruppo.rischio}
+                onClick={() => scegliFiltro(gruppo.rischio)}
+              >
+                <span>{gruppo.etichetta}</span>
+                <span className="schede-filtro-conteggio">{gruppo.schede.length}</span>
+              </button>
+            ))}
+          </div>
+        ) : null}
+        {mostraOrdina ? (
+          <div className="schede-ordina">
+            <label className="schede-ordina-etichetta" htmlFor="schede-ordina-select">
+              {TESTI_STRUMENTI.schede.hub.ordinaPer}
+            </label>
+            <select
+              id="schede-ordina-select"
+              className="schede-ordina-select"
+              value={ordinamento}
+              onChange={(evento) => setOrdinamento(evento.target.value as OrdinamentoDownload)}
+            >
+              <option value="discendente">{TESTI_STRUMENTI.schede.hub.ordinaPiuScaricate}</option>
+              <option value="ascendente">{TESTI_STRUMENTI.schede.hub.ordinaMenoScaricate}</option>
+            </select>
+          </div>
+        ) : null}
+      </div>
 
       <div className="schede-gruppi">
         {gruppiVisibili.map((gruppo) => (
@@ -135,15 +163,9 @@ export function SchedeHub({ downloads }: { downloads?: Record<string, number> })
                   Number.isFinite(downloads[scheda.slug]) &&
                   downloads[scheda.slug] >= 0 ? (
                     <p className="scheda-card-download">
-                      <span className="scheda-card-download-etichetta">
-                        {TESTI_STRUMENTI.schede.hub.downloadServiti}
-                      </span>
-                      <span className="scheda-card-download-numero">
-                        {exactNumber(Math.trunc(downloads[scheda.slug]))}
-                      </span>
-                      <span className="scheda-card-download-nota">
-                        {TESTI_STRUMENTI.schede.hub.downloadNota}
-                      </span>
+                      {`${TESTI_STRUMENTI.schede.hub.downloadServiti}: ${exactNumber(
+                        Math.trunc(downloads[scheda.slug]),
+                      )}`}
                     </p>
                   ) : null}
                   <div className="scheda-card-actions">

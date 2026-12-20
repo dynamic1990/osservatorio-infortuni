@@ -64,4 +64,6 @@ test("hub senza Upstash: le schede restano senza numero e senza zero inventato",
   await page.waitForFunction(() => document.querySelectorAll(".scheda-card").length === 3);
   expect(await page.locator(".scheda-card-download").count()).toBe(0);
   await expect(page.getByText("Download serviti")).toHaveCount(0);
+  expect(await page.locator(".schede-ordina").count()).toBe(0);
+  await expect(page.locator(".schede-ordina-select")).toHaveCount(0);
 });
