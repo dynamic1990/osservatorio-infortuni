@@ -8,8 +8,7 @@ in modo atomico la chiave Upstash `downloads:<slug>` con `INCR`.
 ## Comportamento
 
 - Conta i file PDF serviti dal sito, non persone distinte; il numero è mostrato
-  nella card dell'hub come «Download serviti» con nota «conteggio aggregato dei
-  file PDF serviti dal sito, non persone distinte».
+  nella card dell'hub come «Download serviti: N».
 - Non incrementa HEAD, richieste con header `Range`, bot evidenti (User-Agent) o
   slug fuori allowlist.
 - Fail-open: se Upstash non è configurato o non risponde entro 800 ms, il PDF
