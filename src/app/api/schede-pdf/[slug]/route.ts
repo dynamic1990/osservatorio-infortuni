@@ -3,6 +3,7 @@ import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { getScheda } from "@/data/schede";
 import { deveContareDownload, incrementaDownload } from "@/lib/download-counter";
+import { intestazioneContentDisposition } from "@/lib/pdf-filename";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -30,13 +31,14 @@ function pdfPerSlug(slug: string): PdfScheda | null {
   if (!scheda) return null;
   const nome = path.basename(scheda.pdf);
   if (!nome.endsWith(".pdf")) return null;
-  return { nome, percorso: path.join(CARTELLA_PDF, nome) };
+  const nomeFile = scheda.nomeFilePdf.trim() || nome;
+  return { nome: nomeFile, percorso: path.join(CARTELLA_PDF, nome) };
 }
 
 function intestazioniPdf(nome: string, lunghezza?: number): Headers {
   const headers = new Headers({
     "Content-Type": "application/pdf",
-    "Content-Disposition": `attachment; filename="${nome}"`,
+    "Content-Disposition": intestazioneContentDisposition(nome),
     "Cache-Control": "no-store",
     "CDN-Cache-Control": "no-store",
     "Vercel-CDN-Cache-Control": "no-store",

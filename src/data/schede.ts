@@ -20,6 +20,7 @@ export interface Scheda {
   copertina: string;
   copertinaAlt: string;
   pdf: string;
+  nomeFilePdf: string;
   pdfLabel: string;
   prototipo: boolean;
 }
@@ -47,6 +48,7 @@ export const SCHEDE: Scheda[] = [
     copertina: "/raccontare-per-non-ripetere/covers/19121-caduta-dall-alto.webp",
     copertinaAlt: TESTI_STRUMENTI.schede.scheda01.copertinaAlt,
     pdf: "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne.pdf",
+    nomeFilePdf: "01 Osservatorio Infortuni - Caduta in quota utilizzando cisterne.pdf",
     pdfLabel: TESTI_STRUMENTI.schede.dettaglio.pdf,
     prototipo: false,
   },
@@ -63,6 +65,7 @@ export const SCHEDE: Scheda[] = [
     copertina: "/raccontare-per-non-ripetere/covers/18583-elettrico.webp",
     copertinaAlt: TESTI_STRUMENTI.schede.scheda02.copertinaAlt,
     pdf: "/raccontare-per-non-ripetere/scarica-elettrica-linea-creduta-staccata.pdf",
+    nomeFilePdf: "02 Osservatorio Infortuni - Elettrocuzione su linea creduta staccata in giardino.pdf",
     pdfLabel: TESTI_STRUMENTI.schede.dettaglio.pdf,
     prototipo: false,
   },
@@ -79,6 +82,7 @@ export const SCHEDE: Scheda[] = [
     copertina: "/raccontare-per-non-ripetere/covers/19449-schiacciamento.webp",
     copertinaAlt: TESTI_STRUMENTI.schede.scheda03.copertinaAlt,
     pdf: "/raccontare-per-non-ripetere/pulizia-macchinario-carro-mobile.pdf",
+    nomeFilePdf: "03 Osservatorio Infortuni - Schiacciamento da carro mobile pulendo il macchinario.pdf",
     pdfLabel: TESTI_STRUMENTI.schede.dettaglio.pdf,
     prototipo: false,
   },
