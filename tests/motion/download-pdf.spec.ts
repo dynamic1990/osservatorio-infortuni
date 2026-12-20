@@ -4,17 +4,31 @@ const UA_BROWSER =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0 Safari/537.36";
 
 const PDF = [
-  "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne.pdf",
-  "/raccontare-per-non-ripetere/scarica-elettrica-linea-creduta-staccata.pdf",
-  "/raccontare-per-non-ripetere/pulizia-macchinario-carro-mobile.pdf",
+  {
+    url: "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne.pdf",
+    nome: "01 Osservatorio Infortuni - Caduta in quota utilizzando cisterne.pdf",
+  },
+  {
+    url: "/raccontare-per-non-ripetere/scarica-elettrica-linea-creduta-staccata.pdf",
+    nome: "02 Osservatorio Infortuni - Elettrocuzione su linea creduta staccata in giardino.pdf",
+  },
+  {
+    url: "/raccontare-per-non-ripetere/pulizia-macchinario-carro-mobile.pdf",
+    nome: "03 Osservatorio Infortuni - Schiacciamento da carro mobile pulendo il macchinario.pdf",
+  },
 ];
 
+function contentDisposition(nome: string): string {
+  return `attachment; filename="${nome}"; filename*=UTF-8''${encodeURIComponent(nome)}`;
+}
+
 test("PDF schede: GET serve il file con Cache-Control no-store e URL .pdf invariato", async ({ request }) => {
-  for (const url of PDF) {
+  for (const { url, nome } of PDF) {
     const risposta = await request.get(url, { headers: { "user-agent": UA_BROWSER } });
     expect(risposta.status(), url).toBe(200);
     expect(risposta.headers()["content-type"]).toContain("application/pdf");
     expect(risposta.headers()["cache-control"]).toBe("no-store");
+    expect(risposta.headers()["content-disposition"]).toBe(contentDisposition(nome));
     const corpo = await risposta.body();
     expect(corpo.length).toBeGreaterThan(100_000);
     expect(corpo.subarray(0, 5).toString()).toBe("%PDF-");
@@ -22,10 +36,11 @@ test("PDF schede: GET serve il file con Cache-Control no-store e URL .pdf invari
 });
 
 test("PDF schede: HEAD e Range restituiscono il file senza errore", async ({ request }) => {
-  const url = PDF[2];
+  const url = PDF[2].url;
   const testa = await request.head(url, { headers: { "user-agent": UA_BROWSER } });
   expect(testa.status()).toBe(200);
   expect(testa.headers()["content-type"]).toContain("application/pdf");
+  expect(testa.headers()["content-disposition"]).toBe(contentDisposition(PDF[2].nome));
   expect(testa.headers()["cache-control"]).toBe("no-store");
   expect((await testa.body()).length).toBe(0);
 
