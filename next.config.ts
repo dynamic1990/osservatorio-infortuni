@@ -11,6 +11,21 @@ const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.g
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  outputFileTracingIncludes: {
+    "/api/schede-pdf/[slug]": ["./content/schede-pdf/**/*.pdf"],
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/raccontare-per-non-ripetere/:slug.pdf",
+          destination: "/api/schede-pdf/:slug",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
       {

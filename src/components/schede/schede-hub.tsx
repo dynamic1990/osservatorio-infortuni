@@ -6,6 +6,7 @@ import Link from "next/link";
 import { IconArrowRight } from "@/components/ui/icone";
 import { gruppiSchede, type RischioScheda } from "@/data/schede";
 import { TESTI_STRUMENTI } from "@/lib/testi-strumenti";
+import { exactNumber } from "@/lib/format";
 
 const GRUPPI = gruppiSchede();
 const TOTALE = GRUPPI.reduce((totale, gruppo) => totale + gruppo.schede.length, 0);
@@ -33,7 +34,7 @@ function filtroServer(): Filtro {
   return "tutte";
 }
 
-export function SchedeHub() {
+export function SchedeHub({ downloads }: { downloads?: Record<string, number> }) {
   const filtro = useSyncExternalStore(sottoscriviFiltro, filtroDaUrl, filtroServer);
 
   function scegliFiltro(nuovo: Filtro) {
@@ -130,6 +131,21 @@ export function SchedeHub() {
                   </h3>
                   <p className="scheda-card-riga">{scheda.riga}</p>
                   <p className="scheda-card-apertura">{scheda.apertura}</p>
+                  {typeof downloads?.[scheda.slug] === "number" &&
+                  Number.isFinite(downloads[scheda.slug]) &&
+                  downloads[scheda.slug] >= 0 ? (
+                    <p className="scheda-card-download">
+                      <span className="scheda-card-download-etichetta">
+                        {TESTI_STRUMENTI.schede.hub.downloadServiti}
+                      </span>
+                      <span className="scheda-card-download-numero">
+                        {exactNumber(Math.trunc(downloads[scheda.slug]))}
+                      </span>
+                      <span className="scheda-card-download-nota">
+                        {TESTI_STRUMENTI.schede.hub.downloadNota}
+                      </span>
+                    </p>
+                  ) : null}
                   <div className="scheda-card-actions">
                     <Link
                       href={`/raccontare-per-non-ripetere/${scheda.slug}`}

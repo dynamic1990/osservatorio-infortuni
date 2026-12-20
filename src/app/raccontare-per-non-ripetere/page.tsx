@@ -4,6 +4,10 @@ import { metaPagina } from "@/lib/seo";
 import { PageHero } from "@/components/ui/page-hero";
 import { SchedeHub } from "@/components/schede/schede-hub";
 import { TESTI_STRUMENTI } from "@/lib/testi-strumenti";
+import { SCHEDE } from "@/data/schede";
+import { leggiDownloads } from "@/lib/download-counter";
+
+export const revalidate = 120;
 
 export const metadata: Metadata = metaPagina({
   percorso: "/raccontare-per-non-ripetere",
@@ -12,7 +16,8 @@ export const metadata: Metadata = metaPagina({
   tipo: "website",
 });
 
-export default function RaccontarePerNonRipeterePage() {
+export default async function RaccontarePerNonRipeterePage() {
+  const downloads = await leggiDownloads(SCHEDE.map((scheda) => scheda.slug));
   return (
     <div
       className="shell"
@@ -32,7 +37,7 @@ export default function RaccontarePerNonRipeterePage() {
         lede={TESTI_STRUMENTI.schede.hub.intro}
       />
 
-      <SchedeHub />
+      <SchedeHub downloads={downloads ?? undefined} />
     </div>
   );
 }
