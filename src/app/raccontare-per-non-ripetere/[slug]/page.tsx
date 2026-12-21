@@ -8,6 +8,8 @@ import { IconArrowLeft, IconDownload } from "@/components/ui/icone";
 import { Scheda19121 } from "@/components/schede/scheda-ritorno-19121";
 import { Scheda18583 } from "@/components/schede/scheda-elettrico-18583";
 import { Scheda19449 } from "@/components/schede/scheda-schiacciamento-19449";
+import { Scheda20350 } from "@/components/schede/scheda-seppellimento-20350";
+import { Scheda20614 } from "@/components/schede/scheda-chimico-20614";
 import { getScheda, SCHEDE } from "@/data/schede";
 import { TESTI_STRUMENTI } from "@/lib/testi-strumenti";
 
@@ -15,6 +17,8 @@ const COMPONENTI: Record<string, ComponentType> = {
   "pannelli-al-soffitto-cisterne": Scheda19121,
   "scarica-elettrica-linea-creduta-staccata": Scheda18583,
   "pulizia-macchinario-carro-mobile": Scheda19449,
+  "seppellito-nello-scavo-trinicea": Scheda20350,
+  "scarica-fenolo-autocisterna": Scheda20614,
 };
 
 export const dynamicParams = false;

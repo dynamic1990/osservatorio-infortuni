@@ -711,64 +711,64 @@
 /* Scheda 03: stesso foglio A4 delle 01/02, con i corpi e i respiri del
    prototipo approvato per il caso 19449 (tre paragrafi, due fattori con
    introduzione, 4+4 voci di prevenzione, cinque controlli). */
-.scheda-foglio--03 {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) {
   --gutter: 3.8mm;
   --rhythm: 1.65mm;
 }
 
-.scheda-foglio--03 .scheda-foglio-pagina {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .scheda-foglio-pagina {
   padding: 7.5mm;
   gap: 1.65mm;
   justify-content: space-between;
 }
 
-.scheda-foglio--03 .topbar {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .topbar {
   border-bottom-width: 0.55mm;
   padding-bottom: 1mm;
 }
 
-.scheda-foglio--03 .logo {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .logo {
   height: 9.8mm;
 }
 
-.scheda-foglio--03 .top-meta {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .top-meta {
   gap: 0.6mm;
 }
 
-.scheda-foglio--03 .eyebrow {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .eyebrow {
   font-size: 6.6pt;
   letter-spacing: 0.125em;
 }
 
-.scheda-foglio--03 .eyebrow .dot {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .eyebrow .dot {
   width: 2.05mm;
   height: 2.05mm;
   margin-right: 1.7mm;
 }
 
-.scheda-foglio--03 .top-right {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .top-right {
   font-size: 6.6pt;
   letter-spacing: 0.115em;
 }
 
-.scheda-foglio--03.scheda-foglio h1 {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05).scheda-foglio h1 {
   font-size: 20pt;
   line-height: 1.04;
   max-width: 195mm;
 }
 
-.scheda-foglio--03 .subtitle {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .subtitle {
   gap: 2mm;
   font-size: 7.5pt;
 }
 
-.scheda-foglio--03 .tag {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .tag {
   font-size: 6.6pt;
   padding: 0.7mm 1.85mm;
   white-space: nowrap;
 }
 
-.scheda-foglio--03 .worker {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .worker {
   gap: 3.1mm;
   font-size: 6.85pt;
   border-left-width: 0.62mm;
@@ -776,204 +776,321 @@
   line-height: 1.2;
 }
 
-.scheda-foglio--03 .story {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .story {
   border-left-width: 1.2mm;
   padding: 1.9mm 2.4mm;
 }
 
-.scheda-foglio--03 .label {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .label {
   font-size: 6.15pt;
   letter-spacing: 0.125em;
   margin-bottom: 1mm;
 }
 
-.scheda-foglio--03 .story p {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .story p {
   font-size: 8.15pt;
   line-height: 1.33;
 }
 
-.scheda-foglio--03 .story p + p {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .story p + p {
   margin-top: 0.95mm;
 }
 
-.scheda-foglio--03 .steps {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .steps {
   gap: 1mm;
   margin-top: 0;
 }
 
-.scheda-foglio--03 .step {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .step {
   gap: 1.55mm;
   padding: 1.05mm 1.5mm;
   border-width: 0.28mm;
 }
 
-.scheda-foglio--03 .step .num {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .step .num {
   width: 4.8mm;
   height: 4.8mm;
   flex-basis: 4.8mm;
   font-size: 6.9pt;
 }
 
-.scheda-foglio--03 .step p {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .step p {
   font-size: 6.95pt;
   line-height: 1.2;
 }
 
-.scheda-foglio--03 .middle .scheda-schema {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .middle .scheda-schema {
   padding: 1.8mm 2.2mm 1.2mm;
   border-width: 0.28mm;
   border-top-width: 0.8mm;
 }
 
-.scheda-foglio--03 .scheda-schema-img {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .scheda-schema-img {
   border-width: 0.28mm;
 }
 
-.scheda-foglio--03 .scheda-schema figcaption {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .scheda-schema figcaption {
   gap: 0.3mm 1.5mm;
   margin-top: 0.8mm;
   font-size: 5.85pt;
   line-height: 1.26;
 }
 
-.scheda-foglio--03 .scheda-schema-zoom {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .scheda-schema-zoom {
   font-size: 5.85pt;
 }
 
-.scheda-foglio--03 .factors {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .factors {
   gap: 1.15mm;
 }
 
-.scheda-foglio--03 .factors .label {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .factors .label {
   margin-bottom: 0.35mm;
 }
 
-.scheda-foglio--03 .factor {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .factor {
   padding: 1.75mm 2.15mm;
   gap: 1.8mm;
   border: 0;
 }
 
-.scheda-foglio--03 .factor .fnum {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .factor .fnum {
   font-size: 12.5pt;
 }
 
-.scheda-foglio--03 .factor h3 {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .factor h3 {
   font-size: 7.6pt;
   line-height: 1.17;
   margin-bottom: 0.5mm;
 }
 
-.scheda-foglio--03 .factor p {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .factor p {
   font-size: 6.95pt;
   line-height: 1.25;
 }
 
-.scheda-foglio--03 .factor .badge {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .factor .badge {
   font-size: 4.85pt;
   letter-spacing: 0.06em;
   padding: 0.22mm 0.95mm;
   margin-left: 0.7mm;
 }
 
-.scheda-foglio--03 .prev-col {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .prev-col {
   padding: 1.8mm 2.2mm;
   border-width: 0.28mm;
 }
 
-.scheda-foglio--03 .prev-col.tech {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .prev-col.tech {
   border-top-width: 0.8mm;
 }
 
-.scheda-foglio--03 .prev-col.org {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .prev-col.org {
   border-top-width: 0.8mm;
 }
 
-.scheda-foglio--03 .prev-col h3 {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .prev-col h3 {
   font-size: 7.6pt;
   margin-bottom: 0.85mm;
   letter-spacing: 0.07em;
   gap: 1.2mm;
 }
 
-.scheda-foglio--03 .prev-col h3 span {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .prev-col h3 span {
   width: 2mm;
   height: 2mm;
 }
 
-.scheda-foglio--03 .prev-col p {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .prev-col p {
   font-size: 6.95pt;
   line-height: 1.25;
   margin-bottom: 0.85mm;
 }
 
-.scheda-foglio--03 .checks {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .checks {
   padding: 1.8mm 2.2mm;
   border-top-width: 0.8mm;
   border-bottom-width: 0.28mm;
 }
 
-.scheda-foglio--03 .checks-head {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .checks-head {
   margin-bottom: 0.95mm;
 }
 
-.scheda-foglio--03 .checks-head p {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .checks-head p {
   font-size: 5.85pt;
 }
 
-.scheda-foglio--03 .check-grid {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .check-grid {
   column-gap: 3.2mm;
 }
 
-.scheda-foglio--03 .check {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .check {
   border-left-width: 0.52mm;
   padding-left: 1.55mm;
 }
 
-.scheda-foglio--03 .check .cnum {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .check .cnum {
   font-size: 5.65pt;
 }
 
-.scheda-foglio--03 .check p {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .check p {
   margin-top: 0.35mm;
   font-size: 6.65pt;
   line-height: 1.23;
 }
 
-.scheda-foglio--03 .question {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .question {
   padding: 1.8mm 2.5mm;
   gap: 2.5mm;
 }
 
-.scheda-foglio--03 .question .qmark {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .question .qmark {
   font-size: 16pt;
 }
 
-.scheda-foglio--03 .question .qlabel {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .question .qlabel {
   font-size: 5.65pt;
   letter-spacing: 0.115em;
   margin-bottom: 0.35mm;
 }
 
-.scheda-foglio--03 .question p {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .question p {
   font-size: 8.4pt;
   line-height: 1.2;
 }
 
-.scheda-foglio--03 .footer {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .footer {
   padding-top: 0.9mm;
   border-top-width: 0.28mm;
 }
 
-.scheda-foglio--03 .footer .method {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .footer .method {
   font-size: 5.6pt;
   line-height: 1.24;
   max-width: 152mm;
 }
 
-.scheda-foglio--03 .footer .brand {
+:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .footer .brand {
   font-size: 5.6pt;
   line-height: 1.24;
+}
+
+/* Scheda 05: quattro fattori determinanti e un modulatore richiedono
+   fattori e respiri più compatti, restando sulla stessa pagina A4. */
+.scheda-foglio--05 {
+  --gutter: 3.4mm;
+  --rhythm: 1.15mm;
+}
+
+.scheda-foglio--05 .scheda-foglio-pagina {
+  padding: 7mm;
+  gap: 1.15mm;
+}
+
+.scheda-foglio--05.scheda-foglio h1 {
+  font-size: 19pt;
+}
+
+.scheda-foglio--05 .subtitle {
+  font-size: 7.2pt;
+}
+
+.scheda-foglio--05 .worker {
+  font-size: 6.65pt;
+}
+
+.scheda-foglio--05 .story p {
+  font-size: 7.9pt;
+  line-height: 1.27;
+}
+
+.scheda-foglio--05 .step p {
+  font-size: 6.7pt;
+  line-height: 1.18;
+}
+
+.scheda-foglio--05 .factors {
+  gap: 0.55mm;
+}
+
+.scheda-foglio--05 .factors-intro {
+  font-size: 6.2pt;
+  line-height: 1.18;
+  margin-bottom: 0.2mm;
+}
+
+.scheda-foglio--05 .factor {
+  padding: 1.15mm 1.8mm;
+  gap: 1.4mm;
+}
+
+.scheda-foglio--05 .factor .fnum {
+  font-size: 10.5pt;
+}
+
+.scheda-foglio--05 .factor h3 {
+  font-size: 7.15pt;
+  line-height: 1.14;
+  margin-bottom: 0.35mm;
+}
+
+.scheda-foglio--05 .factor p {
+  font-size: 6.55pt;
+  line-height: 1.18;
+}
+
+.scheda-foglio--05 .factor .badge {
+  font-size: 4.55pt;
+  padding: 0.18mm 0.8mm;
+  margin-left: 0.55mm;
+}
+
+.scheda-foglio--05 .prev-col {
+  padding: 1.35mm 1.9mm;
+}
+
+.scheda-foglio--05 .prev-col h3 {
+  font-size: 7.15pt;
+  margin-bottom: 0.65mm;
+}
+
+.scheda-foglio--05 .prev-col p {
+  font-size: 6.7pt;
+  line-height: 1.19;
+  margin-bottom: 0.6mm;
+}
+
+.scheda-foglio--05 .checks {
+  padding: 1.3mm 2mm;
+}
+
+.scheda-foglio--05 .checks-head {
+  margin-bottom: 0.7mm;
+}
+
+.scheda-foglio--05 .check p {
+  font-size: 6.4pt;
+  line-height: 1.19;
+}
+
+.scheda-foglio--05 .question {
+  padding: 1.35mm 2.3mm;
+}
+
+.scheda-foglio--05 .question p {
+  font-size: 8pt;
+  line-height: 1.16;
+}
+
+.scheda-foglio--05 .footer {
+  padding-top: 0.75mm;
+}
+
+.scheda-foglio--05 .footer .method,
+.scheda-foglio--05 .footer .brand {
+  font-size: 5.35pt;
+  line-height: 1.2;
 }
 
 @media screen and (max-width: 860px) {
@@ -1305,7 +1422,7 @@
     gap: 1.6mm;
   }
 
-  .scheda-foglio.scheda-foglio--03 .scheda-foglio-pagina {
+  .scheda-foglio:is(.scheda-foglio--03, .scheda-foglio--04, .scheda-foglio--05) .scheda-foglio-pagina {
     gap: 1.65mm;
   }
 }
