@@ -54,8 +54,8 @@ export function SchedaArticolo({ contenuto }: { contenuto: ContenutoScheda }) {
             className="logo"
             src="/raccontare-per-non-ripetere/logo-osservatorio-infortuni.png"
             alt="Osservatorio Infortuni"
-            width={4043}
-            height={855}
+            width={1600}
+            height={338}
             unoptimized
           />
           <div className="top-meta">
