@@ -108,8 +108,8 @@ export function SchedaArticolo({ contenuto }: { contenuto: ContenutoScheda }) {
             <Image
               src={contenuto.schema.src}
               alt={contenuto.schema.alt}
-              width={1536}
-              height={1024}
+              width={1200}
+              height={800}
               unoptimized
               className="scheda-schema-img"
             />

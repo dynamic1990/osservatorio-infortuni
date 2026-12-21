@@ -1,7 +1,7 @@
 import { TESTI_STRUMENTI } from "@/lib/testi-strumenti";
 import { SchedaArticolo, type ContenutoScheda } from "./scheda-articolo";
 
-const SCHEMA_SRC = "/raccontare-per-non-ripetere/schema-dinamica-18583.webp";
+const SCHEMA_SRC = "/raccontare-per-non-ripetere/schema-dinamica-18583.jpg";
 
 const CONTENUTO_02: ContenutoScheda = {
   numero: TESTI_STRUMENTI.schede.scheda02.numero,
