@@ -34,6 +34,8 @@ export interface GruppoRischio {
 // Per aggiungere una scheda: nuovo elemento qui, pagina in /raccontare-per-non-ripetere/[slug]
 // e componente della scheda. L'hub legge questo array e raggruppa per rischio.
 // Le copertine sono 3:2 (1200x800, WebP).
+// Le immagini dinamiche sono 1200x800 JPEG qualità 82: così i PDF le
+// incorporano in JPEG invece di ricodificarle lossless.
 export const SCHEDE: Scheda[] = [
   {
     slug: "pannelli-al-soffitto-cisterne",
