@@ -373,12 +373,12 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
     expect(esito.filtro).toBe(true);
     expect(esito.filtroValore).toBe("tutte");
     expect(esito.opzioni).toEqual([
-      { value: "tutte", label: "Tutti i rischi (5 schede)" },
-      { value: "caduta-dall-alto", label: "Rischio caduta dall'alto (1 scheda)" },
-      { value: "rischio-elettrico", label: "Rischio Elettrico (1 scheda)" },
-      { value: "schiacciamento", label: "Rischio schiacciamento (1 scheda)" },
-      { value: "seppellimento", label: "Rischio seppellimento (1 scheda)" },
-      { value: "rischio-chimico", label: "Rischio chimico (1 scheda)" },
+      { value: "tutte", label: "Tutti i rischi (5)" },
+      { value: "caduta-dall-alto", label: "Rischio caduta dall'alto (1)" },
+      { value: "rischio-elettrico", label: "Rischio Elettrico (1)" },
+      { value: "schiacciamento", label: "Rischio schiacciamento (1)" },
+      { value: "seppellimento", label: "Rischio seppellimento (1)" },
+      { value: "rischio-chimico", label: "Rischio chimico (1)" },
     ]);
     expect(esito.ledeWrap).not.toBe("balance");
     if (larghezza === 1440) expect(esito.ledeWidth).toBeCloseTo(912, 0);
@@ -835,12 +835,12 @@ test("hub: filtro a discesa con conteggi, accessibile e aggiorna l'URL senza ric
   await expect(filtro).toHaveValue("tutte");
   await expect(page.locator(".schede-filtro-etichetta")).toHaveText("Filtra per rischio");
   await expect(filtro.locator("option")).toHaveText([
-    "Tutti i rischi (5 schede)",
-    "Rischio caduta dall'alto (1 scheda)",
-    "Rischio Elettrico (1 scheda)",
-    "Rischio schiacciamento (1 scheda)",
-    "Rischio seppellimento (1 scheda)",
-    "Rischio chimico (1 scheda)",
+    "Tutti i rischi (5)",
+    "Rischio caduta dall'alto (1)",
+    "Rischio Elettrico (1)",
+    "Rischio schiacciamento (1)",
+    "Rischio seppellimento (1)",
+    "Rischio chimico (1)",
   ]);
   await expect(page.locator(".schede-filtro-btn")).toHaveCount(0);
   await expect(page.locator(".scheda-card")).toHaveCount(5);

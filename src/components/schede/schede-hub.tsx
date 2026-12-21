@@ -79,15 +79,11 @@ export function SchedeHub({ downloads }: { downloads?: Record<string, number> })
               onChange={(evento) => scegliFiltro(evento.target.value as Filtro)}
             >
               <option value="tutte">
-                {`${TESTI_STRUMENTI.schede.hub.filtroTutte} (${TOTALE} ${
-                  TOTALE === 1 ? "scheda" : "schede"
-                })`}
+                {`${TESTI_STRUMENTI.schede.hub.filtroTutte} (${TOTALE})`}
               </option>
               {GRUPPI.map((gruppo) => (
                 <option key={gruppo.rischio} value={gruppo.rischio}>
-                  {`${gruppo.etichetta} (${gruppo.schede.length} ${
-                    gruppo.schede.length === 1 ? "scheda" : "schede"
-                  })`}
+                  {`${gruppo.etichetta} (${gruppo.schede.length})`}
                 </option>
               ))}
             </select>
