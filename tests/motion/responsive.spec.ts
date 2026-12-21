@@ -423,21 +423,21 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
 const SCHEDE_DETTAGLIO = [
   {
     slug: "/raccontare-per-non-ripetere/pannelli-al-soffitto-cisterne",
-    file: "/raccontare-per-non-ripetere/schema-dinamica-19121.webp",
+    file: "/raccontare-per-non-ripetere/schema-dinamica-19121.jpg",
     alt: "Schema numerato in quattro passaggi. 1) Il lavoratore sale su due cisterne impilate per raggiungere il soffitto, a circa 5 metri. 2) Sta posando un pannello di copertura del soffitto in un locale deposito. 3) Perde l'equilibrio e cade a terra. 4) Mancava un ponteggio o un trabattello idoneo per lavorare in quota in condizioni di sicurezza; il ponteggio è disegnato tratteggiato in rosso.",
     didascalia:
       "La dinamica in quattro passaggi: due cisterne come appoggio a circa cinque metri, il pannello posato, la caduta, il ponteggio che mancava.",
   },
   {
     slug: "/raccontare-per-non-ripetere/scarica-elettrica-linea-creduta-staccata",
-    file: "/raccontare-per-non-ripetere/schema-dinamica-18583.webp",
+    file: "/raccontare-per-non-ripetere/schema-dinamica-18583.jpg",
     alt: "Schema in quattro passaggi: scavi danneggiano due linee, una a 220 Vac e una a bassissima tensione; l'operaio collega a 26 V le elettrovalvole e ritiene staccati i cavi restanti; spelando un cavo riceve la scarica; un sezionatore tratteggiato in rosso indica le misure mancanti: sezionamento incompleto, verifica mancata, differenziale assente.",
     didascalia:
       "La dinamica in quattro passaggi: due linee danneggiate, i cavi creduti fuori tensione, la scarica mentre spela, la messa in sicurezza che mancava.",
   },
   {
     slug: "/raccontare-per-non-ripetere/pulizia-macchinario-carro-mobile",
-    file: "/raccontare-per-non-ripetere/schema-dinamica-19449.webp",
+    file: "/raccontare-per-non-ripetere/schema-dinamica-19449.jpg",
     alt: "Schema in quattro passaggi: a fine turno l'addetto si appresta a pulire con la pistola ad aria compressa un macchinario automatico; mentre la macchina lavora in modalità automatica entra nella zona segregata da un varco ricavato nella recinzione; il carro mobile su binari lo schiaccia contro la colonna portante; un tratteggio rosso indica segregazione inadeguata e installazione/vigilanza, i due fattori determinanti di pari peso.",
     didascalia:
       "Quattro passaggi: la pulizia di fine turno con pistola ad aria compressa, l'ingresso dal varco mentre la macchina lavora in modalità automatica, il carro mobile su binari che lo schiaccia contro la colonna portante, i due fattori determinanti: segregazione inadeguata e installazione/vigilanza.",
@@ -496,7 +496,7 @@ test("dettaglio: schema al posto di Il punto di lavoro, dopo La sequenza, in una
 
       expect(esito.ordine, `ordine schema ${scheda.slug} a ${larghezza}px`).toBe(true);
       expect(esito.imgOk, `schema caricato ${scheda.slug} a ${larghezza}px`).toBe(true);
-      expect(esito.naturalWidth).toBe(1536);
+      expect(esito.naturalWidth).toBe(1200);
       expect(esito.ratio).toBeGreaterThan(1.45);
       expect(esito.ratio).toBeLessThan(1.55);
       expect(esito.alt).toBe(scheda.alt);
