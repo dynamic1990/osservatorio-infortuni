@@ -378,7 +378,8 @@
   line-height: 1.24;
   margin: 0 0 0.8mm 0;
   font-weight: 700;
-  color: #fff;
+  /* La stampa globale del sito forza h1-h4 a nero con !important. */
+  color: #fff !important;
 }
 
 .scheda-foglio .factor p {
@@ -557,7 +558,7 @@
   font-family: "DejaVu Serif", Georgia, serif;
   font-size: 10.8pt;
   line-height: 1.25;
-  color: #fff;
+  color: #fff !important;
 }
 
 .scheda-foglio .footer {
