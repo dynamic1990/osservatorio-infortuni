@@ -68,32 +68,29 @@ export function SchedeHub({ downloads }: { downloads?: Record<string, number> })
     <section aria-label="Schede disponibili">
       <div className="schede-toolbar">
         {TOTALE > 0 ? (
-          <div
-            className="schede-filtro"
-            role="group"
-            aria-label={TESTI_STRUMENTI.schede.hub.filtroEtichetta}
-          >
-            <button
-              type="button"
-              className="schede-filtro-btn"
-              aria-pressed={filtro === "tutte"}
-              onClick={() => scegliFiltro("tutte")}
+          <div className="schede-filtro">
+            <label className="schede-filtro-etichetta" htmlFor="schede-rischio-select">
+              {TESTI_STRUMENTI.schede.hub.filtroEtichetta}
+            </label>
+            <select
+              id="schede-rischio-select"
+              className="schede-filtro-select"
+              value={filtro}
+              onChange={(evento) => scegliFiltro(evento.target.value as Filtro)}
             >
-              <span>{TESTI_STRUMENTI.schede.hub.filtroTutte}</span>
-              <span className="schede-filtro-conteggio">{TOTALE}</span>
-            </button>
-            {GRUPPI.map((gruppo) => (
-              <button
-                type="button"
-                className="schede-filtro-btn"
-                key={gruppo.rischio}
-                aria-pressed={filtro === gruppo.rischio}
-                onClick={() => scegliFiltro(gruppo.rischio)}
-              >
-                <span>{gruppo.etichetta}</span>
-                <span className="schede-filtro-conteggio">{gruppo.schede.length}</span>
-              </button>
-            ))}
+              <option value="tutte">
+                {`${TESTI_STRUMENTI.schede.hub.filtroTutte} (${TOTALE} ${
+                  TOTALE === 1 ? "scheda" : "schede"
+                })`}
+              </option>
+              {GRUPPI.map((gruppo) => (
+                <option key={gruppo.rischio} value={gruppo.rischio}>
+                  {`${gruppo.etichetta} (${gruppo.schede.length} ${
+                    gruppo.schede.length === 1 ? "scheda" : "schede"
+                  })`}
+                </option>
+              ))}
+            </select>
           </div>
         ) : null}
         {mostraOrdina ? (
@@ -128,14 +125,22 @@ export function SchedeHub({ downloads }: { downloads?: Record<string, number> })
             {gruppo.schede.map((scheda) => (
               <article className="scheda-card" key={scheda.slug}>
                 <div className="scheda-card-cover">
-                  <Image
-                    src={scheda.copertina}
-                    alt={scheda.copertinaAlt}
-                    width={1200}
-                    height={800}
-                    sizes="(max-width: 760px) 100vw, 50vw"
-                    className="scheda-card-cover-img"
-                  />
+                  <Link
+                    href={`/raccontare-per-non-ripetere/${scheda.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="scheda-card-cover-link"
+                    aria-label={`Apri la scheda: ${scheda.titolo}`}
+                  >
+                    <Image
+                      src={scheda.copertina}
+                      alt={scheda.copertinaAlt}
+                      width={1200}
+                      height={800}
+                      sizes="(max-width: 760px) 100vw, 50vw"
+                      className="scheda-card-cover-img"
+                    />
+                  </Link>
                 </div>
                 <div className="scheda-card-body">
                   <div className="scheda-card-top">
@@ -153,7 +158,11 @@ export function SchedeHub({ downloads }: { downloads?: Record<string, number> })
                   ) : null}
                   <span className="scheda-card-eyebrow">Scheda {scheda.numero}</span>
                   <h3 className="scheda-card-title">
-                    <Link href={`/raccontare-per-non-ripetere/${scheda.slug}`}>
+                    <Link
+                      href={`/raccontare-per-non-ripetere/${scheda.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {scheda.titolo}
                     </Link>
                   </h3>
@@ -171,6 +180,8 @@ export function SchedeHub({ downloads }: { downloads?: Record<string, number> })
                   <div className="scheda-card-actions">
                     <Link
                       href={`/raccontare-per-non-ripetere/${scheda.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="button button-primary scheda-card-cta"
                     >
                       {TESTI_STRUMENTI.schede.hub.ctaDettaglio}{" "}
