@@ -68,7 +68,7 @@ export const TESTI_STRUMENTI = {
         "Schede brevi dai casi dell'archivio INAIL Infor.MO: cosa è successo, perché, come si evita, i controlli da fare prima. Per formatori, RSPP e preposti.",
       ctaDettaglio: "Apri la scheda",
       filtroEtichetta: "Filtra per rischio",
-      filtroTutte: "Tutti",
+      filtroTutte: "Tutti i rischi",
       downloadServiti: "Download serviti",
       ordinaPer: "Ordina per",
       ordinaPiuScaricate: "Più scaricate",

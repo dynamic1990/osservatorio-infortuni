@@ -311,12 +311,18 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
       const cards = Array.from(document.querySelectorAll(".scheda-card")).map((card) => {
         const cover = card.querySelector(".scheda-card-cover")!;
         const img = card.querySelector(".scheda-card-cover-img") as HTMLImageElement | null;
-        const cta = card.querySelector(".scheda-card-cta")!.getBoundingClientRect();
+        const coverLink = card.querySelector(".scheda-card-cover-link") as HTMLAnchorElement | null;
+        const titleLink = card.querySelector(".scheda-card-title a") as HTMLAnchorElement | null;
+        const ctaLink = card.querySelector(".scheda-card-cta") as HTMLAnchorElement | null;
+        const cta = ctaLink!.getBoundingClientRect();
         const azioni = card.querySelector(".scheda-card-actions")!.getBoundingClientRect();
         const titolo = card.querySelector(".scheda-card-title")!.getBoundingClientRect();
         const apertura = card.querySelector(".scheda-card-apertura")!.getBoundingClientRect();
         const cr = card.getBoundingClientRect();
         const cov = cover.getBoundingClientRect();
+        const linkInfo = (el: HTMLAnchorElement | null) => el
+          ? { href: el.getAttribute("href"), target: el.getAttribute("target"), rel: el.getAttribute("rel") }
+          : null;
         return {
           height: cr.height,
           titleHeight: titolo.height,
@@ -331,6 +337,9 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
           naturalWidth: img?.naturalWidth ?? 0,
           alt: img?.alt ?? "",
           ctaHeight: cta.height,
+          coverLink: linkInfo(coverLink),
+          titleLink: linkInfo(titleLink),
+          ctaLink: linkInfo(ctaLink),
         };
       });
       return {
@@ -341,11 +350,11 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
         cardCount: cards.length,
         cards,
         gruppi: Array.from(document.querySelectorAll(".schede-gruppo-titolo")).map((el) => el.textContent?.trim()),
-        filtro: Boolean(document.querySelector(".schede-filtro")),
-        chips: Array.from(document.querySelectorAll(".schede-filtro-btn")).map((el) => ({
-          label: el.querySelector("span")?.textContent?.trim(),
-          count: el.querySelector(".schede-filtro-conteggio")?.textContent?.trim(),
-          pressed: el.getAttribute("aria-pressed"),
+        filtro: Boolean(document.querySelector(".schede-filtro-select")),
+        filtroValore: (document.querySelector(".schede-filtro-select") as HTMLSelectElement | null)?.value ?? null,
+        opzioni: Array.from(document.querySelectorAll(".schede-filtro-select option")).map((el) => ({
+          value: el.getAttribute("value"),
+          label: el.textContent?.trim(),
         })),
         ledeWrap: getComputedStyle(lede).textWrap,
         ledeWidth: lede.getBoundingClientRect().width,
@@ -362,13 +371,14 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
       "Rischio chimico",
     ]);
     expect(esito.filtro).toBe(true);
-    expect(esito.chips).toEqual([
-      { label: "Tutti", count: "5", pressed: "true" },
-      { label: "Rischio caduta dall'alto", count: "1", pressed: "false" },
-      { label: "Rischio Elettrico", count: "1", pressed: "false" },
-      { label: "Rischio schiacciamento", count: "1", pressed: "false" },
-      { label: "Rischio seppellimento", count: "1", pressed: "false" },
-      { label: "Rischio chimico", count: "1", pressed: "false" },
+    expect(esito.filtroValore).toBe("tutte");
+    expect(esito.opzioni).toEqual([
+      { value: "tutte", label: "Tutti i rischi (5 schede)" },
+      { value: "caduta-dall-alto", label: "Rischio caduta dall'alto (1 scheda)" },
+      { value: "rischio-elettrico", label: "Rischio Elettrico (1 scheda)" },
+      { value: "schiacciamento", label: "Rischio schiacciamento (1 scheda)" },
+      { value: "seppellimento", label: "Rischio seppellimento (1 scheda)" },
+      { value: "rischio-chimico", label: "Rischio chimico (1 scheda)" },
     ]);
     expect(esito.ledeWrap).not.toBe("balance");
     if (larghezza === 1440) expect(esito.ledeWidth).toBeCloseTo(912, 0);
@@ -400,6 +410,18 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
       "Operaio agricolo di spalle con casco giallo e tuta teal davanti a un fabbricato rurale in costruzione, con tubi impilati e campi coltivati sullo sfondo.",
       "Autista di autocisterna di spalle con casco giallo e tuta teal accanto a un'autocisterna bianca in un piazzale industriale, con serbatoi sullo sfondo.",
     ]);
+    for (const card of esito.cards) {
+      expect(card.coverLink).not.toBeNull();
+      expect(card.titleLink).not.toBeNull();
+      expect(card.ctaLink).not.toBeNull();
+      expect(card.coverLink?.href).toBe(card.ctaLink?.href);
+      expect(card.titleLink?.href).toBe(card.ctaLink?.href);
+      for (const link of [card.coverLink, card.titleLink, card.ctaLink]) {
+        expect(link?.target).toBe("_blank");
+        expect(link?.rel).toContain("noopener");
+        expect(link?.rel).toContain("noreferrer");
+      }
+    }
     for (const card of esito.cards) {
       expect(card.coverRatio).toBeGreaterThan(1.45);
       expect(card.coverRatio).toBeLessThan(1.55);
@@ -803,22 +825,24 @@ test("dettaglio 05: testi, fattori, controlli e nota di metodo", async ({ page }
   expect(esito.overflow).toBe(0);
 });
 
-test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricare", async ({ page }) => {
+test("hub: filtro a discesa con conteggi, accessibile e aggiorna l'URL senza ricaricare", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/raccontare-per-non-ripetere");
   await page.waitForLoadState("networkidle");
 
-  const chip = (testo: string) => page.locator(".schede-filtro-btn").filter({ hasText: testo });
-  const tutti = chip("Tutti");
-  const caduta = chip("Rischio caduta dall'alto");
-  const elettrico = chip("Rischio Elettrico");
-  const schiacciamento = chip("Rischio schiacciamento");
-
-  await expect(page.locator(".schede-filtro-btn")).toHaveCount(6);
-  await expect(tutti).toHaveAttribute("aria-pressed", "true");
-  await expect(caduta).toHaveAttribute("aria-pressed", "false");
-  await expect(elettrico).toHaveAttribute("aria-pressed", "false");
-  await expect(schiacciamento).toHaveAttribute("aria-pressed", "false");
+  const filtro = page.locator("#schede-rischio-select");
+  await expect(filtro).toBeVisible();
+  await expect(filtro).toHaveValue("tutte");
+  await expect(page.locator(".schede-filtro-etichetta")).toHaveText("Filtra per rischio");
+  await expect(filtro.locator("option")).toHaveText([
+    "Tutti i rischi (5 schede)",
+    "Rischio caduta dall'alto (1 scheda)",
+    "Rischio Elettrico (1 scheda)",
+    "Rischio schiacciamento (1 scheda)",
+    "Rischio seppellimento (1 scheda)",
+    "Rischio chimico (1 scheda)",
+  ]);
+  await expect(page.locator(".schede-filtro-btn")).toHaveCount(0);
   await expect(page.locator(".scheda-card")).toHaveCount(5);
   await expect(page.locator(".schede-gruppo-titolo")).toHaveText([
     "Rischio caduta dall'alto",
@@ -831,33 +855,29 @@ test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricar
   await page.evaluate(() => {
     (window as unknown as { __senzaRicarica?: boolean }).__senzaRicarica = true;
   });
-  await caduta.click();
-  await expect(caduta).toHaveAttribute("aria-pressed", "true");
-  await expect(tutti).toHaveAttribute("aria-pressed", "false");
+  await filtro.selectOption("caduta-dall-alto");
+  await expect(filtro).toHaveValue("caduta-dall-alto");
   expect(new URL(page.url()).searchParams.get("rischio")).toBe("caduta-dall-alto");
   expect(
     await page.evaluate(() => (window as unknown as { __senzaRicarica?: boolean }).__senzaRicarica),
   ).toBe(true);
-  const segno = await caduta.evaluate((el) => getComputedStyle(el, "::before").content);
-  expect(segno).not.toBe("none");
   await expect(page.locator(".scheda-card")).toHaveCount(1);
   await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Rischio caduta dall'alto"]);
   await expect(page.locator(".scheda-card-title")).toHaveText(
     "Sale su cisterne al posto del ponteggio: cade da cinque metri",
   );
 
-  await elettrico.click();
-  await expect(elettrico).toHaveAttribute("aria-pressed", "true");
+  await filtro.selectOption("rischio-elettrico");
+  await expect(filtro).toHaveValue("rischio-elettrico");
   expect(new URL(page.url()).searchParams.get("rischio")).toBe("rischio-elettrico");
   await expect(page.locator(".scheda-card")).toHaveCount(1);
   await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Rischio Elettrico"]);
   await expect(page.locator(".scheda-card-title")).toHaveText(
     "Spela un cavo su una linea creduta staccata: scarica fatale",
   );
-  await expect(tutti).toHaveAttribute("aria-pressed", "false");
 
-  await schiacciamento.click();
-  await expect(schiacciamento).toHaveAttribute("aria-pressed", "true");
+  await filtro.selectOption("schiacciamento");
+  await expect(filtro).toHaveValue("schiacciamento");
   expect(new URL(page.url()).searchParams.get("rischio")).toBe("schiacciamento");
   await expect(page.locator(".scheda-card")).toHaveCount(1);
   await expect(page.locator(".schede-gruppo-titolo")).toHaveText(["Rischio schiacciamento"]);
@@ -866,11 +886,11 @@ test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricar
   );
 
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(chip("Rischio schiacciamento")).toHaveAttribute("aria-pressed", "true");
+  await expect(filtro).toHaveValue("schiacciamento");
   await expect(page.locator(".scheda-card")).toHaveCount(1);
 
-  await chip("Tutti").click();
-  await expect(chip("Tutti")).toHaveAttribute("aria-pressed", "true");
+  await filtro.selectOption("tutte");
+  await expect(filtro).toHaveValue("tutte");
   expect(new URL(page.url()).searchParams.get("rischio")).toBeNull();
   await expect(page.locator(".scheda-card")).toHaveCount(5);
   await expect(page.locator(".schede-gruppo-titolo")).toHaveText([
@@ -885,8 +905,24 @@ test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricar
     waitUntil: "domcontentloaded",
   });
   await expect(page.locator(".scheda-card")).toHaveCount(5);
-  await expect(chip("Tutti")).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".schede-filtro-btn")).toHaveCount(6);
+  await expect(filtro).toHaveValue("tutte");
+  await expect(filtro.locator("option")).toHaveCount(6);
+});
+
+test("hub: l'immagine della card apre la scheda in una nuova finestra", async ({ page, context }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/raccontare-per-non-ripetere");
+  const cover = page.locator(".scheda-card-cover-link").first();
+  await expect(cover).toHaveAttribute("target", "_blank");
+  await expect(cover).toHaveAttribute("rel", /noopener/);
+  await expect(cover).toHaveAttribute("rel", /noreferrer/);
+  const [nuovaPagina] = await Promise.all([
+    context.waitForEvent("page"),
+    cover.click(),
+  ]);
+  await nuovaPagina.waitForLoadState("domcontentloaded");
+  await expect(nuovaPagina).toHaveURL(/\/raccontare-per-non-ripetere\/pannelli-al-soffitto-cisterne$/);
+  await nuovaPagina.close();
 });
 
 test("fonti: cadenze, date e voci INAIL allineate ai dati pubblicati", async ({ page }) => {
