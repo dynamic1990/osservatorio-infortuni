@@ -125,9 +125,13 @@ export default function ProgettoPage() {
           <p className="eyebrow" id="autore">Chi cura il progetto</p>
           <h2>Damiano Salvati</h2>
           <p>
-            Ingegnere della sicurezza, RSPP e lead auditor dei sistemi di gestione. Mi occupo di
-            salute e sicurezza sul lavoro e di analisi dei dati. Il sito nasce dal lavoro che
-            faccio ogni giorno: leggere fonti pubbliche e renderle utilizzabili.
+            Ingegnere della sicurezza, iscritto all'Ordine degli Ingegneri di Roma, lavoro da oltre
+            dieci anni nell'HSE in organizzazioni complesse: prima in Acea, oggi nella holding del
+            Gruppo Ferrovie dello Stato Italiane. Sono RSPP, Professionista Antincendio e Lead
+            Auditor di sistemi di gestione ISO 45001, 9001, 14001 e 50001. Uso l'IA ogni giorno per
+            analisi documentale e reportistica. Da questa esperienza e dai dati pubblici di INAIL e
+            INL è nato Osservatorio Infortuni, un progetto indipendente per renderli più leggibili
+            e utili nella prevenzione.
           </p>
           <div className="author-links">
             <a href="https://www.linkedin.com/in/damiano-salvati" target="_blank" rel="noopener noreferrer">
