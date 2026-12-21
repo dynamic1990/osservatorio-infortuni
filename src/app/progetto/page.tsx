@@ -126,12 +126,13 @@ export default function ProgettoPage() {
           <h2>Damiano Salvati</h2>
           <p>
             Ingegnere della sicurezza, iscritto all&apos;Ordine degli Ingegneri di Roma, lavoro da oltre
-            dieci anni nell&apos;HSE in organizzazioni complesse: prima in Acea, oggi nella holding del
-            Gruppo Ferrovie dello Stato Italiane. Sono RSPP, Professionista Antincendio e Lead
-            Auditor di sistemi di gestione ISO 45001, 9001, 14001 e 50001. Uso l&apos;IA ogni giorno per
-            analisi documentale e reportistica. Da questa esperienza e dai dati pubblici di INAIL e
-            INL è nato Osservatorio Infortuni, un progetto indipendente per renderli più leggibili
-            e utili nella prevenzione.
+            dieci anni nell&apos;HSE in organizzazioni complesse. Sono RSPP, Professionista Antincendio e
+            Lead Auditor di sistemi di gestione ISO 45001, 9001, 14001 e 50001. Mi piace
+            sperimentare nuove tecnologie e modi di lavorare: uso l&apos;IA ogni giorno per rendere
+            più efficiente il lavoro, dall&apos;analisi documentale alla reportistica, e per creare
+            nuovi casi d&apos;uso. Da questa esperienza e dai dati pubblici di INAIL e INL è nato
+            Osservatorio Infortuni, un progetto indipendente per renderli più leggibili e utili
+            nella prevenzione.
           </p>
           <div className="author-links">
             <a href="https://www.linkedin.com/in/damiano-salvati" target="_blank" rel="noopener noreferrer">
