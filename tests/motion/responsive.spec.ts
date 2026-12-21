@@ -353,18 +353,22 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
     });
 
     expect(esito.colonne, `colonne hub a ${larghezza}px`).toBe(larghezza <= 760 ? 1 : 2);
-    expect(esito.cardCount).toBe(3);
+    expect(esito.cardCount).toBe(5);
     expect(esito.gruppi).toEqual([
       "Rischio caduta dall'alto",
       "Rischio Elettrico",
       "Rischio schiacciamento",
+      "Rischio seppellimento",
+      "Rischio chimico",
     ]);
     expect(esito.filtro).toBe(true);
     expect(esito.chips).toEqual([
-      { label: "Tutti", count: "3", pressed: "true" },
+      { label: "Tutti", count: "5", pressed: "true" },
       { label: "Rischio caduta dall'alto", count: "1", pressed: "false" },
       { label: "Rischio Elettrico", count: "1", pressed: "false" },
       { label: "Rischio schiacciamento", count: "1", pressed: "false" },
+      { label: "Rischio seppellimento", count: "1", pressed: "false" },
+      { label: "Rischio chimico", count: "1", pressed: "false" },
     ]);
     expect(esito.ledeWrap).not.toBe("balance");
     if (larghezza === 1440) expect(esito.ledeWidth).toBeCloseTo(912, 0);
@@ -372,21 +376,29 @@ test("hub: griglia a due colonne su desktop, una su mobile, due gruppi e coperti
       "Sale su cisterne al posto del ponteggio: cade da cinque metri",
       "Spela un cavo su una linea creduta staccata: scarica fatale",
       "Pulisce il macchinario in funzione: il carro mobile lo schiaccia",
+      "Lavora in una trincea non armata: il terreno lo seppellisce",
+      "Scarica fenolo da un'autocisterna: il tubo si stacca e lo investe",
     ]);
     expect(esito.rischiTag).toEqual([
       "Rischio caduta dall'alto",
       "Rischio Elettrico",
       "Rischio schiacciamento",
+      "Rischio seppellimento",
+      "Rischio chimico",
     ]);
     expect(esito.righe).toEqual([
       "Infortunio mortale, dicembre 2024 · Costruzioni · Rischio caduta dall'alto",
       "Infortunio mortale · Luglio 2024 · Giardino privato · Rischio Elettrico",
       "Infortunio mortale · Maggio 2024 · Lavorazione del legno · Rischio schiacciamento",
+      "Infortunio mortale · Febbraio 2024 · Cantiere in area agricola · Rischio seppellimento",
+      "Infortunio mortale · Aprile 2024 · Trasporto merci pericolose · Rischio chimico",
     ]);
     expect(esito.cards.map((c) => c.alt)).toEqual([
       "Operaio con casco giallo su due cisterne IBC impilate posa un pannello bianco nel controsoffitto di un deposito.",
       "Operaio di spalle con casco giallo e tuta teal in un giardino privato accanto a una casa, tra siepi e prato.",
       "Operaio di spalle con casco giallo e tuta teal in un'officina che lavora il legno, vicino a un macchinario automatico.",
+      "Operaio agricolo di spalle con casco giallo e tuta teal davanti a un fabbricato rurale in costruzione, con tubi impilati e campi coltivati sullo sfondo.",
+      "Autista di autocisterna di spalle con casco giallo e tuta teal accanto a un'autocisterna bianca in un piazzale industriale, con serbatoi sullo sfondo.",
     ]);
     for (const card of esito.cards) {
       expect(card.coverRatio).toBeGreaterThan(1.45);
@@ -441,6 +453,20 @@ const SCHEDE_DETTAGLIO = [
     alt: "Schema in quattro passaggi: a fine turno l'addetto si appresta a pulire con la pistola ad aria compressa un macchinario automatico; mentre la macchina lavora in modalità automatica entra nella zona segregata da un varco ricavato nella recinzione; il carro mobile su binari lo schiaccia contro la colonna portante; un tratteggio rosso indica segregazione inadeguata e installazione/vigilanza, i due fattori determinanti di pari peso.",
     didascalia:
       "Quattro passaggi: la pulizia di fine turno con pistola ad aria compressa, l'ingresso dal varco mentre la macchina lavora in modalità automatica, il carro mobile su binari che lo schiaccia contro la colonna portante, i due fattori determinanti: segregazione inadeguata e installazione/vigilanza.",
+  },
+  {
+    slug: "/raccontare-per-non-ripetere/seppellito-nello-scavo-trinicea",
+    file: "/raccontare-per-non-ripetere/schema-dinamica-20350.jpg",
+    alt: "Schema in quattro passaggi: l'operaio sul fondo di uno scavo a trincea profondo 3,30 metri imbraca un tubo; vicino al ciglio è accatastato il materiale di scavo e la conduttura dell'acqua esplode; le pareti non armate crollano e l'operaio resta seppellito; un tratteggio rosso lungo le pareti indica l'assenza di armature, con i tre fattori determinanti INAIL: trincea non armata, materiale vicino al ciglio, esplosione della conduttura.",
+    didascalia:
+      "Quattro passaggi: l'operaio in trincea a 3,30 metri che imbraca un tubo, il materiale sul ciglio e l'esplosione della conduttura, il crollo delle pareti non armate, i tre fattori determinanti.",
+  },
+  {
+    slug: "/raccontare-per-non-ripetere/scarica-fenolo-autocisterna",
+    file: "/raccontare-per-non-ripetere/schema-dinamica-20614.jpg",
+    alt: "Schema in quattro passaggi: l'autocisterna arriva con circa 25 tonnellate di fenolo liquido e il conducente fa il campionamento con i DPI; durante lo scarico il tubo tocca il telaio e viene aggiunta una prolunga in ottone; la pompa parte, il fenolo gocciola dal raccordo e il conducente, senza maschera né tuta, colpisce il raccordo con un martello; il tubo si stacca e il fenolo lo investe. Un tratteggio rosso evidenzia il raccordo, la pompa e i DPI rimossi; quattro fattori determinanti e un modulatore peggiorativo.",
+    didascalia:
+      "Quattro passaggi: il campionamento con i DPI, il tubo troppo corto e la prolunga, il gocciolamento con l'intervento a martello senza DPI, il distacco del tubo e le ustioni chimiche.",
   },
 ];
 
@@ -658,6 +684,125 @@ test("dettaglio 03: testi, fattori, controlli e nota di metodo", async ({ page }
   expect(esito.overflow).toBe(0);
 });
 
+test("dettaglio 04: testi, fattori, controlli e nota di metodo", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/raccontare-per-non-ripetere/seppellito-nello-scavo-trinicea", {
+    waitUntil: "domcontentloaded",
+  });
+  await page.waitForFunction(() => {
+    const img = document.querySelector(".scheda-schema-img") as HTMLImageElement | null;
+    return Boolean(img && img.complete && img.naturalWidth > 0);
+  });
+
+  const esito = await page.evaluate(() => {
+    const testo = (sel: string) => document.querySelector(sel)?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+    return {
+      h1: testo(".scheda-foglio h1"),
+      worker: Array.from(document.querySelectorAll(".scheda-foglio .worker span")).map((el) => el.textContent?.trim()),
+      storyParagraphs: document.querySelectorAll(".scheda-foglio .story p").length,
+      fattoriIntro: testo(".factors-intro"),
+      fattoriTitoli: Array.from(document.querySelectorAll(".factor h3")).map((el) => el.textContent?.replace(/\s+/g, " ").trim()),
+      fattoriBadge: Array.from(document.querySelectorAll(".factor .badge")).map((el) => el.textContent?.trim()),
+      fattoriCount: document.querySelectorAll(".factor").length,
+      controlliTitolo: testo(".checks .checks-head .label"),
+      controlliCount: document.querySelectorAll(".check").length,
+      primoControllo: testo(".check p"),
+      domanda: testo(".question p"),
+      metodo: testo(".footer .method"),
+      pdfHref: document.querySelector(".scheda-azioni a[download]")?.getAttribute("href"),
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    };
+  });
+
+  expect(esito.h1).toBe("Lavora in una trincea non armata: il terreno lo seppellisce");
+  expect(esito.worker).toEqual([
+    "Un lavoratore",
+    "Operaio agricolo specializzato",
+    "Dipendente a tempo determinato",
+    "Da 6 a 12 mesi di anzianità",
+  ]);
+  expect(esito.storyParagraphs).toBe(3);
+  expect(esito.fattoriCount).toBe(3);
+  expect(esito.fattoriBadge).toEqual(["Determinante", "Determinante", "Determinante"]);
+  expect(esito.fattoriTitoli[0]).toContain("Trincea a sezione aperta senza armature");
+  expect(esito.fattoriIntro).toBe(
+    "INAIL indica tre fattori determinanti, senza modulatori. Sono tutti fattori ambientali e vanno letti insieme: trincea, ciglio e conduttura concorrono allo stesso evento.",
+  );
+  expect(esito.controlliTitolo).toBe("Cinque controlli prima di scendere");
+  expect(esito.controlliCount).toBe(5);
+  expect(esito.primoControllo).toBe("Le pareti della trincea sono armate per tutta la profondità?");
+  expect(esito.domanda).toBe("Perché a 3,30 metri di profondità si è scesi in una trincea senza armature?");
+  expect(esito.metodo).toContain("scheda 20350, febbraio 2024");
+  expect(esito.metodo).toContain("tre fattori determinanti, nessun modulatore");
+  expect(esito.pdfHref).toBe("/raccontare-per-non-ripetere/seppellito-nello-scavo-trinicea.pdf");
+  expect(esito.overflow).toBe(0);
+});
+
+test("dettaglio 05: testi, fattori, controlli e nota di metodo", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/raccontare-per-non-ripetere/scarica-fenolo-autocisterna", {
+    waitUntil: "domcontentloaded",
+  });
+  await page.waitForFunction(() => {
+    const img = document.querySelector(".scheda-schema-img") as HTMLImageElement | null;
+    return Boolean(img && img.complete && img.naturalWidth > 0);
+  });
+
+  const esito = await page.evaluate(() => {
+    const testo = (sel: string) => document.querySelector(sel)?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+    return {
+      h1: testo(".scheda-foglio h1"),
+      worker: Array.from(document.querySelectorAll(".scheda-foglio .worker span")).map((el) => el.textContent?.trim()),
+      storyParagraphs: document.querySelectorAll(".scheda-foglio .story p").length,
+      fattoriIntro: testo(".factors-intro"),
+      fattoriTitoli: Array.from(document.querySelectorAll(".factor h3")).map((el) => el.textContent?.replace(/\s+/g, " ").trim()),
+      fattoriBadge: Array.from(document.querySelectorAll(".factor .badge")).map((el) => el.textContent?.trim()),
+      fattoriCount: document.querySelectorAll(".factor").length,
+      fattoreModulatore: Boolean(document.querySelector(".factor .badge.modulatore")),
+      controlliTitolo: testo(".checks .checks-head .label"),
+      controlliCount: document.querySelectorAll(".check").length,
+      primoControllo: testo(".check p"),
+      domanda: testo(".question p"),
+      metodo: testo(".footer .method"),
+      pdfHref: document.querySelector(".scheda-azioni a[download]")?.getAttribute("href"),
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    };
+  });
+
+  expect(esito.h1).toBe("Scarica fenolo da un'autocisterna: il tubo si stacca e lo investe");
+  expect(esito.worker).toEqual([
+    "Un lavoratore",
+    "Conducente di autocisterna",
+    "Dipendente a tempo indeterminato",
+    "Da 1 a 3 anni di anzianità",
+  ]);
+  expect(esito.storyParagraphs).toBe(3);
+  expect(esito.fattoriCount).toBe(5);
+  expect(esito.fattoriBadge).toEqual([
+    "Determinante",
+    "Determinante",
+    "Determinante",
+    "Determinante",
+    "Modulatore peggiorativo",
+  ]);
+  expect(esito.fattoreModulatore).toBe(true);
+  expect(esito.fattoriTitoli[0]).toContain("Tubazione di scarico troppo corta");
+  expect(esito.fattoriTitoli[4]).toBe("DPI rimossi prima di intervenire Modulatore peggiorativo");
+  expect(esito.controlliTitolo).toBe("Cinque controlli prima di scaricare");
+  expect(esito.controlliCount).toBe(5);
+  expect(esito.primoControllo).toBe(
+    "Il tubo raggiunge il raccordo senza forzature e senza toccare il telaio?",
+  );
+  expect(esito.domanda).toBe(
+    "Perché un gocciolamento si è provato a risolverlo con un martello, senza maschera né tuta?",
+  );
+  expect(esito.metodo).toContain("scheda 20614, aprile 2024");
+  expect(esito.metodo).toContain("quattro fattori determinanti e un modulatore peggiorativo");
+  expect(esito.metodo).toContain("Il catalogo non valorizza la mansione");
+  expect(esito.pdfHref).toBe("/raccontare-per-non-ripetere/scarica-fenolo-autocisterna.pdf");
+  expect(esito.overflow).toBe(0);
+});
+
 test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricare", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/raccontare-per-non-ripetere");
@@ -669,16 +814,18 @@ test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricar
   const elettrico = chip("Rischio Elettrico");
   const schiacciamento = chip("Rischio schiacciamento");
 
-  await expect(page.locator(".schede-filtro-btn")).toHaveCount(4);
+  await expect(page.locator(".schede-filtro-btn")).toHaveCount(6);
   await expect(tutti).toHaveAttribute("aria-pressed", "true");
   await expect(caduta).toHaveAttribute("aria-pressed", "false");
   await expect(elettrico).toHaveAttribute("aria-pressed", "false");
   await expect(schiacciamento).toHaveAttribute("aria-pressed", "false");
-  await expect(page.locator(".scheda-card")).toHaveCount(3);
+  await expect(page.locator(".scheda-card")).toHaveCount(5);
   await expect(page.locator(".schede-gruppo-titolo")).toHaveText([
     "Rischio caduta dall'alto",
     "Rischio Elettrico",
     "Rischio schiacciamento",
+    "Rischio seppellimento",
+    "Rischio chimico",
   ]);
 
   await page.evaluate(() => {
@@ -725,19 +872,21 @@ test("hub: filtro rischio visibile, accessibile e aggiorna l'URL senza ricaricar
   await chip("Tutti").click();
   await expect(chip("Tutti")).toHaveAttribute("aria-pressed", "true");
   expect(new URL(page.url()).searchParams.get("rischio")).toBeNull();
-  await expect(page.locator(".scheda-card")).toHaveCount(3);
+  await expect(page.locator(".scheda-card")).toHaveCount(5);
   await expect(page.locator(".schede-gruppo-titolo")).toHaveText([
     "Rischio caduta dall'alto",
     "Rischio Elettrico",
     "Rischio schiacciamento",
+    "Rischio seppellimento",
+    "Rischio chimico",
   ]);
 
   await page.goto("/raccontare-per-non-ripetere?rischio=spazi-confinati", {
     waitUntil: "domcontentloaded",
   });
-  await expect(page.locator(".scheda-card")).toHaveCount(3);
+  await expect(page.locator(".scheda-card")).toHaveCount(5);
   await expect(chip("Tutti")).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".schede-filtro-btn")).toHaveCount(4);
+  await expect(page.locator(".schede-filtro-btn")).toHaveCount(6);
 });
 
 test("fonti: cadenze, date e voci INAIL allineate ai dati pubblicati", async ({ page }) => {

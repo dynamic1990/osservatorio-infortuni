@@ -54,6 +54,8 @@ export const TESTI_STRUMENTI = {
       "caduta-dall-alto": "Rischio caduta dall'alto",
       "rischio-elettrico": "Rischio Elettrico",
       schiacciamento: "Rischio schiacciamento",
+      seppellimento: "Rischio seppellimento",
+      "rischio-chimico": "Rischio chimico",
       "spazi-confinati": "Spazi confinati",
       altro: "Altro",
     },
@@ -124,6 +126,38 @@ export const TESTI_STRUMENTI = {
         "Schema in quattro passaggi: a fine turno l'addetto si appresta a pulire con la pistola ad aria compressa un macchinario automatico; mentre la macchina lavora in modalità automatica entra nella zona segregata da un varco ricavato nella recinzione; il carro mobile su binari lo schiaccia contro la colonna portante; un tratteggio rosso indica segregazione inadeguata e installazione/vigilanza, i due fattori determinanti di pari peso.",
       schemaDidascalia:
         "Quattro passaggi: la pulizia di fine turno con pistola ad aria compressa, l'ingresso dal varco mentre la macchina lavora in modalità automatica, il carro mobile su binari che lo schiaccia contro la colonna portante, i due fattori determinanti: segregazione inadeguata e installazione/vigilanza.",
+      schemaZoom: "Apri lo schema a dimensione intera",
+    },
+    scheda04: {
+      numero: "04",
+      cardTitolo:
+        "Lavora in una trincea non armata: il terreno lo seppellisce",
+      cardRiga:
+        "Infortunio mortale · Febbraio 2024 · Cantiere in area agricola · Rischio seppellimento",
+      apertura:
+        "A 3,30 metri di profondità, senza armature: il terreno cede e lo seppellisce.",
+      copertinaAlt:
+        "Operaio agricolo di spalle con casco giallo e tuta teal davanti a un fabbricato rurale in costruzione, con tubi impilati e campi coltivati sullo sfondo.",
+      schemaAlt:
+        "Schema in quattro passaggi: l'operaio sul fondo di uno scavo a trincea profondo 3,30 metri imbraca un tubo; vicino al ciglio è accatastato il materiale di scavo e la conduttura dell'acqua esplode; le pareti non armate crollano e l'operaio resta seppellito; un tratteggio rosso lungo le pareti indica l'assenza di armature, con i tre fattori determinanti INAIL: trincea non armata, materiale vicino al ciglio, esplosione della conduttura.",
+      schemaDidascalia:
+        "Quattro passaggi: l'operaio in trincea a 3,30 metri che imbraca un tubo, il materiale sul ciglio e l'esplosione della conduttura, il crollo delle pareti non armate, i tre fattori determinanti.",
+      schemaZoom: "Apri lo schema a dimensione intera",
+    },
+    scheda05: {
+      numero: "05",
+      cardTitolo:
+        "Scarica fenolo da un'autocisterna: il tubo si stacca e lo investe",
+      cardRiga:
+        "Infortunio mortale · Aprile 2024 · Trasporto merci pericolose · Rischio chimico",
+      apertura:
+        "Una prolunga inadatta, un martello sul raccordo e i DPI tolti: circa 25 tonnellate di fenolo liquido lo investono.",
+      copertinaAlt:
+        "Autista di autocisterna di spalle con casco giallo e tuta teal accanto a un'autocisterna bianca in un piazzale industriale, con serbatoi sullo sfondo.",
+      schemaAlt:
+        "Schema in quattro passaggi: l'autocisterna arriva con circa 25 tonnellate di fenolo liquido e il conducente fa il campionamento con i DPI; durante lo scarico il tubo tocca il telaio e viene aggiunta una prolunga in ottone; la pompa parte, il fenolo gocciola dal raccordo e il conducente, senza maschera né tuta, colpisce il raccordo con un martello; il tubo si stacca e il fenolo lo investe. Un tratteggio rosso evidenzia il raccordo, la pompa e i DPI rimossi; quattro fattori determinanti e un modulatore peggiorativo.",
+      schemaDidascalia:
+        "Quattro passaggi: il campionamento con i DPI, il tubo troppo corto e la prolunga, il gocciolamento con l'intervento a martello senza DPI, il distacco del tubo e le ustioni chimiche.",
       schemaZoom: "Apri lo schema a dimensione intera",
     },
   },

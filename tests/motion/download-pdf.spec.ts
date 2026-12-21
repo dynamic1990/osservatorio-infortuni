@@ -16,6 +16,14 @@ const PDF = [
     url: "/raccontare-per-non-ripetere/pulizia-macchinario-carro-mobile.pdf",
     nome: "03 Osservatorio Infortuni - Schiacciamento da carro mobile pulendo il macchinario.pdf",
   },
+  {
+    url: "/raccontare-per-non-ripetere/seppellito-nello-scavo-trinicea.pdf",
+    nome: "04 Osservatorio Infortuni - Seppellimento in trincea non armata.pdf",
+  },
+  {
+    url: "/raccontare-per-non-ripetere/scarica-fenolo-autocisterna.pdf",
+    nome: "05 Osservatorio Infortuni - Ustioni chimiche scaricando fenolo.pdf",
+  },
 ];
 
 function contentDisposition(nome: string): string {
@@ -61,7 +69,7 @@ test("PDF schede: slug fuori allowlist torna 404", async ({ request }) => {
 
 test("hub senza Upstash: le schede restano senza numero e senza zero inventato", async ({ page }) => {
   await page.goto("/raccontare-per-non-ripetere", { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => document.querySelectorAll(".scheda-card").length === 3);
+  await page.waitForFunction(() => document.querySelectorAll(".scheda-card").length === 5);
   expect(await page.locator(".scheda-card-download").count()).toBe(0);
   await expect(page.getByText("Download serviti")).toHaveCount(0);
   expect(await page.locator(".schede-ordina").count()).toBe(0);
