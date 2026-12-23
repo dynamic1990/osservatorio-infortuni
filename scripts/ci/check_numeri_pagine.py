@@ -109,7 +109,7 @@ def check_risposte_brevi() -> None:
     """I blocchi "In breve" non devono contenere cifre scritte a mano.
 
     Il rischio non e' il numero sbagliato oggi, e' il numero giusto che
-    invecchia in silenzio: "98.312 denunce nel 2025" resta in pagina anche
+    invecchia in silenzio: "98.276 denunce nel 2025" resta in pagina anche
     quando il dataset dice altro. Il blocco deve leggere dai dataset come i
     grafici che sta introducendo. La regola e' meccanica: dentro il blocco non
     compaiono cifre letterali con separatore delle migliaia o percentuali

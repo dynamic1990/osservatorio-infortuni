@@ -79,6 +79,7 @@ export default function ReportRelazioneAnnualePage() {
           <h2 id="risposta-diretta">Quanti morti sul lavoro in Italia nel 2025?</h2>
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>Nel 2025 le denunce di infortunio con esito mortale sono state <strong>1.198</strong>, in calo del 3,3% rispetto alle 1.239 del 2024: 1.189 lavoratori e 9 studenti. Resta però una media di circa <strong>3 vittime al giorno</strong>.</p>
           <p style={{ margin: "var(--space-4) 0 0" }}><strong>Quante denunce?</strong> Le denunce complessive di infortunio sono <strong>600.000</strong>, +1,2% sul 2024. Il dato più eclatante è quello delle <strong>malattie professionali: 98.312 denunce</strong>, +11,3%, il picco più alto degli ultimi 26 anni.</p>
+          <p style={{ margin: "var(--space-4) 0 0" }}>L&apos;ultima rilevazione INAIL del 31 ottobre 2026 integrata nell&apos;Osservatorio conta 98.276 pratiche con protocollo 2025, 36 in meno delle 98.312 riportate in questa Relazione.</p>
         </section>
 
         <section className="brief" aria-labelledby="in-breve">

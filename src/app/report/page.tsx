@@ -50,10 +50,10 @@ const REPORT: ReportItem[] = [
     href: "/report/malattie-professionali-piu-denunciate",
     name: "Report malattie professionali",
     title: "Malattie professionali più denunciate in Italia (dati 2025-2026)",
-    date: "10 dicembre 2026",
+    date: "23 dicembre 2026",
     isoDate: "2026-11-11",
     description:
-      "98.312 denunce nel 2025, record da 26 anni: le patologie più comuni (rachide, spalla, tunnel carpale), i decessi, i tassi di riconoscimento e perché i numeri crescono, con i dati INAIL.",
+      "98.276 denunce nel 2025, record da 26 anni: le patologie più comuni (rachide, spalla, tunnel carpale), i decessi, i tassi di riconoscimento e perché i numeri crescono, con i dati INAIL.",
     tags: ["Malattie professionali", "Dati INAIL", "Sovraccarico biomeccanico"],
     area: "dati-tendenze",
   },

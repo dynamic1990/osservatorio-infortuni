@@ -125,7 +125,7 @@ test("malattie: anno2025 + anno2026 delle categorie = casi totali", () => {
 test("esiti: riconosciute + rigettate + in istruttoria = denunce, per anno", () => {
   // Per gli anni passati il dataset espone solo il conteggio ricostruito dalle
   // tre componenti; il 2025 ha anche il campo `denunce` esplicito, che deve
-  // coincidere con la somma e con il valore della Relazione annuale INAIL.
+  // coincidere con la somma e con il valore della rilevazione 31/10/2026.
   const attese = { 2021: 55199, 2022: 60623, 2023: 72573, 2024: 88328, 2025: 98276 };
   for (const a of esiti.denuncePerAnno) {
     const somma = a.riconosciute + a.rigettate + a.inIstruttoria;
@@ -134,7 +134,7 @@ test("esiti: riconosciute + rigettate + in istruttoria = denunce, per anno", () 
   }
   const a2025 = esiti["2025"];
   assert.equal(a2025.riconosciute + a2025.rigettate + a2025.inIstruttoria, a2025.denunce);
-  // Il totale annuale 2025 (98.312) viene dalle definizioni di istruttoria, non
+  // Il totale annuale 2025 (98.276) viene dalle definizioni di istruttoria, non
   // dai protocolli mensili del dataset malattie (che coprono gen-set). Sono due
   // fonti diverse dello stesso fenomeno: qui si verifica solo che il 2025 sia
   // coerente internamente, non che coincida con la finestra congiunturale.

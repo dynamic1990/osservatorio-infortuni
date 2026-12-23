@@ -136,10 +136,10 @@ FAMIGLIE_RELAZIONE = [
 # Il dataset con DataRilevazione == RILEVAZIONE_ATTESA è la fotografia più recente.
 RILEVAZIONE_ATTESA = "31/10/2026"
 
-# Coerenza con la Relazione Annuale 2025: le denunce 2025 devono combaciare.
-# Se il totale dei record per anno di protocollo 2025 non è 98.312, lo script
-# avvisa: la fonte è cambiata (nuova rilevazione, altro aggiornamento).
-DENUNCE_2025_ATTESE = 98312
+# Coerenza con la rilevazione 31/10/2026: le denunce 2025 sono 98.276.
+# Il 2025 è stato rivisto di 36 pratiche in meno rispetto alla Relazione
+# Annuale 2025. Se il totale per il 2025 non è 98.276, lo script avvisa.
+DENUNCE_2025_ATTESE = 98276
 
 
 def utc_now() -> str:
@@ -305,15 +305,15 @@ def main() -> int:
             anagrafica[anno]["riconosciutePerc"] = round(p * 100 / def_tot, 1)
             anagrafica[anno]["rigettatePerc"] = round(n * 100 / def_tot, 1)
 
-    # Controllo di coerenza vs Relazione Annuale
+    # Controllo di coerenza con la rilevazione 31/10/2026 (2025 rivisto di 36 pratiche vs Relazione Annuale)
     a2025 = anagrafica.get("2025", {})
     print(f"   2025: riconosciute={a2025.get('riconosciute')}, rigettate={a2025.get('rigettate')}, "
           f"istruttoria={a2025.get('inIstruttoria')}, denunce={a2025.get('denunce')}")
     if a2025.get("denunce") != DENUNCE_2025_ATTESE:
         print(f"   [ATTENZIONE] Denunce 2025 nel dataset ({a2025.get('denunce')}) != {DENUNCE_2025_ATTESE} "
-              f"(Relazione Annuale). Fonte cambiata o rilevazione non aggiornata: verificare.")
+              f"attese per la rilevazione 31/10/2026). Fonte cambiata o rilevazione diversa: verificare.")
     else:
-        print("   OK: denunce 2025 coincidono con la Relazione Annuale (98.312).")
+        print("   OK: denunce 2025 coerenti con la rilevazione 31/10/2026 (98.276).")
 
     serie = []
     for anno in sorted(anagrafica):

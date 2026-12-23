@@ -292,10 +292,10 @@ const REPORT: SearchEntry[] = [
     type: "report",
     title: "Malattie professionali più denunciate in Italia (dati 2025-2026)",
     description:
-      "98.312 denunce nel 2025, record da 26 anni: le patologie più comuni (rachide, spalla, tunnel carpale), i decessi e perché i numeri crescono.",
+      "98.276 denunce nel 2025, record da 26 anni: le patologie più comuni (rachide, spalla, tunnel carpale), i decessi e perché i numeri crescono.",
     href: "/report/malattie-professionali-piu-denunciate",
     keywords: ["malattie professionali", "denunce", "rachide", "spalla", "tunnel carpale", "record"],
-    meta: "Dati e tendenze · 10 dicembre 2026",
+    meta: "Dati e tendenze · 23 dicembre 2026",
   },
   {
     type: "report",

@@ -43,7 +43,7 @@ export const BANDI_PREVENZIONE: BandoPrevenzione[] = [
     regione: "Nazionale",
     stato: "Chiuso",
     link: "https://www.inail.it/portale/prevenzione-e-sicurezza/it/prevenzione-e-sicurezza/finanziamenti-per-la-sicurezza/incentivi-alle-imprese/bando-isi-2025.html",
-    note: "L'edizione 2025/2026 è chiusa. Le imprese con domanda ammessa dovevano completare la documentazione entro il 26 ottobre 2026, ore 18:00, a pena di decadenza. L'edizione 2026 è stata pubblicata con l'Avviso pubblico in Gazzetta Ufficiale n. 296 del 21 dicembre 2026: le date di apertura e chiusura dello sportello non sono ancora state annunciate.",
+    note: "L'edizione 2025/2026 è chiusa. Le imprese con domanda ammessa dovevano completare la documentazione entro il 26 ottobre 2026, ore 18:00, a pena di decadenza. L'edizione 2026 è stata pubblicata con l'Avviso pubblico in Gazzetta Ufficiale n. 296 del 21 dicembre 2026: il calendario ufficiale le indica ancora in aggiornamento.",
   },
   {
     id: "inail-formazione",

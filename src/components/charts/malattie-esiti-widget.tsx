@@ -245,8 +245,8 @@ export function MalattieEsitiWidget() {
         I valori sono il conteggio esatto delle pratiche alla rilevazione del {dati.dataRilevazione}
         (dataset open data INAIL, cadenza semestrale), non stime: ogni denuncia ha un esito
         amministrativo (riconosciuta, rigettata, in istruttoria). Il numero è una fotografia: le
-        pratiche ancora in istruttoria ({istruttoriaPerc != null ? istruttoriaPerc : ""}% delle denunce
-        2025) saranno definite nella rilevazione successiva e il conteggio verrà aggiornato. Il tasso
+        pratiche ancora in istruttoria ({istruttoriaPerc != null ? istruttoriaPerc.toLocaleString("it-IT") : ""}% delle denunce
+        2025) saranno definite nella rilevazione successiva e il conteggio verrà aggiornato. I dati sono aggiornati alla rilevazione INAIL del 31 ottobre 2026. Con questa rilevazione il 2025 conta 98.276 pratiche, 36 in meno delle 98.312 riportate nella Relazione Annuale 2025: la rilevazione di ottobre ha rivisto il dato, definendo 6.844 pratiche prima in istruttoria (+4.881 riconosciute, +1.927 rigettate). Il dettaglio delle 36 pratiche di differenza non è ricostruibile dai dati pubblicati. Il tasso
         di riconoscimento si calcola sui soli casi definiti (riconosciute / definite). Le denunce
         possono essere plurime: più pratiche per lo stesso lavoratore.
       </NotaGrafico>

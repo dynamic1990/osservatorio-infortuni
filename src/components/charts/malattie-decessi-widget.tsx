@@ -161,7 +161,7 @@ export function MalattieDecessiWidget() {
         professionale riconosciuta, esiti di casi protocollati). Serie per anno di morte nel quinquennio 2021-2025.
         La vista &quot;Amianto&quot; isola i decessi da silicosi e asbestosi, malattie che emergono a distanza di anni
         dall&apos;esposizione. Ranking regionale e dato di genere si riferiscono all&apos;anno selezionato ({annoSel}),
-        per seguire l&apos;evoluzione senza appiattirla sull&apos;aggregato quinquennale.
+        per seguire l&apos;evoluzione senza appiattirla sull&apos;aggregato quinquennale. I dati sono aggiornati alla rilevazione INAIL del 31 ottobre 2026. Con questa rilevazione il 2025 conta 98.276 pratiche, 36 in meno delle 98.312 riportate nella Relazione Annuale 2025: la rilevazione di ottobre ha rivisto il dato, definendo 6.844 pratiche prima in istruttoria (+4.881 riconosciute, +1.927 rigettate). Il dettaglio delle 36 pratiche di differenza non è ricostruibile dai dati pubblicati.
       </NotaGrafico>
     </div>
   );
