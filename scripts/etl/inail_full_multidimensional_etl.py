@@ -2,7 +2,7 @@
 """
 ETL Completo Multidimensionale per Osservatorio Infortuni.
 Estrae da:
-1. 20 CSV semestrali (2021-2025, rilevazione 30/04/2026)
+1. 20 CSV semestrali (2021-2025, rilevazione 31/10/2026)
 2. JSON mensili congiunturali 2025 e 2026 (Gen-Giu, pari perimetro)
 3. Eurostat/ISTAT occupati regionali (lfst_r_lfe2emp)
 
@@ -525,7 +525,7 @@ def main():
     for zpath in zips:
         reg_name = Path(zpath).stem.replace("semestrale-", "")
         reg_cod = REG_CODES.get(reg_name, "ND")
-        # 2021-2025 dai raw aggiornati (rilevazione 30/04/2026)
+        # 2021-2025 dai raw aggiornati (rilevazione 31/10/2026)
         with zipfile.ZipFile(zpath) as zf:
             for fname in zf.namelist():
                 process_csv(zf, fname, reg_cod)

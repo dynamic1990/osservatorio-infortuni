@@ -6,7 +6,7 @@ Fonte numeratori:
   estratta da pubblicazioni INAIL / Fondazione Feltrinelli (Tabella dati 1951-2019).
 - 2020: microdati INAIL Open Data (rilevazione precedente, cadenza semestrale 2021/1).
 - 2021-2025: microdati INAIL Open Data consolidati (inail-multidimensionale.json,
-  rilevazione 30/04/2026).
+  rilevazione 31/10/2026).
 
 Fonte denominatori:
 - Occupati 15-64 Italia: Eurostat lfst_r_lfe2emp (THS_PER), scaricati al momento.
@@ -102,7 +102,7 @@ def main() -> int:
             totale, mortali = row["totale"], row["mortali"]
             lavoro, itinere = row["lavoro"], row["itinere"]
             mortaliLavoro = mortaliItinere = None
-            nota = "Microdati INAIL Open Data consolidati (rilevazione 30/04/2026)"
+            nota = "Microdati INAIL Open Data consolidati (rilevazione 31/10/2026)"
         serie.append({
             "anno": anno,
             "totale": totale,

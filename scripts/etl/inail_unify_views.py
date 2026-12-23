@@ -165,7 +165,7 @@ def main() -> int:
             "mortali": storico["coverage"]["mortali"],
         },
         "limits": [
-            "Serie annuale consolidata da cadenza semestrale: copre 5 anni interi (2021-2025), rilevazione 30/04/2026.",
+            "Serie annuale consolidata da cadenza semestrale: copre 5 anni interi (2021-2025), rilevazione 31/10/2026.",
             "I dati mensili 2025-2026 (congiunturali) sono in un artefatto separato e coprono gennaio-ottobre su tutte le 20 regioni.",
             "La definizione amministrativa e l'indennizzo sono disponibili solo nella cadenza semestrale.",
             "Le denunce sono provvisorie e vengono integrate e riclassificate nel tempo.",

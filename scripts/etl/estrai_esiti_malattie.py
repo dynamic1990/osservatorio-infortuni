@@ -2,7 +2,7 @@
 """ETL esiti malattie professionali: denunce, riconosciute, rigettate, in istruttoria.
 
 Fonte: INAIL Open Data, DatiSemestraliMalattieProfessionaliDataProt (CSV per
-regione, rilevazione 30/04/2026). Ogni riga è una pratica con la sua
+regione, rilevazione 31/10/2026). Ogni riga è una pratica con la sua
 DefinizioneAmministrativaCaso (P = positivo/riconosciuta, N = negativo,
 I = in istruttoria), DataProtocollo e DataDefinizione.
 
@@ -134,7 +134,7 @@ FAMIGLIE_RELAZIONE = [
 
 # Rilevazione attesa: la cadenza semestrale pubblica con rilevazione 30/04 e 31/10.
 # Il dataset con DataRilevazione == RILEVAZIONE_ATTESA è la fotografia più recente.
-RILEVAZIONE_ATTESA = "30/04/2026"
+RILEVAZIONE_ATTESA = "31/10/2026"
 
 # Coerenza con la Relazione Annuale 2025: le denunce 2025 devono combaciare.
 # Se il totale dei record per anno di protocollo 2025 non è 98.312, lo script
@@ -146,10 +146,15 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def _csv_esiti() -> list[str]:
+    files = sorted(glob.glob(str(RAW_DIR / "esiti_*.csv")))
+    return files or sorted(glob.glob(str(RAW_DIR / "semestrale_prot_*.csv")))
+
+
 def leggi_rilevazione(rilevazione: str) -> list[dict]:
     """Legge tutti i CSV regionali e ritorna SOLO le pratiche della rilevazione data."""
     righe: list[dict] = []
-    for f in sorted(glob.glob(str(RAW_DIR / "semestrale_prot_*.csv"))):
+    for f in _csv_esiti():
         with open(f, encoding="latin-1", newline="") as fh:
             for r in csv.DictReader(fh, delimiter=";"):
                 if (r.get("DataRilevazione") or "").strip() == rilevazione:
@@ -170,7 +175,7 @@ def esito_da_rilevazioni(righe: list[dict]) -> dict:
 
 def main() -> int:
     print(f"1. Lettura CSV semestrali DataProt (rilevazione {RILEVAZIONE_ATTESA})")
-    files = sorted(glob.glob(str(RAW_DIR / "semestrale_prot_*.csv")))
+    files = _csv_esiti()
     if not files:
         raise SystemExit(
             f"Nessun CSV in {RAW_DIR}: scaricare i DatiSemestraliMalattieProfessionaliDataProt"

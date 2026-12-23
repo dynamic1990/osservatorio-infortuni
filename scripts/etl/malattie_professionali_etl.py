@@ -276,6 +276,7 @@ def main():
     decessi_per_regione_anno = defaultdict(Counter)
     decessi_per_genere = Counter()
     decessi_eta = []
+    rilevazioni_decessi = Counter()
 
     for f in sorted(glob.glob(str(RAW_DIR / "decessi_*.csv"))):
         reg_slug = Path(f).name.replace("decessi_", "").replace(".csv", "")
@@ -283,6 +284,9 @@ def main():
         if codice is None:
             continue
         for r in leggi_csv(Path(f)):
+            rv = (r.get("DataRilevazione") or "").strip()
+            if rv:
+                rilevazioni_decessi[rv] += 1
             dm = (r.get("DataMorte") or "").strip()
             anno_morte = dm[6:10] if len(dm) == 10 and dm[6:10].isdigit() else None
             if anno_morte is None:
@@ -335,6 +339,7 @@ def main():
         "schemaVersion": SCHEMA_VERSION,
         "datasetId": DATASET_ID,
         "generatedAt": utc_now(),
+        "dataRilevazione": rilevazioni_decessi.most_common(1)[0][0] if rilevazioni_decessi else None,
         "periodo": "Gennaio - Ottobre 2025 e Gennaio - Ottobre 2026",
         "nota": "La disaggregazione regionale riflette la sede INAIL competente per la protocollazione della denuncia (dove il caso è gestito), non il luogo di lavoro o la residenza del lavoratore. Il sito pubblica il confronto a pari periodo (gen-ott 2025 vs gen-ott 2026), sui mesi di protocollo: la vintage dei CSV INAIL si ferma a ottobre 2026. Il campo totale regionale è la somma dei due periodi (gen-ott 2025 + gen-ott 2026): non è un valore annuale e non va usato come indicatore; il confronto corretto è tra i due periodi a pari finestra.",
         "fonte": "INAIL Open Data — DatiMensiliMalattieProfessionaliDataProt (denunce) + DatiSemestraliMalattieProfessionaliDataDec (decessi)",

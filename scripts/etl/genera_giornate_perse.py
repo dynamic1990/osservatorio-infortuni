@@ -63,7 +63,7 @@ GEN = RADICE / "src" / "data" / "generated"
 USCITA = GEN / "giornate-perse.json"
 REGISTRY = RADICE / "scripts" / "ci" / "generated-artifacts.json"
 
-# Anni omogenei: tutti dalla rilevazione 30/04/2026. Il 2020 esiste solo
+# Anni omogenei: tutti dalla rilevazione 31/10/2026. Il 2020 esiste solo
 # nell'archivio precedente (rilevazione 31/10/2025) e resta fuori dalla serie
 # pubblicata: mescolerebbe due vintage in un grafico che serve a leggere il
 # trend. Il valore resta nell'artefatto con il flag, per trasparenza.
@@ -197,64 +197,63 @@ def main() -> int:
 
     # Il 2020 resta fuori dalla serie: vintage diverso. Il valore e' comunque
     # calcolato e conservato, cosi' il dato non va perso.
-    dati_2020 = leggi_anno(RAW_2020, ANNO_DAL_BACKUP)
-    fuori_serie = {
-        "anno": ANNO_DAL_BACKUP,
-        "giorni": dati_2020["giorni"],
-        "casi": dati_2020["casi"],
-        "casiConGiorni": dati_2020["casiConGiorni"],
-        "casiAperti": dati_2020["casiAperti"],
-        "vintageOmogeneo": False,
-        "motivo": "Unica fonte con il 2020 e' l'archivio con rilevazione 31/10/2025: mescolarla alla serie 30/04/2026 falserebbe il confronto.",
-    }
+    archeo = json.loads(USCITA.read_text(encoding="utf-8")) if USCITA.exists() else None
+    usa_archivio = RAW_2020.exists()
+    if usa_archivio:
+        dati_2020 = leggi_anno(RAW_2020, ANNO_DAL_BACKUP)
+        fuori_serie = {
+            "anno": ANNO_DAL_BACKUP,
+            "giorni": dati_2020["giorni"],
+            "casi": dati_2020["casi"],
+            "casiConGiorni": dati_2020["casiConGiorni"],
+            "casiAperti": dati_2020["casiAperti"],
+            "vintageOmogeneo": False,
+            "motivo": "Unica fonte con il 2020 e' l'archivio con rilevazione 31/10/2025: mescolarla alla serie 31/10/2026 falserebbe il confronto.",
+        }
+    elif archeo is not None:
+        fuori_serie = archeo["fuoriSerie"][0]
+    else:
+        raise SystemExit("Manca data/raw.bak_2020_2024 e non esiste un artefatto precedente da cui conservare fuoriSerie e backtest")
 
     # Backtest: la stessa stima applicata a un anno che nel frattempo si e'
-    # chiuso. Per il 2023 e il 2024 esistono due rilevazioni dello stesso
-    # anno (31/10/2025 nell'archivio, 30/04/2026 nei dati correnti): si stima
-    # sulla vecchia e si confronta con la nuova. E' l'unica prova possibile
-    # dell'errore, e vale piu' di qualsiasi nota metodologica.
-    # Il delta tra due rilevazioni non viene solo dalle pratiche che si
-    # chiudono: anche i casi gia' definiti ricevono rettifiche (prolungamenti,
-    # riclassificazioni). Sommare i due effetti e chiamarlo "maturazione" e'
-    # comodo ma falso. Qui si separano unendo i record per identificativo.
+    # chiuso. Senza l'archivio 31/10/2025 si conserva il backtest gia' misurato
+    # nel rilascio precedente, dichiarando la coppia di rilevazioni usata.
     backtest = []
-    for anno in ["2023", "2024"]:
-        vecchio = leggi_anno(RAW_2020, anno)
-        nuovo = leggi_anno(RAW, anno)
-        casi_vecchi = leggi_casi(RAW_2020, anno)
-        casi_nuovi = leggi_casi(RAW, anno)
-
-        cohort = [k for k, (esito, _) in casi_vecchi.items() if esito == "I"]
-        comuni = [k for k in cohort if k in casi_nuovi]
-        delta_cohort = sum(casi_nuovi[k][1] for k in comuni)
-        delta_totale = nuovo["giorni"] - vecchio["giorni"]
-
-        stima = stima_maturita(vecchio)
-        errore = (stima - nuovo["giorni"]) / nuovo["giorni"] * 100
-        # Due tassi empirici, misurati e non assunti: quanti giorni porta
-        # davvero un caso che era aperto, e quanto crescono per rettifica i
-        # casi gia' definiti. Il metodo aggregato li somma e in parte li fa
-        # compensare; qui restano separati, e servono a costruire un intervallo
-        # invece di un numero solo.
-        tasso_aperti = delta_cohort / len(cohort) if cohort else 0.0
-        tasso_revisioni = (delta_totale - delta_cohort) / vecchio["giorni"] if vecchio["giorni"] else 0.0
-        backtest.append({
-            "anno": anno,
-            "baseRilevazione": "31/10/2025",
-            "confrontoRilevazione": "30/04/2026",
-            "giorniOsservatiBase": vecchio["giorni"],
-            "quotaApertiBase": round(vecchio["casiAperti"] / vecchio["casi"] * 100, 1),
-            "giorniStimati": round(stima),
-            "giorniOsservatiFinali": nuovo["giorni"],
-            "errorePerc": round(errore, 2),
-            "deltaTotale": delta_totale,
-            "deltaDaCasiAperti": delta_cohort,
-            "deltaDaRevisioni": delta_totale - delta_cohort,
-            "casiApertiBase": len(cohort),
-            "casiApertiAgganciati": len(comuni),
-            "giorniPerCasoGiaAperto": round(tasso_aperti, 2),
-            "tassoRevisioniPerc": round(tasso_revisioni * 100, 2),
-        })
+    if usa_archivio:
+        for anno in ["2023", "2024"]:
+            vecchio = leggi_anno(RAW_2020, anno)
+            nuovo = leggi_anno(RAW, anno)
+            casi_vecchi = leggi_casi(RAW_2020, anno)
+            casi_nuovi = leggi_casi(RAW, anno)
+            cohort = [k for k, (esito, _) in casi_vecchi.items() if esito == "I"]
+            comuni = [k for k in cohort if k in casi_nuovi]
+            delta_cohort = sum(casi_nuovi[k][1] for k in comuni)
+            delta_totale = nuovo["giorni"] - vecchio["giorni"]
+            stima = stima_maturita(vecchio)
+            errore = (stima - nuovo["giorni"]) / nuovo["giorni"] * 100
+            tasso_aperti = delta_cohort / len(cohort) if cohort else 0.0
+            tasso_revisioni = (delta_totale - delta_cohort) / vecchio["giorni"] if vecchio["giorni"] else 0.0
+            backtest.append({
+                "anno": anno,
+                "baseRilevazione": "31/10/2025",
+                "confrontoRilevazione": "31/10/2026",
+                "giorniOsservatiBase": vecchio["giorni"],
+                "quotaApertiBase": round(vecchio["casiAperti"] / vecchio["casi"] * 100, 1),
+                "giorniStimati": round(stima),
+                "giorniOsservatiFinali": nuovo["giorni"],
+                "errorePerc": round(errore, 2),
+                "deltaTotale": delta_totale,
+                "deltaDaCasiAperti": delta_cohort,
+                "deltaDaRevisioni": delta_totale - delta_cohort,
+                "casiApertiBase": len(cohort),
+                "casiApertiAgganciati": len(comuni),
+                "giorniPerCasoGiaAperto": round(tasso_aperti, 2),
+                "tassoRevisioniPerc": round(tasso_revisioni * 100, 2),
+            })
+    elif archeo is not None:
+        backtest = archeo["backtest"]
+    else:
+        raise SystemExit("Manca il backtest: servono l'archivio 31/10/2025 o un artefatto precedente")
 
     ultimo = serie[-1]
 
@@ -309,7 +308,7 @@ def main() -> int:
             "owner": "INAIL - Istituto Nazionale Assicurazione contro gli Infortuni sul Lavoro",
             "dataset": "Infortuni sul lavoro, dati con cadenza semestrale (archivio CSV per regione)",
             "url": "https://dati.inail.it/opendata/downloads/daticoncadenzasemestraleinfortuni/zip/DatiConCadenzaSemestraleInfortuni<Regione>_csv.zip",
-            "rilevazione": "30/04/2026",
+            "rilevazione": "31/10/2026",
             "licenza": "Italian Open Data License v2.0",
             "denominatore": "Eurostat/ISTAT lfst_r_lfe2emp, occupati 15-64 anni",
         },
