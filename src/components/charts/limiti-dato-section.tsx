@@ -103,7 +103,7 @@ export function LimitiDatoSection() {
 
   // Rigetto sui casi DEFINITI (P+N+F), non sul totale delle denunce. Il
   // totale comprende le pratiche ancora in istruttoria, che nel 2025 sono il
-  // 4,6% e nel 2024 l'1,9%: lasciarle al denominatore fa scendere il tasso
+  // 2,8% e nel 2024 l'1,6%: lasciarle al denominatore fa scendere il tasso
   // senza che sia cambiato niente nel merito, e mette due definizioni diverse
   // per lo stesso paese a due sezioni di distanza.
   const righeRigetto = useMemo(() => {
@@ -349,11 +349,11 @@ export function LimitiDatoSection() {
         </p>
 
         <p className="card-desc" style={{ marginTop: "var(--space-4)", marginBottom: "var(--space-1)" }}>
-          <strong>Cosa contiene il totale delle denunce.</strong> Il numero che pubblichiamo ovunque (600.640
+          <strong>Cosa contiene il totale delle denunce.</strong> Il numero che pubblichiamo ovunque (600.840
           nel 2025) comprende anche i casi in franchigia, cioè gli infortuni con assenza non superiore a
-          3 giorni: sono il <strong>17,1%</strong> del totale. Non è un errore, è la definizione INAIL di
+          3 giorni: sono il <strong>17,0%</strong> del totale. Non è un errore, è la definizione INAIL di
           «denuncia», che include le comunicazioni a fini statistici sotto la soglia dell&apos;art. 54 del
-          D.Lgs. 81/2008. Se si escludessero, il tasso di denuncia nazionale scenderebbe da 25,8 a 21,4 per
+          D.Lgs. 81/2008. Se si escludessero, il tasso di denuncia nazionale scenderebbe da 25,8 a 21,5 per
           1.000 occupati, un quinto in meno. La scelta di includerli è coerente con la fonte e con la serie
           storica: togliere i casi lievi solo in alcuni anni renderebbe la serie non confrontabile.
         </p>

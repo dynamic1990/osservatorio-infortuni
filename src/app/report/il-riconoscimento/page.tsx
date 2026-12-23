@@ -16,7 +16,7 @@ export const metadata: Metadata = metaPagina({
   percorso: "/report/il-riconoscimento",
   titolo: "Denunce di infortunio INAIL: quante vengono riconosciute",
   descrizione:
-    "Nel 2025 l'INAIL ha ricevuto 600.640 denunce di infortunio: il 64,4% riconosciuto, il 14,5% respinto sui casi definiti. Dati per regione e per modalità.",
+    "Nel 2025 l'INAIL ha ricevuto 600.840 denunce di infortunio: il 66,0% riconosciuto, il 14,7% respinto sui casi definiti. Dati per regione e per modalità.",
   tipo: "article",
 });
 
@@ -43,7 +43,7 @@ const FAQ = [
   {
     domanda: "Quante denunce di infortunio ha ricevuto l'INAIL nel 2025?",
     risposta:
-      "600.640. Il 64,4% si è chiuso con esito positivo. Il 13,8% è stato respinto. Un altro 17,1% è finito in franchigia. Il 4,6% era ancora in istruttoria a fine anno.",
+      "600.840. Il 66,0% si è chiuso con esito positivo. Il 14,3% è stato respinto. Un altro 17,0% è finito in franchigia. Il 2,8% era ancora in istruttoria a fine anno.",
   },
   {
     domanda: "Cosa significa franchigia?",
@@ -53,7 +53,7 @@ const FAQ = [
   {
     domanda: "Perché il tasso di riconoscimento cala nel 2025?",
     risposta:
-      "Per l'arretrato, non per un cambio di merito. Le pratiche aperte sono passate dall'1,9% al 4,6% delle denunce. Sui casi definiti la quota resta quasi ferma: 67,6%, meno di un punto sotto il 68,5% del 2024.",
+      "Per l'arretrato, non per un cambio di merito. Le pratiche aperte sono passate dall'1,6% al 2,8% delle denunce. Sui casi definiti la quota resta quasi ferma: 67,8%, meno di un punto sotto il 68,4% del 2024.",
   },
   {
     domanda: "Perché in itinere il rigetto è più alto?",
@@ -135,7 +135,7 @@ export default function RiconoscimentoPage() {
                 <p className="modal-text">
                   La denuncia è un atto amministrativo, non una misura epidemiologica: riflette chi denuncia,
                   non solo chi si infortuna. L&apos;esito non misura la gravità clinica e un caso positivo può
-                  chiudersi senza indennizzo. Il 2025 è una fotografia: le 27.894 pratiche aperte cambieranno
+                  chiudersi senza indennizzo. Il 2025 è una fotografia: le 16.692 pratiche aperte cambieranno
                   esito. La fonte non pubblica i motivi del rigetto né il tempo di definizione della pratica, e
                   non contiene l&apos;esito per settore. Metodo completo in{" "}
                   <Link href="/fonti">Fonti e metodo</Link>.
@@ -148,15 +148,15 @@ export default function RiconoscimentoPage() {
         <section className="answer-box" aria-labelledby="risposta-diretta">
           <h2 id="risposta-diretta">Quante denunce di infortunio vengono riconosciute?</h2>
           <p style={{ margin: 0, fontSize: "1.12rem", lineHeight: 1.6 }}>
-            Nel 2025 l&apos;INAIL ha ricevuto <strong>600.640</strong> denunce di infortunio. Il{" "}
-            <strong>64,4%</strong> si è chiuso con esito positivo, quasi due terzi del totale. Il{" "}
-            <strong>13,8%</strong> è stato respinto. Un altro <strong>17,1%</strong> è finito in franchigia,
-            cioè riconosciuto senza indennizzo. Il <strong>4,6%</strong> era ancora in istruttoria a fine anno.
-            Sui soli casi definiti, il rigetto pesa il <strong>14,5%</strong>: una denuncia su sette.
+            Nel 2025 l&apos;INAIL ha ricevuto <strong>600.840</strong> denunce di infortunio. Il{" "}
+            <strong>66,0%</strong> si è chiuso con esito positivo, quasi due terzi del totale. Il{" "}
+            <strong>14,3%</strong> è stato respinto. Un altro <strong>17,0%</strong> è finito in franchigia,
+            cioè riconosciuto senza indennizzo. Il <strong>2,8%</strong> era ancora in istruttoria a fine anno.
+            Sui soli casi definiti, il rigetto pesa il <strong>14,7%</strong>: una denuncia su sette.
           </p>
           <p style={{ margin: "var(--space-4) 0 0" }}>
             La differenza tra occasione di lavoro e itinere è il divario più netto. In itinere il rigetto è il{" "}
-            <strong>29,3%</strong>. Sul lavoro è l&apos;<strong>11,4%</strong>, quasi un terzo. E la denuncia
+            <strong>29,2%</strong>. Sul lavoro è l&apos;<strong>11,6%</strong>, quasi un terzo. E la denuncia
             non è il risarcimento: un esito positivo non dice da solo quanto viene pagato.
           </p>
         </section>
@@ -164,12 +164,12 @@ export default function RiconoscimentoPage() {
         <section className="brief" aria-labelledby="in-breve">
           <h2 id="in-breve">In breve</h2>
           <ul>
-            <li><strong>600.640</strong> denunce di infortunio nel 2025</li>
-            <li><strong>64,4%</strong> chiuse con esito positivo</li>
-            <li><strong>14,5%</strong> di rigetto sui casi definiti</li>
-            <li><strong>102.529</strong> pratiche in franchigia legale</li>
-            <li><strong>27.894</strong> ancora aperte a fine anno</li>
-            <li><strong>29,3%</strong> di rigetto in itinere</li>
+            <li><strong>600.840</strong> denunce di infortunio nel 2025</li>
+            <li><strong>66,0%</strong> chiuse con esito positivo</li>
+            <li><strong>14,7%</strong> di rigetto sui casi definiti</li>
+            <li><strong>101.915</strong> pratiche in franchigia legale</li>
+            <li><strong>16.692</strong> ancora aperte a fine anno</li>
+            <li><strong>29,2%</strong> di rigetto in itinere</li>
           </ul>
         </section>
 
@@ -262,11 +262,11 @@ export default function RiconoscimentoPage() {
 
         <Section title="Il calo del 2025 è un arretrato, non un cambio di tutele">
           <p style={{ margin: 0 }}>
-            La quota di esiti positivi sul totale scende al <strong>64,4%</strong> nel 2025. Nel 2024 era il{" "}
-            <strong>67,2%</strong>, quasi tre punti in più. Sui casi definiti la quota 2025 è il{" "}
-            <strong>67,6%</strong>, meno di un punto sotto il 2024. La differenza sta nelle pratiche ancora
-            aperte: nel 2024 erano l&apos;<strong>1,9%</strong> delle denunce. Nel 2025 sono il{" "}
-            <strong>4,6%</strong>. Nella fotografia di dicembre pesano come un &quot;no&quot; che non è ancora
+            La quota di esiti positivi sul totale scende al <strong>66,0%</strong> nel 2025. Nel 2024 era il{" "}
+            <strong>67,4%</strong>, poco più di un punto in più. Sui casi definiti la quota 2025 è il{" "}
+            <strong>67,8%</strong>, meno di un punto sotto il 2024. La differenza sta nelle pratiche ancora
+            aperte: nel 2024 erano l&apos;<strong>1,6%</strong> delle denunce. Nel 2025 sono il{" "}
+            <strong>2,8%</strong>. Nella fotografia di dicembre pesano come un &quot;no&quot; che non è ancora
             stato deciso.
           </p>
           <p style={{ margin: 0 }}>
@@ -305,8 +305,8 @@ export default function RiconoscimentoPage() {
 
         <Section title="In itinere il rigetto arriva più spesso">
           <p style={{ margin: 0 }}>
-            Sul lavoro il rigetto è l&apos;<strong>11,4%</strong> dei casi definiti. In itinere è il{" "}
-            <strong>29,3%</strong>, quasi il triplo. È il divario più netto che questi dati mostrano, e non è un
+            Sul lavoro il rigetto è l&apos;<strong>11,6%</strong> dei casi definiti. In itinere è il{" "}
+            <strong>29,2%</strong>, quasi il triplo. È il divario più netto che questi dati mostrano, e non è un
             dettaglio tecnico: l&apos;infortunio in itinere avviene sulla strada tra casa e lavoro, o nel
             tragitto verso un cliente, dove la prova del nesso con l&apos;attività è più difficile perché manca
             un luogo di lavoro che testimoni l&apos;evento e la dinamica.
@@ -355,11 +355,11 @@ export default function RiconoscimentoPage() {
           <p style={{ margin: 0 }}>
             Il tasso di rigetto è il numero di pratiche con esito negativo sul totale delle pratiche definite
             (positive + negative + franchigie). Restano fuori le istruttorie, che non hanno ancora una
-            decisione. Nello stesso perimetro il dato nazionale 2025 è <strong>14,5%</strong>.
+            decisione. Nello stesso perimetro il dato nazionale 2025 è <strong>14,7%</strong>.
           </p>
           <p style={{ margin: 0 }}>
             Il valore più basso è in Friuli-Venezia Giulia, <strong>11,5%</strong>. Il più alto in Calabria,{" "}
-            <strong>19,0%</strong>. In alto anche Puglia e Liguria; in basso Abruzzo e Trentino-Alto Adige. Il
+            <strong>18,6%</strong>. In alto anche Puglia e Liguria; in basso Abruzzo e Trentino-Alto Adige. Il
             dato nazionale non è la media delle regioni: è ponderato sui casi definiti, e pesa di più dove le
             denunce sono più numerose.
           </p>
@@ -395,9 +395,9 @@ export default function RiconoscimentoPage() {
             </div>
           <p style={{ margin: 0 }}>
             Due cautele, prima che qualcuno ne faccia una classifica. Le regioni con poche denunce ballano di
-            qualche punto: il Molise ne ha 1.801. La Valle d&apos;Aosta arriva a 1.444. E dove le pratiche
-            aperte sono tante il tasso va guardato come provvisorio: in Sardegna sono il 16,3% delle denunce. Nel
-            Lazio l&apos;11,1%. Contro il 4,6% nazionale.
+            qualche punto: il Molise ne ha 1.802. La Valle d&apos;Aosta arriva a 1.444. E dove le pratiche
+            aperte sono tante il tasso va guardato come provvisorio: in Sardegna sono il 11,4% delle denunce. Nel
+            Lazio l&apos;7,7%. Contro il 2,8% nazionale.
           </p>
           <p className="source-note">
             Fonte: INAIL, open data denunce 2025, esiti per regione di accadimento.
@@ -406,8 +406,8 @@ export default function RiconoscimentoPage() {
 
         <Section title="La franchigia non è un rigetto">
           <p style={{ margin: 0 }}>
-            Le pratiche in franchigia sono <strong>102.529</strong>. Pesano il <strong>17,1%</strong> delle
-            denunce. Sui casi definiti, il <strong>17,9%</strong>. Sono pratiche chiuse e riconosciute, senza
+            Le pratiche in franchigia sono <strong>101.915</strong>. Pesano il <strong>17,0%</strong> delle
+            denunce. Sui casi definiti, il <strong>17,4%</strong>. Sono pratiche chiuse e riconosciute, senza
             indennizzo perché l&apos;assenza non supera i tre giorni: la soglia è legale, non discrezionale.
           </p>
           <p style={{ margin: 0 }}>
@@ -467,7 +467,7 @@ export default function RiconoscimentoPage() {
               percorso: "/report/il-riconoscimento",
               titolo: "Denunce di infortunio INAIL: quante vengono riconosciute",
               descrizione:
-                "Nel 2025 l'INAIL ha ricevuto 600.640 denunce di infortunio: il 64,4% riconosciuto, il 14,5% respinto sui casi definiti. Dati per regione e per modalità.",
+                "Nel 2025 l'INAIL ha ricevuto 600.840 denunce di infortunio: il 66,0% riconosciuto, il 14,7% respinto sui casi definiti. Dati per regione e per modalità.",
               dataModifica: "2026-12-16",
             }),
             faqSchema,

@@ -3,7 +3,7 @@
 //
 // Una sola definizione in tutto il file e in tutto il sito: il rigetto e' N
 // sui casi DEFINITI (P+N+F), perche' il totale comprende le pratiche ancora
-// aperte, che nell'anno in corso sono il 4,6% e nel 2024 l'1,9%. Lasciarle al
+// aperte, che nell'anno in corso sono il 2,8% e nel 2024 l'1,6%. Lasciarle al
 // denominatore abbassa il tasso senza che sia cambiato niente nel merito.
 //
 // Decodifica verificata dall'Audit sulle righe del CSV INAIL Open Data

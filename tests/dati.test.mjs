@@ -126,7 +126,7 @@ test("esiti: riconosciute + rigettate + in istruttoria = denunce, per anno", () 
   // Per gli anni passati il dataset espone solo il conteggio ricostruito dalle
   // tre componenti; il 2025 ha anche il campo `denunce` esplicito, che deve
   // coincidere con la somma e con il valore della Relazione annuale INAIL.
-  const attese = { 2021: 55198, 2022: 60623, 2023: 72575, 2024: 88338, 2025: 98312 };
+  const attese = { 2021: 55199, 2022: 60623, 2023: 72573, 2024: 88328, 2025: 98276 };
   for (const a of esiti.denuncePerAnno) {
     const somma = a.riconosciute + a.rigettate + a.inIstruttoria;
     assert.equal(somma, attese[Number(a.anno)], `anno ${a.anno}`);
@@ -186,7 +186,7 @@ test("multidimensionale: tasso di rigetto = soli esiti negativi (N), franchigia 
   //   P = Positivo · F = Franchigia · I = In istruttoria · N = Negativo
   // F non e' "in fase di definizione": e' un infortunio RICONOSCIUTO con menomazione
   // sotto il 6%, senza indennizzo. Sommarlo a N (formula usata fino al 15/11/2026)
-  // gonfiava il dato nazionale dal 13,8% al 30,9% e creava un falso divario territoriale.
+  // gonfiava il dato nazionale dal 14,3% al 32,2% e creava un falso divario territoriale.
   for (const anno of multidim.anniDisponibili) {
     const a = multidim.perAnno[anno];
     for (const r of a.regioni) {
@@ -220,7 +220,7 @@ test("multidimensionale: franchigia (F) e' la soglia dei 3 giorni, non la menoma
 test("multidimensionale: rigetto e franchigia non si sovrappongono", () => {
   // Se qualcuno reintroducesse la somma N+F dentro tassoRigetto, questo test
   // lo intercetta: la somma dei due tassi non puo' superare il 100% e il
-  // rigetto nazionale deve restare sotto il 20% (valore reale 13,8% nel 2025).
+  // rigetto nazionale deve restare sotto il 20% (valore reale 14,7% nel 2025).
   const a = multidim.perAnno["2025"];
   assert.ok(a.tassoRigetto < 20, `rigetto nazionale 2025 sospetto: ${a.tassoRigetto}%`);
   for (const r of a.regioni) {

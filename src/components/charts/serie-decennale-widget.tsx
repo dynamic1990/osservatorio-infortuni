@@ -177,7 +177,7 @@ export function SerieDecennaleWidget() {
         <li>
           <span className="chart-note-dot" style={{ background: ACCENT }} aria-hidden="true" />
           <span>
-            <strong>2022</strong>, 703.535 denunce: +24,6% sul 2021. Circa 120.000 sono
+            <strong>2022</strong>, 703.386 denunce: +24,6% sul 2021. Circa 120.000 sono
             contagi Covid denunciati come infortunio sul lavoro. Al netto dei contagi la
             crescita scende al +13,2%.
           </span>
@@ -208,12 +208,12 @@ export function SerieDecennaleWidget() {
       <NotaGrafico titolo="Perché il picco del 2022 non è un peggioramento della sicurezza">
         <p>
         Il picco del 2022 non è un peggioramento della sicurezza. Le denunce passano da
-        564.418 a 703.535 (+24,6%) e l&apos;anno successivo scendono a 590.316: nessuna serie reale si muove
+        564.341 a 703.386 (+24,6%) e l&apos;anno successivo scendono a 590.342: nessuna serie reale si muove
         così. La spiegazione è nei contagi da Covid-19 denunciati come infortunio sul lavoro, che secondo
         l&apos;INAIL passano da circa 49.000 nel 2021 a 120.000 nel 2022 (una denuncia su sei, contro una su
         dodici l&apos;anno prima). Al netto dei contagi la crescita si riduce dal +24,6% al +13,2%. La
         concentrazione anomala si vede anche nei dati: il settore Sanità e assistenza sociale cresce del
-        +82,5%, da solo spiega quasi metà dell&apos;incremento nazionale (66.858 denunce su 139.117), e il
+        +82,3%, da solo spiega quasi metà dell&apos;incremento nazionale (66.858 denunce su 139.117), e il
         59,8% dell&apos;aumento complessivo riguarda personale femminile. Sono proporzioni compatibili con la
         composizione dei contagi, non con un cambiamento delle modalità di accadimento degli infortuni
         tradizionali. Il picco del 2020 nei casi mortali ha la stessa natura. Fonte della spiegazione:

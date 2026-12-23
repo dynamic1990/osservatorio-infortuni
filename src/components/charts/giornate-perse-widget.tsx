@@ -336,7 +336,7 @@ export function GiornatePerseWidget() {
           <strong>Durata media</strong> = giornate / casi con giornate indennizzate (&gt; 0). La franchigia
           legale (assenza fino a 3 giorni) vale zero giornate per costruzione, non per errore. L&apos;INAIL
           pubblica in tabella B7.1.1 una media con denominatore più ampio (infortuni indennizzati): 32,46
-          giorni nel 2025, contro i 33,68 calcolati qui. Misurano perimetri diversi, entrambi corretti.
+          giorni nel 2025, contro i 36,49 calcolati qui. Misurano perimetri diversi, entrambi corretti.
         </p>
         <p>
           <strong>Giornate ogni 1.000 occupati</strong> = giornate / occupati residenti 15-64 anni

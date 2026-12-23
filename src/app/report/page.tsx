@@ -31,7 +31,7 @@ const REPORT: ReportItem[] = [
     date: "16 dicembre 2026",
     isoDate: "2026-12-16",
     description:
-      "600.640 denunce nel 2025: il 64,4% riconosciuto, il 14,5% respinto sui casi definiti e il 4,6% ancora in istruttoria. Cosa succede dopo una denuncia, regione per regione.",
+      "600.840 denunce nel 2025: il 66,0% riconosciuto, il 14,7% respinto sui casi definiti e il 2,8% ancora in istruttoria. Cosa succede dopo una denuncia, regione per regione.",
     tags: ["Riconoscimenti", "Rigetto", "Franchigia", "Istruttoria", "Esiti"],
     area: "dati-tendenze",
   },

@@ -37,7 +37,7 @@ const faq = [
   {
     question: "Che differenza c'è tra malattie denunciate e malattie riconosciute?",
     answer:
-      "La denuncia è la segnalazione all'INAIL, il riconoscimento è l'esito dell'istruttoria. Nel 2025 su 98.312 denunce, 36.019 sono state riconosciute (36,6%), 49.803 rigettate (50,7%) e 12.490 erano ancora in istruttoria (12,7%). Fra le pratiche già definite, il tasso di riconoscimento è il 42,0%. I dati statistici INAIL si riferiscono alle denunce.",
+      "La denuncia è la segnalazione all'INAIL, il riconoscimento è l'esito dell'istruttoria. Nel 2025 su 98.312 denunce, 40.900 sono state riconosciute (41,6%), 51.730 rigettate (52,6%) e 5.646 erano ancora in istruttoria (5,7%). Fra le pratiche già definite, il tasso di riconoscimento è il 44,2%. I dati statistici INAIL si riferiscono alle denunce.",
   },
 ];
 
@@ -86,11 +86,11 @@ const PATOLOGIE = [...malattie.categorie]
   }));
 
 const DECESSI = [
-  { anno: 2021, casi: 1134, silicosiAsbestosi: 219 },
-  { anno: 2022, casi: 1120, silicosiAsbestosi: 232 },
-  { anno: 2023, casi: 1000, silicosiAsbestosi: 184 },
-  { anno: 2024, casi: 877, silicosiAsbestosi: 125 },
-  { anno: 2025, casi: 722, silicosiAsbestosi: 100 },
+  { anno: 2021, casi: 1153, silicosiAsbestosi: 222 },
+  { anno: 2022, casi: 1141, silicosiAsbestosi: 236 },
+  { anno: 2023, casi: 1026, silicosiAsbestosi: 191 },
+  { anno: 2024, casi: 907, silicosiAsbestosi: 127 },
+  { anno: 2025, casi: 808, silicosiAsbestosi: 114 },
 ];
 
 export default function ReportMalattieProfessionaliPage() {
@@ -144,8 +144,8 @@ export default function ReportMalattieProfessionaliPage() {
             <li>98.312 denunce di malattia professionale nel 2025, record da 26 anni (+11,3%)</li>
             <li>Gennaio-ottobre 2026: 94.394 denunce, +15,8% sullo stesso periodo del 2025</li>
             <li>Ernie e discopatie del rachide in testa: 23,5% delle denunce</li>
-            <li>Solo il 36,6% delle denunce 2025 risulta riconosciuto (36.019 casi); il 42,0% fra le pratiche definite</li>
-            <li>4.853 decessi per malattia professionale riconosciuta nel quinquennio 2021-2025, in calo</li>
+            <li>Solo il 41,6% delle denunce 2025 risulta riconosciuto (40.900 casi); il 44,2% fra le pratiche definite</li>
+            <li>5.035 decessi per malattia professionale riconosciuta nel quinquennio 2021-2025, in calo</li>
             <li>63.136 lavoratori coinvolti dalle denunce 2025</li>
           </ul>
         </section>
@@ -212,18 +212,18 @@ export default function ReportMalattieProfessionaliPage() {
           </p>
         </Section>
 
-        <Section title="Denunce vs riconosciute: solo il 36,6% delle denunce 2025 è stato riconosciuto">
+        <Section title="Denunce vs riconosciute: solo il 41,6% delle denunce 2025 è stato riconosciuto">
           <p style={{ margin: 0, lineHeight: 1.7 }}>
-            Le denunce non coincidono con le malattie riconosciute: nel 2025, su 98.312 denunce, <strong>36.019 sono state riconosciute</strong> (36,6%), 49.803 rigettate (50,7%) e 12.490 erano ancora in istruttoria (12,7%). Se si guarda solo alle pratiche già definite, il tasso di riconoscimento è il 42,0%, in calo dal 52,3% del 2021: cresce il volume delle denunce, ma anche la quota di esiti negativi, segno di un sistema sotto pressione e di un&apos;emersione che porta con sé anche infondate.
+            Le denunce non coincidono con le malattie riconosciute: nel 2025, su 98.312 denunce, <strong>40.900 sono state riconosciute</strong> (41,6%), 51.730 rigettate (52,6%) e 5.646 erano ancora in istruttoria (5,7%). Se si guarda solo alle pratiche già definite, il tasso di riconoscimento è il 44,2%, in calo dal 53,0% del 2021: cresce il volume delle denunce, ma anche la quota di esiti negativi, segno di un sistema sotto pressione e di un&apos;emersione che porta con sé anche infondate.
           </p>
           <p style={{ margin: 0, lineHeight: 1.7 }}>
             I 63.136 lavoratori coinvolti dalle denunce 2025 mostrano un&apos;altra faccia del fenomeno: ogni denuncia è una persona, spesso in età matura, con una patologia cronica che può cambiare la vita lavorativa. Il quadro completo di riconosciute e rigettate per anno è nella sezione <Link href="/malattie-professionali">malattie professionali</Link>.
           </p>
         </Section>
 
-        <Section title="Il costo nascosto: 4.853 decessi in cinque anni">
+        <Section title="Il costo nascosto: 5.035 decessi in cinque anni">
           <p style={{ margin: 0, lineHeight: 1.7 }}>
-            Le malattie professionali uccidono più degli infortuni, ma in silenzio: nel quinquennio 2021-2025 i decessi per malattia professionale riconosciuta sono stati <strong>4.853</strong>, con un trend in calo (da 1.134 nel 2021 a 722 nel 2025). Tra questi, <strong>silicosi e asbestosi</strong> restano una presenza costante: 860 decessi nel quinquennio, ultimo retaggio dell&apos;esposizione all&apos;amianto, con latenze che possono superare i 30 anni.
+            Le malattie professionali uccidono più degli infortuni, ma in silenzio: nel quinquennio 2021-2025 i decessi per malattia professionale riconosciuta sono stati <strong>5.035</strong>, con un trend in calo (da 1.153 nel 2021 a 808 nel 2025). Tra questi, <strong>silicosi e asbestosi</strong> restano una presenza costante: 890 decessi nel quinquennio, ultimo retaggio dell&apos;esposizione all&apos;amianto, con latenze che possono superare i 30 anni.
           </p>
           <div style={{ overflowX: "auto" }}>
             <table className="report-table">

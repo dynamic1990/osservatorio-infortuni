@@ -213,8 +213,8 @@ def check_percentuali_derivate() -> None:
     respinte = esito["N"]
     definite = esito["P"] + esito["N"] + esito["F"]
     tasso = round(respinte / definite * 100, 1)
-    if (respinte, definite, tasso) != (83168, 572746, 14.5):
-        fail(f"persone: il dataset non da' piu' 83.168/572.746 = 14,5% ({respinte}/{definite} = {tasso}%)")
+    if (respinte, definite, tasso) != (85904, 584148, 14.7):
+        fail(f"persone: il dataset non da' piu' 85.904/584.148 = 14,7% ({respinte}/{definite} = {tasso}%)")
     elif "const respinte = esito?.[\"N\"] ?? 0" not in kpi:
         fail("persone: kpi.ts non usa N come numeratore")
     elif "(esito?.[\"P\"] ?? 0) + respinte + (esito?.[\"F\"] ?? 0)" not in kpi:
@@ -246,8 +246,8 @@ def check_contatore_progetto() -> None:
 
     Il 17 dicembre 2026 la pagina dichiarava "~3,5 mln record INAIL elaborati"
     scritto a mano: nessun dataset lo produceva, quindi nessuno poteva
-    controllarlo, e il numero non tornava con i meta degli ETL (3.052.546
-    consolidati + 1.016.227 mensili = 4.068.773). Ora il valore si calcola dai
+    controllarlo, e il numero non tornava con i meta degli ETL (3.052.561
+    consolidati + 1.016.227 mensili = 4.068.788). Ora il valore si calcola dai
     due meta a build time. Questa guardia tiene la pagina agganciata ai dati:
     se qualcuno rimette una cifra a mano, il controllo fallisce.
     """

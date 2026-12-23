@@ -274,7 +274,7 @@ const REPORT: SearchEntry[] = [
     type: "report",
     title: "Denunce di infortunio INAIL: quante vengono riconosciute",
     description:
-      "600.640 denunce nel 2025: 64,4% riconosciuto, 14,5% respinto sui casi definiti, 4,6% in istruttoria. Cosa succede dopo una denuncia, per regione.",
+      "600.840 denunce nel 2025: 66,0% riconosciuto, 14,7% respinto sui casi definiti, 2,8% in istruttoria. Cosa succede dopo una denuncia, per regione.",
     href: "/report/il-riconoscimento",
     keywords: ["riconoscimento", "rigetto", "respin", "franchigia", "istruttoria", "esito", "denunce"],
     meta: "Dati e tendenze · 16 dicembre 2026",

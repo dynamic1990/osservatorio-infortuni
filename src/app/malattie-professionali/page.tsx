@@ -138,7 +138,7 @@ export default function MalattieProfessionaliPage() {
           <p>
             Le denunce raccontano metà della storia: l&apos;esito arriva dopo. Qui il conteggio
             esatto delle pratiche riconosciute, rigettate e ancora in istruttoria, per anno di
-            denuncia, alla rilevazione semestrale INAIL del 30/04/2026. Il dato verrà aggiornato
+            denuncia, alla rilevazione semestrale INAIL del 31/10/2026. Il dato verrà aggiornato
             a ogni nuova rilevazione.
           </p>
         </div>

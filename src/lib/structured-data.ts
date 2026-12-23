@@ -241,7 +241,7 @@ export function faqAndamento() {
     {
       question: "Perché il 2022 ha un picco di denunce?",
       answer:
-        "Nel 2022 le denunce sono salite a 703.535 (+24,6%). Circa 120.000 erano contagi Covid denunciati come infortunio sul lavoro: al netto dei contagi la crescita scende al +13,2%. Non è un peggioramento della sicurezza.",
+        "Nel 2022 le denunce sono salite a 703.386 (+24,6%). Circa 120.000 erano contagi Covid denunciati come infortunio sul lavoro: al netto dei contagi la crescita scende al +13,2%. Non è un peggioramento della sicurezza.",
     },
     {
       question: "Qual è il minimo storico dei morti sul lavoro nella serie?",

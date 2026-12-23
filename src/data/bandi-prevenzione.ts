@@ -14,9 +14,23 @@ export interface BandoPrevenzione {
   note?: string;
 }
 
-export const AGGIORNATO_AL = "27 ottobre 2026";
+export const AGGIORNATO_AL = "23 dicembre 2026";
 
 export const BANDI_PREVENZIONE: BandoPrevenzione[] = [
+  {
+    id: "inail-isi-2026",
+    ente: "INAIL",
+    titolo: "Bando ISI 2026",
+    descrizione:
+      "Contributi a fondo perduto per progetti che riducono i rischi di infortuni e malattie professionali: rischi tecnopatici, modelli organizzativi, bonifica dell'amianto, micro e piccole imprese in settori specifici e agricoltura.",
+    dotazione: "650 milioni di euro",
+    contributo: "Fondo perduto sulle spese nette IVA, minimo 5.000 e massimo 130.000 euro: 65% per gli Assi 1.1, 2, 3 e 4, 80% per l'Asse 1.2, fino al 65% per l'Asse 5.1 e fino all'80% per l'Asse 5.2 (giovani agricoltori). Intervento aggiuntivo fino all'80% del valore, massimo 20.000 euro, entro il massimale di 130.000 euro.",
+    scadenzaLabel: "Apertura e chiusura dello sportello non ancora pubblicate. Il calendario ufficiale ISI 2026 indica tutte le fasi come in aggiornamento, con il prossimo aggiornamento entro il 26 febbraio 2027.",
+    regione: "Nazionale",
+    stato: "Prossima apertura",
+    link: "https://www.inail.it/portale/prevenzione-e-sicurezza/it/prevenzione-e-sicurezza/finanziamenti-per-la-sicurezza/incentivi-alle-imprese/bando-isi-2026.html",
+    note: "Avviso pubblicato in Gazzetta Ufficiale n. 296 del 21 dicembre 2026. Le risorse sono divise così: 100 milioni per i rischi tecnopatici (Asse 1.1), 12 milioni per modelli organizzativi e responsabilità sociale (Asse 1.2), 198 milioni per i rischi infortunistici (Asse 2), 150 milioni per la bonifica dell'amianto (Asse 3), 100 milioni per micro e piccole imprese di settori specifici (Asse 4) e 90 milioni per l'agricoltura, di cui 70 milioni per la generalità delle imprese (Asse 5.1) e 20 milioni per i giovani agricoltori (Asse 5.2). Possono fare domanda le imprese anche individuali iscritte alla CCIAA e, solo per l'Asse 1.1 tipologia d) sul rischio di movimentazione manuale di persone, gli enti del Terzo settore iscritti al RUNTS. La domanda è solo telematica attraverso «Accedi ai servizi online». Il calendario prevede fasi NCD e Click Day con codice identificativo della domanda, senza date fissate e senza riaperture.",
+  },
   {
     id: "inail-isi-2025-2026",
     ente: "INAIL",
@@ -29,7 +43,7 @@ export const BANDI_PREVENZIONE: BandoPrevenzione[] = [
     regione: "Nazionale",
     stato: "Chiuso",
     link: "https://www.inail.it/portale/prevenzione-e-sicurezza/it/prevenzione-e-sicurezza/finanziamenti-per-la-sicurezza/incentivi-alle-imprese/bando-isi-2025.html",
-    note: "L'edizione 2025/2026 è chiusa. Le imprese con domanda ammessa dovevano completare la documentazione entro il 26 ottobre 2026, ore 18:00, a pena di decadenza. L'edizione 2026 non è ancora stata pubblicata: l'avviso attendibile è quello della Gazzetta Ufficiale, non le anticipazioni dei consulenti.",
+    note: "L'edizione 2025/2026 è chiusa. Le imprese con domanda ammessa dovevano completare la documentazione entro il 26 ottobre 2026, ore 18:00, a pena di decadenza. L'edizione 2026 è stata pubblicata con l'Avviso pubblico in Gazzetta Ufficiale n. 296 del 21 dicembre 2026: le date di apertura e chiusura dello sportello non sono ancora state annunciate.",
   },
   {
     id: "inail-formazione",

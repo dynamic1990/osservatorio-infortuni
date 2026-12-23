@@ -62,7 +62,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
       "https://dati.inail.it/opendata/downloads/daticoncadenzasemestraleinfortuni/zip/DatiConCadenzaSemestraleInfortuni<Regione>_csv.zip",
     format: "CSV (20 archivi regionali)",
     coverage:
-      "Livello record, tutte le province e le 20 regioni, 2021-2025: come il mensile + definizione amministrativa, esito mortale, indennizzo; rilevazione 30/04/2026",
+      "Livello record, tutte le province e le 20 regioni, 2021-2025: come il mensile + definizione amministrativa, esito mortale, indennizzo; rilevazione 31/10/2026",
     frequency: "Semestrale",
     status: "active",
     notes:
@@ -87,7 +87,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     landingUrl: "https://dati.inail.it/portale/it/dataset/malattie-professionali/dati-con-cadenza-semestrale.html",
     apiUrl: "https://dati.inail.it/opendata/downloads/datisemestralimalattieprofessionali/csv/DatiSemestraliMalattieProfessionaliDataDec<Regione>.csv",
     format: "CSV (download diretto per regione)",
-    coverage: "Decessi per malattia professionale riconosciuta (DataDec), per anno di morte 2021-2025; rilevazione 30/04/2026",
+    coverage: "Decessi per malattia professionale riconosciuta (DataDec), per anno di morte 2021-2025; rilevazione 31/10/2026",
     frequency: "Semestrale",
     status: "active",
     notes: "Dataset DataDec (decisione): decessi con età, genere e indicatore silicosi/asbestosi. Usato per la sezione decessi della pagina Malattie Professionali.",
@@ -99,7 +99,7 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     landingUrl: "https://dati.inail.it/portale/it/dataset/malattie-professionali/dati-con-cadenza-semestrale.html",
     apiUrl: "https://dati.inail.it/opendata/downloads/datisemestralimalattieprofessionali/csv/DatiSemestraliMalattieProfessionaliDataProt<Regione>.csv",
     format: "CSV (download diretto per regione)",
-    coverage: "Pratiche per anno di protocollo 2021-2025, distinte tra riconosciute, rigettate e in istruttoria; rilevazione 30/04/2026",
+    coverage: "Pratiche per anno di protocollo 2021-2025, distinte tra riconosciute, rigettate e in istruttoria; rilevazione 31/10/2026",
     frequency: "Semestrale",
     status: "active",
   },

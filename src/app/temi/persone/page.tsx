@@ -38,7 +38,7 @@ const totaleAnno = ANNO_DATI.totale;
 const inIstruttoria = ANNO_DATI.esito?.["I"] ?? 0;
 // Denominatore della frase "sulle pratiche definite": P + N + F. Le
 // franchigie (F) hanno una decisione, non sono procedimenti in corso; le
-// istruttorie (I) restano fuori. Il 13,8% del dataset e' N sulle denunce
+// istruttorie (I) restano fuori. Il 14,3% del dataset e' N sulle denunce
 // totali, un perimetro diverso: non va usato con questa etichetta.
 const { respinte, definite: praticheDefinite, tasso: tassoRigettoDefinite } =
   calcolaEsitoPratiche(ANNO_DATI.esito);

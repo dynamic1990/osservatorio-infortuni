@@ -46,6 +46,6 @@ test("rigetto: una sola definizione, sui casi definiti", () => {
   const definiti = r.P + r.N + r.F;
   const suDefiniti = Math.round((r.N / definiti) * 1000) / 10;
   const suTotale = Math.round((r.N / (r.P + r.N + r.F + r.I)) * 1000) / 10;
-  assert.equal(suDefiniti, 14.5, `rigetto sui definiti inatteso: ${suDefiniti}`);
+  assert.equal(suDefiniti, 14.7, `rigetto sui definiti inatteso: ${suDefiniti}`);
   assert.notEqual(suDefiniti, suTotale, "con le pratiche aperte i due tassi devono divergere");
 });

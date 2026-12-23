@@ -17,7 +17,7 @@ La banca dati INAIL è ricchissima ma di difficile lettura: dataset enormi, codi
 
 Copertura verificata al 2026-12-10 per la base INAIL e aggiornata nel registro delle fonti:
 
-- **Serie storica consolidata 2021-2025**: dataset semestrali regionali INAIL (file CSV), tutte le 20 regioni, ~3,05 milioni di record (rilevazione 30/04/2026), con definizione amministrativa, indennizzo e giorni indennizzati.
+- **Serie storica consolidata 2021-2025**: dataset semestrali regionali INAIL (file CSV), tutte le 20 regioni, ~3,05 milioni di record (rilevazione 31/10/2026), con definizione amministrativa, indennizzo e giorni indennizzati.
 - **Congiuntura mensile 2025-2026**: CSV mensili regionali INAIL, **tutte le 20 regioni** (gennaio-ottobre per entrambi gli anni, vintage 31/10/2026). L'API REST mensile non viene usata: rifiuta i nomi delle regioni con il trattino e coprirebbe 16-17 regioni su 20.
 - Analisi per: tempo (serie storiche), luogo (regione/provincia ISTAT), persona (età, genere), modalità (in occasione di lavoro / in itinere, con/senza mezzo di trasporto), settore (ATECO), esito.
 

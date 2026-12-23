@@ -965,13 +965,13 @@ test("fonti: cadenze, date e voci INAIL allineate ai dati pubblicati", async ({ 
 
     const malattieDecessi = perArea("Decessi per malattia professionale");
     expect(malattieDecessi?.campi.Cadenza).toBe("Semestrale");
-    expect(malattieDecessi?.campi["Periodo pubblicato"]).toBe("Decessi 2021–2025, rilevazione 30/04/2026");
-    expect(malattieDecessi?.campi.Freschezza).toContain("rilevazione 30/04/2026");
+    expect(malattieDecessi?.campi["Periodo pubblicato"]).toBe("Decessi 2021–2025, rilevazione 31/10/2026");
+    expect(malattieDecessi?.campi.Freschezza).toContain("rilevazione 31/10/2026");
 
     const malattieEsiti = perArea("Esiti delle malattie professionali");
     expect(malattieEsiti?.campi.Cadenza).toBe("Semestrale");
-    expect(malattieEsiti?.campi.Copertura).toContain("rilevazione 30/04/2026");
-    expect(malattieEsiti?.campi["Periodo pubblicato"]).toBe("Esiti 2021–2025, rilevazione 30/04/2026");
+    expect(malattieEsiti?.campi.Copertura).toContain("rilevazione 31/10/2026");
+    expect(malattieEsiti?.campi["Periodo pubblicato"]).toBe("Esiti 2021–2025, rilevazione 31/10/2026");
 
     const infortuniMensili = perArea("Denunce mensili per regione");
     expect(infortuniMensili?.campi.Cadenza).toBe("Mensile");
@@ -981,8 +981,8 @@ test("fonti: cadenze, date e voci INAIL allineate ai dati pubblicati", async ({ 
     const infortuniSemestrali = perArea("Denunce semestrali, esiti e giornate");
     expect(infortuniSemestrali?.campi.Cadenza).toBe("Semestrale");
     expect(infortuniSemestrali?.campi["Periodo pubblicato"]).toBe("2021–2025, tutte le regioni (20/20)");
-    expect(infortuniSemestrali?.campi.Copertura).toContain("rilevazione 30/04/2026");
-    expect(infortuniSemestrali?.campi.Freschezza).toContain("rilevazione 30/04/2026");
+    expect(infortuniSemestrali?.campi.Copertura).toContain("rilevazione 31/10/2026");
+    expect(infortuniSemestrali?.campi.Freschezza).toContain("rilevazione 31/10/2026");
 
     const inforMo = perArea("Casi mortali analizzati (Infor.MO)");
     expect(inforMo?.campi["Periodo pubblicato"]).toBe("Archivio Informo 2010–2024, casi con scheda di analisi");

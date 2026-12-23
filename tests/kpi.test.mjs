@@ -20,11 +20,11 @@ const dati = md.perAnno[anno];
 
 test("persone: respinte, pratiche definite e tasso escono dal dataset", () => {
   const r = calcolaEsitoPratiche(dati.esito);
-  assert.equal(r.respinte, 83168);
-  assert.equal(r.definite, 572746);
-  assert.equal(Number(r.tasso.toFixed(1)), 14.5);
+  assert.equal(r.respinte, 85904);
+  assert.equal(r.definite, 584148);
+  assert.equal(Number(r.tasso.toFixed(1)), 14.7);
   // Il numeratore sbagliato (N + F) darebbe 30,9%: qui deve restare N.
-  assert.notEqual(Number(r.tasso.toFixed(1)), 30.9);
+  assert.notEqual(Number(r.tasso.toFixed(1)), 32.2);
 });
 
 test("persone: il denominatore e' P + N + F e non il totale denunce", () => {
@@ -80,12 +80,12 @@ test("progetto: i record trattati sono la somma dei due meta INAIL", () => {
 });
 
 test("milioniIt: milioni in stile redazionale, esatto sotto il milione", () => {
-  assert.equal(milioniIt(4068773), "4,07 mln");
-  assert.equal(milioniIt(3052546), "3,05 mln");
+  assert.equal(milioniIt(4068788), "4,07 mln");
+  assert.equal(milioniIt(3052561), "3,05 mln");
   assert.equal(milioniIt(1016227), "1,02 mln");
   assert.equal(milioniIt(1000000), "1,00 mln");
   assert.equal(milioniIt(999999), "999.999");
   assert.equal(milioniIt(12345), "12.345");
   assert.equal(milioniIt(null), "0");
-  assert.equal(milioniIt("4068773"), "4,07 mln");
+  assert.equal(milioniIt("4068788"), "4,07 mln");
 });
