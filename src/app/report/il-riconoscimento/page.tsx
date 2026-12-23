@@ -53,7 +53,7 @@ const FAQ = [
   {
     domanda: "Perché il tasso di riconoscimento cala nel 2025?",
     risposta:
-      "Per l'arretrato, non per un cambio di merito. Le pratiche aperte sono passate dall'1,6% al 2,8% delle denunce. Sui casi definiti la quota resta quasi ferma: 67,8%, meno di un punto sotto il 68,4% del 2024.",
+      "In gran parte per l'arretrato, non per un cambio di merito. Le pratiche aperte sono passate dall'1,6% al 2,8% delle denunce. Sui casi definiti la quota resta quasi ferma: 67,8%, meno di un punto sotto il 68,4% del 2024.",
   },
   {
     domanda: "Perché in itinere il rigetto è più alto?",
@@ -100,7 +100,7 @@ export default function RiconoscimentoPage() {
               <h1>Denunce di infortunio INAIL: quante vengono riconosciute</h1>
               <p className="report-meta">
                 <strong style={{ color: "var(--color-text-soft)" }}>Ultimo aggiornamento:</strong>{" "}
-                <time dateTime="2026-12-16">16 dicembre 2026</time>. Fonte: INAIL, open data denunce di
+                <time dateTime="2026-12-23">23 dicembre 2026</time>. Fonte: INAIL, open data denunce di
                 infortunio, anno 2025 e serie consolidata 2021-2025.
               </p>
             </div>
@@ -135,7 +135,7 @@ export default function RiconoscimentoPage() {
                 <p className="modal-text">
                   La denuncia è un atto amministrativo, non una misura epidemiologica: riflette chi denuncia,
                   non solo chi si infortuna. L&apos;esito non misura la gravità clinica e un caso positivo può
-                  chiudersi senza indennizzo. Il 2025 è una fotografia: le 16.692 pratiche aperte cambieranno
+                  chiudersi senza indennizzo. Il 2025 è una fotografia alla rilevazione del 31 ottobre 2026: le 16.692 pratiche aperte cambieranno
                   esito. La fonte non pubblica i motivi del rigetto né il tempo di definizione della pratica, e
                   non contiene l&apos;esito per settore. Metodo completo in{" "}
                   <Link href="/fonti">Fonti e metodo</Link>.
@@ -260,13 +260,13 @@ export default function RiconoscimentoPage() {
           </p>
         </Section>
 
-        <Section title="Il calo del 2025 è un arretrato, non un cambio di tutele">
+        <Section title="Il calo del 2025 è in gran parte un arretrato">
           <p style={{ margin: 0 }}>
             La quota di esiti positivi sul totale scende al <strong>66,0%</strong> nel 2025. Nel 2024 era il{" "}
             <strong>67,4%</strong>, poco più di un punto in più. Sui casi definiti la quota 2025 è il{" "}
-            <strong>67,8%</strong>, meno di un punto sotto il 2024. La differenza sta nelle pratiche ancora
+            <strong>67,8%</strong>, meno di un punto sotto il 2024. La differenza sta soprattutto nelle pratiche ancora
             aperte: nel 2024 erano l&apos;<strong>1,6%</strong> delle denunce. Nel 2025 sono il{" "}
-            <strong>2,8%</strong>. Nella fotografia di dicembre pesano come un &quot;no&quot; che non è ancora
+            <strong>2,8%</strong>. Nella rilevazione del 31 ottobre 2026 pesano come un &quot;no&quot; che non è ancora
             stato deciso.
           </p>
           <p style={{ margin: 0 }}>
@@ -300,7 +300,7 @@ export default function RiconoscimentoPage() {
             </tbody>
           </table>
             </div>
-          <p className="source-note">Fonte: INAIL, serie consolidata 2021-2025.</p>
+          <p className="source-note">Fonte: INAIL, serie consolidata 2021-2025, rilevazione 31 ottobre 2026.</p>
         </Section>
 
         <Section title="In itinere il rigetto arriva più spesso">
@@ -454,8 +454,8 @@ export default function RiconoscimentoPage() {
         </section>
 
         <p className="source-note">
-          Fonte: INAIL, open data denunce di infortunio, anno 2025 e serie consolidata 2021-2025. Ultimo
-          aggiornamento: 16 dicembre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot;
+          Fonte: INAIL, open data denunce di infortunio, anno 2025 e serie consolidata 2021-2025, rilevazione 31 ottobre 2026. Ultimo
+          aggiornamento: 23 dicembre 2026. Metodo e limiti nel pulsante &quot;Metodologia, Formule e Fonti&quot;
           in alto; la pagina <Link href="/fonti">Fonti e metodo</Link> contiene la metodologia completa.
         </p>
       </article>
@@ -468,7 +468,7 @@ export default function RiconoscimentoPage() {
               titolo: "Denunce di infortunio INAIL: quante vengono riconosciute",
               descrizione:
                 "Nel 2025 l'INAIL ha ricevuto 600.840 denunce di infortunio: il 66,0% riconosciuto, il 14,7% respinto sui casi definiti. Dati per regione e per modalità.",
-              dataModifica: "2026-12-16",
+              dataModifica: "2026-12-23",
             }),
             faqSchema,
             briciole("/report/il-riconoscimento", "Quante denunce di infortunio vengono riconosciute"),
