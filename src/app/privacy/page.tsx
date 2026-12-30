@@ -3,6 +3,7 @@ import Link from "next/link";
 import { metaPagina } from "@/lib/seo";
 import { PageHero } from "@/components/ui/page-hero";
 import { ConsentPreferences } from "@/components/consent/consent-preferences";
+import { LinkCorrelati } from "@/components/ui/link-correlati";
 
 export const metadata: Metadata = metaPagina({
   percorso: "/privacy",
@@ -125,6 +126,8 @@ export default function PrivacyPage() {
           pagina <Link href="/fonti">Fonti e metodo</Link>.
         </p>
       </div>
+
+      <LinkCorrelati pagina="privacy" />
     </div>
   );
 }

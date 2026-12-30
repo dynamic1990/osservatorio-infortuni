@@ -4,19 +4,9 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { IconArrowRight, IconScale, IconSearch, IconShieldCheck, IconTrendingUp, IconX } from "@/components/ui/icone";
 import type { Icon } from "@/components/ui/icone";
+import type { AreaReport, ReportItem } from "@/data/report";
 
-type AreaId = "dati-tendenze" | "sicurezza-vigilanza" | "normativa-tutele";
-
-export interface ReportItem {
-  href: string;
-  name: string;
-  title: string;
-  date: string;
-  isoDate: string;
-  description: string;
-  tags: string[];
-  area: AreaId;
-}
+type AreaId = AreaReport;
 
 interface ReportExplorerProps {
   reports: ReportItem[];

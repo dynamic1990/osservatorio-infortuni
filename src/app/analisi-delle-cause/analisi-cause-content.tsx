@@ -6,6 +6,7 @@ import { InformoEsploratore } from "@/components/charts/informo-esploratore";
 import { FiltroDimensioneAziendale } from "@/components/charts/filtro-dimensione-aziendale";
 import { FiltroSettoreAteco, type AtecoDataset } from "@/components/charts/filtro-settore-ateco";
 import { InformoPerimetro } from "@/components/charts/informo-perimetro";
+import { LinkCorrelati } from "@/components/ui/link-correlati";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { PageHero } from "@/components/ui/page-hero";
 import { PageIndex } from "@/components/ui/page-index";
@@ -522,6 +523,8 @@ export function AnalisiCauseContent() {
       <Sezione occhiello="La lettura caso per caso" titolo="Cerca nella dinamica" id="cerca-dinamica">
         <InformoEsploratore />
       </Sezione>
+
+      <LinkCorrelati pagina="analisi" />
     </div>
   );
 }

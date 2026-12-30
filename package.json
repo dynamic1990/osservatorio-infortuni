@@ -24,6 +24,7 @@
     "audit:sources": "python3 scripts/audit/controlla_fonti.py",
     "etl:csv": "python3 scripts/etl/esporta_serie_csv.py",
     "test:cifre": "python3 scripts/ci/check_numeri_pagine.py",
+    "test:sitemap": "node --test tests/sitemap-pagine.http.mjs",
     "test:motion": "playwright test"
   },
   "dependencies": {

@@ -7,6 +7,7 @@ import { MalattiePatologieWidget } from "@/components/charts/malattie-patologie-
 import { MalattieRegioniWidget } from "@/components/charts/malattie-regioni-widget";
 import { MalattieDecessiWidget } from "@/components/charts/malattie-decessi-widget";
 import { MalattieEsitiWidget } from "@/components/charts/malattie-esiti-widget";
+import { LinkCorrelati } from "@/components/ui/link-correlati";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { PageHero } from "@/components/ui/page-hero";
 import { RispostaBreve } from "@/components/ui/risposta-breve";
@@ -144,6 +145,8 @@ export default function MalattieProfessionaliPage() {
         </div>
         <MalattieEsitiWidget />
       </section>
+
+      <LinkCorrelati pagina="malattie" />
     </div>
   );
 }

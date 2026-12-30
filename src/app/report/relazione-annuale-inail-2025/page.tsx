@@ -115,7 +115,7 @@ export default function ReportRelazioneAnnualePage() {
             <li><strong>Manifatturiero:</strong> 129 morti</li>
             <li><strong>Trasporto e magazzinaggio:</strong> 126 morti</li>
           </ul>
-          <p style={{ margin: 0, lineHeight: 1.7 }}>Sull&apos;anagrafica dei decessi pesano età e genere: oltre la metà delle vittime in occasione di lavoro ha tra i 50 e i 64 anni (54,3%) e due vittime su tre hanno più di 50 anni. Gli uomini rappresentano il 93,9% dei decessi in occasione di lavoro; le donne pesano per il 32,1% delle denunce complessive. I dettagli sui singoli comparti e sui casi mortali sono nella pagina <Link href="/casi-mortali">Casi mortali</Link>.</p>
+          <p style={{ margin: 0, lineHeight: 1.7 }}>Sull&apos;anagrafica dei decessi pesano età e genere: oltre la metà delle vittime in occasione di lavoro ha tra i 50 e i 64 anni (54,3%) e due vittime su tre hanno più di 50 anni. Gli uomini rappresentano il 93,9% dei decessi in occasione di lavoro; le donne pesano per il 32,1% delle denunce complessive. I dettagli sui singoli comparti e sui casi mortali sono nella pagina <Link href="/analisi-delle-cause">Casi mortali</Link>.</p>
           <p style={{ margin: 0, lineHeight: 1.7 }}>Cresce infine la quota dei lavoratori stranieri: dal 19,4% del 2021 al 24,3% del 2025. Nel 2025 un infortunio in occasione di lavoro su quattro ha coinvolto persone nate all&apos;estero, con denunce in aumento del 3,7% contro il -0,5% degli italiani. Anche sui casi mortali il trend è simile: calano i decessi dei lavoratori italiani (-5,8%, 42 in meno), salgono quelli degli stranieri da 200 a 204, pari al 22,9% del totale, contro il 15,0% del 2021.</p>
         </Section>
 

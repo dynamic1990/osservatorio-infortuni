@@ -9,6 +9,7 @@ import { VigilanzaTipologieWidget } from "@/components/charts/vigilanza-tipologi
 import { VigilanzaCasisticheWidget } from "@/components/charts/vigilanza-casistiche-widget";
 import { VigilanzaSospensioniSettoreWidget } from "@/components/charts/vigilanza-sospensioni-settore-widget";
 import { VigilanzaViolazioniDettaglioWidget } from "@/components/charts/vigilanza-violazioni-dettaglio-widget";
+import { LinkCorrelati } from "@/components/ui/link-correlati";
 import { InfoModalVigilanza } from "@/components/ui/info-modal-vigilanza";
 import { PageHero } from "@/components/ui/page-hero";
 import { RispostaBreve } from "@/components/ui/risposta-breve";
@@ -164,6 +165,8 @@ export default function VigilanzaPage() {
         </div>
         <VigilanzaViolazioniDettaglioWidget />
       </section>
+
+      <LinkCorrelati pagina="vigilanza" />
     </div>
   );
 }

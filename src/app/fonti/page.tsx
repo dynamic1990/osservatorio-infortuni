@@ -6,6 +6,7 @@ import { listSources } from "@/lib/sources";
 import { getSourceStatus } from "@/lib/source-status";
 import { PageHero } from "@/components/ui/page-hero";
 import { ScaricaDati } from "@/components/ui/scarica-dati";
+import { LinkCorrelati } from "@/components/ui/link-correlati";
 import { NotaGrafico } from "@/components/charts/nota-grafico";
 import artifactRegistry from "../../../scripts/ci/generated-artifacts.json";
 
@@ -243,6 +244,8 @@ export default function FontiPage() {
           </p>
         </NotaGrafico>
       </section>
+
+      <LinkCorrelati pagina="fonti" />
     </div>
   );
 }

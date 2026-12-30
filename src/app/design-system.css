@@ -3230,6 +3230,81 @@ main {
   margin-top: 2px;
 }
 
+/* Rimandi contestuali tra pagine di contenuto: un elenco di documento, con
+   hairline al posto delle card, come le sezioni che lo ospitano. Su touch
+   ogni riga resta un bersaglio da almeno 44px. */
+.link-correlati {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.link-correlati .doc-section-head {
+  margin-bottom: 0;
+}
+
+.link-correlati-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: var(--prose-measure, 57rem);
+  border-top: 1px solid var(--color-divider);
+}
+
+.link-correlati-lista li {
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.link-correlati-lista a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 44px;
+  padding: var(--space-3) 0;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.link-correlati-testo {
+  display: grid;
+  gap: 2px;
+}
+
+.link-correlati-titolo {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+.link-correlati-nota {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-text-soft);
+}
+
+.link-correlati-freccia {
+  flex: 0 0 auto;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.link-correlati-lista a:hover .link-correlati-titolo,
+.link-correlati-lista a:hover .link-correlati-freccia {
+  color: var(--color-accent);
+}
+
+.link-correlati-lista a:hover .link-correlati-titolo {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link-correlati-lista a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 /* Header mobile: la marca non deve mai sbordare dalla barra. */
 @media (max-width: 430px) {
   .site-header {

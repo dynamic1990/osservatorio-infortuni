@@ -4,6 +4,7 @@ import { briciole } from "@/lib/structured-data";
 import Image from "next/image";
 import { IconExternalLink, IconMail } from "@/components/ui/icone";
 import { LinkedInIcon } from "@/components/ui/social-icons";
+import { LinkCorrelati } from "@/components/ui/link-correlati";
 import { PageHero } from "@/components/ui/page-hero";
 import { milioniIt } from "@/lib/format";
 import { calcolaRecordElaborati } from "@/lib/kpi";
@@ -213,6 +214,7 @@ export default function ProgettoPage() {
         </div>
       </section>
 
+      <LinkCorrelati pagina="progetto" />
     </div>
   );
 }

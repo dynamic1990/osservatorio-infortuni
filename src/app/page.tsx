@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/icone";
 import { TESTI_STRUMENTI } from "@/lib/testi-strumenti";
 import { HeroSearch } from "@/components/home/hero-search";
+import { LinkCorrelati } from "@/components/ui/link-correlati";
 import { porte } from "@/lib/temi";
 import { datasetInfortuni } from "@/lib/structured-data";
 import { getTrendDati } from "@/lib/trend-home";
@@ -294,6 +295,8 @@ export default function HomePage() {
           })}
         </div>
       </section>
+
+      <LinkCorrelati pagina="home" />
     </div>
   );
 }

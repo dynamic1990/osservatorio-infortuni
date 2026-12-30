@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
 import { briciole } from "@/lib/structured-data";
 import { CronacaInfortuniClient } from "@/components/charts/cronaca-infortuni-client";
+import { LinkCorrelati } from "@/components/ui/link-correlati";
 import news from "@/data/generated/news-infortuni.json";
 import { PageHero } from "@/components/ui/page-hero";
 import { InfoTip, Approfondimento } from "@/components/ui/info-tip";
@@ -152,6 +153,8 @@ export default function CronacaInfortuniPage() {
       </section>
 
       <CronacaInfortuniClient />
+
+      <LinkCorrelati pagina="cronaca" />
     </div>
   );
 }

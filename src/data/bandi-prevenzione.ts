@@ -14,6 +14,7 @@ export interface BandoPrevenzione {
   note?: string;
 }
 
+export const AGGIORNATO_IL = "2026-12-23";
 export const AGGIORNATO_AL = "23 dicembre 2026";
 
 export const BANDI_PREVENZIONE: BandoPrevenzione[] = [

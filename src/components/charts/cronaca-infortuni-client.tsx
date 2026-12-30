@@ -387,7 +387,7 @@ export function CronacaInfortuniClient() {
       <p className="cronaca-limite" id="cronaca-dati-ufficiali">
         Le voci sono raggruppate per evento: pi&ugrave; testate sullo stesso infortunio contano una
         volta sola. Per le statistiche certificate, con serie storiche e incidenze, vai a{" "}
-        <a href="/casi-mortali">Casi mortali e statistiche INAIL</a>.
+        <a href="/analisi-delle-cause">Casi mortali e statistiche INAIL</a>.
       </p>
 
       {/* Popup fonti: tutte le testate sullo stesso evento */}

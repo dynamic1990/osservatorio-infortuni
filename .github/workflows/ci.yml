@@ -62,6 +62,12 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Sitemap, canonical e link interni si verificano sul sito costruito:
+      # il test avvia `next start`, confronta la sitemap con le rotte reali e
+      # controlla che ogni pagina di contenuto abbia almeno due rimandi.
+      - name: Sitemap, pagine indicizzabili e link interni
+        run: npm run test:sitemap
+
   # Il movimento e l'accessibilità si provano sul sito costruito, non sul CSS
   # letto a mano: un job separato tiene Playwright fuori dal giro principale e
   # non allunga il tempo di lint, test e build.

@@ -5,6 +5,7 @@ import { CalcolatoreCosto } from "@/components/calcolatore-costo";
 import { ANNO_PRECOMPILAZIONE } from "@/lib/multidimensionale";
 import { InfoModalButton } from "@/components/ui/info-modal";
 import { PageHero } from "@/components/ui/page-hero";
+import { LinkCorrelati } from "@/components/ui/link-correlati";
 
 export const revalidate = 86_400;
 export const metadata: Metadata = metaPagina({
@@ -132,6 +133,8 @@ export default function CalcolatorePage() {
       <h2>Come leggere il risultato</h2>
       <p>Il risultato è una stima orientativa, non una tariffa ufficiale: modifica i valori precompilati per adattarli alla tua azienda. Le componenti per immagine, eventi gravi e sanzioni sono prudenziali e non rappresentano importi dovuti.</p>
     </section>
+
+    <LinkCorrelati pagina="calcolatore" />
 
     <p className="source-note">Fonte metodologica: INAIL, <em>Il costo dei danni da lavoro per l&apos;azienda Italia</em> (2026, dati 2023). Precompilazione: dataset INAIL {ANNO_PRECOMPILAZIONE}. Per valutazioni contabili o giuridiche, verificare il caso con i professionisti competenti.</p>
   </div>;

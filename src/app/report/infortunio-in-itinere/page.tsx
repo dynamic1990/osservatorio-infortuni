@@ -222,7 +222,7 @@ export default function ReportItinerePage() {
             Gli infortuni in occasione di lavoro e quelli in itinere hanno cause, dinamiche e leve di prevenzione diverse: l&apos;occasione di lavoro riguarda l&apos;attività lavorativa e i luoghi di lavoro, l&apos;itinere riguarda il traffico, i mezzi di trasporto e la sicurezza stradale. Metterli insieme produce un numero che non parla né agli uni né agli altri. Per questo il sito li tiene separati ovunque la fonte lo consenta.
           </p>
           <p style={{ margin: 0, lineHeight: 1.7 }}>
-            Il quadro completo di serie, regioni e incidenza è nella sezione <Link href="/">infortuni</Link>; per le dinamiche dei casi mortali si può consultare <Link href="/casi-mortali">casi mortali</Link> e per il quadro dell&apos;azione di controllo la pagina <Link href="/vigilanza">vigilanza</Link>.
+            Il quadro completo di serie, regioni e incidenza è nella sezione <Link href="/">infortuni</Link>; per le dinamiche dei casi mortali si può consultare <Link href="/analisi-delle-cause">casi mortali</Link> e per il quadro dell&apos;azione di controllo la pagina <Link href="/vigilanza">vigilanza</Link>.
           </p>
         </Section>
 
